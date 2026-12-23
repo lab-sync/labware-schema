@@ -9,6 +9,9 @@
     <Version>0.1.0</Version>
     <Authors>Lab Sync</Authors>
     <Description>Definitions of plates, tubes, racks and pipette tips, with every field precisely described.</Description>
+    <RepositoryUrl>https://github.com/lab-sync/labware-schema</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/lab-sync/labware-schema</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>labware;microplate;laboratory-automation;ANSI-SLAS</PackageTags>

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Definitions of plates, tubes, racks and pipette tips, with every field precisely described.",
   "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/lab-sync/labware-schema.git", "directory": "packages/typescript" },
   "type": "module",
   "sideEffects": false,
   "exports": {
