@@ -1,0 +1,771 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plate.schema.json",
+  "title": "Plate",
+  "description": "A plate or reservoir: one or more wells in a single molded part, usually on the standard footprint.",
+  "type": "object",
+  "x-type": "plate",
+  "x-title-plural": "Plates",
+  "x-aliases": [
+    "plates",
+    "microplate"
+  ],
+  "x-detect-fields": [
+    "well_shape",
+    "well_bottom_shape",
+    "max_well_volume_ul"
+  ],
+  "x-default-columns": [
+    "manufacturer",
+    "labware_format",
+    "rows",
+    "columns",
+    "height_mm",
+    "max_well_volume_ul"
+  ],
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/description"
+    },
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/manufacturer"
+    },
+    "product_name": {
+      "$ref": "common.schema.json#/$defs/product_name"
+    },
+    "part_number": {
+      "$ref": "common.schema.json#/$defs/part_number"
+    },
+    "labware_format": {
+      "type": "string",
+      "default": "",
+      "description": "Short name for the kind of plate, normally the well count followed by the type: \"96 Well Plate\", \"96 Deep Well Plate\", \"Reservoir 12 Cavity\".",
+      "x-label": "Format",
+      "x-group": "Identification",
+      "x-suggested": "96 Well Plate"
+    },
+    "length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside length of the base footprint, along the direction in which column numbers increase (X). 127.76 mm on standard-footprint labware.",
+      "x-measurement": "Horizontally between the left and right outside edges of the base, at the resting plane. No lid.",
+      "x-from": "footprint_left",
+      "x-to": "footprint_right",
+      "x-not": "Not the length of the narrower body above the skirt.",
+      "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)",
+      "x-label": "Length (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-suggested": "127.76",
+      "x-inferable": true
+    },
+    "width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside width of the base footprint, along the direction in which row letters advance (Y). 85.48 mm on standard-footprint labware.",
+      "x-measurement": "Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.",
+      "x-from": "footprint_back",
+      "x-to": "footprint_front",
+      "x-not": "Not the width of the narrower body above the skirt.",
+      "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)",
+      "x-label": "Width (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-suggested": "85.48",
+      "x-inferable": true
+    },
+    "height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if the plate has them.",
+      "x-measurement": "Vertically from the resting plane up to the highest point of the plate. No lid, seal or contents.",
+      "x-from": "resting_plane",
+      "x-to": "item_top",
+      "x-not": "Not the height one plate adds to a stack, which is Stack Height.",
+      "x-standard": "ANSI/SLAS 2-2004, section 4.1.1.2 (overall plate height)",
+      "x-label": "Height (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "skirt_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt.",
+      "x-measurement": "Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps inward.",
+      "x-from": "resting_plane",
+      "x-to": "skirt_top",
+      "x-not": "Not the gap under the wells, which is Plate Bottom Height.",
+      "x-standard": "ANSI/SLAS 3-2004 (flange height)",
+      "x-label": "Skirt Height (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "lidded_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Overall height of the plate with its lid fully seated.",
+      "x-measurement": "Vertically from the resting plane up to the highest point of the lid, with the lid resting on the plate.",
+      "x-from": "resting_plane",
+      "x-to": "lid_top",
+      "x-not": "Not the height of the lid by itself, and not Lidded Stack Height.",
+      "x-label": "Lidded Height (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "plate_bottom_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Gap under the wells: how far the outside of the well bottoms sits above the surface the plate rests on. Also called external clearance to the plate bottom.",
+      "x-measurement": "Vertically from the resting plane up to the lowest outside surface of the well bottoms. Plate empty, no lid.",
+      "x-from": "resting_plane",
+      "x-to": "well_bottom_outside",
+      "x-not": "Not the height of the floor inside the well (well bottom elevation), which also includes Well Bottom Thickness.",
+      "x-standard": "ANSI/SLAS 2-2004, section 4.1.3 (external clearance to the plate bottom)",
+      "x-label": "Plate Bottom Height (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "skirt_type": {
+      "type": "string",
+      "default": "skirted",
+      "description": "How much of a skirt surrounds the base of the plate. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.",
+      "x-vocabulary": "skirt_types",
+      "x-label": "Skirt Type",
+      "x-group": "Dimensions",
+      "x-suggested": "skirted"
+    },
+    "top_of_skirt_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside length of the skirt at its top edge. Slightly less than Length because molded walls lean inward.",
+      "x-measurement": "Horizontally along X between the left and right outside faces of the skirt, at the height of the top of the skirt.",
+      "x-from": "skirt_top_left",
+      "x-to": "skirt_top_right",
+      "x-not": "Not the length of the body just above the skirt, which is Above Skirt Length.",
+      "x-label": "Top of Skirt Length (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "top_of_skirt_width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside width of the skirt at its top edge. Slightly less than Width because molded walls lean inward.",
+      "x-measurement": "Horizontally along Y between the back and front outside faces of the skirt, at the height of the top of the skirt.",
+      "x-from": "skirt_top_back",
+      "x-to": "skirt_top_front",
+      "x-not": "Not the width of the body just above the skirt, which is Above Skirt Width.",
+      "x-label": "Top of Skirt Width (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "above_skirt_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside length of the plate body where it rises from the skirt, after the wall has stepped inward.",
+      "x-measurement": "Horizontally along X between the left and right outside faces of the body, just above the top of the skirt.",
+      "x-from": "body_base_left",
+      "x-to": "body_base_right",
+      "x-not": "Not the length of the skirt itself, which is Top of Skirt Length.",
+      "x-label": "Above Skirt Length (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "above_skirt_width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.",
+      "x-measurement": "Horizontally along Y between the back and front outside faces of the body, just above the top of the skirt.",
+      "x-from": "body_base_back",
+      "x-to": "body_base_front",
+      "x-not": "Not the width of the skirt itself, which is Top of Skirt Width.",
+      "x-label": "Above Skirt Width (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "top_of_plate_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside length of the plate body at its top face. This is the part a lid, or the plate stacked above, fits around.",
+      "x-measurement": "Horizontally along X between the left and right outside faces of the body, at its top edge. No lid.",
+      "x-from": "body_top_left",
+      "x-to": "body_top_right",
+      "x-label": "Top of Plate Length (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "top_of_plate_width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside width of the plate body at its top face. This is the part a lid, or the plate stacked above, fits around.",
+      "x-measurement": "Horizontally along Y between the back and front outside faces of the body, at its top edge. No lid.",
+      "x-from": "body_top_back",
+      "x-to": "body_top_front",
+      "x-label": "Top of Plate Width (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "rows": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Number of rows of wells. Rows are lettered from the back (A, B, C, ...) and run left to right.",
+      "x-label": "Rows",
+      "x-group": "Grid",
+      "x-suggested": "8",
+      "x-inferable": true
+    },
+    "columns": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Number of columns of wells. Columns are numbered from the left (1, 2, 3, ...) and run back to front.",
+      "x-label": "Columns",
+      "x-group": "Grid",
+      "x-suggested": "12",
+      "x-inferable": true
+    },
+    "a1_center_x_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far the center of well A1 is from the left edge of the footprint. A1 is at the back left when viewed from above.",
+      "x-measurement": "Horizontally along X from the left outside edge of the footprint to the center of well A1.",
+      "x-from": "footprint_left",
+      "x-to": "a1_center",
+      "x-not": "Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.",
+      "x-standard": "ANSI/SLAS 4-2004 (well column position)",
+      "x-label": "A1 Center X (mm)",
+      "x-group": "Grid",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "a1_center_y_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far the center of well A1 is from the back edge of the footprint, the edge nearest row A.",
+      "x-measurement": "Horizontally along Y from the back outside edge of the footprint to the center of well A1.",
+      "x-from": "footprint_back",
+      "x-to": "a1_center",
+      "x-not": "Not measured from the front edge, as software with its origin at the front left would do.",
+      "x-standard": "ANSI/SLAS 4-2004 (well row position)",
+      "x-label": "A1 Center Y (mm)",
+      "x-group": "Grid",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "row_pitch_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Spacing between neighboring rows of wells, such as A and B. On a reservoir with a single cavity, the spacing of the pyramids or troughs in its floor along Y instead.",
+      "x-measurement": "Horizontally along Y from the center of a well in one row to the center of the well in the same column of the next row. 0 when there is only one row and no floor pattern along Y.",
+      "x-from": "row_a_center",
+      "x-to": "row_b_center",
+      "x-not": "Not the gap between the walls of two wells, and not the spacing within a row, which is Column Pitch.",
+      "x-standard": "ANSI/SLAS 4-2004 (well row position)",
+      "x-label": "Row Pitch (mm)",
+      "x-group": "Grid",
+      "x-unit": "mm",
+      "x-suggested": "9.0",
+      "x-inferable": true
+    },
+    "column_pitch_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Spacing between neighboring columns of wells, such as 1 and 2. On a reservoir with a single cavity, the spacing of the pyramids or troughs in its floor along X instead.",
+      "x-measurement": "Horizontally along X from the center of a well in one column to the center of the well in the same row of the next column. 0 when there is only one column and no floor pattern along X.",
+      "x-from": "column_1_center",
+      "x-to": "column_2_center",
+      "x-not": "Not the gap between the walls of two wells, and not the spacing within a column, which is Row Pitch.",
+      "x-standard": "ANSI/SLAS 4-2004 (well column position)",
+      "x-label": "Column Pitch (mm)",
+      "x-group": "Grid",
+      "x-unit": "mm",
+      "x-suggested": "9.0",
+      "x-inferable": true
+    },
+    "max_well_volume_ul": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Total volume one well holds when filled to the brim. Also called total well volume or full capacity.",
+      "x-measurement": "Liquid level with the well opening, with a flat surface. Where only a smaller recommended maximum is published, leave this unset and note the published figure in the description.",
+      "x-not": "Not the working volume, which is the smaller amount recommended for use.",
+      "x-label": "Max Well Volume (uL)",
+      "x-group": "Well",
+      "x-unit": "uL",
+      "x-inferable": true
+    },
+    "well_shape": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Shape of the well opening seen from above.",
+      "x-vocabulary": "well_shapes",
+      "x-label": "Well Shape",
+      "x-group": "Well",
+      "x-suggested": "circular",
+      "x-inferable": true
+    },
+    "well_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside size of the well opening along X. The diameter of a circular well; the corner-to-corner distance of a diamond well.",
+      "x-measurement": "Horizontally along X between the inside walls of the well, at the well opening.",
+      "x-from": "well_opening_left",
+      "x-to": "well_opening_right",
+      "x-not": "Not the size at the bottom of the well, which is smaller when the walls taper.",
+      "x-label": "Well Length (mm)",
+      "x-group": "Well",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "well_width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside size of the well opening along Y. The same as Well Length on circular, square and diamond wells.",
+      "x-measurement": "Horizontally along Y between the inside walls of the well, at the well opening.",
+      "x-from": "well_opening_back",
+      "x-to": "well_opening_front",
+      "x-not": "Not the size at the bottom of the well, which is smaller when the walls taper.",
+      "x-label": "Well Width (mm)",
+      "x-group": "Well",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "well_depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Full inside depth of the well, down to its deepest point.",
+      "x-measurement": "Vertically from the well opening down to the lowest point inside the well. Where wells have chimneys, the opening is the rim of the chimney.",
+      "x-from": "well_opening",
+      "x-to": "well_inside_bottom",
+      "x-not": "Not the height of the plate minus the gap underneath, which also includes Well Bottom Thickness.",
+      "x-standard": "ANSI/SLAS 6-2012, section 3.9 (well depth)",
+      "x-label": "Well Depth (mm)",
+      "x-group": "Well",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "well_bottom_shape": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Shape of the inside bottom of the well. Several names mean the same geometry; each value's definition says which.",
+      "x-vocabulary": "well_bottom_shapes",
+      "x-label": "Well Bottom Shape",
+      "x-group": "Well",
+      "x-inferable": true
+    },
+    "well_bottom_edge_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside size of the well along X at the level where the shaped bottom begins. On a flat well, the size of the flat floor.",
+      "x-measurement": "Horizontally along X between the inside walls, at Well Bottom Edge Depth. Measured to the sharp corner, ignoring any small fillet.",
+      "x-from": "bottom_edge_left",
+      "x-to": "bottom_edge_right",
+      "x-not": "Not the size of the opening, which is Well Length.",
+      "x-standard": "ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells)",
+      "x-label": "Well Bottom Edge Length (mm)",
+      "x-group": "Well",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "well_bottom_edge_width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside size of the well along Y at the level where the shaped bottom begins. On a flat well, the size of the flat floor.",
+      "x-measurement": "Horizontally along Y between the inside walls, at Well Bottom Edge Depth. Measured to the sharp corner, ignoring any small fillet.",
+      "x-from": "bottom_edge_back",
+      "x-to": "bottom_edge_front",
+      "x-not": "Not the size of the opening, which is Well Width.",
+      "x-standard": "ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells)",
+      "x-label": "Well Bottom Edge Width (mm)",
+      "x-group": "Well",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "well_bottom_edge_depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Depth at which the straight part of the well ends and the cone, dome or pyramid begins. Equal to Well Depth on a flat well, and less on every other shape.",
+      "x-measurement": "Vertically from the well opening down to the level where the wall turns into the shaped bottom.",
+      "x-from": "well_opening",
+      "x-to": "bottom_edge",
+      "x-not": "Not the height of the shaped bottom itself (that is Well Depth minus this value), and not the gap under the plate.",
+      "x-label": "Well Bottom Edge Depth (mm)",
+      "x-group": "Well",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "well_bottom_thickness_um": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Thickness of the material forming the bottom of the well. Given in micrometers, not millimeters: 0.19 mm is 190.",
+      "x-measurement": "Vertically through the bottom, from the inside surface at the lowest point of the well to the outside surface below it. The average over the plate where the source gives one.",
+      "x-from": "well_bottom_outside",
+      "x-to": "well_inside_bottom",
+      "x-not": "Not Plate Bottom Height, which is the air gap below this material.",
+      "x-standard": "ANSI/SLAS 6-2012, section 3.10 (bottom thickness)",
+      "x-label": "Well Bottom Thickness (um)",
+      "x-group": "Well",
+      "x-unit": "um",
+      "x-inferable": true
+    },
+    "plate_material": {
+      "type": "string",
+      "default": "",
+      "description": "Material of the plate body, such as polystyrene or polypropylene. Use the well bottom fields for a bottom made of something else.",
+      "x-label": "Plate Material",
+      "x-group": "Materials"
+    },
+    "plate_color": {
+      "type": "string",
+      "default": "",
+      "description": "Color of the plate body, such as clear, black, white or natural.",
+      "x-label": "Plate Color",
+      "x-group": "Materials"
+    },
+    "well_bottom_material": {
+      "type": "string",
+      "default": "",
+      "description": "Material of the well bottoms, such as glass, film or the same plastic as the body.",
+      "x-label": "Well Bottom Material",
+      "x-group": "Materials"
+    },
+    "well_bottom_color": {
+      "type": "string",
+      "default": "",
+      "description": "Color of the well bottoms. \"clear\" on a black or white plate means it can be read from below.",
+      "x-label": "Well Bottom Color",
+      "x-group": "Materials"
+    },
+    "stack_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height each extra plate adds to a stack of plates without lids. Smaller than Height when plates nest into each other. A stack of n plates is Height + (n - 1) x Stack Height.",
+      "x-measurement": "Vertically from the resting plane of one plate to the resting plane of an identical plate stacked directly on it. No lids.",
+      "x-from": "resting_plane",
+      "x-to": "next_item_resting_plane",
+      "x-not": "Not the overall height of one plate, and not the height of a whole stack.",
+      "x-label": "Stack Height (mm)",
+      "x-group": "Stacking & Handling",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "lidded_stack_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height each extra plate adds to a stack in which every plate has its lid on. A stack of n lidded plates is Lidded Height + (n - 1) x Lidded Stack Height.",
+      "x-measurement": "Vertically from the resting plane of one lidded plate to the resting plane of an identical lidded plate stacked directly on it.",
+      "x-from": "resting_plane",
+      "x-to": "next_lidded_item_resting_plane",
+      "x-not": "Not the overall height of one lidded plate, which is Lidded Height.",
+      "x-label": "Lidded Stack Height (mm)",
+      "x-group": "Stacking & Handling",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "lid_lift_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far a robot should raise the lid straight up when removing it, so that it clears the plate before moving sideways.",
+      "x-measurement": "Vertically from the lid's seated position to its position when sideways movement may begin.",
+      "x-from": "lid_seated",
+      "x-to": "lid_raised",
+      "x-not": "Not the thickness or height of the lid.",
+      "x-label": "Lid Lift Height (mm)",
+      "x-group": "Stacking & Handling",
+      "x-unit": "mm"
+    },
+    "default_grip_offset_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height at which a robot should grip the item: how far the vertical center of the gripper pads sits above the surface the item rests on.",
+      "x-measurement": "Vertically from the resting plane up to the vertical center of the gripper pads, with the item standing on that plane.",
+      "x-from": "resting_plane",
+      "x-to": "grip_pad_center",
+      "x-not": "Not measured to the bottom edge of the gripper pads, and not a sideways shift.",
+      "x-label": "Default Grip Offset (mm)",
+      "x-group": "Stacking & Handling",
+      "x-unit": "mm"
+    },
+    "default_lid_grip_offset_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height at which a robot should grip the lid while it is on the plate: how far the vertical center of the gripper pads sits above the surface the plate rests on.",
+      "x-measurement": "Vertically from the plate's resting plane up to the vertical center of the gripper pads, with the lid seated on the plate.",
+      "x-from": "resting_plane",
+      "x-to": "lid_grip_pad_center",
+      "x-not": "Not measured from the top of the plate or from the bottom of the lid.",
+      "x-label": "Default Lid Grip Offset (mm)",
+      "x-group": "Stacking & Handling",
+      "x-unit": "mm"
+    },
+    "nw_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the back left corner of the body, the one next to well A1, is cut off at an angle.",
+      "x-standard": "ANSI/SLAS 3-2004 (chamfers)",
+      "x-label": "NW Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "ne_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the back right corner of the body, next to the last column of row A, is cut off at an angle.",
+      "x-standard": "ANSI/SLAS 3-2004 (chamfers)",
+      "x-label": "NE Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "sw_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the front left corner of the body, next to column 1 of the last row, is cut off at an angle.",
+      "x-standard": "ANSI/SLAS 3-2004 (chamfers)",
+      "x-label": "SW Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "se_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the front right corner of the body, next to the last well, is cut off at an angle.",
+      "x-standard": "ANSI/SLAS 3-2004 (chamfers)",
+      "x-label": "SE Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "notch_depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far down the corner notches reach. A notch that stops at the skirt has a depth of Height minus Skirt Height.",
+      "x-measurement": "Vertically from the highest point of the plate down to the lower end of the notch.",
+      "x-from": "item_top",
+      "x-to": "notch_bottom",
+      "x-not": "Not how far the notch cuts in from the corner when seen from above.",
+      "x-label": "Notch Depth (mm)",
+      "x-group": "Corner Notches",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "well_chimney_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the raised collar around each well. The well opening is at the top of the collar. 0 on a plate without them.",
+      "x-measurement": "Vertically from the top deck, the flat surface between the wells, up to the rim of the collar.",
+      "x-from": "top_deck",
+      "x-to": "well_opening",
+      "x-not": "Not the wall around the whole plate, which is Plate Chimney Height.",
+      "x-label": "Well Chimney Height (mm)",
+      "x-group": "Chimneys",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "well_chimney_thickness_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Wall thickness of the raised collar around each well.",
+      "x-measurement": "Horizontally from the inside face of the collar to its outside face.",
+      "x-from": "well_chimney_inside",
+      "x-to": "well_chimney_outside",
+      "x-label": "Well Chimney Thickness (mm)",
+      "x-group": "Chimneys",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "plate_chimney_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the raised wall around the outer edge of the plate's top. The top deck sits this far below the top of the wall. 0 on a plate without one.",
+      "x-measurement": "Vertically from the top deck, the flat surface between the wells, up to the top of the perimeter wall.",
+      "x-from": "top_deck",
+      "x-to": "plate_chimney_top",
+      "x-not": "Not the collar around each well, which is Well Chimney Height.",
+      "x-label": "Plate Chimney Height (mm)",
+      "x-group": "Chimneys",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "plate_chimney_thickness_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Thickness of the raised wall around the outer edge of the plate's top.",
+      "x-measurement": "Horizontally from the inside face of the wall to its outside face.",
+      "x-from": "plate_chimney_inside",
+      "x-to": "plate_chimney_outside",
+      "x-label": "Plate Chimney Thickness (mm)",
+      "x-group": "Chimneys",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "treatment": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Surface treatment or coating inside the wells, such as \"tissue culture treated\" or \"low binding\". \"not treated\" means the source says so.",
+      "x-label": "Surface Treatment",
+      "x-group": "Treatment & Sterility",
+      "x-inferable": true
+    },
+    "sterile": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the item is sold sterile. False means it is sold non-sterile, even if it can be sterilized later.",
+      "x-label": "Sterile",
+      "x-group": "Treatment & Sterility",
+      "x-inferable": true
+    },
+    "manufacturer_certified": {
+      "$ref": "common.schema.json#/$defs/manufacturer_certified"
+    },
+    "data_sheet_url": {
+      "$ref": "common.schema.json#/$defs/data_sheet_url"
+    },
+    "model_url": {
+      "$ref": "common.schema.json#/$defs/model_url"
+    }
+  }
+}

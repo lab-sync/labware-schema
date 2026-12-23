@@ -1,0 +1,66 @@
+[
+  {
+    "reason": "The name is missing.",
+    "type": "plate",
+    "record": {
+      "height_mm": 14.35
+    }
+  },
+  {
+    "reason": "The name cannot be null.",
+    "type": "tube",
+    "record": {
+      "name": null
+    }
+  },
+  {
+    "reason": "A number cannot be text.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "height_mm": "tall"
+    }
+  },
+  {
+    "reason": "A count cannot be a fraction.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "rows": 7.5
+    }
+  },
+  {
+    "reason": "Text that is always present cannot be null.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "manufacturer": null
+    }
+  },
+  {
+    "reason": "A list cannot be null.",
+    "type": "pipette_tip",
+    "record": {
+      "name": "x",
+      "platform_compat": null
+    }
+  },
+  {
+    "reason": "A list holds only text.",
+    "type": "pipette_tip",
+    "record": {
+      "name": "x",
+      "platform_compat": [
+        1
+      ]
+    }
+  },
+  {
+    "reason": "A yes/no field cannot be a number.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "sterile": 3
+    }
+  }
+]

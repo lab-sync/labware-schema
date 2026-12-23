@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tube.schema.json",
+  "title": "Tube",
+  "description": "A single tube, with or without a cap.",
+  "type": "object",
+  "x-type": "tube",
+  "x-title-plural": "Tubes",
+  "x-aliases": [
+    "tubes"
+  ],
+  "x-detect-fields": [
+    "cap_type",
+    "outer_diameter_mm",
+    "max_volume_ul"
+  ],
+  "x-default-columns": [
+    "manufacturer",
+    "labware_format",
+    "height_mm",
+    "outer_diameter_mm",
+    "max_volume_ul",
+    "cap_type"
+  ],
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/description"
+    },
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/manufacturer"
+    },
+    "product_name": {
+      "$ref": "common.schema.json#/$defs/product_name"
+    },
+    "part_number": {
+      "$ref": "common.schema.json#/$defs/part_number"
+    },
+    "labware_format": {
+      "type": "string",
+      "default": "",
+      "description": "Short name for the size class of the tube, such as \"96 Format\" for tubes that fit a 96-position rack or \"1.5 mL Microcentrifuge\".",
+      "x-label": "Format",
+      "x-group": "Identification"
+    },
+    "height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the tube body without its cap, including any skirt it stands on.",
+      "x-measurement": "Along the tube's axis from its lowest outside point to its rim. Cap removed.",
+      "x-from": "tube_bottom_outside",
+      "x-to": "tube_rim",
+      "x-not": "Not the inside depth of the tube.",
+      "x-label": "Height (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "height_with_cap_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the tube with its cap fully closed.",
+      "x-measurement": "Along the tube's axis from its lowest outside point to the highest point of the cap.",
+      "x-from": "tube_bottom_outside",
+      "x-to": "cap_top",
+      "x-label": "Height With Cap (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "outer_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Largest outside diameter of the tube body without its cap.",
+      "x-measurement": "Across the outside of the tube at its widest point, ignoring the cap and any hinge.",
+      "x-from": "tube_outside_left",
+      "x-to": "tube_outside_right",
+      "x-not": "Not the size of the rack hole it fits.",
+      "x-label": "Outer Diameter (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "outer_diameter_with_cap_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Largest outside diameter of the closed tube: the wider of the body and the cap. This is the clearance the tube needs beside its neighbors.",
+      "x-measurement": "Across the outside at the widest point of the tube or its cap, with the cap closed and ignoring any hinge.",
+      "x-from": "capped_tube_outside_left",
+      "x-to": "capped_tube_outside_right",
+      "x-not": "Not the diameter of the cap alone, which is Cap Outer Diameter.",
+      "x-label": "Outer Diameter With Cap (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "inner_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside diameter of the tube at its opening. Also called the bore.",
+      "x-measurement": "Across the inside of the tube at the rim. Cap removed.",
+      "x-from": "tube_inside_left",
+      "x-to": "tube_inside_right",
+      "x-label": "Inner Diameter (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "skirt_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the skirt at the base of the tube, the ring that lets a round or conical tube stand by itself. 0 on a tube without one.",
+      "x-measurement": "Along the tube's axis from the lowest edge of the skirt to its top, where it meets the tube wall.",
+      "x-from": "tube_bottom_outside",
+      "x-to": "tube_skirt_top",
+      "x-label": "Skirt Height (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "bottom_shape": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Shape of the inside bottom of the tube. A tube with a skirt can be conical inside and still stand flat.",
+      "x-vocabulary": "tube_bottom_shapes",
+      "x-label": "Bottom Shape",
+      "x-group": "Geometry",
+      "x-inferable": true
+    },
+    "max_volume_ul": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Total volume the tube holds when filled to the brim.",
+      "x-measurement": "Liquid level with the rim, cap removed.",
+      "x-not": "Not the working volume, and not the size in the product name if that is a rounded figure.",
+      "x-label": "Max Volume (uL)",
+      "x-group": "Volume",
+      "x-unit": "uL",
+      "x-inferable": true
+    },
+    "working_volume_ul": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Largest volume recommended for use, leaving room for the cap, for mixing or for the liquid to expand when frozen.",
+      "x-measurement": "As published by the manufacturer. Leave unset rather than copying Max Volume.",
+      "x-not": "Not the full capacity, which is Max Volume.",
+      "x-label": "Working Volume (uL)",
+      "x-group": "Volume",
+      "x-unit": "uL",
+      "x-inferable": true
+    },
+    "dead_volume_ul": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Volume left in the tube that a pipette cannot recover.",
+      "x-measurement": "As published by the manufacturer. Depends on the tip and the pipetting method.",
+      "x-label": "Dead Volume (uL)",
+      "x-group": "Volume",
+      "x-unit": "uL",
+      "x-inferable": true
+    },
+    "thread_type": {
+      "type": "string",
+      "default": "",
+      "description": "Which side of the tube the screw thread is on. The cap screws over an external thread and into an internal one.",
+      "x-vocabulary": "tube_thread_types",
+      "x-label": "Thread Type",
+      "x-group": "Cap & Thread"
+    },
+    "has_cap": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the tube comes with a cap, attached or separate.",
+      "x-label": "Has Cap",
+      "x-group": "Cap & Thread",
+      "x-inferable": true
+    },
+    "cap_type": {
+      "type": "string",
+      "default": "",
+      "description": "How the cap closes the tube.",
+      "x-vocabulary": "tube_cap_types",
+      "x-label": "Cap Type",
+      "x-group": "Cap & Thread"
+    },
+    "cap_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How much height the closed cap adds to the tube. Height + Cap Height = Height With Cap.",
+      "x-measurement": "Along the tube's axis from the rim of the tube to the highest point of the closed cap.",
+      "x-from": "tube_rim",
+      "x-to": "cap_top",
+      "x-not": "Not the full height of the cap by itself, part of which sits over or inside the tube.",
+      "x-label": "Cap Height (mm)",
+      "x-group": "Cap & Thread",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "cap_outer_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside diameter of the cap by itself.",
+      "x-measurement": "Across the outside of the cap at its widest point, ignoring any hinge or tab.",
+      "x-from": "cap_outside_left",
+      "x-to": "cap_outside_right",
+      "x-not": "Not the widest point of the capped tube, which is Outer Diameter With Cap.",
+      "x-label": "Cap Outer Diameter (mm)",
+      "x-group": "Cap & Thread",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "cap_color": {
+      "type": "string",
+      "default": "",
+      "description": "Color of the cap as sold, such as blue or natural. \"assorted\" when one part number comes in several colors.",
+      "x-label": "Cap Color",
+      "x-group": "Cap & Thread"
+    },
+    "has_2d_barcode": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the tube carries a 2D code such as Data Matrix, usually on its base.",
+      "x-label": "2D Barcode",
+      "x-group": "Coding",
+      "x-inferable": true
+    },
+    "has_1d_barcode": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the tube carries a linear barcode, usually on its side.",
+      "x-label": "1D Barcode",
+      "x-group": "Coding",
+      "x-inferable": true
+    },
+    "has_human_readable_number": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the tube carries a printed number or text that a person can read.",
+      "x-label": "Human-Readable Number",
+      "x-group": "Coding",
+      "x-inferable": true
+    },
+    "material": {
+      "type": "string",
+      "default": "",
+      "description": "Material of the tube body, such as polypropylene. Excludes the cap.",
+      "x-label": "Material",
+      "x-group": "Materials"
+    },
+    "color": {
+      "type": "string",
+      "default": "",
+      "description": "Color of the tube body. Excludes the cap.",
+      "x-label": "Color",
+      "x-group": "Materials"
+    },
+    "minimum_temperature_c": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Lowest temperature the tube is rated for.",
+      "x-measurement": "As published by the manufacturer, in degrees Celsius, with the cap closed.",
+      "x-label": "Min Temperature (C)",
+      "x-group": "Storage",
+      "x-unit": "C",
+      "x-inferable": true
+    },
+    "maximum_temperature_c": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Highest temperature the tube is rated for.",
+      "x-measurement": "As published by the manufacturer, in degrees Celsius.",
+      "x-label": "Max Temperature (C)",
+      "x-group": "Storage",
+      "x-unit": "C",
+      "x-inferable": true
+    },
+    "sterile": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the item is sold sterile. False means it is sold non-sterile, even if it can be sterilized later.",
+      "x-label": "Sterile",
+      "x-group": "Storage",
+      "x-inferable": true
+    },
+    "dnase_rnase_free": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the manufacturer certifies the tube free of enzymes that break down DNA (DNase) and RNA (RNase).",
+      "x-label": "DNase/RNase Free",
+      "x-group": "Storage",
+      "x-inferable": true
+    },
+    "pcr_inhibitor_free": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the manufacturer certifies the tube free of substances that inhibit PCR.",
+      "x-label": "PCR Inhibitor Free",
+      "x-group": "Storage",
+      "x-inferable": true
+    },
+    "manufacturer_certified": {
+      "$ref": "common.schema.json#/$defs/manufacturer_certified"
+    },
+    "data_sheet_url": {
+      "$ref": "common.schema.json#/$defs/data_sheet_url"
+    },
+    "model_url": {
+      "$ref": "common.schema.json#/$defs/model_url"
+    }
+  }
+}

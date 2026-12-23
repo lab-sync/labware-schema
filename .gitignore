@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+packages/typescript/dist/
+packages/python/dist/
+target/
+packages/rust/Cargo.lock
+bin/
+obj/
+*.tgz
+*.nupkg

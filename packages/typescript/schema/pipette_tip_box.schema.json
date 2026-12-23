@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pipette_tip_box.schema.json",
+  "title": "Tip Box",
+  "description": "A box or stack of pipette tips. Describes the box with its tips; the tip has its own definition.",
+  "type": "object",
+  "x-type": "pipette_tip_box",
+  "x-title-plural": "Tip Boxes",
+  "x-aliases": [
+    "tip_box",
+    "tip-box",
+    "pipette-tip-box",
+    "pipette-tip-boxes",
+    "pipette_tip_boxes"
+  ],
+  "x-detect-fields": [
+    "compatible_tip_name",
+    "tip_protrusion_mm",
+    "container_format"
+  ],
+  "x-default-columns": [
+    "manufacturer",
+    "labware_format",
+    "container_format",
+    "rows",
+    "columns",
+    "height_mm"
+  ],
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/description"
+    },
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/manufacturer"
+    },
+    "product_name": {
+      "$ref": "common.schema.json#/$defs/product_name"
+    },
+    "part_number": {
+      "$ref": "common.schema.json#/$defs/part_number"
+    },
+    "labware_format": {
+      "type": "string",
+      "default": "",
+      "description": "Short name for the kind of box, normally the number of tips, such as \"96 Tip Box\".",
+      "x-label": "Format",
+      "x-group": "Identification"
+    },
+    "container_format": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "How the tips are packed: each in its own hole, or nested inside one another in several layers.",
+      "x-vocabulary": "tip_box_container_formats",
+      "x-label": "Container Format",
+      "x-group": "Identification",
+      "x-inferable": true
+    },
+    "length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside length of the base footprint, along the direction in which column numbers increase (X). 127.76 mm on standard-footprint labware.",
+      "x-measurement": "Horizontally between the left and right outside edges of the base, at the resting plane. No lid.",
+      "x-from": "footprint_left",
+      "x-to": "footprint_right",
+      "x-not": "Not the length of the narrower body above the skirt.",
+      "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)",
+      "x-label": "Length (mm)",
+      "x-group": "Footprint",
+      "x-unit": "mm",
+      "x-suggested": "127.76",
+      "x-inferable": true
+    },
+    "width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside width of the base footprint, along the direction in which row letters advance (Y). 85.48 mm on standard-footprint labware.",
+      "x-measurement": "Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.",
+      "x-from": "footprint_back",
+      "x-to": "footprint_front",
+      "x-not": "Not the width of the narrower body above the skirt.",
+      "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)",
+      "x-label": "Width (mm)",
+      "x-group": "Footprint",
+      "x-unit": "mm",
+      "x-suggested": "85.48",
+      "x-inferable": true
+    },
+    "box_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the box up to the deck, the perforated surface the tips hang in.",
+      "x-measurement": "Vertically from the resting plane up to the top of the deck. No lid.",
+      "x-from": "resting_plane",
+      "x-to": "tip_deck",
+      "x-not": "Not the overall height, which also includes the part of the tips above the deck.",
+      "x-label": "Box Height (mm)",
+      "x-group": "Footprint",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Overall height of the box without its lid and with a full set of tips. Box Height + Tip Protrusion = Height.",
+      "x-measurement": "Vertically from the resting plane up to the top of the seated tips. No lid.",
+      "x-from": "resting_plane",
+      "x-to": "item_top",
+      "x-not": "Not the height of the box without tips, which is Box Height.",
+      "x-label": "Height (mm)",
+      "x-group": "Footprint",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "lidded_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Overall height of the box with its lid closed.",
+      "x-measurement": "Vertically from the resting plane up to the highest point of the closed lid.",
+      "x-from": "resting_plane",
+      "x-to": "lid_top",
+      "x-not": "Not the height of the lid by itself.",
+      "x-label": "Lidded Height (mm)",
+      "x-group": "Footprint",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "skirt_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the skirt, the wider rim around the base of the box.",
+      "x-measurement": "Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps inward.",
+      "x-from": "resting_plane",
+      "x-to": "skirt_top",
+      "x-standard": "ANSI/SLAS 3-2004 (flange height)",
+      "x-label": "Skirt Height (mm)",
+      "x-group": "Footprint",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "stack_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Height.",
+      "x-measurement": "Vertically from the resting plane of one box to the resting plane of an identical box stacked directly on it. No lids.",
+      "x-from": "resting_plane",
+      "x-to": "next_item_resting_plane",
+      "x-not": "Not the overall height of one box, and not the height of a whole stack.",
+      "x-label": "Stack Height (mm)",
+      "x-group": "Footprint",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "rows": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Number of rows of tip positions. Rows are lettered from the back (A, B, C, ...) and run left to right.",
+      "x-label": "Rows",
+      "x-group": "Grid",
+      "x-suggested": "8",
+      "x-inferable": true
+    },
+    "columns": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Number of columns of tip positions. Columns are numbered from the left (1, 2, 3, ...) and run back to front.",
+      "x-label": "Columns",
+      "x-group": "Grid",
+      "x-suggested": "12",
+      "x-inferable": true
+    },
+    "a1_center_x_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far the center of tip position A1 is from the left edge of the footprint. A1 is at the back left when viewed from above.",
+      "x-measurement": "Horizontally along X from the left outside edge of the footprint to the center of tip position A1.",
+      "x-from": "footprint_left",
+      "x-to": "a1_center",
+      "x-not": "Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.",
+      "x-standard": "ANSI/SLAS 4-2004 (well column position)",
+      "x-label": "A1 Center X (mm)",
+      "x-group": "Grid",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "a1_center_y_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far the center of tip position A1 is from the back edge of the footprint, the edge nearest row A.",
+      "x-measurement": "Horizontally along Y from the back outside edge of the footprint to the center of tip position A1.",
+      "x-from": "footprint_back",
+      "x-to": "a1_center",
+      "x-not": "Not measured from the front edge, as software with its origin at the front left would do.",
+      "x-standard": "ANSI/SLAS 4-2004 (well row position)",
+      "x-label": "A1 Center Y (mm)",
+      "x-group": "Grid",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "row_pitch_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Spacing between neighboring rows, such as A and B.",
+      "x-measurement": "Horizontally along Y from the center of a tip position in one row to the center of the tip position in the same column of the next row. 0 when there is only one row.",
+      "x-from": "row_a_center",
+      "x-to": "row_b_center",
+      "x-not": "Not the gap between the walls of two tip positions, and not the spacing within a row, which is Column Pitch.",
+      "x-standard": "ANSI/SLAS 4-2004 (well row position)",
+      "x-label": "Row Pitch (mm)",
+      "x-group": "Grid",
+      "x-unit": "mm",
+      "x-suggested": "9.0",
+      "x-inferable": true
+    },
+    "column_pitch_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Spacing between neighboring columns, such as 1 and 2.",
+      "x-measurement": "Horizontally along X from the center of a tip position in one column to the center of the tip position in the same row of the next column. 0 when there is only one column.",
+      "x-from": "column_1_center",
+      "x-to": "column_2_center",
+      "x-not": "Not the gap between the walls of two tip positions, and not the spacing within a column, which is Row Pitch.",
+      "x-standard": "ANSI/SLAS 4-2004 (well column position)",
+      "x-label": "Column Pitch (mm)",
+      "x-group": "Grid",
+      "x-unit": "mm",
+      "x-suggested": "9.0",
+      "x-inferable": true
+    },
+    "hole_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Diameter of the holes in the deck that the tips hang in.",
+      "x-measurement": "Horizontally across the inside of the hole at the top of the deck.",
+      "x-from": "hole_left",
+      "x-to": "hole_right",
+      "x-not": "Not the diameter of the tip.",
+      "x-label": "Hole Diameter (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "hole_depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Room for a tip below the deck.",
+      "x-measurement": "Vertically from the top of the deck down to the first surface below the hole.",
+      "x-from": "tip_deck",
+      "x-to": "hole_bottom",
+      "x-not": "Not the thickness of the deck, and not the length of the tip.",
+      "x-label": "Hole Depth (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "tip_protrusion_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far seated tips stand up above the deck.",
+      "x-measurement": "Vertically from the top of the deck up to the wide end of a seated tip.",
+      "x-from": "tip_deck",
+      "x-to": "item_top",
+      "x-not": "Not how far the tips hang below the deck.",
+      "x-label": "Tip Protrusion (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "compatible_tip_name": {
+      "type": "string",
+      "default": "",
+      "description": "The tip the box holds, by the tip's name in the catalog or its part number.",
+      "x-label": "Compatible Tip",
+      "x-group": "Holes"
+    },
+    "box_material": {
+      "type": "string",
+      "default": "",
+      "description": "Material of the box, such as polypropylene.",
+      "x-label": "Box Material",
+      "x-group": "Materials"
+    },
+    "box_color": {
+      "type": "string",
+      "default": "",
+      "description": "Color of the box body as sold, such as clear or blue. Excludes the lid and the tips.",
+      "x-label": "Box Color",
+      "x-group": "Materials"
+    },
+    "has_lid": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the box comes with a lid.",
+      "x-label": "Has Lid",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "is_filtered": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the tips in the box have filters.",
+      "x-label": "Filtered",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "is_pre_sterile": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the box of tips is sold sterile.",
+      "x-label": "Pre-Sterile",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "is_autoclavable": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the box and its tips can be sterilized in an autoclave.",
+      "x-label": "Autoclavable",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "is_ansi_slas": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the base of the box has the standard 127.76 x 85.48 mm footprint, so it fits a standard nest.",
+      "x-standard": "ANSI/SLAS 1-2004",
+      "x-label": "ANSI/SLAS",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "pipetting_channel_compat": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Pipetting heads or channels the tips fit, such as 1000_uL_channel or 96_multiprobe_head. An empty list means no information, not that nothing fits.",
+      "x-label": "Pipetting Channel Compatibility",
+      "x-group": "Compatibility"
+    },
+    "platform_compat": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Liquid handlers the tips are made for, such as microlab_star. An empty list means no information, not that nothing fits.",
+      "x-label": "Platform Compatibility",
+      "x-group": "Compatibility"
+    },
+    "default_grip_offset_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height at which a robot should grip the item: how far the vertical center of the gripper pads sits above the surface the item rests on.",
+      "x-measurement": "Vertically from the resting plane up to the vertical center of the gripper pads, with the item standing on that plane.",
+      "x-from": "resting_plane",
+      "x-to": "grip_pad_center",
+      "x-not": "Not measured to the bottom edge of the gripper pads, and not a sideways shift.",
+      "x-label": "Default Grip Offset (mm)",
+      "x-group": "Handling",
+      "x-unit": "mm"
+    },
+    "manufacturer_certified": {
+      "$ref": "common.schema.json#/$defs/manufacturer_certified"
+    },
+    "data_sheet_url": {
+      "$ref": "common.schema.json#/$defs/data_sheet_url"
+    },
+    "model_url": {
+      "$ref": "common.schema.json#/$defs/model_url"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lab-sync-labware"
+version = "0.1.0"
+description = "Definitions of plates, tubes, racks and pipette tips, with every field precisely described."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7"]
+keywords = ["labware", "microplate", "laboratory automation", "ANSI/SLAS"]
+classifiers = ["Typing :: Typed"]
+
+[dependency-groups]
+dev = ["pytest>=8", "jsonschema>=4.23"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab_sync_labware"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,73 @@
+"""Every record in ``fixtures/`` must behave the same here as in the other languages."""
+
+import dataclasses
+import json
+import os
+from pathlib import Path
+
+import jsonschema
+import lab_sync_labware as labware
+import pydantic
+import pytest
+import referencing
+
+FIXTURES = Path(__file__).parents[3] / "fixtures"
+VALID = json.loads((FIXTURES / "valid.json").read_text(encoding="utf-8"))
+INVALID = json.loads((FIXTURES / "invalid.json").read_text(encoding="utf-8"))
+EXTRA = json.loads(Path(p).read_text(encoding="utf-8")) if (p := os.environ.get("LABWARE_RECORDS")) else []
+"""More valid records to try, such as a whole catalog: a file in the format of ``valid.json``."""
+
+
+def _complete(slug: str, record: dict) -> dict:
+    defaults = {f.key: list(f.default) if f.kind == "list" else f.default for f in labware.labware_type(slug).fields}
+    return {"description": "", **defaults, **record}
+
+
+def _validator(slug: str) -> jsonschema.Draft202012Validator:
+    common = labware.load_schema("common.schema.json")
+    registry = referencing.Registry().with_resource(common["$id"], referencing.Resource.from_contents(common))
+    return jsonschema.Draft202012Validator(labware.load_schema(f"{slug}.schema.json"), registry=registry)
+
+
+@pytest.mark.parametrize("case", VALID, ids=lambda c: c["record"]["name"])
+def test_valid(case: dict) -> None:
+    _validator(case["type"]).validate(case["record"])
+    model = labware.DEFINITION_BY_TYPE[case["type"]].model_validate(case["record"])
+    assert model.model_dump(mode="json") == _complete(case["type"], case["record"])
+
+
+@pytest.mark.parametrize("case", INVALID, ids=lambda c: c["reason"])
+def test_invalid(case: dict) -> None:
+    assert not _validator(case["type"]).is_valid(case["record"])
+    with pytest.raises(pydantic.ValidationError):
+        labware.DEFINITION_BY_TYPE[case["type"]].model_validate(case["record"])
+
+
+def test_extra_records() -> None:
+    for case in EXTRA:
+        _validator(case["type"]).validate(case["record"])
+        model = labware.DEFINITION_BY_TYPE[case["type"]].model_validate(case["record"])
+        assert model.model_dump(mode="json") == _complete(case["type"], case["record"])
+
+
+def test_type_lookup() -> None:
+    assert labware.labware_type("plate").field("height_mm").label == "Height (mm)"
+    assert labware.labware_type("nonsense") is None
+    for t in labware.LABWARE_TYPES:
+        for alias in t.aliases:
+            assert labware.labware_type(alias) is t
+
+
+def test_missing_inferable() -> None:
+    plate = labware.labware_type("plate")
+    everything = plate.missing_inferable({})
+    assert everything == [f.key for f in plate.fields if f.inferable]
+    assert plate.missing_inferable({everything[0]: 1}) == everything[1:]
+
+
+def test_model_fields_match_the_table() -> None:
+    for t in labware.LABWARE_TYPES:
+        model = labware.DEFINITION_BY_TYPE[t.slug]
+        assert list(model.model_fields) == ["name", "description", *(f.key for f in t.fields)]
+        assert all(f.description for f in model.model_fields.values())
+        assert all(dataclasses.asdict(f)["description"] for f in t.fields)
