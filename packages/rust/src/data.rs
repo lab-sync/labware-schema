@@ -1735,11 +1735,11 @@ static TUBE_RACK_FIELDS: &[LabwareField] = &[
         suggested: "",
         inferable: true,
         vocabulary: "",
-        description: "Overall height of the empty rack without its lid.",
+        description: "Height of the rack body by itself, without tubes or a lid.",
         measurement: "Vertically from the resting plane up to the highest point of the rack. No lid and no tubes.",
         measured_from: "resting_plane",
         measured_to: "item_top",
-        not_to_confuse: "Not the height with tubes in place, which depends on the tube.",
+        not_to_confuse: "Not the height with tubes in place, which is Height plus Tube Protrusion.",
         standard: "",
     },
     LabwareField {
@@ -1941,6 +1941,24 @@ static TUBE_RACK_FIELDS: &[LabwareField] = &[
         standard: "",
     },
     LabwareField {
+        key: "tube_protrusion_mm",
+        label: "Tube Protrusion (mm)",
+        group: "Holes",
+        kind: FieldKind::Number,
+        unit: "mm",
+        nullable: true,
+        default: DefaultValue::Null,
+        suggested: "",
+        inferable: false,
+        vocabulary: "",
+        description: "How far a seated tube stands above the rack, for the tube named in Compatible Tube.",
+        measurement: "Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.",
+        measured_from: "item_top",
+        measured_to: "seated_tube_top",
+        not_to_confuse: "Not the whole height of the tube, part of which sits inside the rack.",
+        standard: "",
+    },
+    LabwareField {
         key: "compatible_tube_name",
         label: "Compatible Tube",
         group: "Holes",
@@ -2005,7 +2023,7 @@ static TUBE_RACK_FIELDS: &[LabwareField] = &[
         suggested: "",
         inferable: false,
         vocabulary: "tube_rack_styles",
-        description: "The manufacturer's construction style for the rack, mostly how tall its base is and how many parts it is made from.",
+        description: "The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase.",
         measurement: "",
         measured_from: "",
         measured_to: "",
@@ -3386,6 +3404,7 @@ pub static REFERENCE_POINTS: &[(&str, &str)] = &[
     ("cap_top", "Highest point of the closed cap."),
     ("hole_opening", "Level of the top of a tube position."),
     ("hole_bottom", "Surface that ends the hole: the support under a tube, or the first surface below a tip."),
+    ("seated_tube_top", "Highest point of a capped tube that is fully seated in the rack."),
     ("tip_deck", "Top of the perforated surface the tips hang in."),
     ("tip_wide_end", "End of the tip that fits on the pipette."),
     ("tip_narrow_end", "Open end of the tip that liquid passes through."),
@@ -3547,7 +3566,8 @@ pub mod well_bottom_shapes {
     pub const ROUND: &str = "round";
     /// U-bottom. Another name for spheroid.
     pub const U: &str = "u";
-    /// C-bottom: a floor rounded at its edges. Treated as part of the spheroid family.
+    /// C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid
+    /// because the apps draw it fully rounded.
     pub const C: &str = "c";
     /// Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities.
     pub const _24_PYRAMID: &str = "24-pyramid";
@@ -3636,7 +3656,7 @@ pub mod well_bottom_shapes {
         },
         VocabularyValue {
             value: "c",
-            description: "C-bottom: a floor rounded at its edges. Treated as part of the spheroid family.",
+            description: "C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the apps draw it fully rounded.",
             family: "spheroid",
             feature_count: 0,
             feature_layout: "",
@@ -3847,9 +3867,13 @@ pub mod tube_thread_types {
 pub mod tube_rack_styles {
     use super::VocabularyValue;
 
-    /// Rack with a tall base, which holds tubes higher above the resting plane.
+    /// Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube,
+    /// which supports it better during automated capping and decapping but makes it harder to lift
+    /// out by hand. The lid is a separate choice.
     pub const HIGH_BASE: &str = "HighBase";
-    /// Rack with a short base, which holds tubes lower and gives a lower overall height.
+    /// Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube
+    /// exposed, which makes it easier to lift out by hand but supports it less. The lid is a
+    /// separate choice.
     pub const LOW_BASE: &str = "LowBase";
     /// Base molded as a single part.
     pub const _1_PIECE_BASE: &str = "1-Piece-Base";
@@ -3864,14 +3888,14 @@ pub mod tube_rack_styles {
     pub static ALL: &[VocabularyValue] = &[
         VocabularyValue {
             value: "HighBase",
-            description: "Rack with a tall base, which holds tubes higher above the resting plane.",
+            description: "Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which supports it better during automated capping and decapping but makes it harder to lift out by hand. The lid is a separate choice.",
             family: "",
             feature_count: 0,
             feature_layout: "",
         },
         VocabularyValue {
             value: "LowBase",
-            description: "Rack with a short base, which holds tubes lower and gives a lower overall height.",
+            description: "Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed, which makes it easier to lift out by hand but supports it less. The lid is a separate choice.",
             family: "",
             feature_count: 0,
             feature_layout: "",
@@ -3921,7 +3945,7 @@ pub mod tip_types {
     /// Narrower outside than a standard tip of the same volume, to reach into narrow tubes and
     /// wells.
     pub const SLIM: &str = "slim";
-    /// The manufacturer's name for a tip with a stepped, rocket-like outline.
+    /// Hamilton's product name for a tip made for its 384 MultiProbe Head.
     pub const ROCKET: &str = "rocket";
 
     /// Every known value with its definition.
@@ -3949,7 +3973,7 @@ pub mod tip_types {
         },
         VocabularyValue {
             value: "rocket",
-            description: "The manufacturer's name for a tip with a stepped, rocket-like outline.",
+            description: "Hamilton's product name for a tip made for its 384 MultiProbe Head.",
             family: "",
             feature_count: 0,
             feature_layout: "",

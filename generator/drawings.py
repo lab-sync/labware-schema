@@ -278,6 +278,9 @@ def _rack_side(labels: Labels) -> Drawing:
     )
     for c in (485, 555):
         d.rect(c, top, 40, 115, LIQUID)
+    # A capped tube seated in the second hole.
+    d.poly([(559, 135), (591, 135), (591, 262), (575, 279), (559, 262)])
+    d.rect(557, 122, 36, 26, "#bfdbfe")
     d.line(445, top, 445, base, GREY, "10 3 2 3")
     d.poly([(x + 6, 185), (x + 6, 100), (r - 6, 100), (r - 6, 185)], "none", dash=True, closed=False)
     d.text(330, 118, "lid (dashed)", color=GREY)
@@ -285,6 +288,7 @@ def _rack_side(labels: Labels) -> Drawing:
     d.v("default_grip_offset_mm", 225, base, 195, x - 16, x, side="left")
     d.h("hole_diameter_mm", 485, 525, 140, top)
     d.v("hole_depth_mm", top, 280, 475, 485, side="left")
+    d.v("tube_protrusion_mm", 122, top, 655, 593, r - 14)
     d.v("skirt_height_mm", skirt, base, 655, r)
     d.v("height_mm", top, base, 755, r - 14, r)
     d.v("lidded_height_mm", 100, base, 820, r - 6, r)

@@ -776,12 +776,12 @@ pub struct TubeRackDefinition {
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
     #[serde(default)]
     pub width_mm: Option<f64>,
-    /// Overall height of the empty rack without its lid.
+    /// Height of the rack body by itself, without tubes or a lid.
     ///
     /// Measured: Vertically from the resting plane up to the highest point of the rack. No lid and
     /// no tubes.
     ///
-    /// Not the height with tubes in place, which depends on the tube.
+    /// Not the height with tubes in place, which is Height plus Tube Protrusion.
     #[serde(default)]
     pub height_mm: Option<f64>,
     /// Height of the skirt, the wider rim around the base of the rack.
@@ -879,6 +879,14 @@ pub struct TubeRackDefinition {
     /// Not the overall height of the rack.
     #[serde(default)]
     pub hole_depth_mm: Option<f64>,
+    /// How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+    ///
+    /// Measured: Vertically from the top of the rack up to the highest point of the closed cap,
+    /// with the tube fully seated. No lid.
+    ///
+    /// Not the whole height of the tube, part of which sits inside the rack.
+    #[serde(default)]
+    pub tube_protrusion_mm: Option<f64>,
     /// A tube the rack is made for, by the tube's name in the catalog or the manufacturer's
     /// description of it.
     #[serde(default)]
@@ -889,8 +897,7 @@ pub struct TubeRackDefinition {
     /// Color of the rack body as sold, such as clear, black or white. Excludes the lid.
     #[serde(default)]
     pub rack_color: String,
-    /// The manufacturer's construction style for the rack, mostly how tall its base is and how many
-    /// parts it is made from.
+    /// The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase.
     #[serde(default)]
     pub rack_style: String,
     /// Whether the tube positions are open underneath, so that codes on the tube bases can be read
@@ -968,6 +975,7 @@ impl TubeRackDefinition {
             column_pitch_mm: None,
             hole_diameter_mm: None,
             hole_depth_mm: None,
+            tube_protrusion_mm: None,
             compatible_tube_name: String::new(),
             rack_material: String::new(),
             rack_color: String::new(),

@@ -824,11 +824,11 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   width_mm: number | null;
   /**
-   * Overall height of the empty rack without its lid.
+   * Height of the rack body by itself, without tubes or a lid.
    *
    * Measured: Vertically from the resting plane up to the highest point of the rack. No lid and no tubes.
    *
-   * Not the height with tubes in place, which depends on the tube.
+   * Not the height with tubes in place, which is Height plus Tube Protrusion.
    */
   height_mm: number | null;
   /**
@@ -932,6 +932,15 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   hole_depth_mm: number | null;
   /**
+   * How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+   *
+   * Measured: Vertically from the top of the rack up to the highest point of the closed cap, with the tube
+   * fully seated. No lid.
+   *
+   * Not the whole height of the tube, part of which sits inside the rack.
+   */
+  tube_protrusion_mm: number | null;
+  /**
    * A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of it.
    */
   compatible_tube_name: string;
@@ -944,8 +953,7 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   rack_color: string;
   /**
-   * The manufacturer's construction style for the rack, mostly how tall its base is and how many parts it is
-   * made from.
+   * The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase.
    */
   rack_style: TubeRackStyle;
   /**

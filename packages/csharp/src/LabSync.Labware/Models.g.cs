@@ -950,10 +950,10 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? WidthMm { get; set; }
 
     /// <summary>
-    /// <para>Overall height of the empty rack without its lid.</para>
+    /// <para>Height of the rack body by itself, without tubes or a lid.</para>
     /// <para>Measured: Vertically from the resting plane up to the highest point of the rack. No lid and no
     /// tubes.</para>
-    /// <para>Not the height with tubes in place, which depends on the tube.</para>
+    /// <para>Not the height with tubes in place, which is Height plus Tube Protrusion.</para>
     /// </summary>
     [JsonPropertyName("height_mm")]
     public double? HeightMm { get; set; }
@@ -1063,6 +1063,15 @@ public sealed class TubeRackDefinition : LabwareDefinition
     [JsonPropertyName("hole_depth_mm")]
     public double? HoleDepthMm { get; set; }
 
+    /// <summary>
+    /// <para>How far a seated tube stands above the rack, for the tube named in Compatible Tube.</para>
+    /// <para>Measured: Vertically from the top of the rack up to the highest point of the closed cap, with
+    /// the tube fully seated. No lid.</para>
+    /// <para>Not the whole height of the tube, part of which sits inside the rack.</para>
+    /// </summary>
+    [JsonPropertyName("tube_protrusion_mm")]
+    public double? TubeProtrusionMm { get; set; }
+
     private string _compatibleTubeName = "";
     /// <summary>
     /// A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of
@@ -1099,8 +1108,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
 
     private string _rackStyle = "";
     /// <summary>
-    /// The manufacturer's construction style for the rack, mostly how tall its base is and how many parts it
-    /// is made from.
+    /// The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase.
     /// </summary>
     [JsonPropertyName("rack_style")]
     public string RackStyle

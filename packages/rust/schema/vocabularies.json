@@ -94,7 +94,7 @@
         },
         {
           "value": "c",
-          "description": "C-bottom: a floor rounded at its edges. Treated as part of the spheroid family.",
+          "description": "C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the apps draw it fully rounded.",
           "family": "spheroid"
         },
         {
@@ -215,11 +215,11 @@
       "values": [
         {
           "value": "HighBase",
-          "description": "Rack with a tall base, which holds tubes higher above the resting plane."
+          "description": "Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which supports it better during automated capping and decapping but makes it harder to lift out by hand. The lid is a separate choice."
         },
         {
           "value": "LowBase",
-          "description": "Rack with a short base, which holds tubes lower and gives a lower overall height."
+          "description": "Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed, which makes it easier to lift out by hand but supports it less. The lid is a separate choice."
         },
         {
           "value": "1-Piece-Base",
@@ -256,7 +256,7 @@
         },
         {
           "value": "rocket",
-          "description": "The manufacturer's name for a tip with a stepped, rocket-like outline."
+          "description": "Hamilton's product name for a tip made for its 384 MultiProbe Head."
         }
       ]
     },

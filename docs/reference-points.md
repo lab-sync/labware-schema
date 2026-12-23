@@ -7,7 +7,7 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | Name | Meaning | Used by |
 |---|---|---|
 | `resting_plane` | The flat surface the item stands on. ANSI/SLAS calls it Datum A. Every height starts here. | Box Height, Default Grip Offset, Default Lid Grip Offset, Height, Lidded Height, Lidded Stack Height, Plate Bottom Height, Skirt Height, Stack Height |
-| `item_top` | Highest point of the item without its lid. On a plate this includes chimneys; on a tip box it is the top of the seated tips; on a rack it excludes tubes. | Height, Notch Depth, Tip Protrusion |
+| `item_top` | Highest point of the item without its lid. On a plate this includes chimneys; on a tip box it is the top of the seated tips; on a rack it excludes tubes. | Height, Notch Depth, Tip Protrusion, Tube Protrusion |
 | `lid_top` | Highest point of the lid when it is fully seated. | Lidded Height |
 | `lid_seated` | Position of the lid when it rests on the plate. | Lid Lift Height |
 | `lid_raised` | Position of the lid when a robot may start moving it sideways. | Lid Lift Height |
@@ -38,6 +38,7 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `cap_top` | Highest point of the closed cap. | Cap Height, Height With Cap |
 | `hole_opening` | Level of the top of a tube position. | Hole Depth |
 | `hole_bottom` | Surface that ends the hole: the support under a tube, or the first surface below a tip. | Hole Depth |
+| `seated_tube_top` | Highest point of a capped tube that is fully seated in the rack. | Tube Protrusion |
 | `tip_deck` | Top of the perforated surface the tips hang in. | Box Height, Hole Depth, Tip Protrusion |
 | `tip_wide_end` | End of the tip that fits on the pipette. | Length |
 | `tip_narrow_end` | Open end of the tip that liquid passes through. | Length |

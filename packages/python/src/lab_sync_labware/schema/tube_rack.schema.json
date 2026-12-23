@@ -91,11 +91,11 @@
         "null"
       ],
       "default": null,
-      "description": "Overall height of the empty rack without its lid.",
+      "description": "Height of the rack body by itself, without tubes or a lid.",
       "x-measurement": "Vertically from the resting plane up to the highest point of the rack. No lid and no tubes.",
       "x-from": "resting_plane",
       "x-to": "item_top",
-      "x-not": "Not the height with tubes in place, which depends on the tube.",
+      "x-not": "Not the height with tubes in place, which is Height plus Tube Protrusion.",
       "x-label": "Height (mm)",
       "x-group": "Footprint",
       "x-unit": "mm",
@@ -275,6 +275,21 @@
       "x-unit": "mm",
       "x-inferable": true
     },
+    "tube_protrusion_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far a seated tube stands above the rack, for the tube named in Compatible Tube.",
+      "x-measurement": "Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.",
+      "x-from": "item_top",
+      "x-to": "seated_tube_top",
+      "x-not": "Not the whole height of the tube, part of which sits inside the rack.",
+      "x-label": "Tube Protrusion (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm"
+    },
     "compatible_tube_name": {
       "type": "string",
       "default": "",
@@ -299,7 +314,7 @@
     "rack_style": {
       "type": "string",
       "default": "",
-      "description": "The manufacturer's construction style for the rack, mostly how tall its base is and how many parts it is made from.",
+      "description": "The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase.",
       "x-vocabulary": "tube_rack_styles",
       "x-label": "Rack Style",
       "x-group": "Features"

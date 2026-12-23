@@ -1667,11 +1667,11 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Overall height of the empty rack without its lid.",
+            description: "Height of the rack body by itself, without tubes or a lid.",
             measurement: "Vertically from the resting plane up to the highest point of the rack. No lid and no tubes.",
             measuredFrom: "resting_plane",
             measuredTo: "item_top",
-            notToConfuse: "Not the height with tubes in place, which depends on the tube.",
+            notToConfuse: "Not the height with tubes in place, which is Height plus Tube Protrusion.",
             standard: ""),
         new LabwareField(
             key: "skirt_height_mm",
@@ -1861,6 +1861,23 @@ public static class LabwareTypes
             notToConfuse: "Not the overall height of the rack.",
             standard: ""),
         new LabwareField(
+            key: "tube_protrusion_mm",
+            label: "Tube Protrusion (mm)",
+            group: "Holes",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "How far a seated tube stands above the rack, for the tube named in Compatible Tube.",
+            measurement: "Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.",
+            measuredFrom: "item_top",
+            measuredTo: "seated_tube_top",
+            notToConfuse: "Not the whole height of the tube, part of which sits inside the rack.",
+            standard: ""),
+        new LabwareField(
             key: "compatible_tube_name",
             label: "Compatible Tube",
             group: "Holes",
@@ -1922,7 +1939,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "tube_rack_styles",
-            description: "The manufacturer's construction style for the rack, mostly how tall its base is and how many parts it is made from.",
+            description: "The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -3220,6 +3237,7 @@ public static class ReferencePoints
         ["cap_top"] = "Highest point of the closed cap.",
         ["hole_opening"] = "Level of the top of a tube position.",
         ["hole_bottom"] = "Surface that ends the hole: the support under a tube, or the first surface below a tip.",
+        ["seated_tube_top"] = "Highest point of a capped tube that is fully seated in the rack.",
         ["tip_deck"] = "Top of the perforated surface the tips hang in.",
         ["tip_wide_end"] = "End of the tip that fits on the pipette.",
         ["tip_narrow_end"] = "Open end of the tip that liquid passes through.",
@@ -3376,7 +3394,8 @@ public static class WellBottomShapes
     /// </summary>
     public const string U = "u";
     /// <summary>
-    /// C-bottom: a floor rounded at its edges. Treated as part of the spheroid family.
+    /// C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the
+    /// apps draw it fully rounded.
     /// </summary>
     public const string C = "c";
     /// <summary>
@@ -3415,7 +3434,7 @@ public static class WellBottomShapes
         new VocabularyValue("spheroid", "Rounded, dome-shaped floor.", "spheroid", 0, ""),
         new VocabularyValue("round", "Round bottom. Another name for spheroid.", "spheroid", 0, ""),
         new VocabularyValue("u", "U-bottom. Another name for spheroid.", "spheroid", 0, ""),
-        new VocabularyValue("c", "C-bottom: a floor rounded at its edges. Treated as part of the spheroid family.", "spheroid", 0, ""),
+        new VocabularyValue("c", "C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the apps draw it fully rounded.", "spheroid", 0, ""),
         new VocabularyValue("24-pyramid", "Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities.", "multi_pyramid", 24, "grid"),
         new VocabularyValue("96-pyramid", "Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns.", "multi_pyramid", 96, "grid"),
         new VocabularyValue("384-pyramid", "Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns.", "multi_pyramid", 384, "grid"),
@@ -3540,11 +3559,14 @@ public static class TubeThreadTypes
 public static class TubeRackStyles
 {
     /// <summary>
-    /// Rack with a tall base, which holds tubes higher above the resting plane.
+    /// Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which
+    /// supports it better during automated capping and decapping but makes it harder to lift out by hand. The
+    /// lid is a separate choice.
     /// </summary>
     public const string HighBase = "HighBase";
     /// <summary>
-    /// Rack with a short base, which holds tubes lower and gives a lower overall height.
+    /// Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed,
+    /// which makes it easier to lift out by hand but supports it less. The lid is a separate choice.
     /// </summary>
     public const string LowBase = "LowBase";
     /// <summary>
@@ -3567,8 +3589,8 @@ public static class TubeRackStyles
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new[]
     {
-        new VocabularyValue("HighBase", "Rack with a tall base, which holds tubes higher above the resting plane.", "", 0, ""),
-        new VocabularyValue("LowBase", "Rack with a short base, which holds tubes lower and gives a lower overall height.", "", 0, ""),
+        new VocabularyValue("HighBase", "Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which supports it better during automated capping and decapping but makes it harder to lift out by hand. The lid is a separate choice.", "", 0, ""),
+        new VocabularyValue("LowBase", "Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed, which makes it easier to lift out by hand but supports it less. The lid is a separate choice.", "", 0, ""),
         new VocabularyValue("1-Piece-Base", "Base molded as a single part.", "", 0, ""),
         new VocabularyValue("2-Piece-Base", "Base assembled from two parts.", "", 0, ""),
         new VocabularyValue("Cryo", "Rack made for frozen storage.", "", 0, ""),
@@ -3596,7 +3618,7 @@ public static class TipTypes
     /// </summary>
     public const string Slim = "slim";
     /// <summary>
-    /// The manufacturer's name for a tip with a stepped, rocket-like outline.
+    /// Hamilton's product name for a tip made for its 384 MultiProbe Head.
     /// </summary>
     public const string Rocket = "rocket";
 
@@ -3606,7 +3628,7 @@ public static class TipTypes
         new VocabularyValue("standard", "Ordinary tapered tip.", "", 0, ""),
         new VocabularyValue("wide_bore", "Larger opening than a standard tip of the same volume, for thick liquids or fragile samples such as cells.", "", 0, ""),
         new VocabularyValue("slim", "Narrower outside than a standard tip of the same volume, to reach into narrow tubes and wells.", "", 0, ""),
-        new VocabularyValue("rocket", "The manufacturer's name for a tip with a stepped, rocket-like outline.", "", 0, ""),
+        new VocabularyValue("rocket", "Hamilton's product name for a tip made for its 384 MultiProbe Head.", "", 0, ""),
     };
 }
 

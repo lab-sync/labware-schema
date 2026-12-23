@@ -33,6 +33,7 @@
     "cap_top": "Highest point of the closed cap.",
     "hole_opening": "Level of the top of a tube position.",
     "hole_bottom": "Surface that ends the hole: the support under a tube, or the first surface below a tip.",
+    "seated_tube_top": "Highest point of a capped tube that is fully seated in the rack.",
     "tip_deck": "Top of the perforated surface the tips hang in.",
     "tip_wide_end": "End of the tip that fits on the pipette.",
     "tip_narrow_end": "Open end of the tip that liquid passes through.",

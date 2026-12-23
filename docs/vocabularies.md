@@ -41,7 +41,7 @@ Shape of the inside bottom of a well. The family groups names that mean the same
 | `spheroid` | spheroid | Rounded, dome-shaped floor. |
 | `round` | spheroid | Round bottom. Another name for spheroid. |
 | `u` | spheroid | U-bottom. Another name for spheroid. |
-| `c` | spheroid | C-bottom: a floor rounded at its edges. Treated as part of the spheroid family. |
+| `c` | spheroid | C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the apps draw it fully rounded. |
 | `24-pyramid` | multi_pyramid | Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities. |
 | `96-pyramid` | multi_pyramid | Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns. |
 | `384-pyramid` | multi_pyramid | Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns. |
@@ -89,8 +89,8 @@ Construction style of a tube rack, as the manufacturer describes it. Used by [Tu
 
 | Value | Meaning |
 |---|---|
-| `HighBase` | Rack with a tall base, which holds tubes higher above the resting plane. |
-| `LowBase` | Rack with a short base, which holds tubes lower and gives a lower overall height. |
+| `HighBase` | Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which supports it better during automated capping and decapping but makes it harder to lift out by hand. The lid is a separate choice. |
+| `LowBase` | Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed, which makes it easier to lift out by hand but supports it less. The lid is a separate choice. |
 | `1-Piece-Base` | Base molded as a single part. |
 | `2-Piece-Base` | Base assembled from two parts. |
 | `Cryo` | Rack made for frozen storage. |
@@ -105,7 +105,7 @@ General shape of a pipette tip. Used by [Tip: Tip Type](pipette_tip.md).
 | `standard` | Ordinary tapered tip. |
 | `wide_bore` | Larger opening than a standard tip of the same volume, for thick liquids or fragile samples such as cells. |
 | `slim` | Narrower outside than a standard tip of the same volume, to reach into narrow tubes and wells. |
-| `rocket` | The manufacturer's name for a tip with a stepped, rocket-like outline. |
+| `rocket` | Hamilton's product name for a tip made for its 384 MultiProbe Head. |
 
 ## tip_box_container_formats
 

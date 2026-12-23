@@ -1240,11 +1240,11 @@ _TUBE_RACK_FIELDS = (
         nullable=True,
         default=None,
         inferable=True,
-        description="Overall height of the empty rack without its lid.",
+        description="Height of the rack body by itself, without tubes or a lid.",
         measurement="Vertically from the resting plane up to the highest point of the rack. No lid and no tubes.",
         measured_from="resting_plane",
         measured_to="item_top",
-        not_to_confuse="Not the height with tubes in place, which depends on the tube.",
+        not_to_confuse="Not the height with tubes in place, which is Height plus Tube Protrusion.",
     ),
     LabwareField(
         key="skirt_height_mm",
@@ -1410,6 +1410,21 @@ _TUBE_RACK_FIELDS = (
         not_to_confuse="Not the overall height of the rack.",
     ),
     LabwareField(
+        key="tube_protrusion_mm",
+        label="Tube Protrusion (mm)",
+        group="Holes",
+        kind="number",
+        unit="mm",
+        nullable=True,
+        default=None,
+        inferable=False,
+        description="How far a seated tube stands above the rack, for the tube named in Compatible Tube.",
+        measurement="Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.",
+        measured_from="item_top",
+        measured_to="seated_tube_top",
+        not_to_confuse="Not the whole height of the tube, part of which sits inside the rack.",
+    ),
+    LabwareField(
         key="compatible_tube_name",
         label="Compatible Tube",
         group="Holes",
@@ -1447,7 +1462,7 @@ _TUBE_RACK_FIELDS = (
         nullable=False,
         inferable=False,
         vocabulary="tube_rack_styles",
-        description="The manufacturer's construction style for the rack, mostly how tall its base is and how many parts it is made from.",
+        description="The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase.",
         default="",
     ),
     LabwareField(
@@ -2389,6 +2404,7 @@ REFERENCE_POINTS: dict[str, str] = {
     "cap_top": "Highest point of the closed cap.",
     "hole_opening": "Level of the top of a tube position.",
     "hole_bottom": "Surface that ends the hole: the support under a tube, or the first surface below a tip.",
+    "seated_tube_top": "Highest point of a capped tube that is fully seated in the rack.",
     "tip_deck": "Top of the perforated surface the tips hang in.",
     "tip_wide_end": "End of the tip that fits on the pipette.",
     "tip_narrow_end": "Open end of the tip that liquid passes through.",
@@ -2523,7 +2539,7 @@ VOCABULARIES: dict[str, tuple[VocabularyValue, ...]] = {
         ),
         VocabularyValue(
             value="c",
-            description="C-bottom: a floor rounded at its edges. Treated as part of the spheroid family.",
+            description="C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the apps draw it fully rounded.",
             family="spheroid",
         ),
         VocabularyValue(
@@ -2632,11 +2648,11 @@ VOCABULARIES: dict[str, tuple[VocabularyValue, ...]] = {
     "tube_rack_styles": (
         VocabularyValue(
             value="HighBase",
-            description="Rack with a tall base, which holds tubes higher above the resting plane.",
+            description="Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which supports it better during automated capping and decapping but makes it harder to lift out by hand. The lid is a separate choice.",
         ),
         VocabularyValue(
             value="LowBase",
-            description="Rack with a short base, which holds tubes lower and gives a lower overall height.",
+            description="Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed, which makes it easier to lift out by hand but supports it less. The lid is a separate choice.",
         ),
         VocabularyValue(
             value="1-Piece-Base",
@@ -2670,7 +2686,7 @@ VOCABULARIES: dict[str, tuple[VocabularyValue, ...]] = {
         ),
         VocabularyValue(
             value="rocket",
-            description="The manufacturer's name for a tip with a stepped, rocket-like outline.",
+            description="Hamilton's product name for a tip made for its 384 MultiProbe Head.",
         ),
     ),
     "tip_box_container_formats": (

@@ -676,11 +676,11 @@ class TubeRackDefinition(LabwareDefinition):
     """
 
     height_mm: float | None = None
-    """Overall height of the empty rack without its lid.
+    """Height of the rack body by itself, without tubes or a lid.
 
     Measured: Vertically from the resting plane up to the highest point of the rack. No lid and no tubes.
 
-    Not the height with tubes in place, which depends on the tube.
+    Not the height with tubes in place, which is Height plus Tube Protrusion.
     """
 
     skirt_height_mm: float | None = None
@@ -782,6 +782,15 @@ class TubeRackDefinition(LabwareDefinition):
     Not the overall height of the rack.
     """
 
+    tube_protrusion_mm: float | None = None
+    """How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+
+    Measured: Vertically from the top of the rack up to the highest point of the closed cap, with the tube
+    fully seated. No lid.
+
+    Not the whole height of the tube, part of which sits inside the rack.
+    """
+
     compatible_tube_name: str = ""
     """A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of it."""
 
@@ -792,9 +801,7 @@ class TubeRackDefinition(LabwareDefinition):
     """Color of the rack body as sold, such as clear, black or white. Excludes the lid."""
 
     rack_style: str = ""
-    """The manufacturer's construction style for the rack, mostly how tall its base is and how many parts it is
-    made from.
-    """
+    """The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase."""
 
     has_open_bottom: bool | None = None
     """Whether the tube positions are open underneath, so that codes on the tube bases can be read from below

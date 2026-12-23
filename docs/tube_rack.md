@@ -98,11 +98,11 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 `height_mm` · number in millimeters · `null` when not published.
 
-Overall height of the empty rack without its lid.
+Height of the rack body by itself, without tubes or a lid.
 
 **Measured:** Vertically from the resting plane up to the highest point of the rack. No lid and no tubes.
 
-**Careful:** Not the height with tubes in place, which depends on the tube.
+**Careful:** Not the height with tubes in place, which is Height plus Tube Protrusion.
 
 **Drawings:** [1](#drawing-1), [3](#drawing-3)
 
@@ -238,6 +238,18 @@ How deep a tube can sit in the rack.
 
 **Drawings:** [1](#drawing-1)
 
+### Tube Protrusion (mm)
+
+`tube_protrusion_mm` · number in millimeters · `null` when not published.
+
+How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+
+**Measured:** Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.
+
+**Careful:** Not the whole height of the tube, part of which sits inside the rack.
+
+**Drawings:** [1](#drawing-1)
+
 ### Compatible Tube
 
 `compatible_tube_name` · text · Empty text when left out.
@@ -264,7 +276,7 @@ Color of the rack body as sold, such as clear, black or white. Excludes the lid.
 
 `rack_style` · text · Empty text when left out.
 
-The manufacturer's construction style for the rack, mostly how tall its base is and how many parts it is made from.
+The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase.
 
 **Known values** (others are allowed): [see definitions](vocabularies.md#tube_rack_styles)
 
