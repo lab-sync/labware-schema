@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-from .model import Field
-from .model import Model
-from .text import NOTICE
-from .text import js
-from .text import wrap
+from .model import Field, Model
+from .text import NOTICE, js, wrap
 
 TYPES = {"string": "str", "url": "str", "integer": "int", "number": "float", "boolean": "bool"}
 
@@ -157,7 +154,11 @@ def tables(model: Model) -> str:
         out.append("    ),")
     out += ["}", '"""Known values of the categorical fields. A record may hold others."""', ""]
     for v in model.vocabularies:
-        out += [f"{v.name.upper()} = tuple(v.value for v in VOCABULARIES[{js(v.name)}])", *_docstring([v.description], ""), ""]
+        out += [
+            f"{v.name.upper()} = tuple(v.value for v in VOCABULARIES[{js(v.name)}])",
+            *_docstring([v.description], ""),
+            "",
+        ]
     for c in model.constants:
         out += [f"{c.name.upper()} = {c.value}", *_docstring([f"{c.description} {c.source}."], ""), ""]
     out.append("WELL_GRIDS: tuple[WellGrid, ...] = (")

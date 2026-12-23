@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>Plate from the side: widths along Y</title>
+<rect width="860" height="420" fill="#ffffff"/>
+<path d="M110 335 L850 335" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<text x="850" y="350" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<path d="M290 335 L296 285 L312 285 L320 165 L540 165 L548 285 L564 285 L570 335Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="top_of_plate_width_mm">
+<path d="M320 162 L320 125" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M540 162 L540 125" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M320 130 L540 130" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="320,130 328,127 328,133" fill="#1d4ed8"/>
+<polygon points="540,130 532,133 532,127" fill="#1d4ed8"/>
+<text x="430" y="124" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Top of Plate Width</text>
+</g>
+<g data-field="above_skirt_width_mm">
+<path d="M312 282 L312 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M548 282 L548 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M312 95 L548 95" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="312,95 320,92 320,98" fill="#1d4ed8"/>
+<polygon points="548,95 540,98 540,92" fill="#1d4ed8"/>
+<text x="430" y="89" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Above Skirt Width</text>
+</g>
+<g data-field="top_of_skirt_width_mm">
+<path d="M296 282 L296 55" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M564 282 L564 55" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M296 60 L564 60" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="296,60 304,57 304,63" fill="#1d4ed8"/>
+<polygon points="564,60 556,63 556,57" fill="#1d4ed8"/>
+<text x="430" y="54" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Top of Skirt Width</text>
+</g>
+<g data-field="width_mm">
+<path d="M290 338 L290 380" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M570 338 L570 380" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M290 375 L570 375" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="290,375 298,372 298,378" fill="#1d4ed8"/>
+<polygon points="570,375 562,378 562,372" fill="#1d4ed8"/>
+<text x="430" y="391" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Width</text>
+</g>
+</svg>

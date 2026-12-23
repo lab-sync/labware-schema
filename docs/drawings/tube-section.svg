@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>A tube without and with its cap, cut through the middle</title>
+<rect width="900" height="500" fill="#ffffff"/>
+<path d="M60 400 L850 400" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M260 400 L260 130 L269 130 L269 320 L305 378 L341 320 L341 130 L350 130 L350 400 L341 400 L341 335 L311 392 L299 392 L269 335 L269 400Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M590 400 L590 130 L599 130 L599 320 L635 378 L671 320 L671 130 L680 130 L680 400 L671 400 L671 335 L641 392 L629 392 L599 335 L599 400Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="inner_diameter_mm">
+<path d="M269 127 L269 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M341 127 L341 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M269 95 L341 95" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="269,95 277,92 277,98" fill="#1d4ed8"/>
+<polygon points="341,95 333,98 333,92" fill="#1d4ed8"/>
+<text x="305" y="89" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Inner Diameter</text>
+</g>
+<g data-field="outer_diameter_mm">
+<path d="M260 403 L260 440" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M350 403 L350 440" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M260 435 L350 435" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="260,435 268,432 268,438" fill="#1d4ed8"/>
+<polygon points="350,435 342,438 342,432" fill="#1d4ed8"/>
+<text x="305" y="451" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Outer Diameter</text>
+</g>
+<g data-field="height_mm">
+<path d="M257 130 L205 130" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M257 400 L205 400" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M210 130 L210 400" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="210,130 207,138 213,138" fill="#1d4ed8"/>
+<polygon points="210,400 213,392 207,392" fill="#1d4ed8"/>
+<text x="203" y="269" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
+</g>
+<g data-field="skirt_height_mm">
+<path d="M353 335 L395 335" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M353 400 L395 400" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M390 335 L390 400" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="390,335 387,343 393,343" fill="#1d4ed8"/>
+<polygon points="390,400 393,392 387,392" fill="#1d4ed8"/>
+<text x="397" y="371.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Skirt Height</text>
+</g>
+<text x="305" y="485" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap removed</text>
+<path d="M576 180 L576 85 L694 85 L694 180 L682 180 L682 126 L588 126 L588 180Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="cap_outer_diameter_mm">
+<path d="M576 82 L576 45" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M694 82 L694 45" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M576 50 L694 50" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="576,50 584,47 584,53" fill="#1d4ed8"/>
+<polygon points="694,50 686,53 686,47" fill="#1d4ed8"/>
+<text x="635" y="44" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap Outer Diameter</text>
+</g>
+<g data-field="outer_diameter_with_cap_mm">
+<path d="M576 183 L576 440" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M694 183 L694 440" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M576 435 L694 435" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="576,435 584,432 584,438" fill="#1d4ed8"/>
+<polygon points="694,435 686,438 686,432" fill="#1d4ed8"/>
+<text x="635" y="451" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Outer Diameter With Cap</text>
+</g>
+<g data-field="height_with_cap_mm">
+<path d="M573 85 L540 85" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M587 400 L540 400" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M545 85 L545 400" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="545,85 542,93 548,93" fill="#1d4ed8"/>
+<polygon points="545,400 548,392 542,392" fill="#1d4ed8"/>
+<text x="538" y="239" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height With</text>
+<text x="538" y="254" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap</text>
+</g>
+<g data-field="cap_height_mm">
+<path d="M697 85 L740 85" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M685 130 L740 130" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M735 85 L735 130" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="735,85 732,93 738,93" fill="#1d4ed8"/>
+<polygon points="735,130 738,122 732,122" fill="#1d4ed8"/>
+<text x="742" y="111.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap Height</text>
+</g>
+<text x="635" y="485" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap closed</text>
+</svg>

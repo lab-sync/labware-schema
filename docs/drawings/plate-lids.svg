@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>Lids: height, gripping and lifting</title>
+<rect width="860" height="340" fill="#ffffff"/>
+<path d="M60 285 L810 285" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<text x="810" y="300" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<path d="M190 285 L196 250 L212 250 L220 170 L330 170 L338 250 L354 250 L360 285Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M560 285 L566 250 L582 250 L590 170 L700 170 L708 250 L724 250 L730 285Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M213 194 L213 162 L337 162 L337 194 L332 194 L332 167 L218 167 L218 194Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M199 165 L213 165 L213 191 L199 191Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M337 165 L351 165 L351 191 L337 191Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M179 178 L199 178" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
+<path d="M351 178 L371 178" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
+<g data-field="lidded_height_mm">
+<path d="M340 162 L405 162" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M363 285 L405 285" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M400 162 L400 285" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="400,162 397,170 403,170" fill="#1d4ed8"/>
+<polygon points="400,285 403,277 397,277" fill="#1d4ed8"/>
+<text x="407" y="227.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Lidded Height</text>
+</g>
+<g data-field="default_lid_grip_offset_mm">
+<path d="M177 178 L130 178" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M187 285 L130 285" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M135 178 L135 285" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="135,178 132,186 138,186" fill="#1d4ed8"/>
+<polygon points="135,285 138,277 132,277" fill="#1d4ed8"/>
+<text x="128" y="228" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Default Lid</text>
+<text x="128" y="243" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Grip Offset</text>
+</g>
+<path d="M583 194 L583 162 L707 162 L707 194 L702 194 L702 167 L588 167 L588 194Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M583 114 L583 82 L707 82 L707 114 L702 114 L702 87 L588 87 L588 114Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="lid_lift_height_mm">
+<path d="M710 82 L755 82" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M710 162 L755 162" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M750 82 L750 162" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="750,82 747,90 753,90" fill="#1d4ed8"/>
+<polygon points="750,162 753,154 747,154" fill="#1d4ed8"/>
+<text x="757" y="118.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Lid Lift</text>
+<text x="757" y="133.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
+</g>
+<text x="275" y="325" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Lid seated and gripped</text>
+<text x="645" y="325" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Lid raised (dashed: seated)</text>
+</svg>

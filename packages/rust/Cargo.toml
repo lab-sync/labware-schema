@@ -2,7 +2,7 @@
 name = "lab-sync-labware"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.70"
+rust-version = "1.82"
 description = "Definitions of plates, tubes, racks and pipette tips, with every field precisely described."
 license = "MIT"
 readme = "README.md"

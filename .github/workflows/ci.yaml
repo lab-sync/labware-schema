@@ -1,0 +1,175 @@
+# Check the schema, then build, test and pack all four packages. release.yaml runs this too, and publishes what it packed.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  schema:
+    name: Schema and generated files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the compatibility check needs the last release's tag
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --project generator --frozen
+      - name: Lint
+        run: |
+          uv run --project generator --frozen ruff check generator
+          uv run --project generator --frozen ruff format --check generator
+      - name: Check that the schema is complete and the generated files are current
+        run: uv run --project generator --frozen python -m generator check
+      - name: Test
+        working-directory: generator
+        run: uv run --frozen pytest -q
+      - name: Check that the version step is big enough for what changed
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          last="$(git describe --tags --abbrev=0 --match 'v*' --exclude "$REF_NAME" 2>/dev/null || true)"
+          if [ -z "$last" ]; then
+            echo "No earlier release to compare with."
+            exit 0
+          fi
+          git worktree add --detach "$RUNNER_TEMP/last" "$last"
+          uv run --project generator --frozen python -m generator compat "$RUNNER_TEMP/last"
+
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.11", "3.14"]
+    defaults:
+      run:
+        working-directory: packages/python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --python ${{ matrix.python }} pytest -q
+      - run: uv build
+      - name: Install the wheel into an empty environment
+        run: |
+          cd "$RUNNER_TEMP"
+          uv run --no-project --isolated --python ${{ matrix.python }} --with "$GITHUB_WORKSPACE"/packages/python/dist/*.whl \
+            python -c 'import lab_sync_labware as l; assert l.PlateDefinition(name="x", height_mm=14.35).height_mm == 14.35; l.load_schema("plate.schema.json")'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: matrix.python == '3.14'
+        with:
+          name: python
+          path: |
+            packages/python/dist/*.whl
+            packages/python/dist/*.tar.gz
+          if-no-files-found: error
+
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/typescript
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+      - run: npm ci --no-fund --no-audit
+      - run: npm test
+      - run: npm pack
+      - name: Install the tarball into an empty project
+        run: |
+          mkdir "$RUNNER_TEMP/smoke" && cp ./*.tgz "$RUNNER_TEMP/smoke/labware.tgz" && cd "$RUNNER_TEMP/smoke"
+          npm init -y > /dev/null && npm install --no-fund --no-audit ./labware.tgz
+          node --input-type=module -e '
+            import { withDefaults } from "@lab-sync/labware";
+            import schema from "@lab-sync/labware/schema/plate.schema.json" with { type: "json" };
+            if (withDefaults("plate", { name: "x" }).height_mm !== null || !schema.properties.height_mm) process.exit(1);
+          '
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: typescript
+          path: packages/typescript/*.tgz
+          if-no-files-found: error
+
+  csharp:
+    name: C#
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    defaults:
+      run:
+        working-directory: packages/csharp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test tests/LabSync.Labware.Tests
+      - run: dotnet pack src/LabSync.Labware -c Release -o dist
+      - name: Compile a .NET Framework 4.8 program against the package
+        run: dotnet build tests/Net48 -p:RestoreAdditionalProjectSources="$PWD/dist"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: csharp
+          path: packages/csharp/dist/*.nupkg
+          if-no-files-found: error
+
+  rust:
+    name: Rust ${{ matrix.toolchain }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        toolchain: ["1.82", stable]
+    defaults:
+      run:
+        working-directory: packages/rust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$TOOLCHAIN" --profile minimal --component clippy
+        env:
+          TOOLCHAIN: ${{ matrix.toolchain }}
+      - run: cargo +${{ matrix.toolchain }} test
+      - run: cargo +${{ matrix.toolchain }} clippy --all-targets -- -D warnings
+        if: matrix.toolchain == 'stable'
+      - name: Pack, and build what was packed
+        if: matrix.toolchain == 'stable'
+        run: cargo +stable package --allow-dirty
+
+  passed:
+    name: All checks passed
+    if: always()
+    needs: [schema, python, typescript, csharp, rust]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fail if any check failed or was skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do [ "$result" = success ] || exit 1; done

@@ -2,13 +2,8 @@
 
 from __future__ import annotations
 
-from .model import Field
-from .model import LabwareType
-from .model import Model
-from .text import NOTICE
-from .text import constant
-from .text import js
-from .text import wrap
+from .model import Field, LabwareType, Model
+from .text import NOTICE, constant, js, wrap
 
 TYPES = {"string": "String", "url": "String", "integer": "u32", "number": "f64", "boolean": "bool"}
 
@@ -179,7 +174,11 @@ def tables(model: Model) -> str:
             out += [*_doc([x.description], "    "), f"    pub const {constant(x.value)}: &str = {js(x.value)};"]
         out += ["", "    /// Every known value with its definition.", "    pub static ALL: &[VocabularyValue] = &["]
         for x in v.values:
-            out += ["        VocabularyValue {", *(f"            {k}: {js(a)}," for k, a in vars(x).items()), "        },"]
+            out += [
+                "        VocabularyValue {",
+                *(f"            {k}: {js(a)}," for k, a in vars(x).items()),
+                "        },",
+            ]
         out += ["    ];", "}", ""]
     for c in model.constants:
         out += [*_doc([f"{c.description} {c.source}."]), f"pub const {c.name.upper()}: f64 = {float(c.value)};", ""]

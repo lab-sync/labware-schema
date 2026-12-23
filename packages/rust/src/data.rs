@@ -3555,9 +3555,11 @@ pub mod well_bottom_shapes {
     pub const _96_PYRAMID: &str = "96-pyramid";
     /// Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns.
     pub const _384_PYRAMID: &str = "384-pyramid";
-    /// Reservoir floor with 8 troughs, each running the full length of the cavity along X.
+    /// Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in
+    /// each of 8 row-shaped cavities.
     pub const _8_ROW_PYRAMID: &str = "8-row-pyramid";
-    /// Reservoir floor with 12 troughs, each running the full width of the cavity along Y.
+    /// Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in
+    /// each of 12 column-shaped cavities.
     pub const _12_COLUMN_PYRAMID: &str = "12-column-pyramid";
 
     /// Every known value with its definition.
@@ -3662,14 +3664,14 @@ pub mod well_bottom_shapes {
         },
         VocabularyValue {
             value: "8-row-pyramid",
-            description: "Reservoir floor with 8 troughs, each running the full length of the cavity along X.",
+            description: "Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8 row-shaped cavities.",
             family: "multi_pyramid",
             feature_count: 8,
             feature_layout: "row",
         },
         VocabularyValue {
             value: "12-column-pyramid",
-            description: "Reservoir floor with 12 troughs, each running the full width of the cavity along Y.",
+            description: "Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of 12 column-shaped cavities.",
             family: "multi_pyramid",
             feature_count: 12,
             feature_layout: "column",

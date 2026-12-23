@@ -2,13 +2,8 @@
 
 from __future__ import annotations
 
-from .model import Field
-from .model import Model
-from .text import NOTICE
-from .text import js
-from .text import pascal
-from .text import singular
-from .text import wrap
+from .model import Field, Model
+from .text import NOTICE, js, pascal, singular, wrap
 
 TYPES = {"string": "string", "url": "string", "integer": "number", "number": "number", "boolean": "boolean"}
 
@@ -128,7 +123,11 @@ def tables(model: Model) -> str:
         out.append("  ],")
     out += ["};", ""]
     for v in model.vocabularies:
-        out += [*_doc([v.description]), f"export const {v.name.upper()} = {js([x.value for x in v.values])} as const;", ""]
+        out += [
+            *_doc([v.description]),
+            f"export const {v.name.upper()} = {js([x.value for x in v.values])} as const;",
+            "",
+        ]
     for c in model.constants:
         out += [*_doc([f"{c.description} {c.source}."]), f"export const {c.name.upper()} = {c.value};", ""]
     out += [*_doc([model.well_grids_description]), "export const WELL_GRIDS: readonly WellGrid[] = ["]

@@ -3392,11 +3392,13 @@ public static class WellBottomShapes
     /// </summary>
     public const string _384Pyramid = "384-pyramid";
     /// <summary>
-    /// Reservoir floor with 8 troughs, each running the full length of the cavity along X.
+    /// Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8
+    /// row-shaped cavities.
     /// </summary>
     public const string _8RowPyramid = "8-row-pyramid";
     /// <summary>
-    /// Reservoir floor with 12 troughs, each running the full width of the cavity along Y.
+    /// Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of
+    /// 12 column-shaped cavities.
     /// </summary>
     public const string _12ColumnPyramid = "12-column-pyramid";
 
@@ -3417,8 +3419,8 @@ public static class WellBottomShapes
         new VocabularyValue("24-pyramid", "Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities.", "multi_pyramid", 24, "grid"),
         new VocabularyValue("96-pyramid", "Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns.", "multi_pyramid", 96, "grid"),
         new VocabularyValue("384-pyramid", "Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns.", "multi_pyramid", 384, "grid"),
-        new VocabularyValue("8-row-pyramid", "Reservoir floor with 8 troughs, each running the full length of the cavity along X.", "multi_pyramid", 8, "row"),
-        new VocabularyValue("12-column-pyramid", "Reservoir floor with 12 troughs, each running the full width of the cavity along Y.", "multi_pyramid", 12, "column"),
+        new VocabularyValue("8-row-pyramid", "Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8 row-shaped cavities.", "multi_pyramid", 8, "row"),
+        new VocabularyValue("12-column-pyramid", "Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of 12 column-shaped cavities.", "multi_pyramid", 12, "column"),
     };
 }
 

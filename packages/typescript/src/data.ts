@@ -363,8 +363,8 @@ export const VOCABULARIES: Readonly<Record<string, readonly VocabularyValue[]>> 
     {"value": "24-pyramid", "description": "Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities.", "family": "multi_pyramid", "featureCount": 24, "featureLayout": "grid"},
     {"value": "96-pyramid", "description": "Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns.", "family": "multi_pyramid", "featureCount": 96, "featureLayout": "grid"},
     {"value": "384-pyramid", "description": "Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns.", "family": "multi_pyramid", "featureCount": 384, "featureLayout": "grid"},
-    {"value": "8-row-pyramid", "description": "Reservoir floor with 8 troughs, each running the full length of the cavity along X.", "family": "multi_pyramid", "featureCount": 8, "featureLayout": "row"},
-    {"value": "12-column-pyramid", "description": "Reservoir floor with 12 troughs, each running the full width of the cavity along Y.", "family": "multi_pyramid", "featureCount": 12, "featureLayout": "column"},
+    {"value": "8-row-pyramid", "description": "Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8 row-shaped cavities.", "family": "multi_pyramid", "featureCount": 8, "featureLayout": "row"},
+    {"value": "12-column-pyramid", "description": "Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of 12 column-shaped cavities.", "family": "multi_pyramid", "featureCount": 12, "featureLayout": "column"},
   ],
   tube_bottom_shapes: [
     {"value": "flat", "description": "Level floor.", "family": "flat"},

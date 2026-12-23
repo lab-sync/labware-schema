@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -117,7 +117,6 @@ class Model:
     constants: tuple[Constant, ...]
     well_grids: tuple[dict[str, Any], ...]
     well_grids_description: str
-    problems: list[str] = field(default_factory=list)
 
 
 def _read(directory: Path, name: str) -> dict[str, Any]:
@@ -158,11 +157,13 @@ def _check(f: Field, where: str, points: dict[str, str], vocabularies: set[str])
     out = []
     if f.unit == "mm" and not f.measured_from:
         out.append(f"{where}: a length needs x-from and x-to")
-    out += [f"{where}: unknown reference point {p!r}" for p in (f.measured_from, f.measured_to) if p and p not in points]
+    out += [
+        f"{where}: unknown reference point {p!r}" for p in (f.measured_from, f.measured_to) if p and p not in points
+    ]
     if f.vocabulary and f.vocabulary not in vocabularies:
         out.append(f"{where}: unknown vocabulary {f.vocabulary!r}")
     label = _words(f.label.split("(")[0])
-    if len(set(_words(f.description)) - set(label)) < 4:  # noqa: PLR2004 - fewer new words than this only restates it
+    if len(set(_words(f.description)) - set(label)) < 4:
         out.append(f"{where}: the description only repeats the label")
     suffix = {"mm": "_mm", "um": "_um", "uL": "_ul", "C": "_c"}.get(f.unit)
     if suffix and not f.key.endswith(suffix):
@@ -174,13 +175,15 @@ def _check(f: Field, where: str, points: dict[str, str], vocabularies: set[str])
     return out
 
 
-def load(directory: Path = SCHEMA_DIR) -> Model:
+def load(directory: Path = SCHEMA_DIR, *, strict: bool = True) -> Model:
     """Read and check the schema files.
+
+    An earlier release is read with ``strict`` off, since today's rules need not fit it.
 
     Raises:
         SchemaError: Listing every problem found.
     """
-    meta = jsonschema.Draft202012Validator(_read(directory, "meta.schema.json"))
+    meta = jsonschema.Draft202012Validator(_read(SCHEMA_DIR, "meta.schema.json") if strict else {})
     common = _read(directory, "common.schema.json")["$defs"]
     points = _read(directory, "reference-points.json")["points"]
     raw_vocabularies = _read(directory, "vocabularies.json")["vocabularies"]
@@ -224,11 +227,12 @@ def load(directory: Path = SCHEMA_DIR) -> Model:
     used = {p for t in types for f in t.fields for p in (f.measured_from, f.measured_to)}
     problems += [f"reference point {p!r} is never used" for p in points if p not in used]
     vocabularies = tuple(
-        Vocabulary(name, v["description"], tuple(Value(**x) for x in v["values"])) for name, v in raw_vocabularies.items()
+        Vocabulary(name, v["description"], tuple(Value(**x) for x in v["values"]))
+        for name, v in raw_vocabularies.items()
     )
     used_vocabularies = {f.vocabulary for t in types for f in t.fields}
     problems += [f"vocabulary {v.name!r} is never used" for v in vocabularies if v.name not in used_vocabularies]
-    if problems:
+    if problems and strict:
         raise SchemaError("\n".join(problems))
     constants = _read(directory, "constants.json")
     return Model(
@@ -240,9 +244,3 @@ def load(directory: Path = SCHEMA_DIR) -> Model:
         well_grids=tuple(constants["well_grids"]["grids"]),
         well_grids_description=constants["well_grids"]["description"],
     )
-
-
-def normalize(labware_type: LabwareType, record: dict[str, Any]) -> dict[str, Any]:
-    """What reading ``record`` and writing it back must give: every field present, unknown ones kept."""
-    full = {f.key: f.default for f in (*labware_type.record_fields, *labware_type.fields)}
-    return {**full, **record}
