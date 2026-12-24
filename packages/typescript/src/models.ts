@@ -35,17 +35,10 @@ export type WellBottomShape =
   | "v"
   | "pyramid"
   | "patterned"
-  | "16-row-pyramid"
-  | "24-column-pyramid"
   | "spheroid"
   | "round"
   | "u"
   | "c"
-  | "24-pyramid"
-  | "96-pyramid"
-  | "384-pyramid"
-  | "8-row-pyramid"
-  | "12-column-pyramid"
   | (string & {});
 
 /**
@@ -219,8 +212,8 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   width_mm: number | null;
   /**
-   * Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if the plate
-   * has them.
+   * Overall height of the plate without a lid. Includes well chimneys and a perimeter wall if the plate has
+   * them.
    *
    * Measured: Vertically from the resting plane up to the highest point of the plate. No lid, seal or
    * contents.
@@ -313,7 +306,7 @@ export interface PlateDefinition extends LabwareDefinition {
    * Measured: Horizontally along Y between the back and front outside faces of the skirt, at the height of
    * the top of the skirt.
    *
-   * Not the width of the body just above the skirt, which is Above Skirt Width.
+   * Not the width of the body just above the skirt, which is Body Base Width.
    */
   top_of_skirt_width_mm: number | null;
   /**
@@ -333,7 +326,7 @@ export interface PlateDefinition extends LabwareDefinition {
    *
    * Not the width of the skirt itself, which is Top of Skirt Width.
    */
-  above_skirt_width_mm: number | null;
+  body_base_width_mm: number | null;
   /**
    * Outside length of the plate body at its top face. This is the part a lid, or the plate stacked above,
    * fits around.
@@ -469,8 +462,8 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   well_depth_mm: number | null;
   /**
-   * Shape of the inside bottom of the well. For a patterned reservoir, describe the repeating features
-   * separately in the reservoir floor fields.
+   * Inside profile of a single well or cavity. Use patterned for a reservoir floor with an array of features.
+   * Specify the shape, counts and spacing within each cavity in the Reservoir Floor fields.
    */
   well_bottom_shape: WellBottomShape | null;
   /**
@@ -622,8 +615,8 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   well_bottom_color: string;
   /**
-   * Whether the manufacturer supplies a lid with this plate. A separately available lid can fit even when the
-   * plate is sold without one.
+   * Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+   * this item ships without one.
    */
   lid_included: boolean | null;
   /**
@@ -743,7 +736,7 @@ export interface PlateDefinition extends LabwareDefinition {
    *
    * Measured: Horizontally from the inside face of the wall to its outside face.
    */
-  plate_chimney_thickness_mm: number | null;
+  perimeter_wall_thickness_mm: number | null;
   /**
    * Surface treatment or coating inside the wells, such as "tissue culture treated" or "low binding". "not
    * treated" means the source says so.
@@ -810,6 +803,14 @@ export interface TubeDefinition extends LabwareDefinition {
    * Not the inside depth of the tube.
    */
   height_mm: number | null;
+  /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
   /**
    * Height of the tube with its cap fully closed.
    *
@@ -964,14 +965,6 @@ export interface TubeDefinition extends LabwareDefinition {
    */
   pcr_inhibitor_free: boolean | null;
   /**
-   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
-   * its own, a rack without tubes and a tip box without tips.
-   *
-   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-   * loaded assembly mass is available.
-   */
-  empty_mass_g: number | null;
-  /**
    * Revision assigned to this catalog definition independently of the schema package version. Preserve the
    * original revision text.
    */
@@ -1052,6 +1045,14 @@ export interface TubeRackDefinition extends LabwareDefinition {
    * Not the height with tubes in place, which is Height plus Tube Protrusion.
    */
   height_mm: number | null;
+  /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
   /**
    * Height of the skirt, the wider rim around the base of the rack.
    *
@@ -1141,22 +1142,15 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   hole_shape: HoleShape | null;
   /**
-   * Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width for
-   * noncircular holes.
-   *
-   * Measured: Horizontally across the inside of the hole at its opening.
-   *
-   * Not the diameter of the tube, which is a little smaller.
-   */
-  hole_diameter_mm: number | null;
-  /**
-   * Inside span of a tube position along X. For a circular hole this equals the diameter.
+   * Inside span of a tube position along X. For circular and square holes, record only this span. Use the
+   * diameter for a circle and the distance between opposite walls for a square.
    *
    * Measured: Horizontally along X between the left and right inside faces of the empty rack opening.
    */
   hole_opening_length_mm: number | null;
   /**
-   * Inside span of a tube position along Y. Rectangular openings can have unequal length and width.
+   * Inside span of a rectangular tube position along Y. For circular and square holes, leave this unset and
+   * use Hole Opening Length for both axes.
    *
    * Measured: Horizontally along Y between the back and front inside faces of the empty rack opening.
    */
@@ -1224,9 +1218,10 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   has_open_bottom: boolean | null;
   /**
-   * Whether the rack comes with a lid.
+   * Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+   * this item ships without one.
    */
-  has_lid: boolean | null;
+  lid_included: boolean | null;
   /**
    * Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility
    * is unknown. A compatible lid may be sold separately.
@@ -1264,14 +1259,6 @@ export interface TubeRackDefinition extends LabwareDefinition {
    * Not measured to the bottom edge of the gripper pads, and not a sideways shift.
    */
   default_grip_offset_mm: number | null;
-  /**
-   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
-   * its own, a rack without tubes and a tip box without tips.
-   *
-   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-   * loaded assembly mass is available.
-   */
-  empty_mass_g: number | null;
   /**
    * Revision assigned to this catalog definition independently of the schema package version. Preserve the
    * original revision text.
@@ -1371,6 +1358,14 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    * Not the height of the box without tips, which is Tip Deck Height.
    */
   height_mm: number | null;
+  /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
   /**
    * Overall height of the box with its lid closed.
    *
@@ -1500,9 +1495,10 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   box_color: string;
   /**
-   * Whether the box comes with a lid.
+   * Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+   * this item ships without one.
    */
-  has_lid: boolean | null;
+  lid_included: boolean | null;
   /**
    * Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility
    * is unknown. A compatible lid may be sold separately.
@@ -1552,14 +1548,6 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    * Not measured to the bottom edge of the gripper pads, and not a sideways shift.
    */
   default_grip_offset_mm: number | null;
-  /**
-   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
-   * its own, a rack without tubes and a tip box without tips.
-   *
-   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-   * loaded assembly mass is available.
-   */
-  empty_mass_g: number | null;
   /**
    * Revision assigned to this catalog definition independently of the schema package version. Preserve the
    * original revision text.
@@ -1644,6 +1632,14 @@ export interface PipetteTipDefinition extends LabwareDefinition {
    * Not the length that sticks out once the tip is on a pipette, which is shorter.
    */
   length_mm: number | null;
+  /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
   /**
    * Distance the fully mounted tip projects below the reference plane of the head identified by Mounted
    * Length Head ID.
@@ -1741,14 +1737,6 @@ export interface PipetteTipDefinition extends LabwareDefinition {
    */
   color: string;
   /**
-   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
-   * its own, a rack without tubes and a tip box without tips.
-   *
-   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-   * loaded assembly mass is available.
-   */
-  empty_mass_g: number | null;
-  /**
    * Revision assigned to this catalog definition independently of the schema package version. Preserve the
    * original revision text.
    */
@@ -1826,6 +1814,14 @@ export interface LidDefinition extends LabwareDefinition {
    */
   height_mm: number | null;
   /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
+  /**
    * Clear span along X inside the lower opening that fits over the covered item.
    *
    * Measured: Measure between the inside faces of the left and right walls at the lower rim, midway between
@@ -1847,14 +1843,6 @@ export interface LidDefinition extends LabwareDefinition {
    * center of the lid.
    */
   inner_depth_mm: number | null;
-  /**
-   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
-   * its own, a rack without tubes and a tip box without tips.
-   *
-   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-   * loaded assembly mass is available.
-   */
-  empty_mass_g: number | null;
   /**
    * Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids cannot be
    * stacked separately.

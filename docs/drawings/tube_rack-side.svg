@@ -24,14 +24,16 @@
 <text x="188" y="276.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Default Grip</text>
 <text x="188" y="291.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Offset</text>
 </g>
-<g data-field="hole_diameter_mm">
+<g data-field="hole_opening_length_mm">
 <path d="M485 162 L485 135" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M525 162 L525 135" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M485 140 L525 140" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="485,140 493,137 493,143" fill="#1d4ed8"/>
 <polygon points="525,140 517,143 517,137" fill="#1d4ed8"/>
-<text x="505" y="134" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Hole Diameter</text>
+<text x="480" y="136.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Hole Opening</text>
+<text x="480" y="151.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Length</text>
 </g>
+<text x="440" y="65" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">For a round hole, the opening length along X is its diameter.</text>
 <g data-field="hole_depth_mm">
 <path d="M482 165 L470 165" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M482 280 L470 280" stroke="#93c5fd" stroke-width="1" fill="none"/>

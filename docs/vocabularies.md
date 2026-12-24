@@ -37,17 +37,10 @@ Shape of the inside bottom of a well. The family groups names that mean the same
 | `v` | conical | V-bottom. Another name for conical. |
 | `pyramid` | pyramid | Flat sides narrowing to a point, one pyramid per well. |
 | `patterned` | patterned | A reservoir floor with a repeated shape. Specify its geometry and layout per cavity in the Reservoir Floor fields. |
-| `16-row-pyramid` | pyramid | Reservoir with 16 row-shaped cavities, each with one long pyramid-shaped floor. |
-| `24-column-pyramid` | pyramid | Reservoir with 24 column-shaped cavities, each with one long pyramid-shaped floor. |
 | `spheroid` | spheroid | Rounded, dome-shaped floor. |
 | `round` | spheroid | Round bottom. Another name for spheroid. |
 | `u` | spheroid | U-bottom. Another name for spheroid. |
 | `c` | filleted_flat | C-bottom. The floor has a flat center and rounded transitions to the walls. Well Bottom Fillet Radius describes the transition in vertical section. |
-| `24-pyramid` | multi_pyramid | Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities. |
-| `96-pyramid` | multi_pyramid | Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns. |
-| `384-pyramid` | multi_pyramid | Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns. |
-| `8-row-pyramid` | multi_pyramid | Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8 row-shaped cavities. |
-| `12-column-pyramid` | multi_pyramid | Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of 12 column-shaped cavities. |
 
 ## tube_bottom_shapes
 
@@ -144,6 +137,6 @@ Inside outline of a tube position at the top of the rack, viewed from above. Use
 
 | Value | Meaning |
 |---|---|
-| `circular` | Round opening. The diameter describes both axes. |
-| `square` | Four equal sides. Measure between opposite walls. |
-| `rectangular` | Four sides with unequal spans along X and Y. |
+| `circular` | Round opening. Record the diameter once as Hole Opening Length. |
+| `square` | Four equal sides. Record the distance between opposite walls once as Hole Opening Length. |
+| `rectangular` | Four sides with unequal spans. Record Hole Opening Length along X and Hole Opening Width along Y. |

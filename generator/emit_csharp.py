@@ -167,7 +167,7 @@ def tables(model: Model) -> str:
         out += ["", "    /// <summary>Every known value with its definition.</summary>"]
         out += ["    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]", "    {"]
         for x in v.values:
-            args = [x.value, x.description, x.family, x.feature_count, x.feature_layout]
+            args = [x.value, x.description, x.family]
             out.append(f"        new VocabularyValue({', '.join(js(a) for a in args)}),")
         out += ["    };", "}", ""]
     out += ["/// <summary>Numbers shared by every consumer. Lengths are millimeters.</summary>"]

@@ -83,8 +83,6 @@ class Value:
     value: str
     description: str
     family: str = ""
-    feature_count: int = 0
-    feature_layout: str = ""
 
 
 @dataclass(frozen=True)
@@ -234,6 +232,11 @@ def load(directory: Path = SCHEMA_DIR, *, strict: bool = True) -> Model:
         )
     used = {p for t in types for f in t.fields for p in (f.measured_from, f.measured_to)}
     problems += [f"reference point {p!r} is never used" for p in points if p not in used]
+    if not strict:
+        # Earlier releases embedded reservoir layouts in the known bottom shapes.
+        for value in raw_vocabularies["well_bottom_shapes"]["values"]:
+            value.pop("feature_count", None)
+            value.pop("feature_layout", None)
     vocabularies = tuple(
         Vocabulary(name, v["description"], tuple(Value(**x) for x in v["values"]))
         for name, v in raw_vocabularies.items()

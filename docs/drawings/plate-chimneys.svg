@@ -13,13 +13,13 @@
 <text x="153" y="141.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Perimeter Wall</text>
 <text x="153" y="156.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
 </g>
-<g data-field="plate_chimney_thickness_mm">
+<g data-field="perimeter_wall_thickness_mm">
 <path d="M190 97 L190 60" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M208 97 L208 60" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M170 65 L228 65" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="190,65 182,68 182,62" fill="#1d4ed8"/>
 <polygon points="208,65 216,62 216,68" fill="#1d4ed8"/>
-<text x="233" y="61.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Plate Chimney</text>
+<text x="233" y="61.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Perimeter Wall</text>
 <text x="233" y="76.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Thickness</text>
 </g>
 <g data-field="well_chimney_thickness_mm">

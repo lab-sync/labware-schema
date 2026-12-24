@@ -124,7 +124,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if the plate has them.",
+            description: "Overall height of the plate without a lid. Includes well chimneys and a perimeter wall if the plate has them.",
             measurement: "Vertically from the resting plane up to the highest point of the plate. No lid, seal or contents.",
             measuredFrom: "resting_plane",
             measuredTo: "item_top",
@@ -281,7 +281,7 @@ public static class LabwareTypes
             measurement: "Horizontally along Y between the back and front outside faces of the skirt, at the height of the top of the skirt.",
             measuredFrom: "skirt_top_back",
             measuredTo: "skirt_top_front",
-            notToConfuse: "Not the width of the body just above the skirt, which is Above Skirt Width.",
+            notToConfuse: "Not the width of the body just above the skirt, which is Body Base Width.",
             standard: ""),
         new LabwareField(
             key: "body_base_length_mm",
@@ -301,8 +301,8 @@ public static class LabwareTypes
             notToConfuse: "Not the length of the skirt itself, which is Top of Skirt Length.",
             standard: ""),
         new LabwareField(
-            key: "above_skirt_width_mm",
-            label: "Above Skirt Width (mm)",
+            key: "body_base_width_mm",
+            label: "Body Base Width (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -432,8 +432,8 @@ public static class LabwareTypes
             vocabulary: "",
             description: "Spacing between adjacent rows of wells or cavities, such as A and B. Use Floor Row Pitch for the pattern inside a cavity.",
             measurement: "Horizontally along Y between the centers of wells in the same column of successive rows. Zero for a single row, even when the floor has a pattern.",
-            measuredFrom: "row_a_center",
-            measuredTo: "row_b_center",
+            measuredFrom: "well_row_center",
+            measuredTo: "next_well_row_center",
             notToConfuse: "Not the gap between the walls of two wells, and not the spacing within a row, which is Column Pitch.",
             standard: "ANSI/SLAS 4-2004 (well row position)"),
         new LabwareField(
@@ -449,8 +449,8 @@ public static class LabwareTypes
             vocabulary: "",
             description: "Spacing between adjacent columns of wells or cavities, such as 1 and 2. Use Floor Column Pitch for the pattern inside a cavity.",
             measurement: "Horizontally along X between the centers of wells in the same row of successive columns. Zero for a single column, even when the floor has a pattern.",
-            measuredFrom: "column_1_center",
-            measuredTo: "column_2_center",
+            measuredFrom: "well_column_center",
+            measuredTo: "next_well_column_center",
             notToConfuse: "Not the gap between the walls of two wells, and not the spacing within a column, which is Row Pitch.",
             standard: "ANSI/SLAS 4-2004 (well column position)"),
         new LabwareField(
@@ -600,7 +600,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "well_bottom_shapes",
-            description: "Shape of the inside bottom of the well. For a patterned reservoir, describe the repeating features separately in the reservoir floor fields.",
+            description: "Inside profile of a single well or cavity. Use patterned for a reservoir floor with an array of features. Specify the shape, counts and spacing within each cavity in the Reservoir Floor fields.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -923,7 +923,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "",
-            description: "Whether the manufacturer supplies a lid with this plate. A separately available lid can fit even when the plate is sold without one.",
+            description: "Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -1119,7 +1119,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "well_chimney_height_mm",
             label: "Well Chimney Height (mm)",
-            group: "Chimneys",
+            group: "Well Chimneys & Perimeter Wall",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1136,7 +1136,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "well_chimney_thickness_mm",
             label: "Well Chimney Thickness (mm)",
-            group: "Chimneys",
+            group: "Well Chimneys & Perimeter Wall",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1153,7 +1153,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "perimeter_wall_height_mm",
             label: "Perimeter Wall Height (mm)",
-            group: "Chimneys",
+            group: "Well Chimneys & Perimeter Wall",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1164,13 +1164,13 @@ public static class LabwareTypes
             description: "Height of the raised wall around the outer edge of the plate's top. The top deck sits this far below the top of the wall. 0 on a plate without one.",
             measurement: "Vertically from the top deck, the flat surface between the wells, up to the top of the perimeter wall.",
             measuredFrom: "top_deck",
-            measuredTo: "plate_chimney_top",
+            measuredTo: "perimeter_wall_top",
             notToConfuse: "Not the collar around each well, which is Well Chimney Height.",
             standard: ""),
         new LabwareField(
-            key: "plate_chimney_thickness_mm",
-            label: "Plate Chimney Thickness (mm)",
-            group: "Chimneys",
+            key: "perimeter_wall_thickness_mm",
+            label: "Perimeter Wall Thickness (mm)",
+            group: "Well Chimneys & Perimeter Wall",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1180,8 +1180,8 @@ public static class LabwareTypes
             vocabulary: "",
             description: "Thickness of the raised wall around the outer edge of the plate's top.",
             measurement: "Horizontally from the inside face of the wall to its outside face.",
-            measuredFrom: "plate_chimney_inside",
-            measuredTo: "plate_chimney_outside",
+            measuredFrom: "perimeter_wall_inside",
+            measuredTo: "perimeter_wall_outside",
             notToConfuse: "",
             standard: ""),
         new LabwareField(
@@ -1389,7 +1389,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "height_mm",
             label: "Height (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1404,9 +1404,26 @@ public static class LabwareTypes
             notToConfuse: "Not the inside depth of the tube.",
             standard: ""),
         new LabwareField(
+            key: "empty_mass_g",
+            label: "Empty Mass (g)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "g",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
+            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
             key: "height_with_cap_mm",
             label: "Height With Cap (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1423,7 +1440,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "outer_diameter_mm",
             label: "Outer Diameter (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1440,7 +1457,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "outer_diameter_with_cap_mm",
             label: "Outer Diameter With Cap (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1457,7 +1474,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "inner_diameter_mm",
             label: "Inner Diameter (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1474,7 +1491,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "inner_depth_mm",
             label: "Inner Depth (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1491,7 +1508,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "skirt_height_mm",
             label: "Skirt Height (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -1508,7 +1525,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "bottom_shape",
             label: "Bottom Shape",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "string",
             unit: "",
             nullable: true,
@@ -1846,23 +1863,6 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "empty_mass_g",
-            label: "Empty Mass (g)",
-            group: "Dimensions",
-            kind: "number",
-            unit: "g",
-            nullable: true,
-            defaultValue: null,
-            suggested: "",
-            inferable: false,
-            vocabulary: "",
-            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
-            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
-            measuredFrom: "",
-            measuredTo: "",
-            notToConfuse: "",
-            standard: ""),
-        new LabwareField(
             key: "definition_revision",
             label: "Definition Revision",
             group: "Documentation",
@@ -2033,7 +2033,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "length_mm",
             label: "Length (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2050,7 +2050,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "width_mm",
             label: "Width (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2067,7 +2067,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "height_mm",
             label: "Height (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2082,9 +2082,26 @@ public static class LabwareTypes
             notToConfuse: "Not the height with tubes in place, which is Height plus Tube Protrusion.",
             standard: ""),
         new LabwareField(
+            key: "empty_mass_g",
+            label: "Empty Mass (g)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "g",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
+            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
             key: "skirt_height_mm",
             label: "Skirt Height (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2101,7 +2118,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "stack_pitch_mm",
             label: "Stack Pitch (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2118,7 +2135,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "lidded_height_mm",
             label: "Lidded Height (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2252,23 +2269,6 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "hole_diameter_mm",
-            label: "Hole Diameter (mm)",
-            group: "Holes",
-            kind: "number",
-            unit: "mm",
-            nullable: true,
-            defaultValue: null,
-            suggested: "",
-            inferable: true,
-            vocabulary: "",
-            description: "Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width for noncircular holes.",
-            measurement: "Horizontally across the inside of the hole at its opening.",
-            measuredFrom: "hole_left",
-            measuredTo: "hole_right",
-            notToConfuse: "Not the diameter of the tube, which is a little smaller.",
-            standard: ""),
-        new LabwareField(
             key: "hole_opening_length_mm",
             label: "Hole Opening Length (mm)",
             group: "Holes",
@@ -2277,9 +2277,9 @@ public static class LabwareTypes
             nullable: true,
             defaultValue: null,
             suggested: "",
-            inferable: false,
+            inferable: true,
             vocabulary: "",
-            description: "Inside span of a tube position along X. For a circular hole this equals the diameter.",
+            description: "Inside span of a tube position along X. For circular and square holes, record only this span. Use the diameter for a circle and the distance between opposite walls for a square.",
             measurement: "Horizontally along X between the left and right inside faces of the empty rack opening.",
             measuredFrom: "hole_left",
             measuredTo: "hole_right",
@@ -2296,7 +2296,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "",
-            description: "Inside span of a tube position along Y. Rectangular openings can have unequal length and width.",
+            description: "Inside span of a rectangular tube position along Y. For circular and square holes, leave this unset and use Hole Opening Length for both axes.",
             measurement: "Horizontally along Y between the back and front inside faces of the empty rack opening.",
             measuredFrom: "hole_back",
             measuredTo: "hole_front",
@@ -2473,17 +2473,17 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "has_lid",
-            label: "Has Lid",
-            group: "Features",
+            key: "lid_included",
+            label: "Lid Included",
+            group: "Lids",
             kind: "boolean",
             unit: "",
             nullable: true,
             defaultValue: null,
             suggested: "",
-            inferable: true,
+            inferable: false,
             vocabulary: "",
-            description: "Whether the rack comes with a lid.",
+            description: "Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -2607,23 +2607,6 @@ public static class LabwareTypes
             measuredFrom: "resting_plane",
             measuredTo: "grip_pad_center",
             notToConfuse: "Not measured to the bottom edge of the gripper pads, and not a sideways shift.",
-            standard: ""),
-        new LabwareField(
-            key: "empty_mass_g",
-            label: "Empty Mass (g)",
-            group: "Dimensions",
-            kind: "number",
-            unit: "g",
-            nullable: true,
-            defaultValue: null,
-            suggested: "",
-            inferable: false,
-            vocabulary: "",
-            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
-            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
-            measuredFrom: "",
-            measuredTo: "",
-            notToConfuse: "",
             standard: ""),
         new LabwareField(
             key: "definition_revision",
@@ -2830,7 +2813,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "length_mm",
             label: "Length (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2847,7 +2830,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "width_mm",
             label: "Width (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2864,7 +2847,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "tip_deck_height_mm",
             label: "Tip Deck Height (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2881,7 +2864,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "height_mm",
             label: "Height (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2896,9 +2879,26 @@ public static class LabwareTypes
             notToConfuse: "Not the height of the box without tips, which is Tip Deck Height.",
             standard: ""),
         new LabwareField(
+            key: "empty_mass_g",
+            label: "Empty Mass (g)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "g",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
+            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
             key: "lidded_height_mm",
             label: "Lidded Height (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2915,7 +2915,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "skirt_height_mm",
             label: "Skirt Height (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2932,7 +2932,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "stack_pitch_mm",
             label: "Stack Pitch (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -2949,7 +2949,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "layer_pitch_mm",
             label: "Layer Pitch (mm)",
-            group: "Footprint",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -3168,17 +3168,17 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "has_lid",
-            label: "Has Lid",
-            group: "Features",
+            key: "lid_included",
+            label: "Lid Included",
+            group: "Lids",
             kind: "boolean",
             unit: "",
             nullable: true,
             defaultValue: null,
             suggested: "",
-            inferable: true,
+            inferable: false,
             vocabulary: "",
-            description: "Whether the box comes with a lid.",
+            description: "Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -3336,23 +3336,6 @@ public static class LabwareTypes
             measuredFrom: "resting_plane",
             measuredTo: "grip_pad_center",
             notToConfuse: "Not measured to the bottom edge of the gripper pads, and not a sideways shift.",
-            standard: ""),
-        new LabwareField(
-            key: "empty_mass_g",
-            label: "Empty Mass (g)",
-            group: "Dimensions",
-            kind: "number",
-            unit: "g",
-            nullable: true,
-            defaultValue: null,
-            suggested: "",
-            inferable: false,
-            vocabulary: "",
-            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
-            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
-            measuredFrom: "",
-            measuredTo: "",
-            notToConfuse: "",
             standard: ""),
         new LabwareField(
             key: "definition_revision",
@@ -3576,7 +3559,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "length_mm",
             label: "Length (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -3591,9 +3574,26 @@ public static class LabwareTypes
             notToConfuse: "Not the length that sticks out once the tip is on a pipette, which is shorter.",
             standard: ""),
         new LabwareField(
+            key: "empty_mass_g",
+            label: "Empty Mass (g)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "g",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
+            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
             key: "mounted_length_mm",
             label: "Mounted Length (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -3610,7 +3610,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "mounted_length_head_id",
             label: "Mounted Length Head ID",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "string",
             unit: "",
             nullable: true,
@@ -3627,7 +3627,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "shaft_outer_diameter_mm",
             label: "Shaft Outer Diameter (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -3644,7 +3644,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "shaft_inner_diameter_mm",
             label: "Shaft Inner Diameter (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -3661,7 +3661,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "tip_outer_diameter_mm",
             label: "Tip Outer Diameter (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -3678,7 +3678,7 @@ public static class LabwareTypes
         new LabwareField(
             key: "tip_inner_diameter_mm",
             label: "Tip Inner Diameter (mm)",
-            group: "Geometry",
+            group: "Dimensions",
             kind: "number",
             unit: "mm",
             nullable: true,
@@ -3875,23 +3875,6 @@ public static class LabwareTypes
             vocabulary: "",
             description: "Color of the tip body as sold, such as clear or black. Black usually means a conductive tip.",
             measurement: "",
-            measuredFrom: "",
-            measuredTo: "",
-            notToConfuse: "",
-            standard: ""),
-        new LabwareField(
-            key: "empty_mass_g",
-            label: "Empty Mass (g)",
-            group: "Dimensions",
-            kind: "number",
-            unit: "g",
-            nullable: true,
-            defaultValue: null,
-            suggested: "",
-            inferable: false,
-            vocabulary: "",
-            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
-            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
             measuredFrom: "",
             measuredTo: "",
             notToConfuse: "",
@@ -4133,6 +4116,23 @@ public static class LabwareTypes
             notToConfuse: "Not the height of the covered item or the height the lid adds when seated.",
             standard: ""),
         new LabwareField(
+            key: "empty_mass_g",
+            label: "Empty Mass (g)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "g",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
+            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
             key: "inner_length_mm",
             label: "Inner Length (mm)",
             group: "Dimensions",
@@ -4181,23 +4181,6 @@ public static class LabwareTypes
             measurement: "Measure vertically from the plane of the lower opening to the inner face of the roof at the center of the lid.",
             measuredFrom: "lid_opening",
             measuredTo: "lid_inner_roof",
-            notToConfuse: "",
-            standard: ""),
-        new LabwareField(
-            key: "empty_mass_g",
-            label: "Empty Mass (g)",
-            group: "Dimensions",
-            kind: "number",
-            unit: "g",
-            nullable: true,
-            defaultValue: null,
-            suggested: "",
-            inferable: false,
-            vocabulary: "",
-            description: "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
-            measurement: "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
-            measuredFrom: "",
-            measuredTo: "",
             notToConfuse: "",
             standard: ""),
         new LabwareField(
@@ -4514,7 +4497,7 @@ public static class ReferencePoints
     public static IReadOnlyDictionary<string, string> All { get; } = new Dictionary<string, string>
     {
         ["resting_plane"] = "The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here.",
-        ["item_top"] = "Highest point of the item itself. Include plate chimneys and seated tips in a tip box. Exclude tubes from racks and separate covers from the items they cover. For a lid measured alone, include its stacking rim.",
+        ["item_top"] = "Highest point of the item itself. Include well chimneys and the perimeter wall on plates, and seated tips in a tip box. Exclude tubes from racks and separate covers from the items they cover. For a lid measured alone, include its stacking rim.",
         ["lid_top"] = "Highest point of the lid when it is fully seated.",
         ["lid_outer_left"] = "Leftmost outside surface of the lid, toward column 1.",
         ["lid_outer_right"] = "Rightmost outside surface of the lid, toward the last column.",
@@ -4532,12 +4515,16 @@ public static class ReferencePoints
         ["skirt_center_projection_left"] = "Edge of the raised section on a long side of the skirt nearest column 1, at the ordinary skirt height.",
         ["skirt_center_projection_right"] = "Edge of the raised section on a long side of the skirt nearest the last column, at the ordinary skirt height.",
         ["skirt_center_projection_top"] = "Top edge of the raised section centered on a long side of the skirt.",
-        ["top_deck"] = "Flat top surface of the plate between the wells. The highest surface unless the plate has chimneys.",
+        ["top_deck"] = "Flat top surface of the plate between the wells. Well chimneys and the perimeter wall can rise above it.",
         ["grip_pad_center"] = "Vertical center of the gripper pads while gripping the item.",
         ["lid_grip_pad_center"] = "Vertical center of the gripper pads while gripping the lid on the plate.",
         ["next_item_resting_plane"] = "Resting plane of the next identical item in the stack. Stack the items on their own, including when stacking loose lids.",
         ["next_lidded_item_resting_plane"] = "Resting plane of an identical item stacked directly on this one, with lids on both.",
         ["a1_center"] = "Center of position A1, at the back left when viewed from above.",
+        ["well_row_center"] = "Line through the centers of one row of separate wells or cavities.",
+        ["next_well_row_center"] = "Line through the centers of the next row of wells or cavities along Y.",
+        ["well_column_center"] = "Line through the centers of one column of separate wells or cavities.",
+        ["next_well_column_center"] = "Line through the centers of the next column of wells or cavities along X.",
         ["row_a_center"] = "Line through the centers of the positions in row A, or any row.",
         ["row_b_center"] = "Line through the centers of the positions in the next row.",
         ["column_1_center"] = "Line through the centers of the positions in column 1, or any column.",
@@ -4549,9 +4536,9 @@ public static class ReferencePoints
         ["notch_bottom"] = "Lower end of a corner notch.",
         ["well_chimney_inside"] = "Inside face of the collar around a well.",
         ["well_chimney_outside"] = "Outside face of the collar around a well.",
-        ["plate_chimney_top"] = "Top of the raised wall around the edge of the plate.",
-        ["plate_chimney_inside"] = "Inside face of the raised wall around the edge of the plate.",
-        ["plate_chimney_outside"] = "Outside face of the raised wall around the edge of the plate.",
+        ["perimeter_wall_top"] = "Top of the raised wall around the edge of the plate.",
+        ["perimeter_wall_inside"] = "Inside face of the raised wall around the edge of the plate.",
+        ["perimeter_wall_outside"] = "Outside face of the raised wall around the edge of the plate.",
         ["tube_bottom_outside"] = "Lowest outside point of the tube, including its skirt.",
         ["tube_rim"] = "Top edge of the tube body, without the cap.",
         ["tube_skirt_top"] = "Top of the tube's skirt, where it meets the tube wall.",
@@ -4644,9 +4631,9 @@ public static class SkirtTypes
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("skirted", "A full-height skirt on all four sides. The standard shape for robotic handling.", "", 0, ""),
-        new VocabularyValue("semi-skirted", "A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers.", "", 0, ""),
-        new VocabularyValue("unskirted", "No skirt. The plate rests on its wells or in a holder.", "", 0, ""),
+        new VocabularyValue("skirted", "A full-height skirt on all four sides. The standard shape for robotic handling.", ""),
+        new VocabularyValue("semi-skirted", "A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers.", ""),
+        new VocabularyValue("unskirted", "No skirt. The plate rests on its wells or in a holder.", ""),
     };
 }
 
@@ -4676,10 +4663,10 @@ public static class WellOpeningShapes
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("circular", "Round. Well Length and Well Width are both the diameter.", "", 0, ""),
-        new VocabularyValue("square", "Four equal sides parallel to the plate's edges, usually with rounded corners.", "", 0, ""),
-        new VocabularyValue("rectangular", "Four sides parallel to the plate's edges, longer in one direction. Typical of reservoirs.", "", 0, ""),
-        new VocabularyValue("diamond", "A square turned 45 degrees. Well Length and Well Width are both measured corner to corner.", "", 0, ""),
+        new VocabularyValue("circular", "Round. Well Length and Well Width are both the diameter.", ""),
+        new VocabularyValue("square", "Four equal sides parallel to the plate's edges, usually with rounded corners.", ""),
+        new VocabularyValue("rectangular", "Four sides parallel to the plate's edges, longer in one direction. Typical of reservoirs.", ""),
+        new VocabularyValue("diamond", "A square turned 45 degrees. Well Length and Well Width are both measured corner to corner.", ""),
     };
 }
 
@@ -4715,14 +4702,6 @@ public static class WellBottomShapes
     /// </summary>
     public const string Patterned = "patterned";
     /// <summary>
-    /// Reservoir with 16 row-shaped cavities, each with one long pyramid-shaped floor.
-    /// </summary>
-    public const string _16RowPyramid = "16-row-pyramid";
-    /// <summary>
-    /// Reservoir with 24 column-shaped cavities, each with one long pyramid-shaped floor.
-    /// </summary>
-    public const string _24ColumnPyramid = "24-column-pyramid";
-    /// <summary>
     /// Rounded, dome-shaped floor.
     /// </summary>
     public const string Spheroid = "spheroid";
@@ -4739,49 +4718,20 @@ public static class WellBottomShapes
     /// describes the transition in vertical section.
     /// </summary>
     public const string C = "c";
-    /// <summary>
-    /// Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities.
-    /// </summary>
-    public const string _24Pyramid = "24-pyramid";
-    /// <summary>
-    /// Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns.
-    /// </summary>
-    public const string _96Pyramid = "96-pyramid";
-    /// <summary>
-    /// Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns.
-    /// </summary>
-    public const string _384Pyramid = "384-pyramid";
-    /// <summary>
-    /// Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8
-    /// row-shaped cavities.
-    /// </summary>
-    public const string _8RowPyramid = "8-row-pyramid";
-    /// <summary>
-    /// Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of
-    /// 12 column-shaped cavities.
-    /// </summary>
-    public const string _12ColumnPyramid = "12-column-pyramid";
 
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("flat", "Level floor across the whole well.", "flat", 0, ""),
-        new VocabularyValue("conical", "Round opening narrowing in a straight line to a point.", "conical", 0, ""),
-        new VocabularyValue("pcr", "The steep cone of a PCR well. Same geometry family as conical.", "conical", 0, ""),
-        new VocabularyValue("v", "V-bottom. Another name for conical.", "conical", 0, ""),
-        new VocabularyValue("pyramid", "Flat sides narrowing to a point, one pyramid per well.", "pyramid", 0, ""),
-        new VocabularyValue("patterned", "A reservoir floor with a repeated shape. Specify its geometry and layout per cavity in the Reservoir Floor fields.", "patterned", 0, ""),
-        new VocabularyValue("16-row-pyramid", "Reservoir with 16 row-shaped cavities, each with one long pyramid-shaped floor.", "pyramid", 0, ""),
-        new VocabularyValue("24-column-pyramid", "Reservoir with 24 column-shaped cavities, each with one long pyramid-shaped floor.", "pyramid", 0, ""),
-        new VocabularyValue("spheroid", "Rounded, dome-shaped floor.", "spheroid", 0, ""),
-        new VocabularyValue("round", "Round bottom. Another name for spheroid.", "spheroid", 0, ""),
-        new VocabularyValue("u", "U-bottom. Another name for spheroid.", "spheroid", 0, ""),
-        new VocabularyValue("c", "C-bottom. The floor has a flat center and rounded transitions to the walls. Well Bottom Fillet Radius describes the transition in vertical section.", "filleted_flat", 0, ""),
-        new VocabularyValue("24-pyramid", "Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities.", "multi_pyramid", 24, "grid"),
-        new VocabularyValue("96-pyramid", "Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns.", "multi_pyramid", 96, "grid"),
-        new VocabularyValue("384-pyramid", "Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns.", "multi_pyramid", 384, "grid"),
-        new VocabularyValue("8-row-pyramid", "Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8 row-shaped cavities.", "multi_pyramid", 8, "row"),
-        new VocabularyValue("12-column-pyramid", "Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of 12 column-shaped cavities.", "multi_pyramid", 12, "column"),
+        new VocabularyValue("flat", "Level floor across the whole well.", "flat"),
+        new VocabularyValue("conical", "Round opening narrowing in a straight line to a point.", "conical"),
+        new VocabularyValue("pcr", "The steep cone of a PCR well. Same geometry family as conical.", "conical"),
+        new VocabularyValue("v", "V-bottom. Another name for conical.", "conical"),
+        new VocabularyValue("pyramid", "Flat sides narrowing to a point, one pyramid per well.", "pyramid"),
+        new VocabularyValue("patterned", "A reservoir floor with a repeated shape. Specify its geometry and layout per cavity in the Reservoir Floor fields.", "patterned"),
+        new VocabularyValue("spheroid", "Rounded, dome-shaped floor.", "spheroid"),
+        new VocabularyValue("round", "Round bottom. Another name for spheroid.", "spheroid"),
+        new VocabularyValue("u", "U-bottom. Another name for spheroid.", "spheroid"),
+        new VocabularyValue("c", "C-bottom. The floor has a flat center and rounded transitions to the walls. Well Bottom Fillet Radius describes the transition in vertical section.", "filleted_flat"),
     };
 }
 
@@ -4815,11 +4765,11 @@ public static class TubeBottomShapes
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("flat", "Level floor.", "flat", 0, ""),
-        new VocabularyValue("round", "Rounded, dome-shaped floor.", "spheroid", 0, ""),
-        new VocabularyValue("conical", "Narrows in a straight line to a point.", "conical", 0, ""),
-        new VocabularyValue("v", "V-bottom. Another name for conical.", "conical", 0, ""),
-        new VocabularyValue("u", "U-bottom. Another name for round.", "spheroid", 0, ""),
+        new VocabularyValue("flat", "Level floor.", "flat"),
+        new VocabularyValue("round", "Rounded, dome-shaped floor.", "spheroid"),
+        new VocabularyValue("conical", "Narrows in a straight line to a point.", "conical"),
+        new VocabularyValue("v", "V-bottom. Another name for conical.", "conical"),
+        new VocabularyValue("u", "U-bottom. Another name for round.", "spheroid"),
     };
 }
 
@@ -4857,12 +4807,12 @@ public static class TubeCapTypes
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("screw", "Screws onto or into the tube.", "", 0, ""),
-        new VocabularyValue("screw-auto-friendly", "Screw cap shaped so that an automated decapper can grip and turn it.", "", 0, ""),
-        new VocabularyValue("septum-tpe", "Has a soft thermoplastic elastomer (TPE) center that a needle or tip can pierce.", "", 0, ""),
-        new VocabularyValue("snap", "Snaps over the rim. Often attached to the tube by a hinge.", "", 0, ""),
-        new VocabularyValue("push", "Pushes into the opening and is held by friction.", "", 0, ""),
-        new VocabularyValue("heat-seal", "Closed with a film or foil bonded by heat. There is no separate cap.", "", 0, ""),
+        new VocabularyValue("screw", "Screws onto or into the tube.", ""),
+        new VocabularyValue("screw-auto-friendly", "Screw cap shaped so that an automated decapper can grip and turn it.", ""),
+        new VocabularyValue("septum-tpe", "Has a soft thermoplastic elastomer (TPE) center that a needle or tip can pierce.", ""),
+        new VocabularyValue("snap", "Snaps over the rim. Often attached to the tube by a hinge.", ""),
+        new VocabularyValue("push", "Pushes into the opening and is held by friction.", ""),
+        new VocabularyValue("heat-seal", "Closed with a film or foil bonded by heat. There is no separate cap.", ""),
     };
 }
 
@@ -4888,9 +4838,9 @@ public static class TubeThreadTypes
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("internal", "On the inside of the tube. The cap screws into it.", "", 0, ""),
-        new VocabularyValue("external", "On the outside of the tube. The cap screws over it.", "", 0, ""),
-        new VocabularyValue("none", "The tube has no thread. Different from unset, which means unknown.", "", 0, ""),
+        new VocabularyValue("internal", "On the inside of the tube. The cap screws into it.", ""),
+        new VocabularyValue("external", "On the outside of the tube. The cap screws over it.", ""),
+        new VocabularyValue("none", "The tube has no thread. Different from unset, which means unknown.", ""),
     };
 }
 
@@ -4931,12 +4881,12 @@ public static class TubeRackStyles
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("HighBase", "Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which supports it better during automated capping and decapping but makes it harder to lift out by hand. The lid is a separate choice.", "", 0, ""),
-        new VocabularyValue("LowBase", "Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed, which makes it easier to lift out by hand but supports it less. The lid is a separate choice.", "", 0, ""),
-        new VocabularyValue("1-Piece-Base", "Base molded as a single part.", "", 0, ""),
-        new VocabularyValue("2-Piece-Base", "Base assembled from two parts.", "", 0, ""),
-        new VocabularyValue("Cryo", "Rack made for frozen storage.", "", 0, ""),
-        new VocabularyValue("Standard", "Ordinary rack with no special construction.", "", 0, ""),
+        new VocabularyValue("HighBase", "Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which supports it better during automated capping and decapping but makes it harder to lift out by hand. The lid is a separate choice.", ""),
+        new VocabularyValue("LowBase", "Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed, which makes it easier to lift out by hand but supports it less. The lid is a separate choice.", ""),
+        new VocabularyValue("1-Piece-Base", "Base molded as a single part.", ""),
+        new VocabularyValue("2-Piece-Base", "Base assembled from two parts.", ""),
+        new VocabularyValue("Cryo", "Rack made for frozen storage.", ""),
+        new VocabularyValue("Standard", "Ordinary rack with no special construction.", ""),
     };
 }
 
@@ -4967,10 +4917,10 @@ public static class TipTypes
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("standard", "Ordinary tapered tip.", "", 0, ""),
-        new VocabularyValue("wide_bore", "Larger opening than a standard tip of the same volume, for thick liquids or fragile samples such as cells.", "", 0, ""),
-        new VocabularyValue("slim", "Narrower outside than a standard tip of the same volume, to reach into narrow tubes and wells.", "", 0, ""),
-        new VocabularyValue("rocket", "Hamilton's product name for a tip made for its 384 MultiProbe Head.", "", 0, ""),
+        new VocabularyValue("standard", "Ordinary tapered tip.", ""),
+        new VocabularyValue("wide_bore", "Larger opening than a standard tip of the same volume, for thick liquids or fragile samples such as cells.", ""),
+        new VocabularyValue("slim", "Narrower outside than a standard tip of the same volume, to reach into narrow tubes and wells.", ""),
+        new VocabularyValue("rocket", "Hamilton's product name for a tip made for its 384 MultiProbe Head.", ""),
     };
 }
 
@@ -4992,8 +4942,8 @@ public static class TipBoxContainerFormats
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("tip_box", "One layer of tips, each standing in its own hole in a deck.", "", 0, ""),
-        new VocabularyValue("stacked_tips", "Several layers of tips packed in a stack, with no lid of their own.", "", 0, ""),
+        new VocabularyValue("tip_box", "One layer of tips, each standing in its own hole in a deck.", ""),
+        new VocabularyValue("stacked_tips", "Several layers of tips packed in a stack, with no lid of their own.", ""),
     };
 }
 
@@ -5019,9 +4969,9 @@ public static class FloorFeatureShapes
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("pyramid", "A depression with sloping faces meeting at a point.", "", 0, ""),
-        new VocabularyValue("row_trough", "A trough extending along X, parallel to a row of wells. Count parallel troughs along Y.", "", 0, ""),
-        new VocabularyValue("column_trough", "A trough extending along Y, parallel to a column of wells. Count parallel troughs along X.", "", 0, ""),
+        new VocabularyValue("pyramid", "A depression with sloping faces meeting at a point.", ""),
+        new VocabularyValue("row_trough", "A trough extending along X, parallel to a row of wells. Count parallel troughs along Y.", ""),
+        new VocabularyValue("column_trough", "A trough extending along Y, parallel to a column of wells. Count parallel troughs along X.", ""),
     };
 }
 
@@ -5051,10 +5001,10 @@ public static class LidTypes
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("loose", "Rests on the item and lifts straight off.", "", 0, ""),
-        new VocabularyValue("snap_on", "Flexible edges or tabs snap over a mating feature.", "", 0, ""),
-        new VocabularyValue("locking", "A latch or other lock holds the lid in place until released.", "", 0, ""),
-        new VocabularyValue("hinged", "Pivots about a hinge and stays attached when open.", "", 0, ""),
+        new VocabularyValue("loose", "Rests on the item and lifts straight off.", ""),
+        new VocabularyValue("snap_on", "Flexible edges or tabs snap over a mating feature.", ""),
+        new VocabularyValue("locking", "A latch or other lock holds the lid in place until released.", ""),
+        new VocabularyValue("hinged", "Pivots about a hinge and stays attached when open.", ""),
     };
 }
 
@@ -5065,24 +5015,24 @@ public static class LidTypes
 public static class HoleShapes
 {
     /// <summary>
-    /// Round opening. The diameter describes both axes.
+    /// Round opening. Record the diameter once as Hole Opening Length.
     /// </summary>
     public const string Circular = "circular";
     /// <summary>
-    /// Four equal sides. Measure between opposite walls.
+    /// Four equal sides. Record the distance between opposite walls once as Hole Opening Length.
     /// </summary>
     public const string Square = "square";
     /// <summary>
-    /// Four sides with unequal spans along X and Y.
+    /// Four sides with unequal spans. Record Hole Opening Length along X and Hole Opening Width along Y.
     /// </summary>
     public const string Rectangular = "rectangular";
 
     /// <summary>Every known value with its definition.</summary>
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
-        new VocabularyValue("circular", "Round opening. The diameter describes both axes.", "", 0, ""),
-        new VocabularyValue("square", "Four equal sides. Measure between opposite walls.", "", 0, ""),
-        new VocabularyValue("rectangular", "Four sides with unequal spans along X and Y.", "", 0, ""),
+        new VocabularyValue("circular", "Round opening. Record the diameter once as Hole Opening Length.", ""),
+        new VocabularyValue("square", "Four equal sides. Record the distance between opposite walls once as Hole Opening Length.", ""),
+        new VocabularyValue("rectangular", "Four sides with unequal spans. Record Hole Opening Length along X and Hole Opening Width along Y.", ""),
     };
 }
 

@@ -7,7 +7,7 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | Name | Meaning | Used by |
 |---|---|---|
 | `resting_plane` | The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here. | Default Grip Offset, Default Lid Grip Offset, Height, Lidded Height, Lidded Stack Pitch, Seated Cap Top Z, Seated Rim Z, Skirt Center Projection Height, Skirt Height, Stack Pitch, Tip Deck Height, Well Bottom Clearance, Well Bottom Elevation |
-| `item_top` | Highest point of the item itself. Include plate chimneys and seated tips in a tip box. Exclude tubes from racks and separate covers from the items they cover. For a lid measured alone, include its stacking rim. | Height, Notch Depth, Tip Protrusion, Tube Protrusion |
+| `item_top` | Highest point of the item itself. Include well chimneys and the perimeter wall on plates, and seated tips in a tip box. Exclude tubes from racks and separate covers from the items they cover. For a lid measured alone, include its stacking rim. | Height, Notch Depth, Tip Protrusion, Tube Protrusion |
 | `lid_top` | Highest point of the lid when it is fully seated. | Lidded Height |
 | `lid_outer_left` | Leftmost outside surface of the lid, toward column 1. | Length |
 | `lid_outer_right` | Rightmost outside surface of the lid, toward the last column. | Length |
@@ -25,12 +25,16 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `skirt_center_projection_left` | Edge of the raised section on a long side of the skirt nearest column 1, at the ordinary skirt height. | Skirt Center Projection Length |
 | `skirt_center_projection_right` | Edge of the raised section on a long side of the skirt nearest the last column, at the ordinary skirt height. | Skirt Center Projection Length |
 | `skirt_center_projection_top` | Top edge of the raised section centered on a long side of the skirt. | Skirt Center Projection Height |
-| `top_deck` | Flat top surface of the plate between the wells. The highest surface unless the plate has chimneys. | Perimeter Wall Height, Well Chimney Height |
+| `top_deck` | Flat top surface of the plate between the wells. Well chimneys and the perimeter wall can rise above it. | Perimeter Wall Height, Well Chimney Height |
 | `grip_pad_center` | Vertical center of the gripper pads while gripping the item. | Default Grip Offset |
 | `lid_grip_pad_center` | Vertical center of the gripper pads while gripping the lid on the plate. | Default Lid Grip Offset |
 | `next_item_resting_plane` | Resting plane of the next identical item in the stack. Stack the items on their own, including when stacking loose lids. | Stack Pitch |
 | `next_lidded_item_resting_plane` | Resting plane of an identical item stacked directly on this one, with lids on both. | Lidded Stack Pitch |
 | `a1_center` | Center of position A1, at the back left when viewed from above. | A1 Center X, A1 Center Y |
+| `well_row_center` | Line through the centers of one row of separate wells or cavities. | Row Pitch |
+| `next_well_row_center` | Line through the centers of the next row of wells or cavities along Y. | Row Pitch |
+| `well_column_center` | Line through the centers of one column of separate wells or cavities. | Column Pitch |
+| `next_well_column_center` | Line through the centers of the next column of wells or cavities along X. | Column Pitch |
 | `row_a_center` | Line through the centers of the positions in row A, or any row. | Row Pitch |
 | `row_b_center` | Line through the centers of the positions in the next row. | Row Pitch |
 | `column_1_center` | Line through the centers of the positions in column 1, or any column. | Column Pitch |
@@ -42,9 +46,9 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `notch_bottom` | Lower end of a corner notch. | Notch Depth |
 | `well_chimney_inside` | Inside face of the collar around a well. | Well Chimney Thickness |
 | `well_chimney_outside` | Outside face of the collar around a well. | Well Chimney Thickness |
-| `plate_chimney_top` | Top of the raised wall around the edge of the plate. | Perimeter Wall Height |
-| `plate_chimney_inside` | Inside face of the raised wall around the edge of the plate. | Plate Chimney Thickness |
-| `plate_chimney_outside` | Outside face of the raised wall around the edge of the plate. | Plate Chimney Thickness |
+| `perimeter_wall_top` | Top of the raised wall around the edge of the plate. | Perimeter Wall Height |
+| `perimeter_wall_inside` | Inside face of the raised wall around the edge of the plate. | Perimeter Wall Thickness |
+| `perimeter_wall_outside` | Outside face of the raised wall around the edge of the plate. | Perimeter Wall Thickness |
 | `tube_bottom_outside` | Lowest outside point of the tube, including its skirt. | Height, Height With Cap, Skirt Height |
 | `tube_rim` | Top edge of the tube body, without the cap. | Cap Projection Above Rim, Height, Inner Depth |
 | `tube_skirt_top` | Top of the tube's skirt, where it meets the tube wall. | Skirt Height |
@@ -65,8 +69,8 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `skirt_top_front` | Outside face of the skirt at its top edge, on the front (last row side). | Top of Skirt Width |
 | `body_base_left` | Outside face of the body just above the skirt, on the left (column 1 side). | Body Base Length |
 | `body_base_right` | Outside face of the body just above the skirt, on the right (last column side). | Body Base Length |
-| `body_base_back` | Outside face of the body just above the skirt, on the back (row A side). | Above Skirt Width |
-| `body_base_front` | Outside face of the body just above the skirt, on the front (last row side). | Above Skirt Width |
+| `body_base_back` | Outside face of the body just above the skirt, on the back (row A side). | Body Base Width |
+| `body_base_front` | Outside face of the body just above the skirt, on the front (last row side). | Body Base Width |
 | `body_top_left` | Outside face of the body at its top edge, on the left (column 1 side). | Top of Plate Length |
 | `body_top_right` | Outside face of the body at its top edge, on the right (last column side). | Top of Plate Length |
 | `body_top_back` | Outside face of the body at its top edge, on the back (row A side). | Top of Plate Width |

@@ -81,6 +81,16 @@
       "x-group": "Dimensions",
       "x-unit": "g"
     },
+    "lid_included": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.",
+      "x-label": "Lid Included",
+      "x-group": "Lids"
+    },
     "compatible_lid_ids": {
       "type": "array",
       "items": {

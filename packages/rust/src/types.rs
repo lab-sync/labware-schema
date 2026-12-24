@@ -93,10 +93,6 @@ pub struct VocabularyValue {
     pub description: &'static str,
     /// For bottom shapes, the geometry shared by several names, such as `conical`.
     pub family: &'static str,
-    /// For a patterned reservoir floor, the total number of pyramids or troughs; otherwise 0.
-    pub feature_count: u32,
-    /// `grid`, `row` or `column` for a patterned floor; otherwise empty.
-    pub feature_layout: &'static str,
 }
 
 /// The layout of a common well count.

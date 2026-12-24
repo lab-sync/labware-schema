@@ -60,12 +60,8 @@ def _wording(model: Model) -> tuple[object, ...]:
     return model.points, model.vocabularies, model.constants, model.well_grids_description
 
 
-def _values(model: Model) -> dict[str, tuple[object, ...]]:
-    return {
-        f"{v.name}/{x.value}": (x.family, x.feature_count, x.feature_layout)
-        for v in model.vocabularies
-        for x in v.values
-    }
+def _values(model: Model) -> dict[str, str]:
+    return {f"{v.name}/{x.value}": x.family for v in model.vocabularies for x in v.values}
 
 
 def _parse(version: str) -> tuple[int, int, int]:

@@ -25,20 +25,36 @@ geometry and naming code is left to the apps.
   Set both projection dimensions to 0 if absent and leave each unknown dimension null.
 - A well's opening and bottom have independent shapes. For a C-bottom, set `well_bottom_shape` to `"c"` and
   record the inside fillet radius when known. The corner radius of a rectangular opening is measured from above.
-- Use `rows` and `columns` for separate cavities. A single reservoir with 96 pyramids has one row and one column,
-  with `floor_feature_shape` set to `"pyramid"`, `floor_rows` to 8 and `floor_columns` to 12. Floor coordinates
-  start at the back-left bounds of each opening.
+- On a tube rack, record the diameter of a circular opening or the side of a square opening once in
+  `hole_opening_length_mm`. For a rectangle, record its X span there and its Y span in `hole_opening_width_mm`.
+  Tip boxes use `hole_diameter_mm` for the holes in the tip deck.
 - Store compatible catalog names in `compatible_tube_ids`, `compatible_tip_ids` and `compatible_lid_ids`.
   Seated elevations apply to the tube specified by `compatible_tube_name`. A tip's mounted length applies to
   `mounted_length_head_id`. Leave these measurements unset when the combination is unknown.
 
 See [the example records](fixtures/valid.json) for complete examples of these fields.
 
+### Reservoir floors
+
+Use `rows` and `columns` to count separate cavities. Use `well_bottom_shape: "pyramid"` for a single
+pyramidal bottom in each cavity. For a repeating pattern, set `well_bottom_shape` to `"patterned"` and
+describe the layout **within one cavity**.
+
+| Features in one cavity | `floor_feature_shape` | `floor_rows` | `floor_columns` |
+|---|---|---|---|
+| 96 pyramids in an 8 × 12 grid | `pyramid` | 8 | 12 |
+| 8 troughs running along X | `row_trough` | 8 | 1 |
+| 12 troughs running along Y | `column_trough` | 1 | 12 |
+
+For a single cavity, set `rows` and `columns` to 1 and both `row_pitch_mm` and `column_pitch_mm` to 0.
+Record the spacing between features in `floor_row_pitch_mm` (Y) and `floor_column_pitch_mm` (X).
+Measure the first feature center from the back-left bounds of the cavity opening.
+
 ### Lids
 
 Give each [lid](docs/lid.md) its own definition. A plate, tube rack or tip box lists the lid's `name` in
 `compatible_lid_ids`. Several products can share the same lid. An empty list means the fit is unknown.
-Whether the item ships with a lid is a separate property.
+Set `lid_included` to indicate whether the item ships with a lid.
 
 Measure a loose lid open side down. Its `height_mm` includes the rim that overlaps the item beneath it.
 In the examples, an 8 mm lid fits over a 14.35 mm plate and the assembled height is 16.5 mm.
@@ -90,6 +106,9 @@ Every new distance must also appear in a drawing (`generator/drawings.py`). The 
 - **Store values by field key.** Labels are for display.
 - **Known values are not a closed list.** A record with another value is valid.
 - **Unknown fields are kept,** so older software can read newer records.
+
+The [0.2.0 changelog](CHANGELOG.md) lists the changed keys, labels and measurement conventions.
+An old key survives as an extra field and leaves its replacement at the default value.
 
 ## Versioning
 

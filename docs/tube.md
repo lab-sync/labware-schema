@@ -52,7 +52,7 @@ The manufacturer's catalog or order number (SKU) for exactly this item. Variants
 
 Short name for the size class of the tube, such as "96 Format" for tubes that fit a 96-position rack or "1.5 mL Microcentrifuge".
 
-## Geometry
+## Dimensions
 
 ### Height (mm)
 
@@ -65,6 +65,14 @@ Height of the tube body without its cap, including any skirt it stands on.
 **Careful:** Not the inside depth of the tube.
 
 **Drawings:** [1](#drawing-1)
+
+### Empty Mass (g)
+
+`empty_mass_g` · number in grams · `null` when not published.
+
+Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
+
+**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ### Height With Cap (mm)
 
@@ -299,16 +307,6 @@ Whether the manufacturer certifies the tube free of enzymes that break down DNA 
 `pcr_inhibitor_free` · yes/no · `null` when not published.
 
 Whether the manufacturer certifies the tube free of substances that inhibit PCR.
-
-## Dimensions
-
-### Empty Mass (g)
-
-`empty_mass_g` · number in grams · `null` when not published.
-
-Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
-
-**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ## Documentation
 

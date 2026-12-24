@@ -123,13 +123,11 @@ public sealed class LabwareType
 /// <summary>One known value of a categorical field.</summary>
 public sealed class VocabularyValue
 {
-    internal VocabularyValue(string value, string description, string family, int featureCount, string featureLayout)
+    internal VocabularyValue(string value, string description, string family)
     {
         Value = value;
         Description = description;
         Family = family;
-        FeatureCount = featureCount;
-        FeatureLayout = featureLayout;
     }
 
     /// <summary>The value as stored.</summary>
@@ -140,12 +138,6 @@ public sealed class VocabularyValue
 
     /// <summary>For bottom shapes, the geometry shared by several names, such as "conical".</summary>
     public string Family { get; }
-
-    /// <summary>For a patterned reservoir floor, the total number of pyramids or troughs; otherwise 0.</summary>
-    public int FeatureCount { get; }
-
-    /// <summary>"grid", "row" or "column" for a patterned floor; otherwise empty.</summary>
-    public string FeatureLayout { get; }
 }
 
 /// <summary>The layout of a common well count.</summary>

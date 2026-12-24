@@ -90,6 +90,45 @@ def test_well_geometry(model: Model) -> None:
     assert fields["floor_first_center_y_mm"].measured_from == "well_opening_back"
 
 
+def test_patterned_reservoir(model: Model, copy: Path) -> None:
+    bottoms = next(v for v in model.vocabularies if v.name == "well_bottom_shapes")
+    families = {x.value: x.family for x in bottoms.values}
+    assert families["pyramid"] == "pyramid"
+    assert families["patterned"] == "patterned"
+    assert not any(key.endswith("-pyramid") for key in families)
+
+    # Compare against a release that stored floor counts in the bottom-shape vocabulary.
+    path = copy / "vocabularies.json"
+    data = json.loads(path.read_text())
+    data["vocabularies"]["well_bottom_shapes"]["values"].append(
+        {"value": "96-pyramid", "description": "96 pyramids.", "feature_count": 96, "feature_layout": "grid"}
+    )
+    path.write_text(json.dumps(data))
+    _edit(copy, "row_pitch_mm", x_from="row_a_center", x_to="row_b_center")
+    _edit(copy, "column_pitch_mm", x_from="column_1_center", x_to="column_2_center")
+    breaking = [text for level, text in compat.changes(load(copy, strict=False), model) if level == "major"]
+    assert any("well_bottom_shapes/96-pyramid" in text for text in breaking)
+    for axis in ("row", "column"):
+        assert any(text.startswith(f"plate.{axis}_pitch_mm:") for text in breaking)
+
+
+def test_measurement_names_and_groups(model: Model) -> None:
+    types = {t.slug: {f.key: f for f in t.fields} for t in model.types}
+    for fields in types.values():
+        assert fields["empty_mass_g"].group == fields["length_mm" if "length_mm" in fields else "height_mm"].group
+    for slug in ("plate", "tube_rack", "pipette_tip_box"):
+        assert types[slug]["lid_included"] == types["plate"]["lid_included"]
+        assert "has_lid" not in types[slug]
+    for suffix in ("length", "width"):
+        assert types["plate"][f"body_base_{suffix}_mm"].measured_from.startswith("body_base_")
+    for suffix in ("height", "thickness"):
+        assert types["plate"][f"perimeter_wall_{suffix}_mm"].measured_to.startswith("perimeter_wall_")
+    rack = types["tube_rack"]
+    assert {key for key, f in rack.items() if f.measured_from == "hole_left"} == {"hole_opening_length_mm"}
+    assert rack["hole_opening_width_mm"].measured_from == "hole_back"
+    assert "hole_diameter_mm" in types["pipette_tip_box"]
+
+
 def test_skirt_center_projection(model: Model) -> None:
     plate = next(t for t in model.types if t.slug == "plate")
     fields = {f.key: f for f in plate.fields}

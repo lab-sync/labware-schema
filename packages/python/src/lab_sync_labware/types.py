@@ -76,15 +76,11 @@ class VocabularyValue:
         value: The value as stored.
         description: What it means.
         family: For bottom shapes, the geometry shared by several names, such as ``conical``.
-        feature_count: For a patterned reservoir floor, the total number of pyramids or troughs.
-        feature_layout: ``grid``, ``row`` or ``column`` for a patterned floor.
     """
 
     value: str
     description: str
     family: str = ""
-    feature_count: int = 0
-    feature_layout: str = ""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

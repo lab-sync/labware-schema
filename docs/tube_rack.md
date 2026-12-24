@@ -70,7 +70,7 @@ The manufacturer's catalog or order number (SKU) for exactly this item. Variants
 
 Short name for the kind of rack, normally the number of tube positions, such as "96 Format" or "24 Tube Rack".
 
-## Footprint
+## Dimensions
 
 ### Length (mm)
 
@@ -111,6 +111,14 @@ Height of the rack body by itself, without tubes or a lid.
 **Careful:** Not the height with tubes in place, which is Height plus Tube Protrusion.
 
 **Drawings:** [1](#drawing-1), [4](#drawing-4)
+
+### Empty Mass (g)
+
+`empty_mass_g` · number in grams · `null` when not published.
+
+Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
+
+**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ### Skirt Height (mm)
 
@@ -230,33 +238,21 @@ Outline of a tube position at its opening, viewed from above.
 
 `circular`, `square`, `rectangular`
 
-### Hole Diameter (mm)
-
-`hole_diameter_mm` · number in millimeters · `null` when not published.
-
-Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width for noncircular holes.
-
-**Measured:** Horizontally across the inside of the hole at its opening.
-
-**Careful:** Not the diameter of the tube, which is a little smaller.
-
-**Drawings:** [1](#drawing-1)
-
 ### Hole Opening Length (mm)
 
 `hole_opening_length_mm` · number in millimeters · `null` when not published.
 
-Inside span of a tube position along X. For a circular hole this equals the diameter.
+Inside span of a tube position along X. For circular and square holes, record only this span. Use the diameter for a circle and the distance between opposite walls for a square.
 
 **Measured:** Horizontally along X between the left and right inside faces of the empty rack opening.
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [1](#drawing-1), [2](#drawing-2)
 
 ### Hole Opening Width (mm)
 
 `hole_opening_width_mm` · number in millimeters · `null` when not published.
 
-Inside span of a tube position along Y. Rectangular openings can have unequal length and width.
+Inside span of a rectangular tube position along Y. For circular and square holes, leave this unset and use Hole Opening Length for both axes.
 
 **Measured:** Horizontally along Y between the back and front inside faces of the empty rack opening.
 
@@ -354,12 +350,6 @@ The manufacturer's name for how the rack is built, such as Azenta's HighBase and
 
 Whether the tube positions are open underneath, so that codes on the tube bases can be read from below without lifting the tubes.
 
-### Has Lid
-
-`has_lid` · yes/no · `null` when not published.
-
-Whether the rack comes with a lid.
-
 ### Prevents Tube Rotation
 
 `prevents_tube_rotation` · yes/no · `null` when not published.
@@ -392,6 +382,12 @@ Whether the rack itself, not its tubes, carries a linear barcode.
 
 ## Lids
 
+### Lid Included
+
+`lid_included` · yes/no · `null` when not published.
+
+Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.
+
 ### Compatible Lid IDs
 
 `compatible_lid_ids` · list of text · Empty list when left out.
@@ -411,16 +407,6 @@ Height at which a robot should grip the item: how far the vertical center of the
 **Careful:** Not measured to the bottom edge of the gripper pads, and not a sideways shift.
 
 **Drawings:** [1](#drawing-1)
-
-## Dimensions
-
-### Empty Mass (g)
-
-`empty_mass_g` · number in grams · `null` when not published.
-
-Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
-
-**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ## Documentation
 

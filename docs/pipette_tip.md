@@ -90,7 +90,7 @@ Volume left in the tip after it has been emptied as far as it can be.
 
 **Measured:** As published by the manufacturer. Depends on the pipetting method.
 
-## Geometry
+## Dimensions
 
 ### Length (mm)
 
@@ -103,6 +103,14 @@ Overall length of the tip by itself.
 **Careful:** Not the length that sticks out once the tip is on a pipette, which is shorter.
 
 **Drawings:** [1](#drawing-1)
+
+### Empty Mass (g)
+
+`empty_mass_g` · number in grams · `null` when not published.
+
+Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
+
+**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ### Mounted Length (mm)
 
@@ -247,16 +255,6 @@ Material of the tip, such as polypropylene. Excludes the filter.
 `color` · text · Empty text when left out.
 
 Color of the tip body as sold, such as clear or black. Black usually means a conductive tip.
-
-## Dimensions
-
-### Empty Mass (g)
-
-`empty_mass_g` · number in grams · `null` when not published.
-
-Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
-
-**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ## Documentation
 

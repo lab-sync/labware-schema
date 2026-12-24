@@ -158,7 +158,7 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 `height_mm` · number in millimeters · `null` when not published.
 
-Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if the plate has them.
+Overall height of the plate without a lid. Includes well chimneys and a perimeter wall if the plate has them.
 
 **Measured:** Vertically from the resting plane up to the highest point of the plate. No lid, seal or contents.
 
@@ -272,7 +272,7 @@ Outside width of the skirt at its top edge. Slightly less than Width because mol
 
 **Measured:** Horizontally along Y between the back and front outside faces of the skirt, at the height of the top of the skirt.
 
-**Careful:** Not the width of the body just above the skirt, which is Above Skirt Width.
+**Careful:** Not the width of the body just above the skirt, which is Body Base Width.
 
 **Drawings:** [2](#drawing-2)
 
@@ -288,9 +288,9 @@ Outside length of the plate body where it rises from the skirt, after the wall h
 
 **Drawings:** [1](#drawing-1)
 
-### Above Skirt Width (mm)
+### Body Base Width (mm)
 
-`above_skirt_width_mm` · number in millimeters · `null` when not published.
+`body_base_width_mm` · number in millimeters · `null` when not published.
 
 Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.
 
@@ -482,11 +482,11 @@ Full inside depth of the well, down to its deepest point.
 
 `well_bottom_shape` · text · `null` when not published.
 
-Shape of the inside bottom of the well. For a patterned reservoir, describe the repeating features separately in the reservoir floor fields.
+Inside profile of a single well or cavity. Use patterned for a reservoir floor with an array of features. Specify the shape, counts and spacing within each cavity in the Reservoir Floor fields.
 
 **Known values** (others are allowed): [see definitions](vocabularies.md#well_bottom_shapes)
 
-`flat`, `conical`, `pcr`, `v`, `pyramid`, `patterned`, `16-row-pyramid`, `24-column-pyramid`, `spheroid`, `round`, `u`, `c`, `24-pyramid`, `96-pyramid`, `384-pyramid`, `8-row-pyramid`, `12-column-pyramid`
+`flat`, `conical`, `pcr`, `v`, `pyramid`, `patterned`, `spheroid`, `round`, `u`, `c`
 
 ### Well Bottom Edge Length (mm)
 
@@ -686,7 +686,7 @@ Color of the well bottoms. "clear" on a black or white plate means it can be rea
 
 `lid_included` · yes/no · `null` when not published.
 
-Whether the manufacturer supplies a lid with this plate. A separately available lid can fit even when the plate is sold without one.
+Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.
 
 ### Compatible Lid IDs
 
@@ -810,7 +810,7 @@ How far down the corner notches reach. A notch that stops at the skirt has a dep
 
 **Drawings:** [11](#drawing-11)
 
-## Chimneys
+## Well Chimneys & Perimeter Wall
 
 ### Well Chimney Height (mm)
 
@@ -846,9 +846,9 @@ Height of the raised wall around the outer edge of the plate's top. The top deck
 
 **Drawings:** [10](#drawing-10)
 
-### Plate Chimney Thickness (mm)
+### Perimeter Wall Thickness (mm)
 
-`plate_chimney_thickness_mm` · number in millimeters · `null` when not published.
+`perimeter_wall_thickness_mm` · number in millimeters · `null` when not published.
 
 Thickness of the raised wall around the outer edge of the plate's top.
 

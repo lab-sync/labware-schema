@@ -76,7 +76,9 @@
       "definition_revision": "002",
       "source_revision": "B",
       "body_base_length_mm": 124.0,
+      "body_base_width_mm": 82.0,
       "perimeter_wall_height_mm": 0,
+      "perimeter_wall_thickness_mm": 0,
       "well_bottom_clearance_mm": 3.25,
       "well_bottom_transition_depth_mm": 7.25,
       "min_working_well_volume_ul": 75,
@@ -203,7 +205,7 @@
       "name": "example_rack",
       "rows": 8,
       "columns": 12,
-      "hole_diameter_mm": 8.4,
+      "hole_opening_length_mm": 8.4,
       "hole_depth_mm": 22.4,
       "rack_style": "HighBase",
       "compatible_tube_name": "example_tube",
@@ -217,6 +219,7 @@
         "example_tube",
         "example_other_tube"
       ],
+      "lid_included": false,
       "compatible_lid_ids": [],
       "stack_pitch_mm": 26
     }
@@ -260,6 +263,8 @@
       "compatible_tip_ids": [
         "example_tip"
       ],
+      "hole_diameter_mm": 6.4,
+      "lid_included": true,
       "has_ansi_slas_footprint": true,
       "sterile": false,
       "stack_pitch_mm": 91

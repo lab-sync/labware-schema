@@ -4,14 +4,61 @@
 
 - Add a standalone Lid type for plates, tube racks and tip boxes. Include drawings of the lid opening,
   cavity depth, stacking pitch and corner notches. Each compatible item references the lid by name.
-- Rename 12 properties and their labels across plates, tubes, racks and tip boxes. The updated JSON keys and
-  generated model properties apply directly to new definitions.
 - Separate well openings, bottom profiles and reservoir floor patterns. C-bottom wells have a flat center with a fillet.
 - Describe the centered projection on a plate's long skirt edge by its length and height above the resting plane.
 - Record working volume limits, well bottom elevations, radii, tube depth, rack openings, seated heights,
   tip size, mounted length, layer count and compatible catalog references.
 - Add empty mass in grams, definition revisions and source revisions to every type.
 - Update the reference drawings, shared fixtures and all four language packages.
+
+### Changed keys and labels
+
+Use field keys for storage. Labels are display text and can change. The packages preserve unknown keys
+as extra data and do not convert them. For example, a record with only `stack_height_mm` as its stacking
+measurement leaves `stack_pitch_mm` at `null`. Values stored under old display labels also need the new keys.
+
+| Applies to | 0.1.0 key | 0.1.0 label | 0.2.0 key | 0.2.0 label |
+|---|---|---|---|---|
+| Plate | `plate_bottom_height_mm` | Plate Bottom Height (mm) | `well_bottom_clearance_mm` | Well Bottom Clearance (mm) |
+| Plate, Tube rack, Tip box | `stack_height_mm` | Stack Height (mm) | `stack_pitch_mm` | Stack Pitch (mm) |
+| Plate | `lidded_stack_height_mm` | Lidded Stack Height (mm) | `lidded_stack_pitch_mm` | Lidded Stack Pitch (mm) |
+| Plate | `well_shape` | Well Shape | `well_opening_shape` | Well Opening Shape |
+| Plate | `well_bottom_edge_depth_mm` | Well Bottom Edge Depth (mm) | `well_bottom_transition_depth_mm` | Well Bottom Transition Depth (mm) |
+| Plate | `above_skirt_length_mm` | Above Skirt Length (mm) | `body_base_length_mm` | Body Base Length (mm) |
+| Plate | `above_skirt_width_mm` | Above Skirt Width (mm) | `body_base_width_mm` | Body Base Width (mm) |
+| Plate | `plate_chimney_height_mm` | Plate Chimney Height (mm) | `perimeter_wall_height_mm` | Perimeter Wall Height (mm) |
+| Plate | `plate_chimney_thickness_mm` | Plate Chimney Thickness (mm) | `perimeter_wall_thickness_mm` | Perimeter Wall Thickness (mm) |
+| Tube | `cap_height_mm` | Cap Height (mm) | `cap_projection_above_rim_mm` | Cap Projection Above Rim (mm) |
+| Tube rack | `hole_diameter_mm` | Hole Diameter (mm) | `hole_opening_length_mm` | Hole Opening Length (mm) |
+| Tube rack | `has_twistlock` | Twist Lock | `prevents_tube_rotation` | Prevents Tube Rotation |
+| Tube rack, Tip box | `has_lid` | Has Lid | `lid_included` | Lid Included |
+| Tip box | `box_height_mm` | Box Height (mm) | `tip_deck_height_mm` | Tip Deck Height (mm) |
+| Tip box | `is_ansi_slas` | ANSI/SLAS | `has_ansi_slas_footprint` | Has ANSI/SLAS Footprint |
+| Tip box | `is_pre_sterile` | Pre-Sterile | `sterile` | Sterile |
+
+For tube racks, use `hole_opening_length_mm` for a circular opening's diameter or a square opening's side.
+Rectangles also use `hole_opening_width_mm` for the Y span. Tip boxes keep `hole_diameter_mm`.
+Plates, racks and tip boxes use `lid_included` for supply and `compatible_lid_ids` for fit.
+
+### Measurement and vocabulary changes
+
+- **Reservoirs.** In 0.1.0, `row_pitch_mm` and `column_pitch_mm` could describe a single cavity's floor pattern.
+  They now measure spacing between separate wells or cavities. Set both to 0 for a single cavity. Use
+  `floor_row_pitch_mm` and `floor_column_pitch_mm` for spacing inside a cavity.
+- **Bottom profiles.** The `c` value moved from `spheroid` to `filleted_flat`. Repeated floor features use
+  the new `patterned` value and family. A single pyramid per well still uses `pyramid`.
+- **Floor layouts.** Removed the `multi_pyramid` family and the known values `24-pyramid`, `96-pyramid`,
+  `384-pyramid`, `8-row-pyramid`, `12-column-pyramid`, `16-row-pyramid` and `24-column-pyramid`.
+  Use the [per-cavity floor fields](README.md#reservoir-floors) to describe the shape and layout.
+  The vocabulary tables no longer expose `feature_count` or `feature_layout` in any language.
+- **Well openings.** The `well_shapes` vocabulary is now `well_opening_shapes`. The generated names change
+  from `WELL_SHAPES` to `WELL_OPENING_SHAPES` in Python and TypeScript, `WellShape` to `WellOpeningShape`
+  in TypeScript, `WellShapes` to `WellOpeningShapes` in C# and `well_shapes` to `well_opening_shapes` in Rust.
+- **Reference points.** The perimeter wall uses `perimeter_wall_top`, `perimeter_wall_inside` and
+  `perimeter_wall_outside` in place of the `plate_chimney_*` names. Plate pitches use well row and
+  column centers, distinct from floor feature centers.
+- **Field groups.** The Dimensions group includes empty mass alongside size measurements on all six types.
+  Plate perimeter dimensions and well chimneys share the Well Chimneys & Perimeter Wall group.
 
 ## 0.1.0
 

@@ -115,7 +115,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? WidthMm { get; set; }
 
     /// <summary>
-    /// <para>Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if the
+    /// <para>Overall height of the plate without a lid. Includes well chimneys and a perimeter wall if the
     /// plate has them.</para>
     /// <para>Measured: Vertically from the resting plane up to the highest point of the plate. No lid, seal
     /// or contents.</para>
@@ -214,7 +214,7 @@ public sealed class PlateDefinition : LabwareDefinition
     /// inward.</para>
     /// <para>Measured: Horizontally along Y between the back and front outside faces of the skirt, at the
     /// height of the top of the skirt.</para>
-    /// <para>Not the width of the body just above the skirt, which is Above Skirt Width.</para>
+    /// <para>Not the width of the body just above the skirt, which is Body Base Width.</para>
     /// </summary>
     [JsonPropertyName("top_of_skirt_width_mm")]
     public double? TopOfSkirtWidthMm { get; set; }
@@ -236,8 +236,8 @@ public sealed class PlateDefinition : LabwareDefinition
     /// the top of the skirt.</para>
     /// <para>Not the width of the skirt itself, which is Top of Skirt Width.</para>
     /// </summary>
-    [JsonPropertyName("above_skirt_width_mm")]
-    public double? AboveSkirtWidthMm { get; set; }
+    [JsonPropertyName("body_base_width_mm")]
+    public double? BodyBaseWidthMm { get; set; }
 
     /// <summary>
     /// <para>Outside length of the plate body at its top face. This is the part a lid, or the plate stacked
@@ -390,8 +390,8 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? WellDepthMm { get; set; }
 
     /// <summary>
-    /// Shape of the inside bottom of the well. For a patterned reservoir, describe the repeating features
-    /// separately in the reservoir floor fields.
+    /// Inside profile of a single well or cavity. Use patterned for a reservoir floor with an array of
+    /// features. Specify the shape, counts and spacing within each cavity in the Reservoir Floor fields.
     /// </summary>
     [JsonPropertyName("well_bottom_shape")]
     public string? WellBottomShape { get; set; }
@@ -577,8 +577,8 @@ public sealed class PlateDefinition : LabwareDefinition
     }
 
     /// <summary>
-    /// Whether the manufacturer supplies a lid with this plate. A separately available lid can fit even when
-    /// the plate is sold without one.
+    /// Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even
+    /// when this item ships without one.
     /// </summary>
     [JsonPropertyName("lid_included")]
     public bool? LidIncluded { get; set; }
@@ -718,8 +718,8 @@ public sealed class PlateDefinition : LabwareDefinition
     /// <para>Thickness of the raised wall around the outer edge of the plate's top.</para>
     /// <para>Measured: Horizontally from the inside face of the wall to its outside face.</para>
     /// </summary>
-    [JsonPropertyName("plate_chimney_thickness_mm")]
-    public double? PlateChimneyThicknessMm { get; set; }
+    [JsonPropertyName("perimeter_wall_thickness_mm")]
+    public double? PerimeterWallThicknessMm { get; set; }
 
     /// <summary>
     /// Surface treatment or coating inside the wells, such as "tissue culture treated" or "low binding". "not
@@ -828,6 +828,15 @@ public sealed class TubeDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("height_mm")]
     public double? HeightMm { get; set; }
+
+    /// <summary>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
 
     /// <summary>
     /// <para>Height of the tube with its cap fully closed.</para>
@@ -1046,15 +1055,6 @@ public sealed class TubeDefinition : LabwareDefinition
     public bool? PcrInhibitorFree { get; set; }
 
     /// <summary>
-    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
-    /// lid on its own, a rack without tubes and a tip box without tips.</para>
-    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
-    /// weight or loaded assembly mass is available.</para>
-    /// </summary>
-    [JsonPropertyName("empty_mass_g")]
-    public double? EmptyMassG { get; set; }
-
-    /// <summary>
     /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
     /// original revision text.
     /// </summary>
@@ -1172,6 +1172,15 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? HeightMm { get; set; }
 
     /// <summary>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
+
+    /// <summary>
     /// <para>Height of the skirt, the wider rim around the base of the rack.</para>
     /// <para>Measured: Vertically from the resting plane up to the top edge of the skirt, where the outside
     /// wall steps inward.</para>
@@ -1267,16 +1276,8 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public string? HoleShape { get; set; }
 
     /// <summary>
-    /// <para>Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width for
-    /// noncircular holes.</para>
-    /// <para>Measured: Horizontally across the inside of the hole at its opening.</para>
-    /// <para>Not the diameter of the tube, which is a little smaller.</para>
-    /// </summary>
-    [JsonPropertyName("hole_diameter_mm")]
-    public double? HoleDiameterMm { get; set; }
-
-    /// <summary>
-    /// <para>Inside span of a tube position along X. For a circular hole this equals the diameter.</para>
+    /// <para>Inside span of a tube position along X. For circular and square holes, record only this span.
+    /// Use the diameter for a circle and the distance between opposite walls for a square.</para>
     /// <para>Measured: Horizontally along X between the left and right inside faces of the empty rack
     /// opening.</para>
     /// </summary>
@@ -1284,8 +1285,8 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? HoleOpeningLengthMm { get; set; }
 
     /// <summary>
-    /// <para>Inside span of a tube position along Y. Rectangular openings can have unequal length and
-    /// width.</para>
+    /// <para>Inside span of a rectangular tube position along Y. For circular and square holes, leave this
+    /// unset and use Hole Opening Length for both axes.</para>
     /// <para>Measured: Horizontally along Y between the back and front inside faces of the empty rack
     /// opening.</para>
     /// </summary>
@@ -1394,10 +1395,11 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public bool? HasOpenBottom { get; set; }
 
     /// <summary>
-    /// Whether the rack comes with a lid.
+    /// Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even
+    /// when this item ships without one.
     /// </summary>
-    [JsonPropertyName("has_lid")]
-    public bool? HasLid { get; set; }
+    [JsonPropertyName("lid_included")]
+    public bool? LidIncluded { get; set; }
 
     private List<string> _compatibleLidIds = new List<string>();
     /// <summary>
@@ -1452,15 +1454,6 @@ public sealed class TubeRackDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("default_grip_offset_mm")]
     public double? DefaultGripOffsetMm { get; set; }
-
-    /// <summary>
-    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
-    /// lid on its own, a rack without tubes and a tip box without tips.</para>
-    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
-    /// weight or loaded assembly mass is available.</para>
-    /// </summary>
-    [JsonPropertyName("empty_mass_g")]
-    public double? EmptyMassG { get; set; }
 
     /// <summary>
     /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
@@ -1600,6 +1593,15 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("height_mm")]
     public double? HeightMm { get; set; }
+
+    /// <summary>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
 
     /// <summary>
     /// <para>Overall height of the box with its lid closed.</para>
@@ -1756,10 +1758,11 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     }
 
     /// <summary>
-    /// Whether the box comes with a lid.
+    /// Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even
+    /// when this item ships without one.
     /// </summary>
-    [JsonPropertyName("has_lid")]
-    public bool? HasLid { get; set; }
+    [JsonPropertyName("lid_included")]
+    public bool? LidIncluded { get; set; }
 
     private List<string> _compatibleLidIds = new List<string>();
     /// <summary>
@@ -1844,15 +1847,6 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("default_grip_offset_mm")]
     public double? DefaultGripOffsetMm { get; set; }
-
-    /// <summary>
-    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
-    /// lid on its own, a rack without tubes and a tip box without tips.</para>
-    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
-    /// weight or loaded assembly mass is available.</para>
-    /// </summary>
-    [JsonPropertyName("empty_mass_g")]
-    public double? EmptyMassG { get; set; }
 
     /// <summary>
     /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
@@ -1971,6 +1965,15 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("length_mm")]
     public double? LengthMm { get; set; }
+
+    /// <summary>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
 
     /// <summary>
     /// <para>Distance the fully mounted tip projects below the reference plane of the head identified by
@@ -2125,15 +2128,6 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     }
 
     /// <summary>
-    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
-    /// lid on its own, a rack without tubes and a tip box without tips.</para>
-    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
-    /// weight or loaded assembly mass is available.</para>
-    /// </summary>
-    [JsonPropertyName("empty_mass_g")]
-    public double? EmptyMassG { get; set; }
-
-    /// <summary>
     /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
     /// original revision text.
     /// </summary>
@@ -2253,6 +2247,15 @@ public sealed class LidDefinition : LabwareDefinition
     public double? HeightMm { get; set; }
 
     /// <summary>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
+
+    /// <summary>
     /// <para>Clear span along X inside the lower opening that fits over the covered item.</para>
     /// <para>Measured: Measure between the inside faces of the left and right walls at the lower rim, midway
     /// between the front and back.</para>
@@ -2276,15 +2279,6 @@ public sealed class LidDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("inner_depth_mm")]
     public double? InnerDepthMm { get; set; }
-
-    /// <summary>
-    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
-    /// lid on its own, a rack without tubes and a tip box without tips.</para>
-    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
-    /// weight or loaded assembly mass is available.</para>
-    /// </summary>
-    [JsonPropertyName("empty_mass_g")]
-    public double? EmptyMassG { get; set; }
 
     /// <summary>
     /// <para>Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids

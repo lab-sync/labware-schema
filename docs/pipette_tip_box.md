@@ -86,7 +86,7 @@ How the tips are packed: each in its own hole, or nested inside one another in s
 
 Number of layers of tips supplied together. A single deck of tips counts as one layer regardless of its row and column counts.
 
-## Footprint
+## Dimensions
 
 ### Length (mm)
 
@@ -139,6 +139,14 @@ Overall height of the box without its lid and with a full set of tips. Tip Deck 
 **Careful:** Not the height of the box without tips, which is Tip Deck Height.
 
 **Drawings:** [1](#drawing-1), [4](#drawing-4)
+
+### Empty Mass (g)
+
+`empty_mass_g` · number in grams · `null` when not published.
+
+Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
+
+**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ### Lidded Height (mm)
 
@@ -316,13 +324,21 @@ Material of the box, such as polypropylene.
 
 Color of the box body as sold, such as clear or blue. Excludes the lid and the tips.
 
+## Lids
+
+### Lid Included
+
+`lid_included` · yes/no · `null` when not published.
+
+Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.
+
+### Compatible Lid IDs
+
+`compatible_lid_ids` · list of text · Empty list when left out.
+
+Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.
+
 ## Features
-
-### Has Lid
-
-`has_lid` · yes/no · `null` when not published.
-
-Whether the box comes with a lid.
 
 ### Filtered
 
@@ -349,14 +365,6 @@ Whether the box and its tips can be sterilized in an autoclave.
 Whether the box base has the standard ANSI/SLAS 1 footprint with nominal dimensions of 127.76 x 85.48 mm. This field covers the footprint only.
 
 **Standard:** ANSI/SLAS 1-2004.
-
-## Lids
-
-### Compatible Lid IDs
-
-`compatible_lid_ids` · list of text · Empty list when left out.
-
-Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.
 
 ## Compatibility
 
@@ -391,16 +399,6 @@ Height at which a robot should grip the item: how far the vertical center of the
 **Careful:** Not measured to the bottom edge of the gripper pads, and not a sideways shift.
 
 **Drawings:** [1](#drawing-1)
-
-## Dimensions
-
-### Empty Mass (g)
-
-`empty_mass_g` · number in grams · `null` when not published.
-
-Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
-
-**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ## Documentation
 

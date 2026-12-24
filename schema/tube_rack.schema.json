@@ -63,7 +63,7 @@
       "x-not": "Not the length of the narrower body above the skirt.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)",
       "x-label": "Length (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-suggested": "127.76",
       "x-inferable": true
@@ -81,7 +81,7 @@
       "x-not": "Not the width of the narrower body above the skirt.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)",
       "x-label": "Width (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-suggested": "85.48",
       "x-inferable": true
@@ -98,9 +98,12 @@
       "x-to": "item_top",
       "x-not": "Not the height with tubes in place, which is Height plus Tube Protrusion.",
       "x-label": "Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
     "skirt_height_mm": {
       "type": [
@@ -114,7 +117,7 @@
       "x-to": "skirt_top",
       "x-standard": "ANSI/SLAS 3-2004 (flange height)",
       "x-label": "Skirt Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -130,7 +133,7 @@
       "x-to": "next_item_resting_plane",
       "x-not": "Not the overall height of one rack, and not the height of a whole stack.",
       "x-label": "Stack Pitch (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -146,7 +149,7 @@
       "x-to": "lid_top",
       "x-not": "Not the height of the lid by itself.",
       "x-label": "Lidded Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -255,35 +258,20 @@
       "x-label": "Hole Shape",
       "x-group": "Holes"
     },
-    "hole_diameter_mm": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "default": null,
-      "description": "Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width for noncircular holes.",
-      "x-measurement": "Horizontally across the inside of the hole at its opening.",
-      "x-from": "hole_left",
-      "x-to": "hole_right",
-      "x-not": "Not the diameter of the tube, which is a little smaller.",
-      "x-label": "Hole Diameter (mm)",
-      "x-group": "Holes",
-      "x-unit": "mm",
-      "x-inferable": true
-    },
     "hole_opening_length_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Inside span of a tube position along X. For a circular hole this equals the diameter.",
+      "description": "Inside span of a tube position along X. For circular and square holes, record only this span. Use the diameter for a circle and the distance between opposite walls for a square.",
       "x-measurement": "Horizontally along X between the left and right inside faces of the empty rack opening.",
       "x-from": "hole_left",
       "x-to": "hole_right",
       "x-label": "Hole Opening Length (mm)",
       "x-group": "Holes",
-      "x-unit": "mm"
+      "x-unit": "mm",
+      "x-inferable": true
     },
     "hole_opening_width_mm": {
       "type": [
@@ -291,7 +279,7 @@
         "null"
       ],
       "default": null,
-      "description": "Inside span of a tube position along Y. Rectangular openings can have unequal length and width.",
+      "description": "Inside span of a rectangular tube position along Y. For circular and square holes, leave this unset and use Hole Opening Length for both axes.",
       "x-measurement": "Horizontally along Y between the back and front inside faces of the empty rack opening.",
       "x-from": "hole_back",
       "x-to": "hole_front",
@@ -409,16 +397,8 @@
       "x-group": "Features",
       "x-inferable": true
     },
-    "has_lid": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "default": null,
-      "description": "Whether the rack comes with a lid.",
-      "x-label": "Has Lid",
-      "x-group": "Features",
-      "x-inferable": true
+    "lid_included": {
+      "$ref": "common.schema.json#/$defs/lid_included"
     },
     "compatible_lid_ids": {
       "$ref": "common.schema.json#/$defs/compatible_lid_ids"
@@ -492,9 +472,6 @@
       "x-label": "Default Grip Offset (mm)",
       "x-group": "Handling",
       "x-unit": "mm"
-    },
-    "empty_mass_g": {
-      "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
     "definition_revision": {
       "$ref": "common.schema.json#/$defs/definition_revision"

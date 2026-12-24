@@ -8,7 +8,7 @@ What every field means and how it is measured, with drawings.
 |---|---|---|
 | [Plates](plate.md) | A plate or reservoir: one or more wells in a single molded part, usually on the standard footprint. | 78 |
 | [Tubes](tube.md) | A single tube, with or without a cap. | 39 |
-| [Tube Racks](tube_rack.md) | A rack that holds tubes in a grid. Describes the empty rack; the tubes have their own definitions. | 46 |
+| [Tube Racks](tube_rack.md) | A rack that holds tubes in a grid. Describes the empty rack; the tubes have their own definitions. | 45 |
 | [Tip Boxes](pipette_tip_box.md) | A box or stack of pipette tips. Describes the box with its tips; the tip has its own definition. | 44 |
 | [Tips](pipette_tip.md) | A single disposable pipette tip. | 33 |
 | [Lids](lid.md) | A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers lists the lid's name in compatible_lid_ids. | 31 |

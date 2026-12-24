@@ -27,7 +27,7 @@ def pascal(name: str) -> str:
 
 
 def constant(name: str) -> str:
-    """``semi-skirted`` -> ``SEMI_SKIRTED``; ``HighBase`` -> ``HIGH_BASE``; ``24-pyramid`` -> ``_24_PYRAMID``."""
+    """``semi-skirted`` -> ``SEMI_SKIRTED``; ``HighBase`` -> ``HIGH_BASE``; ``1-Piece-Base`` -> ``_1_PIECE_BASE``."""
     text = re.sub(r"(?<=[a-z])(?=[A-Z])", "_", name)
     return leading_digit(re.sub(r"[^A-Za-z0-9]+", "_", text).upper())
 

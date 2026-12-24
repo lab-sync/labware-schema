@@ -46,8 +46,7 @@ def _plate_side(labels: Labels, name: str, title: str, axis: str) -> Drawing:
     d.plane(base, 110, 850)
     _body(d, x, base, r - x, skirt, top)
     d.h(f"top_of_plate_{axis}_mm", x + 30, r - 30, 130, top)
-    body_key = "body_base_length_mm" if axis == "length" else "above_skirt_width_mm"
-    d.h(body_key, x + 22, r - 22, 95, skirt)
+    d.h(f"body_base_{axis}_mm", x + 22, r - 22, 95, skirt)
     d.h(f"top_of_skirt_{axis}_mm", x + 6, r - 6, 60, skirt)
     d.h(f"{axis}_mm", x, r, 375, base, side="below")
     if axis == "length":
@@ -270,7 +269,7 @@ def _plate_chimneys(labels: Labels) -> Drawing:
         outline += [(x + 126, deck + 14), (x + 120, 314), (x + 10, 314), (x + 4, deck + 14)]
     d.poly([*outline, (208, deck + 14), (208, base)])
     d.v("perimeter_wall_height_mm", wall, deck, 160, 190, side="left")
-    d.h("plate_chimney_thickness_mm", 190, 208, 65, wall, side="right")
+    d.h("perimeter_wall_thickness_mm", 190, 208, 65, wall, side="right")
     d.h("well_chimney_thickness_mm", 404, 420, 115, rim, side="right")
     d.v("well_chimney_height_mm", rim, deck, 445, 420, None)
     d.v("well_depth_mm", rim, 300, 755, 680, 658)
@@ -476,7 +475,8 @@ def _rack_side(labels: Labels) -> Drawing:
     d.text(330, 118, "lid (dashed)", color=GREY)
     _grip_markers(d, x + 14, r - 14, 225)
     d.v("default_grip_offset_mm", 225, base, 195, x - 16, x, side="left")
-    d.h("hole_diameter_mm", 485, 525, 140, top)
+    d.h("hole_opening_length_mm", 485, 525, 140, top, side="left")
+    d.text(440, 65, "For a round hole, the opening length along X is its diameter.", color=GREY)
     d.v("hole_depth_mm", top, 280, 475, 485, side="left")
     d.v("tube_protrusion_mm", 122, top, 655, 593, r - 14)
     d.v("skirt_height_mm", skirt, base, 655, r)

@@ -118,7 +118,6 @@ def tables(model: Model) -> str:
         for x in v.values:
             entry: dict[str, object] = {"value": x.value, "description": x.description}
             entry |= {"family": x.family} if x.family else {}
-            entry |= {"featureCount": x.feature_count, "featureLayout": x.feature_layout} if x.feature_count else {}
             out.append(f"    {js(entry)},")
         out.append("  ],")
     out += ["};", ""]

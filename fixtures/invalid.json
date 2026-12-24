@@ -188,6 +188,22 @@
     }
   },
   {
+    "reason": "Rack opening length must be a number in millimeters.",
+    "type": "tube_rack",
+    "record": {
+      "name": "bad_rack_length",
+      "hole_opening_length_mm": "8.4"
+    }
+  },
+  {
+    "reason": "A tip box lid flag cannot be a list of compatible lids.",
+    "type": "pipette_tip_box",
+    "record": {
+      "name": "bad_box_lid",
+      "lid_included": ["example_lid"]
+    }
+  },
+  {
     "reason": "Floor feature counts must be whole numbers.",
     "type": "plate",
     "record": {

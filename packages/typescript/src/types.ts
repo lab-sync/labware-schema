@@ -54,9 +54,6 @@ export interface VocabularyValue {
   readonly description: string;
   /** For bottom shapes, the geometry shared by several names, such as `conical`. */
   readonly family?: string;
-  /** For a patterned reservoir floor, the total number of pyramids or troughs. */
-  readonly featureCount?: number;
-  readonly featureLayout?: "grid" | "row" | "column";
 }
 
 /** The layout of a common well count. `standard` is true where ANSI/SLAS sets the pitch. */

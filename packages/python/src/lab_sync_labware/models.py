@@ -71,7 +71,7 @@ class PlateDefinition(LabwareDefinition):
     """
 
     height_mm: Number | None = None
-    """Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if the plate has
+    """Overall height of the plate without a lid. Includes well chimneys and a perimeter wall if the plate has
     them.
 
     Measured: Vertically from the resting plane up to the highest point of the plate. No lid, seal or
@@ -165,7 +165,7 @@ class PlateDefinition(LabwareDefinition):
     Measured: Horizontally along Y between the back and front outside faces of the skirt, at the height of the
     top of the skirt.
 
-    Not the width of the body just above the skirt, which is Above Skirt Width.
+    Not the width of the body just above the skirt, which is Body Base Width.
     """
 
     body_base_length_mm: Number | None = None
@@ -177,7 +177,7 @@ class PlateDefinition(LabwareDefinition):
     Not the length of the skirt itself, which is Top of Skirt Length.
     """
 
-    above_skirt_width_mm: Number | None = None
+    body_base_width_mm: Number | None = None
     """Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.
 
     Measured: Horizontally along Y between the back and front outside faces of the body, just above the top of
@@ -318,8 +318,8 @@ class PlateDefinition(LabwareDefinition):
     """
 
     well_bottom_shape: str | None = None
-    """Shape of the inside bottom of the well. For a patterned reservoir, describe the repeating features
-    separately in the reservoir floor fields.
+    """Inside profile of a single well or cavity. Use patterned for a reservoir floor with an array of features.
+    Specify the shape, counts and spacing within each cavity in the Reservoir Floor fields.
     """
 
     well_bottom_edge_length_mm: Number | None = None
@@ -466,8 +466,8 @@ class PlateDefinition(LabwareDefinition):
     """Color of the well bottoms. "clear" on a black or white plate means it can be read from below."""
 
     lid_included: YesNo | None = None
-    """Whether the manufacturer supplies a lid with this plate. A separately available lid can fit even when the
-    plate is sold without one.
+    """Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+    this item ships without one.
     """
 
     compatible_lid_ids: list[str] = Field(default_factory=list)
@@ -582,7 +582,7 @@ class PlateDefinition(LabwareDefinition):
     Not the collar around each well, which is Well Chimney Height.
     """
 
-    plate_chimney_thickness_mm: Number | None = None
+    perimeter_wall_thickness_mm: Number | None = None
     """Thickness of the raised wall around the outer edge of the plate's top.
 
     Measured: Horizontally from the inside face of the wall to its outside face.
@@ -645,6 +645,14 @@ class TubeDefinition(LabwareDefinition):
     Measured: Along the tube's axis from its lowest outside point to its rim. Cap removed.
 
     Not the inside depth of the tube.
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
     """
 
     height_with_cap_mm: Number | None = None
@@ -789,14 +797,6 @@ class TubeDefinition(LabwareDefinition):
     pcr_inhibitor_free: YesNo | None = None
     """Whether the manufacturer certifies the tube free of substances that inhibit PCR."""
 
-    empty_mass_g: Number | None = None
-    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
-    own, a rack without tubes and a tip box without tips.
-
-    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-    loaded assembly mass is available.
-    """
-
     definition_revision: str | None = None
     """Revision assigned to this catalog definition independently of the schema package version. Preserve the
     original revision text.
@@ -869,6 +869,14 @@ class TubeRackDefinition(LabwareDefinition):
     Measured: Vertically from the resting plane up to the highest point of the rack. No lid and no tubes.
 
     Not the height with tubes in place, which is Height plus Tube Protrusion.
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
     """
 
     skirt_height_mm: Number | None = None
@@ -957,23 +965,16 @@ class TubeRackDefinition(LabwareDefinition):
     hole_shape: str | None = None
     """Outline of a tube position at its opening, viewed from above."""
 
-    hole_diameter_mm: Number | None = None
-    """Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width for
-    noncircular holes.
-
-    Measured: Horizontally across the inside of the hole at its opening.
-
-    Not the diameter of the tube, which is a little smaller.
-    """
-
     hole_opening_length_mm: Number | None = None
-    """Inside span of a tube position along X. For a circular hole this equals the diameter.
+    """Inside span of a tube position along X. For circular and square holes, record only this span. Use the
+    diameter for a circle and the distance between opposite walls for a square.
 
     Measured: Horizontally along X between the left and right inside faces of the empty rack opening.
     """
 
     hole_opening_width_mm: Number | None = None
-    """Inside span of a tube position along Y. Rectangular openings can have unequal length and width.
+    """Inside span of a rectangular tube position along Y. For circular and square holes, leave this unset and
+    use Hole Opening Length for both axes.
 
     Measured: Horizontally along Y between the back and front inside faces of the empty rack opening.
     """
@@ -1037,8 +1038,10 @@ class TubeRackDefinition(LabwareDefinition):
     without lifting the tubes.
     """
 
-    has_lid: YesNo | None = None
-    """Whether the rack comes with a lid."""
+    lid_included: YesNo | None = None
+    """Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+    this item ships without one.
+    """
 
     compatible_lid_ids: list[str] = Field(default_factory=list)
     """Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is
@@ -1072,14 +1075,6 @@ class TubeRackDefinition(LabwareDefinition):
     standing on that plane.
 
     Not measured to the bottom edge of the gripper pads, and not a sideways shift.
-    """
-
-    empty_mass_g: Number | None = None
-    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
-    own, a rack without tubes and a tip box without tips.
-
-    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-    loaded assembly mass is available.
     """
 
     definition_revision: str | None = None
@@ -1170,6 +1165,14 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     Measured: Vertically from the resting plane up to the top of the seated tips. No lid.
 
     Not the height of the box without tips, which is Tip Deck Height.
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
     """
 
     lidded_height_mm: Number | None = None
@@ -1296,8 +1299,10 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     box_color: str = ""
     """Color of the box body as sold, such as clear or blue. Excludes the lid and the tips."""
 
-    has_lid: YesNo | None = None
-    """Whether the box comes with a lid."""
+    lid_included: YesNo | None = None
+    """Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+    this item ships without one.
+    """
 
     compatible_lid_ids: list[str] = Field(default_factory=list)
     """Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is
@@ -1343,14 +1348,6 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     standing on that plane.
 
     Not measured to the bottom edge of the gripper pads, and not a sideways shift.
-    """
-
-    empty_mass_g: Number | None = None
-    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
-    own, a rack without tubes and a tip box without tips.
-
-    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-    loaded assembly mass is available.
     """
 
     definition_revision: str | None = None
@@ -1429,6 +1426,14 @@ class PipetteTipDefinition(LabwareDefinition):
     mounted.
 
     Not the length that sticks out once the tip is on a pipette, which is shorter.
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
     """
 
     mounted_length_mm: Number | None = None
@@ -1521,14 +1526,6 @@ class PipetteTipDefinition(LabwareDefinition):
     color: str = ""
     """Color of the tip body as sold, such as clear or black. Black usually means a conductive tip."""
 
-    empty_mass_g: Number | None = None
-    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
-    own, a rack without tubes and a tip box without tips.
-
-    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-    loaded assembly mass is available.
-    """
-
     definition_revision: str | None = None
     """Revision assigned to this catalog definition independently of the schema package version. Preserve the
     original revision text.
@@ -1599,6 +1596,14 @@ class LidDefinition(LabwareDefinition):
     Not the height of the covered item or the height the lid adds when seated.
     """
 
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
+    """
+
     inner_length_mm: Number | None = None
     """Clear span along X inside the lower opening that fits over the covered item.
 
@@ -1619,14 +1624,6 @@ class LidDefinition(LabwareDefinition):
 
     Measured: Measure vertically from the plane of the lower opening to the inner face of the roof at the
     center of the lid.
-    """
-
-    empty_mass_g: Number | None = None
-    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
-    own, a rack without tubes and a tip box without tips.
-
-    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
-    loaded assembly mass is available.
     """
 
     stack_pitch_mm: Number | None = None

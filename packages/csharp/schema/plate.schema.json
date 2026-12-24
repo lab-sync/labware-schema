@@ -92,7 +92,7 @@
         "null"
       ],
       "default": null,
-      "description": "Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if the plate has them.",
+      "description": "Overall height of the plate without a lid. Includes well chimneys and a perimeter wall if the plate has them.",
       "x-measurement": "Vertically from the resting plane up to the highest point of the plate. No lid, seal or contents.",
       "x-from": "resting_plane",
       "x-to": "item_top",
@@ -224,7 +224,7 @@
       "x-measurement": "Horizontally along Y between the back and front outside faces of the skirt, at the height of the top of the skirt.",
       "x-from": "skirt_top_back",
       "x-to": "skirt_top_front",
-      "x-not": "Not the width of the body just above the skirt, which is Above Skirt Width.",
+      "x-not": "Not the width of the body just above the skirt, which is Body Base Width.",
       "x-label": "Top of Skirt Width (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
@@ -246,7 +246,7 @@
       "x-unit": "mm",
       "x-inferable": true
     },
-    "above_skirt_width_mm": {
+    "body_base_width_mm": {
       "type": [
         "number",
         "null"
@@ -257,7 +257,7 @@
       "x-from": "body_base_back",
       "x-to": "body_base_front",
       "x-not": "Not the width of the skirt itself, which is Top of Skirt Width.",
-      "x-label": "Above Skirt Width (mm)",
+      "x-label": "Body Base Width (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
@@ -358,8 +358,8 @@
       "default": null,
       "description": "Spacing between adjacent rows of wells or cavities, such as A and B. Use Floor Row Pitch for the pattern inside a cavity.",
       "x-measurement": "Horizontally along Y between the centers of wells in the same column of successive rows. Zero for a single row, even when the floor has a pattern.",
-      "x-from": "row_a_center",
-      "x-to": "row_b_center",
+      "x-from": "well_row_center",
+      "x-to": "next_well_row_center",
       "x-not": "Not the gap between the walls of two wells, and not the spacing within a row, which is Column Pitch.",
       "x-standard": "ANSI/SLAS 4-2004 (well row position)",
       "x-label": "Row Pitch (mm)",
@@ -376,8 +376,8 @@
       "default": null,
       "description": "Spacing between adjacent columns of wells or cavities, such as 1 and 2. Use Floor Column Pitch for the pattern inside a cavity.",
       "x-measurement": "Horizontally along X between the centers of wells in the same row of successive columns. Zero for a single column, even when the floor has a pattern.",
-      "x-from": "column_1_center",
-      "x-to": "column_2_center",
+      "x-from": "well_column_center",
+      "x-to": "next_well_column_center",
       "x-not": "Not the gap between the walls of two wells, and not the spacing within a column, which is Row Pitch.",
       "x-standard": "ANSI/SLAS 4-2004 (well column position)",
       "x-label": "Column Pitch (mm)",
@@ -507,7 +507,7 @@
         "null"
       ],
       "default": null,
-      "description": "Shape of the inside bottom of the well. For a patterned reservoir, describe the repeating features separately in the reservoir floor fields.",
+      "description": "Inside profile of a single well or cavity. Use patterned for a reservoir floor with an array of features. Specify the shape, counts and spacing within each cavity in the Reservoir Floor fields.",
       "x-vocabulary": "well_bottom_shapes",
       "x-label": "Well Bottom Shape",
       "x-group": "Well",
@@ -747,14 +747,7 @@
       "x-group": "Materials"
     },
     "lid_included": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "default": null,
-      "description": "Whether the manufacturer supplies a lid with this plate. A separately available lid can fit even when the plate is sold without one.",
-      "x-label": "Lid Included",
-      "x-group": "Lids"
+      "$ref": "common.schema.json#/$defs/lid_included"
     },
     "compatible_lid_ids": {
       "$ref": "common.schema.json#/$defs/compatible_lid_ids"
@@ -912,7 +905,7 @@
       "x-to": "well_opening",
       "x-not": "Not the height of the perimeter wall around the whole plate.",
       "x-label": "Well Chimney Height (mm)",
-      "x-group": "Chimneys",
+      "x-group": "Well Chimneys & Perimeter Wall",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -927,7 +920,7 @@
       "x-from": "well_chimney_inside",
       "x-to": "well_chimney_outside",
       "x-label": "Well Chimney Thickness (mm)",
-      "x-group": "Chimneys",
+      "x-group": "Well Chimneys & Perimeter Wall",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -940,14 +933,14 @@
       "description": "Height of the raised wall around the outer edge of the plate's top. The top deck sits this far below the top of the wall. 0 on a plate without one.",
       "x-measurement": "Vertically from the top deck, the flat surface between the wells, up to the top of the perimeter wall.",
       "x-from": "top_deck",
-      "x-to": "plate_chimney_top",
+      "x-to": "perimeter_wall_top",
       "x-not": "Not the collar around each well, which is Well Chimney Height.",
       "x-label": "Perimeter Wall Height (mm)",
-      "x-group": "Chimneys",
+      "x-group": "Well Chimneys & Perimeter Wall",
       "x-unit": "mm",
       "x-inferable": true
     },
-    "plate_chimney_thickness_mm": {
+    "perimeter_wall_thickness_mm": {
       "type": [
         "number",
         "null"
@@ -955,10 +948,10 @@
       "default": null,
       "description": "Thickness of the raised wall around the outer edge of the plate's top.",
       "x-measurement": "Horizontally from the inside face of the wall to its outside face.",
-      "x-from": "plate_chimney_inside",
-      "x-to": "plate_chimney_outside",
-      "x-label": "Plate Chimney Thickness (mm)",
-      "x-group": "Chimneys",
+      "x-from": "perimeter_wall_inside",
+      "x-to": "perimeter_wall_outside",
+      "x-label": "Perimeter Wall Thickness (mm)",
+      "x-group": "Well Chimneys & Perimeter Wall",
       "x-unit": "mm",
       "x-inferable": true
     },

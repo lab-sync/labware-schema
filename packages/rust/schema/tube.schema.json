@@ -60,9 +60,12 @@
       "x-to": "tube_rim",
       "x-not": "Not the inside depth of the tube.",
       "x-label": "Height (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
     "height_with_cap_mm": {
       "type": [
@@ -75,7 +78,7 @@
       "x-from": "tube_bottom_outside",
       "x-to": "cap_top",
       "x-label": "Height With Cap (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -91,7 +94,7 @@
       "x-to": "tube_outside_right",
       "x-not": "Not the size of the rack hole it fits.",
       "x-label": "Outer Diameter (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -107,7 +110,7 @@
       "x-to": "capped_tube_outside_right",
       "x-not": "Not the diameter of the cap alone, which is Cap Outer Diameter.",
       "x-label": "Outer Diameter With Cap (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -122,7 +125,7 @@
       "x-from": "tube_inside_left",
       "x-to": "tube_inside_right",
       "x-label": "Inner Diameter (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -138,7 +141,7 @@
       "x-to": "tube_inside_bottom",
       "x-not": "Not the outside height, which includes the bottom material and any supporting skirt.",
       "x-label": "Inner Depth (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm"
     },
     "skirt_height_mm": {
@@ -152,7 +155,7 @@
       "x-from": "tube_bottom_outside",
       "x-to": "tube_skirt_top",
       "x-label": "Skirt Height (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -165,7 +168,7 @@
       "description": "Shape of the inside bottom of the tube. A tube with a skirt can be conical inside and still stand flat.",
       "x-vocabulary": "tube_bottom_shapes",
       "x-label": "Bottom Shape",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-inferable": true
     },
     "max_volume_ul": {
@@ -380,9 +383,6 @@
       "x-label": "PCR Inhibitor Free",
       "x-group": "Storage",
       "x-inferable": true
-    },
-    "empty_mass_g": {
-      "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
     "definition_revision": {
       "$ref": "common.schema.json#/$defs/definition_revision"

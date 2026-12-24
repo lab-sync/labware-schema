@@ -88,7 +88,7 @@
       "x-not": "Not the length of the narrower body above the skirt.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)",
       "x-label": "Length (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-suggested": "127.76",
       "x-inferable": true
@@ -106,7 +106,7 @@
       "x-not": "Not the width of the narrower body above the skirt.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)",
       "x-label": "Width (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-suggested": "85.48",
       "x-inferable": true
@@ -123,7 +123,7 @@
       "x-to": "tip_deck",
       "x-not": "Not the overall height, which also includes the part of the tips above the deck.",
       "x-label": "Tip Deck Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -139,9 +139,12 @@
       "x-to": "item_top",
       "x-not": "Not the height of the box without tips, which is Tip Deck Height.",
       "x-label": "Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
     "lidded_height_mm": {
       "type": [
@@ -155,7 +158,7 @@
       "x-to": "lid_top",
       "x-not": "Not the height of the lid by itself.",
       "x-label": "Lidded Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -171,7 +174,7 @@
       "x-to": "skirt_top",
       "x-standard": "ANSI/SLAS 3-2004 (flange height)",
       "x-label": "Skirt Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -187,7 +190,7 @@
       "x-to": "next_item_resting_plane",
       "x-not": "Not the overall height of one box, and not the height of a whole stack.",
       "x-label": "Stack Pitch (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -203,7 +206,7 @@
       "x-to": "next_tip_deck",
       "x-not": "Not the pitch between two complete boxes stacked on each other.",
       "x-label": "Layer Pitch (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm"
     },
     "rows": {
@@ -369,16 +372,8 @@
       "x-label": "Box Color",
       "x-group": "Materials"
     },
-    "has_lid": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "default": null,
-      "description": "Whether the box comes with a lid.",
-      "x-label": "Has Lid",
-      "x-group": "Features",
-      "x-inferable": true
+    "lid_included": {
+      "$ref": "common.schema.json#/$defs/lid_included"
     },
     "compatible_lid_ids": {
       "$ref": "common.schema.json#/$defs/compatible_lid_ids"
@@ -472,9 +467,6 @@
       "x-label": "Default Grip Offset (mm)",
       "x-group": "Handling",
       "x-unit": "mm"
-    },
-    "empty_mass_g": {
-      "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
     "definition_revision": {
       "$ref": "common.schema.json#/$defs/definition_revision"

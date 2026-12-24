@@ -64,7 +64,7 @@ pub struct PlateDefinition {
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
     #[serde(default)]
     pub width_mm: Option<f64>,
-    /// Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if
+    /// Overall height of the plate without a lid. Includes well chimneys and a perimeter wall if
     /// the plate has them.
     ///
     /// Measured: Vertically from the resting plane up to the highest point of the plate. No lid,
@@ -153,7 +153,7 @@ pub struct PlateDefinition {
     /// Measured: Horizontally along Y between the back and front outside faces of the skirt, at the
     /// height of the top of the skirt.
     ///
-    /// Not the width of the body just above the skirt, which is Above Skirt Width.
+    /// Not the width of the body just above the skirt, which is Body Base Width.
     #[serde(default)]
     pub top_of_skirt_width_mm: Option<f64>,
     /// Outside length of the plate body where it rises from the skirt, after the wall has stepped
@@ -173,7 +173,7 @@ pub struct PlateDefinition {
     ///
     /// Not the width of the skirt itself, which is Top of Skirt Width.
     #[serde(default)]
-    pub above_skirt_width_mm: Option<f64>,
+    pub body_base_width_mm: Option<f64>,
     /// Outside length of the plate body at its top face. This is the part a lid, or the plate
     /// stacked above, fits around.
     ///
@@ -303,8 +303,9 @@ pub struct PlateDefinition {
     /// Standard: ANSI/SLAS 6-2012, section 3.9 (well depth).
     #[serde(default)]
     pub well_depth_mm: Option<f64>,
-    /// Shape of the inside bottom of the well. For a patterned reservoir, describe the repeating
-    /// features separately in the reservoir floor fields.
+    /// Inside profile of a single well or cavity. Use patterned for a reservoir floor with an array
+    /// of features. Specify the shape, counts and spacing within each cavity in the Reservoir Floor
+    /// fields.
     #[serde(default)]
     pub well_bottom_shape: Option<String>,
     /// Inside size of the well along X at the level where the shaped bottom begins. On a flat well,
@@ -439,8 +440,8 @@ pub struct PlateDefinition {
     /// below.
     #[serde(default)]
     pub well_bottom_color: String,
-    /// Whether the manufacturer supplies a lid with this plate. A separately available lid can fit
-    /// even when the plate is sold without one.
+    /// Whether the manufacturer supplies a lid with this item. A compatible lid may be sold
+    /// separately even when this item ships without one.
     #[serde(default)]
     pub lid_included: Option<bool>,
     /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
@@ -549,7 +550,7 @@ pub struct PlateDefinition {
     ///
     /// Measured: Horizontally from the inside face of the wall to its outside face.
     #[serde(default)]
-    pub plate_chimney_thickness_mm: Option<f64>,
+    pub perimeter_wall_thickness_mm: Option<f64>,
     /// Surface treatment or coating inside the wells, such as "tissue culture treated" or "low
     /// binding". "not treated" means the source says so.
     #[serde(default)]
@@ -607,7 +608,7 @@ impl PlateDefinition {
             top_of_skirt_length_mm: None,
             top_of_skirt_width_mm: None,
             body_base_length_mm: None,
-            above_skirt_width_mm: None,
+            body_base_width_mm: None,
             top_of_plate_length_mm: None,
             top_of_plate_width_mm: None,
             rows: None,
@@ -658,7 +659,7 @@ impl PlateDefinition {
             well_chimney_height_mm: None,
             well_chimney_thickness_mm: None,
             perimeter_wall_height_mm: None,
-            plate_chimney_thickness_mm: None,
+            perimeter_wall_thickness_mm: None,
             treatment: None,
             sterile: None,
             manufacturer_certified: false,
@@ -707,6 +708,13 @@ pub struct TubeDefinition {
     /// Not the inside depth of the tube.
     #[serde(default)]
     pub height_mm: Option<f64>,
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
     /// Height of the tube with its cap fully closed.
     ///
     /// Measured: Along the tube's axis from its lowest outside point to the highest point of the
@@ -840,13 +848,6 @@ pub struct TubeDefinition {
     /// Whether the manufacturer certifies the tube free of substances that inhibit PCR.
     #[serde(default)]
     pub pcr_inhibitor_free: Option<bool>,
-    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
-    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
-    ///
-    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
-    /// pack weight or loaded assembly mass is available.
-    #[serde(default)]
-    pub empty_mass_g: Option<f64>,
     /// Revision assigned to this catalog definition independently of the schema package version.
     /// Preserve the original revision text.
     #[serde(default)]
@@ -884,6 +885,7 @@ impl TubeDefinition {
             part_number: String::new(),
             labware_format: String::new(),
             height_mm: None,
+            empty_mass_g: None,
             height_with_cap_mm: None,
             outer_diameter_mm: None,
             outer_diameter_with_cap_mm: None,
@@ -910,7 +912,6 @@ impl TubeDefinition {
             sterile: None,
             dnase_rnase_free: None,
             pcr_inhibitor_free: None,
-            empty_mass_g: None,
             definition_revision: None,
             source_revision: None,
             manufacturer_certified: false,
@@ -977,6 +978,13 @@ pub struct TubeRackDefinition {
     /// Not the height with tubes in place, which is Height plus Tube Protrusion.
     #[serde(default)]
     pub height_mm: Option<f64>,
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
     /// Height of the skirt, the wider rim around the base of the rack.
     ///
     /// Measured: Vertically from the resting plane up to the top edge of the skirt, where the
@@ -1059,22 +1067,15 @@ pub struct TubeRackDefinition {
     /// Outline of a tube position at its opening, viewed from above.
     #[serde(default)]
     pub hole_shape: Option<String>,
-    /// Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width
-    /// for noncircular holes.
-    ///
-    /// Measured: Horizontally across the inside of the hole at its opening.
-    ///
-    /// Not the diameter of the tube, which is a little smaller.
-    #[serde(default)]
-    pub hole_diameter_mm: Option<f64>,
-    /// Inside span of a tube position along X. For a circular hole this equals the diameter.
+    /// Inside span of a tube position along X. For circular and square holes, record only this
+    /// span. Use the diameter for a circle and the distance between opposite walls for a square.
     ///
     /// Measured: Horizontally along X between the left and right inside faces of the empty rack
     /// opening.
     #[serde(default)]
     pub hole_opening_length_mm: Option<f64>,
-    /// Inside span of a tube position along Y. Rectangular openings can have unequal length and
-    /// width.
+    /// Inside span of a rectangular tube position along Y. For circular and square holes, leave
+    /// this unset and use Hole Opening Length for both axes.
     ///
     /// Measured: Horizontally along Y between the back and front inside faces of the empty rack
     /// opening.
@@ -1133,9 +1134,10 @@ pub struct TubeRackDefinition {
     /// from below without lifting the tubes.
     #[serde(default)]
     pub has_open_bottom: Option<bool>,
-    /// Whether the rack comes with a lid.
+    /// Whether the manufacturer supplies a lid with this item. A compatible lid may be sold
+    /// separately even when this item ships without one.
     #[serde(default)]
-    pub has_lid: Option<bool>,
+    pub lid_included: Option<bool>,
     /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
     /// compatibility is unknown. A compatible lid may be sold separately.
     #[serde(default)]
@@ -1166,13 +1168,6 @@ pub struct TubeRackDefinition {
     /// Not measured to the bottom edge of the gripper pads, and not a sideways shift.
     #[serde(default)]
     pub default_grip_offset_mm: Option<f64>,
-    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
-    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
-    ///
-    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
-    /// pack weight or loaded assembly mass is available.
-    #[serde(default)]
-    pub empty_mass_g: Option<f64>,
     /// Revision assigned to this catalog definition independently of the schema package version.
     /// Preserve the original revision text.
     #[serde(default)]
@@ -1212,6 +1207,7 @@ impl TubeRackDefinition {
             length_mm: None,
             width_mm: None,
             height_mm: None,
+            empty_mass_g: None,
             skirt_height_mm: None,
             stack_pitch_mm: None,
             lidded_height_mm: None,
@@ -1222,7 +1218,6 @@ impl TubeRackDefinition {
             row_pitch_mm: None,
             column_pitch_mm: None,
             hole_shape: None,
-            hole_diameter_mm: None,
             hole_opening_length_mm: None,
             hole_opening_width_mm: None,
             hole_depth_mm: None,
@@ -1235,7 +1230,7 @@ impl TubeRackDefinition {
             rack_color: String::new(),
             rack_style: String::new(),
             has_open_bottom: None,
-            has_lid: None,
+            lid_included: None,
             compatible_lid_ids: Vec::new(),
             prevents_tube_rotation: None,
             has_tubelock: None,
@@ -1243,7 +1238,6 @@ impl TubeRackDefinition {
             has_rack_2d_barcode: None,
             has_rack_1d_barcode: None,
             default_grip_offset_mm: None,
-            empty_mass_g: None,
             definition_revision: None,
             source_revision: None,
             manufacturer_certified: false,
@@ -1324,6 +1318,13 @@ pub struct PipetteTipBoxDefinition {
     /// Not the height of the box without tips, which is Tip Deck Height.
     #[serde(default)]
     pub height_mm: Option<f64>,
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
     /// Overall height of the box with its lid closed.
     ///
     /// Measured: Vertically from the resting plane up to the highest point of the closed lid.
@@ -1439,9 +1440,10 @@ pub struct PipetteTipBoxDefinition {
     /// Color of the box body as sold, such as clear or blue. Excludes the lid and the tips.
     #[serde(default)]
     pub box_color: String,
-    /// Whether the box comes with a lid.
+    /// Whether the manufacturer supplies a lid with this item. A compatible lid may be sold
+    /// separately even when this item ships without one.
     #[serde(default)]
-    pub has_lid: Option<bool>,
+    pub lid_included: Option<bool>,
     /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
     /// compatibility is unknown. A compatible lid may be sold separately.
     #[serde(default)]
@@ -1482,13 +1484,6 @@ pub struct PipetteTipBoxDefinition {
     /// Not measured to the bottom edge of the gripper pads, and not a sideways shift.
     #[serde(default)]
     pub default_grip_offset_mm: Option<f64>,
-    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
-    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
-    ///
-    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
-    /// pack weight or loaded assembly mass is available.
-    #[serde(default)]
-    pub empty_mass_g: Option<f64>,
     /// Revision assigned to this catalog definition independently of the schema package version.
     /// Preserve the original revision text.
     #[serde(default)]
@@ -1531,6 +1526,7 @@ impl PipetteTipBoxDefinition {
             width_mm: None,
             tip_deck_height_mm: None,
             height_mm: None,
+            empty_mass_g: None,
             lidded_height_mm: None,
             skirt_height_mm: None,
             stack_pitch_mm: None,
@@ -1547,7 +1543,7 @@ impl PipetteTipBoxDefinition {
             compatible_tip_name: String::new(),
             box_material: String::new(),
             box_color: String::new(),
-            has_lid: None,
+            lid_included: None,
             compatible_lid_ids: Vec::new(),
             is_filtered: None,
             sterile: None,
@@ -1557,7 +1553,6 @@ impl PipetteTipBoxDefinition {
             pipetting_channel_compat: Vec::new(),
             platform_compat: Vec::new(),
             default_grip_offset_mm: None,
-            empty_mass_g: None,
             definition_revision: None,
             source_revision: None,
             manufacturer_certified: false,
@@ -1626,6 +1621,13 @@ pub struct PipetteTipDefinition {
     /// Not the length that sticks out once the tip is on a pipette, which is shorter.
     #[serde(default)]
     pub length_mm: Option<f64>,
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
     /// Distance the fully mounted tip projects below the reference plane of the head identified by
     /// Mounted Length Head ID.
     ///
@@ -1706,13 +1708,6 @@ pub struct PipetteTipDefinition {
     /// Color of the tip body as sold, such as clear or black. Black usually means a conductive tip.
     #[serde(default)]
     pub color: String,
-    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
-    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
-    ///
-    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
-    /// pack weight or loaded assembly mass is available.
-    #[serde(default)]
-    pub empty_mass_g: Option<f64>,
     /// Revision assigned to this catalog definition independently of the schema package version.
     /// Preserve the original revision text.
     #[serde(default)]
@@ -1753,6 +1748,7 @@ impl PipetteTipDefinition {
             working_volume_ul: None,
             dead_volume_ul: None,
             length_mm: None,
+            empty_mass_g: None,
             mounted_length_mm: None,
             mounted_length_head_id: None,
             shaft_outer_diameter_mm: None,
@@ -1770,7 +1766,6 @@ impl PipetteTipDefinition {
             purity_certifications: Vec::new(),
             material: String::new(),
             color: String::new(),
-            empty_mass_g: None,
             definition_revision: None,
             source_revision: None,
             manufacturer_certified: false,
@@ -1830,6 +1825,13 @@ pub struct LidDefinition {
     /// Not the height of the covered item or the height the lid adds when seated.
     #[serde(default)]
     pub height_mm: Option<f64>,
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
     /// Clear span along X inside the lower opening that fits over the covered item.
     ///
     /// Measured: Measure between the inside faces of the left and right walls at the lower rim,
@@ -1849,13 +1851,6 @@ pub struct LidDefinition {
     /// roof at the center of the lid.
     #[serde(default)]
     pub inner_depth_mm: Option<f64>,
-    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
-    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
-    ///
-    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
-    /// pack weight or loaded assembly mass is available.
-    #[serde(default)]
-    pub empty_mass_g: Option<f64>,
     /// Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids
     /// cannot be stacked separately.
     ///
@@ -1950,10 +1945,10 @@ impl LidDefinition {
             length_mm: None,
             width_mm: None,
             height_mm: None,
+            empty_mass_g: None,
             inner_length_mm: None,
             inner_width_mm: None,
             inner_depth_mm: None,
-            empty_mass_g: None,
             stack_pitch_mm: None,
             nw_corner_notch: None,
             ne_corner_notch: None,

@@ -108,6 +108,9 @@
       "x-unit": "mm",
       "x-inferable": true
     },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
+    },
     "inner_length_mm": {
       "type": [
         "number",
@@ -152,9 +155,6 @@
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
-    },
-    "empty_mass_g": {
-      "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
     "stack_pitch_mm": {
       "type": [
