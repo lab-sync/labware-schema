@@ -280,6 +280,31 @@ def _plate_chimneys(labels: Labels) -> Drawing:
     return d
 
 
+def _plate_semi_skirt(labels: Labels) -> Drawing:
+    d = Drawing("plate-semi-skirt", "A semi-skirted plate, cut through its edge", 930, 420, labels)
+    deck, under, skirt, base = 130, 142, 250, 360
+    d.plane(base, 130, 900)
+    # The skirt hangs from the deck's edge; the wells hang under the deck as tubes and reach the resting plane.
+    wells = (290, 520)
+    outline: list[tuple[float, float]] = [(200, skirt), (200, deck)]
+    for x in wells:
+        outline += [(x, deck), (x + 8, 230), (x + 40, 350), (x + 70, 350), (x + 102, 230), (x + 110, deck)]
+    outline += [(720, deck), (720, under)]
+    for x in reversed(wells):
+        outline += [(x + 120, under), (x + 112, 232), (x + 78, base), (x + 32, base), (x - 2, 232), (x - 10, under)]
+    d.poly([*outline, (212, under), (212, skirt)])
+    d.v("semi_skirt_drop_mm", deck, skirt, 160, 200, side="left")
+    d.v("deck_thickness_mm", deck, under, 750, 720)
+    # The left wall of the second well, a little below the deck.
+    d.h("well_wall_thickness_mm", 515, 526, 200, side="left")
+    d.v("height_mm", deck, base, 860, 724, 602)
+    d.text(250, deck - 6, "top deck", color=GREY)
+    d.text(206, skirt + 18, "semi-skirt", color=GREY)
+    d.text(345, 200, "well", color=GREY)
+    d.text(575, 200, "well", color=GREY)
+    return d
+
+
 def _lid(d: Drawing, x: float, w: float, top: float, bottom: float, dash: bool = False) -> None:
     d.poly([(x, bottom), (x, top), (x + w, top), (x + w, bottom), (x + w - 5, bottom), (x + w - 5, top + 5), (x + 5, top + 5), (x + 5, bottom)],
            "#bfdbfe", dash)  # fmt: skip
@@ -607,6 +632,7 @@ def drawings(t: LabwareType) -> list[Drawing]:
             _plate_radii(labels),
             _plate_floor(labels),
             _plate_chimneys(labels),
+            _plate_semi_skirt(labels),
             _plate_notches(labels),
             _plate_lids(labels),
             _stack(labels, "plate-stack", "Plates in a stack", lidded=True),

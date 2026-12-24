@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 420" width="930" height="420" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>A semi-skirted plate, cut through its edge</title>
+<rect width="930" height="420" fill="#ffffff"/>
+<path d="M130 360 L900 360" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<text x="900" y="375" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<path d="M200 250 L200 130 L290 130 L298 230 L330 350 L360 350 L392 230 L400 130 L520 130 L528 230 L560 350 L590 350 L622 230 L630 130 L720 130 L720 142 L640 142 L632 232 L598 360 L552 360 L518 232 L510 142 L410 142 L402 232 L368 360 L322 360 L288 232 L280 142 L212 142 L212 250Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="semi_skirt_drop_mm">
+<path d="M197 130 L155 130" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M197 250 L155 250" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M160 130 L160 250" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="160,130 157,138 163,138" fill="#1d4ed8"/>
+<polygon points="160,250 163,242 157,242" fill="#1d4ed8"/>
+<text x="153" y="186.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Semi-Skirt</text>
+<text x="153" y="201.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Drop</text>
+</g>
+<g data-field="deck_thickness_mm">
+<path d="M723 130 L755 130" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M723 142 L755 142" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M750 110 L750 162" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="750,130 753,122 747,122" fill="#1d4ed8"/>
+<polygon points="750,142 747,150 753,150" fill="#1d4ed8"/>
+<text x="757" y="140" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Deck Thickness</text>
+</g>
+<g data-field="well_wall_thickness_mm">
+<path d="M495 200 L546 200" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="515,200 507,203 507,197" fill="#1d4ed8"/>
+<polygon points="526,200 534,197 534,203" fill="#1d4ed8"/>
+<text x="490" y="196.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Wall</text>
+<text x="490" y="211.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Thickness</text>
+</g>
+<g data-field="height_mm">
+<path d="M727 130 L865 130" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M605 360 L865 360" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M860 130 L860 360" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="860,130 857,138 863,138" fill="#1d4ed8"/>
+<polygon points="860,360 863,352 857,352" fill="#1d4ed8"/>
+<text x="867" y="249" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
+</g>
+<text x="250" y="124" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">top deck</text>
+<text x="206" y="268" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">semi-skirt</text>
+<text x="345" y="200" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">well</text>
+<text x="575" y="200" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">well</text>
+</svg>

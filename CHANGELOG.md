@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1
+
+- Add `deck_thickness_mm`, `well_wall_thickness_mm` and `semi_skirt_drop_mm` to plates. Together with
+  `skirt_type` they describe a plate whose wells hang under a thin deck as separate tubes, such as a PCR
+  plate. All three are optional and default to `null`.
+- `semi_skirt_drop_mm` is measured down from the top deck, since a semi-skirt ends above the resting plane.
+  `skirt_height_mm` keeps its meaning: the height of a full skirt above the resting plane.
+- Draw a [semi-skirted plate in section](docs/drawings/plate-semi-skirt.svg).
+
 ## 0.2.0
 
 - Add a Lid type for rigid plate, tube rack and tip box covers, including hinged covers. Support lid

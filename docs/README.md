@@ -6,7 +6,7 @@ What every field means and how it is measured, with drawings.
 
 | Page | Covers | Fields |
 |---|---|---|
-| [Plates](plate.md) | A plate or reservoir: one or more wells in a single molded part, usually on the standard footprint. | 79 |
+| [Plates](plate.md) | A plate or reservoir: one or more wells in a single molded part, usually on the standard footprint. | 82 |
 | [Tubes](tube.md) | A single tube, with or without a cap. | 39 |
 | [Tube Racks](tube_rack.md) | A rack that holds tubes in a grid. Describes the empty rack; the tubes have their own definitions. | 46 |
 | [Tip Boxes](pipette_tip_box.md) | A box or stack of pipette tips. Describes the box with its tips; the tip has its own definition. | 45 |

@@ -5,7 +5,7 @@
 use crate::types::{DefaultValue, FieldKind, LabwareField, LabwareType, VocabularyValue, WellGrid};
 
 /// Version of the schema these tables were generated from.
-pub const SCHEMA_VERSION: &str = "0.2.0";
+pub const SCHEMA_VERSION: &str = "0.2.1";
 
 static PLATE_FIELDS: &[LabwareField] = &[
     LabwareField {
@@ -261,6 +261,24 @@ static PLATE_FIELDS: &[LabwareField] = &[
         standard: "",
     },
     LabwareField {
+        key: "semi_skirt_drop_mm",
+        label: "Semi-Skirt Drop (mm)",
+        group: "Dimensions",
+        kind: FieldKind::Number,
+        unit: "mm",
+        nullable: true,
+        default: DefaultValue::Null,
+        suggested: "",
+        inferable: true,
+        vocabulary: "",
+        description: "How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. Applies only when Skirt Type is semi-skirted.",
+        measurement: "Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.",
+        measured_from: "top_deck",
+        measured_to: "semi_skirt_bottom",
+        not_to_confuse: "Not Skirt Height, which is measured up from the resting plane on a skirted plate.",
+        standard: "",
+    },
+    LabwareField {
         key: "top_of_skirt_length_mm",
         label: "Top of Skirt Length (mm)",
         group: "Dimensions",
@@ -366,6 +384,24 @@ static PLATE_FIELDS: &[LabwareField] = &[
         measured_from: "body_top_back",
         measured_to: "body_top_front",
         not_to_confuse: "",
+        standard: "",
+    },
+    LabwareField {
+        key: "deck_thickness_mm",
+        label: "Deck Thickness (mm)",
+        group: "Dimensions",
+        kind: FieldKind::Number,
+        unit: "mm",
+        nullable: true,
+        default: DefaultValue::Null,
+        suggested: "",
+        inferable: true,
+        vocabulary: "",
+        description: "Thickness of the top deck, the flat sheet between the wells that the wells hang from. Most visible on a PCR plate, where the wells stand apart underneath as separate tubes.",
+        measurement: "Vertically through the deck between two wells, from its top surface to its underside. Away from any rib, chimney or perimeter wall.",
+        measured_from: "top_deck",
+        measured_to: "top_deck_underside",
+        not_to_confuse: "Not Well Bottom Thickness, which is measured through the floor of a well.",
         standard: "",
     },
     LabwareField {
@@ -727,6 +763,24 @@ static PLATE_FIELDS: &[LabwareField] = &[
         measured_to: "well_bottom_outside",
         not_to_confuse: "Not the clearance between the resting plane and the outside of the well bottom.",
         standard: "ANSI/SLAS 6-2012, section 3.10 (bottom thickness)",
+    },
+    LabwareField {
+        key: "well_wall_thickness_mm",
+        label: "Well Wall Thickness (mm)",
+        group: "Well",
+        kind: FieldKind::Number,
+        unit: "mm",
+        nullable: true,
+        default: DefaultValue::Null,
+        suggested: "",
+        inferable: true,
+        vocabulary: "",
+        description: "Thickness of the side wall of a well. Matters where each well has a wall of its own under the deck, as the tubes of a PCR plate do.",
+        measurement: "Horizontally through the side wall of one well, from its inside face to its outside face, just below the top deck. Away from any rib joining it to its neighbors.",
+        measured_from: "well_wall_inside",
+        measured_to: "well_wall_outside",
+        not_to_confuse: "Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom Thickness, which is measured through the floor.",
+        standard: "",
     },
     LabwareField {
         key: "well_bottom_elevation_mm",
@@ -4826,7 +4880,9 @@ pub static REFERENCE_POINTS: &[(&str, &str)] = &[
     ("skirt_center_projection_left", "Edge of the raised section on a long side of the skirt nearest column 1, at the ordinary skirt height."),
     ("skirt_center_projection_right", "Edge of the raised section on a long side of the skirt nearest the last column, at the ordinary skirt height."),
     ("skirt_center_projection_top", "Top edge of the raised section centered on a long side of the skirt."),
+    ("semi_skirt_bottom", "Lower edge of a semi-skirt, the skirt that hangs from the edge of the top deck and ends above the resting plane."),
     ("top_deck", "Flat top surface of the plate between the wells. Well chimneys and the perimeter wall can rise above it."),
+    ("top_deck_underside", "Lower surface of the top deck between the wells, facing the resting plane."),
     ("grip_pad_center", "Vertical center of the gripper pads while gripping the item."),
     ("lid_grip_pad_center", "Vertical center of the gripper pads while gripping the lid on the plate."),
     ("next_item_resting_plane", "Resting plane of the next identical item in the stack. Stack the items on their own, including when stacking loose lids."),
@@ -4844,6 +4900,8 @@ pub static REFERENCE_POINTS: &[(&str, &str)] = &[
     ("bottom_edge", "Level at which the straight wall of the well ends and the shaped bottom begins."),
     ("well_inside_bottom", "Lowest point inside the well."),
     ("well_bottom_outside", "Lowest outside surface of the well bottoms, facing the resting plane."),
+    ("well_wall_inside", "Inside face of the side wall of a well, just below the top deck."),
+    ("well_wall_outside", "Outside face of the side wall of a well, just below the top deck."),
     ("notch_bottom", "Lower end of a corner notch."),
     ("well_chimney_inside", "Inside face of the collar around a well."),
     ("well_chimney_outside", "Outside face of the collar around a well."),

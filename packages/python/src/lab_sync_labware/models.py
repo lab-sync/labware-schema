@@ -153,6 +153,17 @@ class PlateDefinition(LabwareDefinition):
     a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.
     """
 
+    semi_skirt_drop_mm: Number | None = None
+    """How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends
+    above the resting plane, leaving the lower part of the wells exposed. Applies only when Skirt Type is
+    semi-skirted.
+
+    Measured: Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate.
+    Away from any notch or cutout in the skirt.
+
+    Not Skirt Height, which is measured up from the resting plane on a skirted plate.
+    """
+
     top_of_skirt_length_mm: Number | None = None
     """Outside length of the skirt at its top edge. Slightly less than Length because molded walls lean inward.
 
@@ -203,6 +214,16 @@ class PlateDefinition(LabwareDefinition):
 
     Measured: Horizontally along Y between the back and front outside faces of the body, at its top edge. No
     lid.
+    """
+
+    deck_thickness_mm: Number | None = None
+    """Thickness of the top deck, the flat sheet between the wells that the wells hang from. Most visible on a
+    PCR plate, where the wells stand apart underneath as separate tubes.
+
+    Measured: Vertically through the deck between two wells, from its top surface to its underside. Away from
+    any rib, chimney or perimeter wall.
+
+    Not Well Bottom Thickness, which is measured through the floor of a well.
     """
 
     rows: WholeNumber | None = None
@@ -379,6 +400,17 @@ class PlateDefinition(LabwareDefinition):
     Not the clearance between the resting plane and the outside of the well bottom.
 
     Standard: ANSI/SLAS 6-2012, section 3.10 (bottom thickness).
+    """
+
+    well_wall_thickness_mm: Number | None = None
+    """Thickness of the side wall of a well. Matters where each well has a wall of its own under the deck, as the
+    tubes of a PCR plate do.
+
+    Measured: Horizontally through the side wall of one well, from its inside face to its outside face, just
+    below the top deck. Away from any rib joining it to its neighbors.
+
+    Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom Thickness, which is
+    measured through the floor.
     """
 
     well_bottom_elevation_mm: Number | None = None

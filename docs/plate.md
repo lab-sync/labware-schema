@@ -70,19 +70,25 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 <a id="drawing-11"></a>
 
-**Drawing 11. Corner notches, from above and from the front**
+**Drawing 11. A semi-skirted plate, cut through its edge**
 
-![Corner notches, from above and from the front](drawings/plate-notches.svg)
+![A semi-skirted plate, cut through its edge](drawings/plate-semi-skirt.svg)
 
 <a id="drawing-12"></a>
 
-**Drawing 12. Lids: height, gripping and lifting**
+**Drawing 12. Corner notches, from above and from the front**
 
-![Lids: height, gripping and lifting](drawings/plate-lids.svg)
+![Corner notches, from above and from the front](drawings/plate-notches.svg)
 
 <a id="drawing-13"></a>
 
-**Drawing 13. Plates in a stack**
+**Drawing 13. Lids: height, gripping and lifting**
+
+![Lids: height, gripping and lifting](drawings/plate-lids.svg)
+
+<a id="drawing-14"></a>
+
+**Drawing 14. Plates in a stack**
 
 ![Plates in a stack](drawings/plate-stack.svg)
 
@@ -166,7 +172,7 @@ Overall height of the plate without a lid. Includes well chimneys and a perimete
 
 **Standard:** ANSI/SLAS 2-2004, section 4.1.1.2 (overall plate height).
 
-**Drawings:** [1](#drawing-1), [10](#drawing-10), [13](#drawing-13)
+**Drawings:** [1](#drawing-1), [10](#drawing-10), [11](#drawing-11), [14](#drawing-14)
 
 ### Empty Mass (g)
 
@@ -226,7 +232,7 @@ Overall height of the plate with the lid named in reference_lid_name fully seate
 
 **Careful:** Not the height of the lid by itself or the pitch between successive lidded plates.
 
-**Drawings:** [12](#drawing-12), [13](#drawing-13)
+**Drawings:** [13](#drawing-13), [14](#drawing-14)
 
 ### Well Bottom Clearance (mm)
 
@@ -251,6 +257,18 @@ How much of a skirt surrounds the base of the plate. This decides how the plate 
 **Known values** (others are allowed): [see definitions](vocabularies.md#skirt_types)
 
 `skirted`, `semi-skirted`, `unskirted`
+
+### Semi-Skirt Drop (mm)
+
+`semi_skirt_drop_mm` · number in millimeters · `null` when not published.
+
+How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. Applies only when Skirt Type is semi-skirted.
+
+**Measured:** Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.
+
+**Careful:** Not Skirt Height, which is measured up from the resting plane on a skirted plate.
+
+**Drawings:** [11](#drawing-11)
 
 ### Top of Skirt Length (mm)
 
@@ -319,6 +337,18 @@ Outside width of the plate body at its top face. This is the part a lid, or the 
 **Measured:** Horizontally along Y between the back and front outside faces of the body, at its top edge. No lid.
 
 **Drawings:** [2](#drawing-2)
+
+### Deck Thickness (mm)
+
+`deck_thickness_mm` · number in millimeters · `null` when not published.
+
+Thickness of the top deck, the flat sheet between the wells that the wells hang from. Most visible on a PCR plate, where the wells stand apart underneath as separate tubes.
+
+**Measured:** Vertically through the deck between two wells, from its top surface to its underside. Away from any rib, chimney or perimeter wall.
+
+**Careful:** Not Well Bottom Thickness, which is measured through the floor of a well.
+
+**Drawings:** [11](#drawing-11)
 
 ## Grid
 
@@ -554,6 +584,18 @@ Thickness of the material forming the bottom of the well. Given in micrometers, 
 
 **Drawings:** [5](#drawing-5)
 
+### Well Wall Thickness (mm)
+
+`well_wall_thickness_mm` · number in millimeters · `null` when not published.
+
+Thickness of the side wall of a well. Matters where each well has a wall of its own under the deck, as the tubes of a PCR plate do.
+
+**Measured:** Horizontally through the side wall of one well, from its inside face to its outside face, just below the top deck. Away from any rib joining it to its neighbors.
+
+**Careful:** Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom Thickness, which is measured through the floor.
+
+**Drawings:** [11](#drawing-11)
+
 ### Well Bottom Elevation (mm)
 
 `well_bottom_elevation_mm` · number in millimeters · `null` when not published.
@@ -712,7 +754,7 @@ Vertical pitch between identical plates stacked without lids. A stack of n plate
 
 **Careful:** Not the overall height of one plate, and not the height of a whole stack.
 
-**Drawings:** [13](#drawing-13)
+**Drawings:** [14](#drawing-14)
 
 ### Lidded Stack Pitch (mm)
 
@@ -724,7 +766,7 @@ Vertical pitch between identical plates, each covered by the lid named in refere
 
 **Careful:** Not the overall height of one lidded plate, which is Lidded Height.
 
-**Drawings:** [13](#drawing-13)
+**Drawings:** [14](#drawing-14)
 
 ### Lid Lift Height (mm)
 
@@ -736,7 +778,7 @@ Vertical distance needed to lift the lid named in reference_lid_name clear of th
 
 **Careful:** Not the thickness or height of the lid.
 
-**Drawings:** [12](#drawing-12)
+**Drawings:** [13](#drawing-13)
 
 ### Default Grip Offset (mm)
 
@@ -760,7 +802,7 @@ Height of the gripper pad centers above the plate's resting plane while gripping
 
 **Careful:** Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the lid.
 
-**Drawings:** [12](#drawing-12)
+**Drawings:** [13](#drawing-13)
 
 ## Corner Notches
 
@@ -772,7 +814,7 @@ Whether the back left corner of the body, the one next to well A1, is cut off at
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [12](#drawing-12)
 
 ### NE Corner Notch
 
@@ -782,7 +824,7 @@ Whether the back right corner of the body, next to the last column of row A, is 
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [12](#drawing-12)
 
 ### SW Corner Notch
 
@@ -792,7 +834,7 @@ Whether the front left corner of the body, next to column 1 of the last row, is 
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [12](#drawing-12)
 
 ### SE Corner Notch
 
@@ -802,7 +844,7 @@ Whether the front right corner of the body, next to the last well, is cut off at
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [12](#drawing-12)
 
 ### Notch Depth (mm)
 
@@ -814,7 +856,7 @@ How far down the corner notches reach. A notch that stops at the skirt has a dep
 
 **Careful:** Not how far the notch cuts in from the corner when seen from above.
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [12](#drawing-12)
 
 ## Well Chimneys & Perimeter Wall
 

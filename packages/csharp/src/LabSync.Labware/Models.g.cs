@@ -207,6 +207,17 @@ public sealed class PlateDefinition : LabwareDefinition
     }
 
     /// <summary>
+    /// <para>How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the
+    /// deck and ends above the resting plane, leaving the lower part of the wells exposed. Applies only when
+    /// Skirt Type is semi-skirted.</para>
+    /// <para>Measured: Vertically from the top deck down to the lower edge of the skirt, on a long side of
+    /// the plate. Away from any notch or cutout in the skirt.</para>
+    /// <para>Not Skirt Height, which is measured up from the resting plane on a skirted plate.</para>
+    /// </summary>
+    [JsonPropertyName("semi_skirt_drop_mm")]
+    public double? SemiSkirtDropMm { get; set; }
+
+    /// <summary>
     /// <para>Outside length of the skirt at its top edge. Slightly less than Length because molded walls lean
     /// inward.</para>
     /// <para>Measured: Horizontally along X between the left and right outside faces of the skirt, at the
@@ -263,6 +274,16 @@ public sealed class PlateDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("top_of_plate_width_mm")]
     public double? TopOfPlateWidthMm { get; set; }
+
+    /// <summary>
+    /// <para>Thickness of the top deck, the flat sheet between the wells that the wells hang from. Most
+    /// visible on a PCR plate, where the wells stand apart underneath as separate tubes.</para>
+    /// <para>Measured: Vertically through the deck between two wells, from its top surface to its underside.
+    /// Away from any rib, chimney or perimeter wall.</para>
+    /// <para>Not Well Bottom Thickness, which is measured through the floor of a well.</para>
+    /// </summary>
+    [JsonPropertyName("deck_thickness_mm")]
+    public double? DeckThicknessMm { get; set; }
 
     /// <summary>
     /// Number of rows of wells. Rows are lettered from the back (A, B, C, ...) and run left to right.
@@ -456,6 +477,17 @@ public sealed class PlateDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("well_bottom_thickness_um")]
     public double? WellBottomThicknessUm { get; set; }
+
+    /// <summary>
+    /// <para>Thickness of the side wall of a well. Matters where each well has a wall of its own under the
+    /// deck, as the tubes of a PCR plate do.</para>
+    /// <para>Measured: Horizontally through the side wall of one well, from its inside face to its outside
+    /// face, just below the top deck. Away from any rib joining it to its neighbors.</para>
+    /// <para>Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom Thickness,
+    /// which is measured through the floor.</para>
+    /// </summary>
+    [JsonPropertyName("well_wall_thickness_mm")]
+    public double? WellWallThicknessMm { get; set; }
 
     /// <summary>
     /// <para>Nominal height of the inside floor of a flat-bottom well above the resting plane.</para>

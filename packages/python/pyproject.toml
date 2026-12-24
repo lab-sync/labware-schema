@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lab-sync-labware"
-version = "0.2.0"
+version = "0.2.1"
 description = "Field definitions for plates, lids, tubes, tube racks, pipette tips and tip boxes."
 readme = "README.md"
 license = "MIT"

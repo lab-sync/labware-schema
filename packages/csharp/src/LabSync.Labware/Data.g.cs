@@ -250,6 +250,23 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
+            key: "semi_skirt_drop_mm",
+            label: "Semi-Skirt Drop (mm)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. Applies only when Skirt Type is semi-skirted.",
+            measurement: "Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.",
+            measuredFrom: "top_deck",
+            measuredTo: "semi_skirt_bottom",
+            notToConfuse: "Not Skirt Height, which is measured up from the resting plane on a skirted plate.",
+            standard: ""),
+        new LabwareField(
             key: "top_of_skirt_length_mm",
             label: "Top of Skirt Length (mm)",
             group: "Dimensions",
@@ -350,6 +367,23 @@ public static class LabwareTypes
             measuredFrom: "body_top_back",
             measuredTo: "body_top_front",
             notToConfuse: "",
+            standard: ""),
+        new LabwareField(
+            key: "deck_thickness_mm",
+            label: "Deck Thickness (mm)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Thickness of the top deck, the flat sheet between the wells that the wells hang from. Most visible on a PCR plate, where the wells stand apart underneath as separate tubes.",
+            measurement: "Vertically through the deck between two wells, from its top surface to its underside. Away from any rib, chimney or perimeter wall.",
+            measuredFrom: "top_deck",
+            measuredTo: "top_deck_underside",
+            notToConfuse: "Not Well Bottom Thickness, which is measured through the floor of a well.",
             standard: ""),
         new LabwareField(
             key: "rows",
@@ -691,6 +725,23 @@ public static class LabwareTypes
             measuredTo: "well_bottom_outside",
             notToConfuse: "Not the clearance between the resting plane and the outside of the well bottom.",
             standard: "ANSI/SLAS 6-2012, section 3.10 (bottom thickness)"),
+        new LabwareField(
+            key: "well_wall_thickness_mm",
+            label: "Well Wall Thickness (mm)",
+            group: "Well",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Thickness of the side wall of a well. Matters where each well has a wall of its own under the deck, as the tubes of a PCR plate do.",
+            measurement: "Horizontally through the side wall of one well, from its inside face to its outside face, just below the top deck. Away from any rib joining it to its neighbors.",
+            measuredFrom: "well_wall_inside",
+            measuredTo: "well_wall_outside",
+            notToConfuse: "Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom Thickness, which is measured through the floor.",
+            standard: ""),
         new LabwareField(
             key: "well_bottom_elevation_mm",
             label: "Well Bottom Elevation (mm)",
@@ -4584,7 +4635,9 @@ public static class ReferencePoints
         ["skirt_center_projection_left"] = "Edge of the raised section on a long side of the skirt nearest column 1, at the ordinary skirt height.",
         ["skirt_center_projection_right"] = "Edge of the raised section on a long side of the skirt nearest the last column, at the ordinary skirt height.",
         ["skirt_center_projection_top"] = "Top edge of the raised section centered on a long side of the skirt.",
+        ["semi_skirt_bottom"] = "Lower edge of a semi-skirt, the skirt that hangs from the edge of the top deck and ends above the resting plane.",
         ["top_deck"] = "Flat top surface of the plate between the wells. Well chimneys and the perimeter wall can rise above it.",
+        ["top_deck_underside"] = "Lower surface of the top deck between the wells, facing the resting plane.",
         ["grip_pad_center"] = "Vertical center of the gripper pads while gripping the item.",
         ["lid_grip_pad_center"] = "Vertical center of the gripper pads while gripping the lid on the plate.",
         ["next_item_resting_plane"] = "Resting plane of the next identical item in the stack. Stack the items on their own, including when stacking loose lids.",
@@ -4602,6 +4655,8 @@ public static class ReferencePoints
         ["bottom_edge"] = "Level at which the straight wall of the well ends and the shaped bottom begins.",
         ["well_inside_bottom"] = "Lowest point inside the well.",
         ["well_bottom_outside"] = "Lowest outside surface of the well bottoms, facing the resting plane.",
+        ["well_wall_inside"] = "Inside face of the side wall of a well, just below the top deck.",
+        ["well_wall_outside"] = "Outside face of the side wall of a well, just below the top deck.",
         ["notch_bottom"] = "Lower end of a corner notch.",
         ["well_chimney_inside"] = "Inside face of the collar around a well.",
         ["well_chimney_outside"] = "Outside face of the collar around a well.",
@@ -5111,7 +5166,7 @@ public static class HoleShapes
 public static class LabwareConstants
 {
     /// <summary>Version of the schema this package was generated from.</summary>
-    public const string SchemaVersion = "0.2.0";
+    public const string SchemaVersion = "0.2.1";
 
     /// <summary>
     /// Nominal outside length (X) of the standard footprint. ANSI/SLAS 1-2004, section 4.1.1.
