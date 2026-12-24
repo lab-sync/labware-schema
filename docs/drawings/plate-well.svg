@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 480" width="1020" height="480" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>One well, cut through the middle and from above</title>
+<rect width="1020" height="480" fill="#ffffff"/>
+<path d="M40 415 L600 415" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<text x="600" y="430" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<path d="M105 90 L150 90 L172 260 L275 335 L378 260 L400 90 L445 90 L445 106 L416 106 L394 268 L295 353 L255 353 L156 268 L134 106 L105 106Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="well_length_mm">
+<path d="M150 87 L150 50" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M400 87 L400 50" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M150 55 L400 55" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="150,55 158,52 158,58" fill="#1d4ed8"/>
+<polygon points="400,55 392,58 392,52" fill="#1d4ed8"/>
+<text x="275" y="49" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Length</text>
+</g>
+<g data-field="well_bottom_edge_length_mm">
+<path d="M172 260 L378 260" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="172,260 180,257 180,263" fill="#1d4ed8"/>
+<polygon points="378,260 370,263 370,257" fill="#1d4ed8"/>
+<text x="275" y="254" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Bottom Edge Length</text>
+</g>
+<g data-field="well_bottom_edge_depth_mm">
+<path d="M448 90 L490 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M395 260 L490 260" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M485 90 L485 260" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="485,90 482,98 488,98" fill="#1d4ed8"/>
+<polygon points="485,260 488,252 482,252" fill="#1d4ed8"/>
+<text x="492" y="171.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Bottom</text>
+<text x="492" y="186.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Edge Depth</text>
+</g>
+<g data-field="well_depth_mm">
+<path d="M448 90 L595 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M278 335 L595 335" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M590 90 L590 335" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="590,90 587,98 593,98" fill="#1d4ed8"/>
+<polygon points="590,335 593,327 587,327" fill="#1d4ed8"/>
+<text x="597" y="216.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Depth</text>
+</g>
+<g data-field="well_bottom_thickness_um">
+<path d="M272 335 L100 335" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M252 353 L100 353" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M105 315 L105 373" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="105,335 108,327 102,327" fill="#1d4ed8"/>
+<polygon points="105,353 102,361 108,361" fill="#1d4ed8"/>
+<text x="98" y="340.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Bottom</text>
+<text x="98" y="355.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Thickness</text>
+</g>
+<g data-field="plate_bottom_height_mm">
+<path d="M298 353 L345 353" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M298 415 L345 415" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M340 353 L340 415" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="340,353 337,361 343,361" fill="#1d4ed8"/>
+<polygon points="340,415 343,407 337,407" fill="#1d4ed8"/>
+<text x="347" y="380.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Plate Bottom</text>
+<text x="347" y="395.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
+</g>
+<text x="275" y="465" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cut through the well</text>
+<path d="M710 140 L900 140 L900 310 L710 310Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M732 168 L878 168 L878 282 L732 282Z" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<g data-field="well_length_mm">
+<path d="M710 137 L710 95" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M900 137 L900 95" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M710 100 L900 100" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="710,100 718,97 718,103" fill="#1d4ed8"/>
+<polygon points="900,100 892,103 892,97" fill="#1d4ed8"/>
+<text x="805" y="94" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Length</text>
+</g>
+<g data-field="well_width_mm">
+<path d="M903 140 L940 140" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M903 310 L940 310" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M935 140 L935 310" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="935,140 932,148 938,148" fill="#1d4ed8"/>
+<polygon points="935,310 938,302 932,302" fill="#1d4ed8"/>
+<text x="942" y="229" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Width</text>
+</g>
+<g data-field="well_bottom_edge_width_mm">
+<path d="M748 168 L748 282" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="748,168 745,176 751,176" fill="#1d4ed8"/>
+<polygon points="748,282 751,274 745,274" fill="#1d4ed8"/>
+<text x="755" y="221.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Bottom</text>
+<text x="755" y="236.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Edge Width</text>
+</g>
+<g data-field="well_bottom_edge_length_mm">
+<path d="M732 285 L732 345" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M878 285 L878 345" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M732 340 L878 340" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="732,340 740,337 740,343" fill="#1d4ed8"/>
+<polygon points="878,340 870,343 870,337" fill="#1d4ed8"/>
+<text x="805" y="356" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Bottom Edge Length</text>
+</g>
+<text x="805" y="400" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">The same well from above.</text>
+<text x="805" y="418" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Dashed: where the shaped bottom begins</text>
+</svg>

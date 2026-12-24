@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Shared fields",
+  "description": "Fields that mean the same on every labware type.",
+  "$defs": {
+    "name": {
+      "type": "string",
+      "description": "Unique identifier of the definition, usually the manufacturer and part number in lowercase, such as corning_3342. Other records refer to the labware by this name.",
+      "x-label": "Name",
+      "x-group": "Identification"
+    },
+    "description": {
+      "type": "string",
+      "default": "",
+      "description": "Free text about the labware: what it is for, which part numbers it covers, and where its numbers came from.",
+      "x-label": "Description",
+      "x-group": "Identification"
+    },
+    "manufacturer": {
+      "type": "string",
+      "default": "",
+      "description": "Company that makes the labware, not the distributor that sells it. Empty if unknown.",
+      "x-label": "Manufacturer",
+      "x-group": "Identification"
+    },
+    "product_name": {
+      "type": "string",
+      "default": "",
+      "description": "The manufacturer's own name for the product, as printed on its catalog page or data sheet.",
+      "x-label": "Product Name",
+      "x-group": "Identification"
+    },
+    "part_number": {
+      "type": "string",
+      "default": "",
+      "description": "The manufacturer's catalog or order number (SKU) for exactly this item. Variants with different geometry get their own definition.",
+      "x-label": "Part Number",
+      "x-group": "Identification"
+    },
+    "manufacturer_certified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the manufacturer itself has confirmed the values in this definition. False means the values were transcribed or measured by someone else; it does not mean they are wrong.",
+      "x-not": "Not a statement about the product's own quality certificates.",
+      "x-label": "Manufacturer Certified",
+      "x-group": "Documentation",
+      "x-suggested": "false"
+    },
+    "data_sheet_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "default": null,
+      "description": "Web address of the manufacturer's data sheet, drawing or product page that the values came from.",
+      "x-label": "Data Sheet URL",
+      "x-group": "Documentation"
+    },
+    "model_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "default": null,
+      "description": "Web address of a 3D model of the labware, such as a STEP or GLB file.",
+      "x-label": "3D Model URL",
+      "x-group": "Documentation"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>A tip, cut through the middle</title>
+<rect width="760" height="470" fill="#ffffff"/>
+<path d="M280 110 L292 110 L300 190 L316 380 L304 380 L286 190Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M380 110 L368 110 L360 190 L344 380 L356 380 L374 190Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M298 172 L362 172 L360 190 L300 190Z" fill="#fde68a" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M330 95 L330 395" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 3 2 3"/>
+<g data-field="has_filter">
+<path d="M342 181 L470 181" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<circle cx="342" cy="181" r="3" fill="#1d4ed8"/>
+<text x="474" y="185" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Has Filter</text>
+</g>
+<g data-field="shaft_inner_diameter_mm">
+<path d="M292 107 L292 75" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M368 107 L368 75" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M292 80 L368 80" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="292,80 300,77 300,83" fill="#1d4ed8"/>
+<polygon points="368,80 360,83 360,77" fill="#1d4ed8"/>
+<text x="330" y="74" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Shaft Inner Diameter</text>
+</g>
+<g data-field="shaft_outer_diameter_mm">
+<path d="M280 107 L280 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M380 107 L380 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M280 45 L380 45" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="280,45 288,42 288,48" fill="#1d4ed8"/>
+<polygon points="380,45 372,48 372,42" fill="#1d4ed8"/>
+<text x="330" y="39" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Shaft Outer Diameter</text>
+</g>
+<g data-field="tip_inner_diameter_mm">
+<path d="M316 383 L316 410" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M344 383 L344 410" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M316 405 L344 405" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="316,405 324,402 324,408" fill="#1d4ed8"/>
+<polygon points="344,405 336,408 336,402" fill="#1d4ed8"/>
+<text x="330" y="421" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Tip Inner Diameter</text>
+</g>
+<g data-field="tip_outer_diameter_mm">
+<path d="M304 383 L304 445" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M356 383 L356 445" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M304 440 L356 440" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="304,440 312,437 312,443" fill="#1d4ed8"/>
+<polygon points="356,440 348,443 348,437" fill="#1d4ed8"/>
+<text x="330" y="456" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Tip Outer Diameter</text>
+</g>
+<g data-field="length_mm">
+<path d="M277 110 L215 110" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M301 380 L215 380" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M220 110 L220 380" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="220,110 217,118 223,118" fill="#1d4ed8"/>
+<polygon points="220,380 223,372 217,372" fill="#1d4ed8"/>
+<text x="213" y="249" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Length</text>
+</g>
+<text x="400" y="116" text-anchor="start" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Wide end, fits on the pipette</text>
+<text x="400" y="380" text-anchor="start" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Narrow end, enters the well</text>
+</svg>

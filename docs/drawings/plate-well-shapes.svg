@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 230" width="910" height="230" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>What Well Length and Well Width mean for each well shape</title>
+<rect width="910" height="230" fill="#ffffff"/>
+<circle cx="155" cy="105" r="40" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<g data-field="well_length_mm">
+<path d="M115 102 L115 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M195 102 L195 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M115 45 L195 45" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="115,45 123,42 123,48" fill="#1d4ed8"/>
+<polygon points="195,45 187,48 187,42" fill="#1d4ed8"/>
+<text x="155" y="39" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Length</text>
+</g>
+<g data-field="well_width_mm">
+<path d="M152 65 L98 65" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M152 145 L98 145" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M103 65 L103 145" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="103,65 100,73 106,73" fill="#1d4ed8"/>
+<polygon points="103,145 106,137 100,137" fill="#1d4ed8"/>
+<text x="96" y="109" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Width</text>
+</g>
+<text x="155" y="180" text-anchor="middle" fill="#1f2937" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">circular</text>
+<text x="155" y="198" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">diameter</text>
+<path d="M330 65 L410 65 L410 145 L330 145Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="well_length_mm">
+<path d="M330 62 L330 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M410 62 L410 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M330 45 L410 45" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="330,45 338,42 338,48" fill="#1d4ed8"/>
+<polygon points="410,45 402,48 402,42" fill="#1d4ed8"/>
+<text x="370" y="39" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Length</text>
+</g>
+<g data-field="well_width_mm">
+<path d="M327 65 L313 65" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M327 145 L313 145" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M318 65 L318 145" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="318,65 315,73 321,73" fill="#1d4ed8"/>
+<polygon points="318,145 321,137 315,137" fill="#1d4ed8"/>
+<text x="311" y="109" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Width</text>
+</g>
+<text x="370" y="180" text-anchor="middle" fill="#1f2937" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">square</text>
+<text x="370" y="198" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">side to side</text>
+<path d="M523 67 L647 67 L647 143 L523 143Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="well_length_mm">
+<path d="M523 64 L523 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M647 64 L647 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M523 45 L647 45" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="523,45 531,42 531,48" fill="#1d4ed8"/>
+<polygon points="647,45 639,48 639,42" fill="#1d4ed8"/>
+<text x="585" y="39" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Length</text>
+</g>
+<g data-field="well_width_mm">
+<path d="M520 67 L506 67" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M520 143 L506 143" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M511 67 L511 143" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="511,67 508,75 514,75" fill="#1d4ed8"/>
+<polygon points="511,143 514,135 508,135" fill="#1d4ed8"/>
+<text x="504" y="109" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Width</text>
+</g>
+<text x="585" y="180" text-anchor="middle" fill="#1f2937" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">rectangular</text>
+<text x="585" y="198" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">side to side</text>
+<path d="M800 65 L840 105 L800 145 L760 105Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="well_length_mm">
+<path d="M760 102 L760 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M840 102 L840 40" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M760 45 L840 45" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="760,45 768,42 768,48" fill="#1d4ed8"/>
+<polygon points="840,45 832,48 832,42" fill="#1d4ed8"/>
+<text x="800" y="39" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Length</text>
+</g>
+<g data-field="well_width_mm">
+<path d="M797 65 L743 65" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M797 145 L743 145" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M748 65 L748 145" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="748,65 745,73 751,73" fill="#1d4ed8"/>
+<polygon points="748,145 751,137 745,137" fill="#1d4ed8"/>
+<text x="741" y="109" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Width</text>
+</g>
+<text x="800" y="180" text-anchor="middle" fill="#1f2937" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">diamond</text>
+<text x="800" y="198" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">corner to corner</text>
+</svg>

@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pipette_tip.schema.json",
+  "title": "Tip",
+  "description": "A single disposable pipette tip.",
+  "type": "object",
+  "x-type": "pipette_tip",
+  "x-title-plural": "Tips",
+  "x-aliases": [
+    "tip",
+    "tips",
+    "pipette-tip",
+    "pipette-tips",
+    "pipette_tips"
+  ],
+  "x-detect-fields": [
+    "shaft_outer_diameter_mm",
+    "tip_outer_diameter_mm",
+    "volume_ul"
+  ],
+  "x-default-columns": [
+    "manufacturer",
+    "volume_ul",
+    "length_mm",
+    "has_filter",
+    "tip_type"
+  ],
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/description"
+    },
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/manufacturer"
+    },
+    "product_name": {
+      "$ref": "common.schema.json#/$defs/product_name"
+    },
+    "part_number": {
+      "$ref": "common.schema.json#/$defs/part_number"
+    },
+    "volume_ul": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Total volume the tip holds when filled completely. A filter tip is full when liquid reaches the filter.",
+      "x-measurement": "From the open end of the tip up to the filter, or up to the end of the pipette when there is no filter.",
+      "x-not": "Not the size printed on the box if that is rounded: a \"1000 uL\" tip may hold 1070 uL.",
+      "x-label": "Volume (uL)",
+      "x-group": "Volume",
+      "x-unit": "uL",
+      "x-inferable": true
+    },
+    "working_volume_ul": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Largest volume recommended for use. Smaller than Volume where the manufacturer leaves an air gap below the filter or pipette.",
+      "x-measurement": "As published by the manufacturer. Leave unset rather than copying Volume.",
+      "x-not": "Not the full capacity, which is Volume.",
+      "x-label": "Working Volume (uL)",
+      "x-group": "Volume",
+      "x-unit": "uL",
+      "x-inferable": true
+    },
+    "dead_volume_ul": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Volume left in the tip after it has been emptied as far as it can be.",
+      "x-measurement": "As published by the manufacturer. Depends on the pipetting method.",
+      "x-label": "Dead Volume (uL)",
+      "x-group": "Volume",
+      "x-unit": "uL",
+      "x-inferable": true
+    },
+    "length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Overall length of the tip by itself.",
+      "x-measurement": "Along the tip's axis from the wide end that fits on the pipette to the narrow open end. Not mounted.",
+      "x-from": "tip_wide_end",
+      "x-to": "tip_narrow_end",
+      "x-not": "Not the length that sticks out once the tip is on a pipette, which is shorter.",
+      "x-label": "Length (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "shaft_outer_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside diameter of the tip at its wide end, where it fits on the pipette.",
+      "x-measurement": "Across the outside of the tip at its wide end.",
+      "x-from": "wide_end_outside_left",
+      "x-to": "wide_end_outside_right",
+      "x-not": "Not the outside diameter at the narrow end, which is Tip Outer Diameter.",
+      "x-label": "Shaft Outer Diameter (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "shaft_inner_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside diameter of the tip at its wide end, where the pipette goes in.",
+      "x-measurement": "Across the inside of the tip at its wide end.",
+      "x-from": "wide_end_inside_left",
+      "x-to": "wide_end_inside_right",
+      "x-not": "Not the size of the opening liquid passes through, which is Tip Inner Diameter.",
+      "x-label": "Shaft Inner Diameter (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "tip_outer_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside diameter of the tip at its narrow end, the part that enters a well.",
+      "x-measurement": "Across the outside of the tip at its narrow open end.",
+      "x-from": "narrow_end_outside_left",
+      "x-to": "narrow_end_outside_right",
+      "x-not": "Not the outside diameter at the wide end, which is Shaft Outer Diameter.",
+      "x-label": "Tip Outer Diameter (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "tip_inner_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside diameter of the opening that liquid passes through. Also called the orifice or bore.",
+      "x-measurement": "Across the inside of the tip at its narrow open end.",
+      "x-from": "narrow_end_inside_left",
+      "x-to": "narrow_end_inside_right",
+      "x-not": "Not the inside diameter at the wide end, which is Shaft Inner Diameter.",
+      "x-label": "Tip Inner Diameter (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "has_filter": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the tip contains a filter that keeps liquid and aerosols out of the pipette. Also called a barrier tip.",
+      "x-label": "Has Filter",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "filter_material": {
+      "type": "string",
+      "default": "",
+      "description": "Material of the filter, such as polyethylene. Empty when there is no filter.",
+      "x-label": "Filter Material",
+      "x-group": "Features"
+    },
+    "low_retention": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the inside of the tip is made or treated so that less liquid sticks to it.",
+      "x-label": "Low Retention",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "sterile": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the item is sold sterile. False means it is sold non-sterile, even if it can be sterilized later.",
+      "x-label": "Sterile",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "is_conductive": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the tip conducts electricity, which lets the pipette detect the liquid surface by capacitance. Conductive tips are usually black.",
+      "x-label": "Conductive",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "tip_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "General shape of the tip.",
+      "x-vocabulary": "tip_types",
+      "x-label": "Tip Type",
+      "x-group": "Features",
+      "x-inferable": true
+    },
+    "pipetting_channel_compat": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Pipetting heads or channels the tip fits, such as 1000_uL_channel or 96_multiprobe_head. An empty list means no information, not that nothing fits.",
+      "x-label": "Pipetting Channel Compatibility",
+      "x-group": "Compatibility"
+    },
+    "platform_compat": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Liquid handlers the tip is made for, such as microlab_star. An empty list means no information, not that nothing fits.",
+      "x-label": "Platform Compatibility",
+      "x-group": "Compatibility"
+    },
+    "purity_certifications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Contaminants the manufacturer certifies the tip free of, such as dnase_free or pyrogen_free. An empty list means none are stated.",
+      "x-label": "Purity Certifications",
+      "x-group": "Compatibility"
+    },
+    "material": {
+      "type": "string",
+      "default": "",
+      "description": "Material of the tip, such as polypropylene. Excludes the filter.",
+      "x-label": "Material",
+      "x-group": "Materials"
+    },
+    "color": {
+      "type": "string",
+      "default": "",
+      "description": "Color of the tip body as sold, such as clear or black. Black usually means a conductive tip.",
+      "x-label": "Color",
+      "x-group": "Materials"
+    },
+    "manufacturer_certified": {
+      "$ref": "common.schema.json#/$defs/manufacturer_certified"
+    },
+    "data_sheet_url": {
+      "$ref": "common.schema.json#/$defs/data_sheet_url"
+    },
+    "model_url": {
+      "$ref": "common.schema.json#/$defs/model_url"
+    }
+  }
+}

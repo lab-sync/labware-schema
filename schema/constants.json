@@ -1,0 +1,127 @@
+{
+  "description": "Numbers shared by every consumer. Lengths are millimeters.",
+  "constants": {
+    "footprint_length_mm": {
+      "value": 127.76,
+      "description": "Nominal outside length (X) of the standard footprint.",
+      "source": "ANSI/SLAS 1-2004, section 4.1.1"
+    },
+    "footprint_width_mm": {
+      "value": 85.48,
+      "description": "Nominal outside width (Y) of the standard footprint.",
+      "source": "ANSI/SLAS 1-2004, section 4.1.1"
+    },
+    "footprint_tolerance_mm": {
+      "value": 0.5,
+      "description": "Allowed deviation of the footprint, plus or minus, at any point along a side.",
+      "source": "ANSI/SLAS 1-2004, section 4.1.1.2"
+    },
+    "footprint_corner_tolerance_mm": {
+      "value": 0.25,
+      "description": "Allowed deviation of the footprint, plus or minus, within 12.7 mm of a corner.",
+      "source": "ANSI/SLAS 1-2004, section 4.1.1.1"
+    },
+    "footprint_corner_radius_mm": {
+      "value": 3.18,
+      "description": "Nominal outside radius of the footprint's four corners.",
+      "source": "ANSI/SLAS 1-2004, section 4.1.2"
+    },
+    "standard_plate_height_mm": {
+      "value": 14.35,
+      "description": "Height of a standard plate. Deep-well and low-profile plates differ.",
+      "source": "ANSI/SLAS 2-2004, section 4.1.1"
+    },
+    "flange_height_short_mm": {
+      "value": 2.41,
+      "description": "Short skirt (flange) height.",
+      "source": "ANSI/SLAS 3-2004, section 4.1.1"
+    },
+    "flange_height_medium_mm": {
+      "value": 6.1,
+      "description": "Medium skirt (flange) height.",
+      "source": "ANSI/SLAS 3-2004, section 4.2.1"
+    },
+    "flange_height_tall_mm": {
+      "value": 7.62,
+      "description": "Tall skirt (flange) height.",
+      "source": "ANSI/SLAS 3-2004, section 4.3.1"
+    }
+  },
+  "well_grids": {
+    "description": "Common well counts and their layout. The pitch is set by ANSI/SLAS 4-2004 for 96, 384 and 1536 wells; for the others it is what manufacturers normally use.",
+    "grids": [
+      {
+        "wells": 1,
+        "rows": 1,
+        "columns": 1,
+        "pitch_mm": null,
+        "standard": false,
+        "labware_format": null
+      },
+      {
+        "wells": 6,
+        "rows": 2,
+        "columns": 3,
+        "pitch_mm": 39.0,
+        "standard": false,
+        "labware_format": "6 Well Plate"
+      },
+      {
+        "wells": 12,
+        "rows": 3,
+        "columns": 4,
+        "pitch_mm": 26.0,
+        "standard": false,
+        "labware_format": "12 Well Plate"
+      },
+      {
+        "wells": 24,
+        "rows": 4,
+        "columns": 6,
+        "pitch_mm": 19.3,
+        "standard": false,
+        "labware_format": "24 Well Plate"
+      },
+      {
+        "wells": 48,
+        "rows": 6,
+        "columns": 8,
+        "pitch_mm": 13.0,
+        "standard": false,
+        "labware_format": "48 Well Plate"
+      },
+      {
+        "wells": 96,
+        "rows": 8,
+        "columns": 12,
+        "pitch_mm": 9.0,
+        "standard": true,
+        "labware_format": "96 Well Plate"
+      },
+      {
+        "wells": 384,
+        "rows": 16,
+        "columns": 24,
+        "pitch_mm": 4.5,
+        "standard": true,
+        "labware_format": "384 Well Plate"
+      },
+      {
+        "wells": 1536,
+        "rows": 32,
+        "columns": 48,
+        "pitch_mm": 2.25,
+        "standard": true,
+        "labware_format": "1536 Well Plate"
+      },
+      {
+        "wells": 3456,
+        "rows": 48,
+        "columns": 72,
+        "pitch_mm": 1.5,
+        "standard": false,
+        "labware_format": "3456 Well Plate"
+      }
+    ]
+  }
+}

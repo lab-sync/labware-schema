@@ -1,0 +1,277 @@
+{
+  "description": "Known values of the categorical fields. Advisory: a record holding another value is still valid.",
+  "vocabularies": {
+    "skirt_types": {
+      "description": "How much of a skirt surrounds the base of a plate.",
+      "values": [
+        {
+          "value": "skirted",
+          "description": "A full-height skirt on all four sides. The standard shape for robotic handling."
+        },
+        {
+          "value": "semi-skirted",
+          "description": "A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers."
+        },
+        {
+          "value": "unskirted",
+          "description": "No skirt. The plate rests on its wells or in a holder."
+        }
+      ]
+    },
+    "well_shapes": {
+      "description": "Shape of a well opening seen from above.",
+      "values": [
+        {
+          "value": "circular",
+          "description": "Round. Well Length and Well Width are both the diameter."
+        },
+        {
+          "value": "square",
+          "description": "Four equal sides parallel to the plate's edges, usually with rounded corners."
+        },
+        {
+          "value": "rectangular",
+          "description": "Four sides parallel to the plate's edges, longer in one direction. Typical of reservoirs."
+        },
+        {
+          "value": "diamond",
+          "description": "A square turned 45 degrees. Well Length and Well Width are both measured corner to corner."
+        }
+      ]
+    },
+    "well_bottom_shapes": {
+      "description": "Shape of the inside bottom of a well. The family groups names that mean the same geometry.",
+      "values": [
+        {
+          "value": "flat",
+          "description": "Level floor across the whole well.",
+          "family": "flat"
+        },
+        {
+          "value": "conical",
+          "description": "Round opening narrowing in a straight line to a point.",
+          "family": "conical"
+        },
+        {
+          "value": "pcr",
+          "description": "The steep cone of a PCR well. Same geometry family as conical.",
+          "family": "conical"
+        },
+        {
+          "value": "v",
+          "description": "V-bottom. Another name for conical.",
+          "family": "conical"
+        },
+        {
+          "value": "pyramid",
+          "description": "Flat sides narrowing to a point, one pyramid per well.",
+          "family": "pyramid"
+        },
+        {
+          "value": "16-row-pyramid",
+          "description": "Reservoir with 16 row-shaped cavities, each with one long pyramid-shaped floor.",
+          "family": "pyramid"
+        },
+        {
+          "value": "24-column-pyramid",
+          "description": "Reservoir with 24 column-shaped cavities, each with one long pyramid-shaped floor.",
+          "family": "pyramid"
+        },
+        {
+          "value": "spheroid",
+          "description": "Rounded, dome-shaped floor.",
+          "family": "spheroid"
+        },
+        {
+          "value": "round",
+          "description": "Round bottom. Another name for spheroid.",
+          "family": "spheroid"
+        },
+        {
+          "value": "u",
+          "description": "U-bottom. Another name for spheroid.",
+          "family": "spheroid"
+        },
+        {
+          "value": "c",
+          "description": "C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the apps draw it fully rounded.",
+          "family": "spheroid"
+        },
+        {
+          "value": "24-pyramid",
+          "description": "Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities.",
+          "family": "multi_pyramid",
+          "feature_count": 24,
+          "feature_layout": "grid"
+        },
+        {
+          "value": "96-pyramid",
+          "description": "Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns.",
+          "family": "multi_pyramid",
+          "feature_count": 96,
+          "feature_layout": "grid"
+        },
+        {
+          "value": "384-pyramid",
+          "description": "Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns.",
+          "family": "multi_pyramid",
+          "feature_count": 384,
+          "feature_layout": "grid"
+        },
+        {
+          "value": "8-row-pyramid",
+          "description": "Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8 row-shaped cavities.",
+          "family": "multi_pyramid",
+          "feature_count": 8,
+          "feature_layout": "row"
+        },
+        {
+          "value": "12-column-pyramid",
+          "description": "Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of 12 column-shaped cavities.",
+          "family": "multi_pyramid",
+          "feature_count": 12,
+          "feature_layout": "column"
+        }
+      ]
+    },
+    "tube_bottom_shapes": {
+      "description": "Shape of the inside bottom of a tube.",
+      "values": [
+        {
+          "value": "flat",
+          "description": "Level floor.",
+          "family": "flat"
+        },
+        {
+          "value": "round",
+          "description": "Rounded, dome-shaped floor.",
+          "family": "spheroid"
+        },
+        {
+          "value": "conical",
+          "description": "Narrows in a straight line to a point.",
+          "family": "conical"
+        },
+        {
+          "value": "v",
+          "description": "V-bottom. Another name for conical.",
+          "family": "conical"
+        },
+        {
+          "value": "u",
+          "description": "U-bottom. Another name for round.",
+          "family": "spheroid"
+        }
+      ]
+    },
+    "tube_cap_types": {
+      "description": "How a tube's cap closes.",
+      "values": [
+        {
+          "value": "screw",
+          "description": "Screws onto or into the tube."
+        },
+        {
+          "value": "screw-auto-friendly",
+          "description": "Screw cap shaped so that an automated decapper can grip and turn it."
+        },
+        {
+          "value": "septum-tpe",
+          "description": "Has a soft thermoplastic elastomer (TPE) center that a needle or tip can pierce."
+        },
+        {
+          "value": "snap",
+          "description": "Snaps over the rim. Often attached to the tube by a hinge."
+        },
+        {
+          "value": "push",
+          "description": "Pushes into the opening and is held by friction."
+        },
+        {
+          "value": "heat-seal",
+          "description": "Closed with a film or foil bonded by heat. There is no separate cap."
+        }
+      ]
+    },
+    "tube_thread_types": {
+      "description": "Which side of a tube its screw thread is on.",
+      "values": [
+        {
+          "value": "internal",
+          "description": "On the inside of the tube. The cap screws into it."
+        },
+        {
+          "value": "external",
+          "description": "On the outside of the tube. The cap screws over it."
+        },
+        {
+          "value": "none",
+          "description": "The tube has no thread. Different from unset, which means unknown."
+        }
+      ]
+    },
+    "tube_rack_styles": {
+      "description": "Construction style of a tube rack, as the manufacturer describes it.",
+      "values": [
+        {
+          "value": "HighBase",
+          "description": "Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which supports it better during automated capping and decapping but makes it harder to lift out by hand. The lid is a separate choice."
+        },
+        {
+          "value": "LowBase",
+          "description": "Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed, which makes it easier to lift out by hand but supports it less. The lid is a separate choice."
+        },
+        {
+          "value": "1-Piece-Base",
+          "description": "Base molded as a single part."
+        },
+        {
+          "value": "2-Piece-Base",
+          "description": "Base assembled from two parts."
+        },
+        {
+          "value": "Cryo",
+          "description": "Rack made for frozen storage."
+        },
+        {
+          "value": "Standard",
+          "description": "Ordinary rack with no special construction."
+        }
+      ]
+    },
+    "tip_types": {
+      "description": "General shape of a pipette tip.",
+      "values": [
+        {
+          "value": "standard",
+          "description": "Ordinary tapered tip."
+        },
+        {
+          "value": "wide_bore",
+          "description": "Larger opening than a standard tip of the same volume, for thick liquids or fragile samples such as cells."
+        },
+        {
+          "value": "slim",
+          "description": "Narrower outside than a standard tip of the same volume, to reach into narrow tubes and wells."
+        },
+        {
+          "value": "rocket",
+          "description": "Hamilton's product name for a tip made for its 384 MultiProbe Head."
+        }
+      ]
+    },
+    "tip_box_container_formats": {
+      "description": "How the tips in a box are packed.",
+      "values": [
+        {
+          "value": "tip_box",
+          "description": "One layer of tips, each standing in its own hole in a deck."
+        },
+        {
+          "value": "stacked_tips",
+          "description": "Several layers of tips packed in a stack, with no lid of their own."
+        }
+      ]
+    }
+  }
+}

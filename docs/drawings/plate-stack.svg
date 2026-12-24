@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>Plates in a stack</title>
+<rect width="900" height="380" fill="#ffffff"/>
+<path d="M60 320 L850 320" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<text x="850" y="335" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<path d="M200 320 L206 290 L222 290 L230 220 L340 220 L348 290 L364 290 L370 320Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M200 242 L206 212 L222 212 L230 142 L340 142 L348 212 L364 212 L370 242Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M200 164 L206 134 L222 134 L230 64 L340 64 L348 134 L364 134 L370 164Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="stack_height_mm">
+<path d="M373 242 L415 242" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M373 320 L415 320" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M410 242 L410 320" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="410,242 407,250 413,250" fill="#1d4ed8"/>
+<polygon points="410,320 413,312 407,312" fill="#1d4ed8"/>
+<text x="417" y="285" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Height</text>
+</g>
+<g data-field="stack_height_mm">
+<path d="M373 164 L415 164" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M373 242 L415 242" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M410 164 L410 242" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="410,164 407,172 413,172" fill="#1d4ed8"/>
+<polygon points="410,242 413,234 407,234" fill="#1d4ed8"/>
+<text x="417" y="207" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Height</text>
+</g>
+<g data-field="height_mm">
+<path d="M227 64 L160 64" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M197 164 L160 164" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M165 64 L165 164" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="165,64 162,72 168,72" fill="#1d4ed8"/>
+<polygon points="165,164 168,156 162,156" fill="#1d4ed8"/>
+<text x="158" y="118" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
+</g>
+<text x="285" y="362" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Without lids</text>
+<path d="M580 320 L586 290 L602 290 L610 220 L720 220 L728 290 L744 290 L750 320Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M603 240 L603 212 L727 212 L727 240 L722 240 L722 217 L608 217 L608 240Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M580 230 L586 200 L602 200 L610 130 L720 130 L728 200 L744 200 L750 230Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M603 150 L603 122 L727 122 L727 150 L722 150 L722 127 L608 127 L608 150Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="lidded_stack_height_mm">
+<path d="M753 230 L777 230" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M753 320 L777 320" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M772 230 L772 320" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="772,230 769,238 775,238" fill="#1d4ed8"/>
+<polygon points="772,320 775,312 769,312" fill="#1d4ed8"/>
+<text x="779" y="271.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Lidded Stack</text>
+<text x="779" y="286.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
+</g>
+<g data-field="lidded_height_mm">
+<path d="M600 122 L545 122" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M577 230 L545 230" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M550 122 L550 230" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="550,122 547,130 553,130" fill="#1d4ed8"/>
+<polygon points="550,230 553,222 547,222" fill="#1d4ed8"/>
+<text x="543" y="180" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Lidded Height</text>
+</g>
+<text x="665" y="362" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">With lids</text>
+</svg>

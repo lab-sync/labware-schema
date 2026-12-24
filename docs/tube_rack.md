@@ -1,0 +1,361 @@
+<!-- Generated from schema/ by `python -m generator build`. Do not edit. -->
+
+# Tube Racks
+
+A rack that holds tubes in a grid. Describes the empty rack; the tubes have their own definitions.
+
+The drawings are schematic, not to scale. [Reference points](reference-points.md) defines every edge and plane.
+
+## Drawings
+
+<a id="drawing-1"></a>
+
+**Drawing 1. Rack from the front, with the right half cut open**
+
+![Rack from the front, with the right half cut open](drawings/tube_rack-side.svg)
+
+<a id="drawing-2"></a>
+
+**Drawing 2. Rack from above: footprint and tube positions**
+
+![Rack from above: footprint and tube positions](drawings/tube_rack-top.svg)
+
+<a id="drawing-3"></a>
+
+**Drawing 3. Racks in a stack**
+
+![Racks in a stack](drawings/tube_rack-stack.svg)
+
+## Identification
+
+### Name
+
+`name` · text · Required.
+
+Unique identifier of the definition, usually the manufacturer and part number in lowercase, such as corning_3342. Other records refer to the labware by this name.
+
+### Description
+
+`description` · text · Empty text when left out.
+
+Free text about the labware: what it is for, which part numbers it covers, and where its numbers came from.
+
+### Manufacturer
+
+`manufacturer` · text · Empty text when left out.
+
+Company that makes the labware, not the distributor that sells it. Empty if unknown.
+
+### Product Name
+
+`product_name` · text · Empty text when left out.
+
+The manufacturer's own name for the product, as printed on its catalog page or data sheet.
+
+### Part Number
+
+`part_number` · text · Empty text when left out.
+
+The manufacturer's catalog or order number (SKU) for exactly this item. Variants with different geometry get their own definition.
+
+### Format
+
+`labware_format` · text · Empty text when left out.
+
+Short name for the kind of rack, normally the number of tube positions, such as "96 Format" or "24 Tube Rack".
+
+## Footprint
+
+### Length (mm)
+
+`length_mm` · number in millimeters · `null` when not published.
+
+Outside length of the base footprint, along the direction in which column numbers increase (X). 127.76 mm on standard-footprint labware.
+
+**Measured:** Horizontally between the left and right outside edges of the base, at the resting plane. No lid.
+
+**Careful:** Not the length of the narrower body above the skirt.
+
+**Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
+
+**Drawings:** [1](#drawing-1), [2](#drawing-2)
+
+### Width (mm)
+
+`width_mm` · number in millimeters · `null` when not published.
+
+Outside width of the base footprint, along the direction in which row letters advance (Y). 85.48 mm on standard-footprint labware.
+
+**Measured:** Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.
+
+**Careful:** Not the width of the narrower body above the skirt.
+
+**Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
+
+**Drawings:** [2](#drawing-2)
+
+### Height (mm)
+
+`height_mm` · number in millimeters · `null` when not published.
+
+Height of the rack body by itself, without tubes or a lid.
+
+**Measured:** Vertically from the resting plane up to the highest point of the rack. No lid and no tubes.
+
+**Careful:** Not the height with tubes in place, which is Height plus Tube Protrusion.
+
+**Drawings:** [1](#drawing-1), [3](#drawing-3)
+
+### Skirt Height (mm)
+
+`skirt_height_mm` · number in millimeters · `null` when not published.
+
+Height of the skirt, the wider rim around the base of the rack.
+
+**Measured:** Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps inward.
+
+**Standard:** ANSI/SLAS 3-2004 (flange height).
+
+**Drawings:** [1](#drawing-1)
+
+### Stack Height (mm)
+
+`stack_height_mm` · number in millimeters · `null` when not published.
+
+Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x Stack Height.
+
+**Measured:** Vertically from the resting plane of one rack to the resting plane of an identical rack stacked directly on it. No lids or tubes.
+
+**Careful:** Not the overall height of one rack, and not the height of a whole stack.
+
+**Drawings:** [3](#drawing-3)
+
+### Lidded Height (mm)
+
+`lidded_height_mm` · number in millimeters · `null` when not published.
+
+Overall height of the rack with its lid fully seated.
+
+**Measured:** Vertically from the resting plane up to the highest point of the lid, with the lid closed on the rack.
+
+**Careful:** Not the height of the lid by itself.
+
+**Drawings:** [1](#drawing-1)
+
+## Grid
+
+### Rows
+
+`rows` · whole number · `null` when not published.
+
+Number of rows of tube positions. Rows are lettered from the back (A, B, C, ...) and run left to right.
+
+### Columns
+
+`columns` · whole number · `null` when not published.
+
+Number of columns of tube positions. Columns are numbered from the left (1, 2, 3, ...) and run back to front.
+
+### A1 Center X (mm)
+
+`a1_center_x_mm` · number in millimeters · `null` when not published.
+
+How far the center of tube position A1 is from the left edge of the footprint. A1 is at the back left when viewed from above.
+
+**Measured:** Horizontally along X from the left outside edge of the footprint to the center of tube position A1.
+
+**Careful:** Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.
+
+**Standard:** ANSI/SLAS 4-2004 (well column position).
+
+**Drawings:** [2](#drawing-2)
+
+### A1 Center Y (mm)
+
+`a1_center_y_mm` · number in millimeters · `null` when not published.
+
+How far the center of tube position A1 is from the back edge of the footprint, the edge nearest row A.
+
+**Measured:** Horizontally along Y from the back outside edge of the footprint to the center of tube position A1.
+
+**Careful:** Not measured from the front edge, as software with its origin at the front left would do.
+
+**Standard:** ANSI/SLAS 4-2004 (well row position).
+
+**Drawings:** [2](#drawing-2)
+
+### Row Pitch (mm)
+
+`row_pitch_mm` · number in millimeters · `null` when not published.
+
+Spacing between neighboring rows, such as A and B.
+
+**Measured:** Horizontally along Y from the center of a tube position in one row to the center of the tube position in the same column of the next row. 0 when there is only one row.
+
+**Careful:** Not the gap between the walls of two tube positions, and not the spacing within a row, which is Column Pitch.
+
+**Standard:** ANSI/SLAS 4-2004 (well row position).
+
+**Drawings:** [2](#drawing-2)
+
+### Column Pitch (mm)
+
+`column_pitch_mm` · number in millimeters · `null` when not published.
+
+Spacing between neighboring columns, such as 1 and 2.
+
+**Measured:** Horizontally along X from the center of a tube position in one column to the center of the tube position in the same row of the next column. 0 when there is only one column.
+
+**Careful:** Not the gap between the walls of two tube positions, and not the spacing within a column, which is Row Pitch.
+
+**Standard:** ANSI/SLAS 4-2004 (well column position).
+
+**Drawings:** [2](#drawing-2)
+
+## Holes
+
+### Hole Diameter (mm)
+
+`hole_diameter_mm` · number in millimeters · `null` when not published.
+
+Inside size of the hole each tube sits in. For a square hole, the distance between opposite walls.
+
+**Measured:** Horizontally across the inside of the hole at its opening.
+
+**Careful:** Not the diameter of the tube, which is a little smaller.
+
+**Drawings:** [1](#drawing-1)
+
+### Hole Depth (mm)
+
+`hole_depth_mm` · number in millimeters · `null` when not published.
+
+How deep a tube can sit in the rack.
+
+**Measured:** Vertically from the opening of the hole down to the surface that supports the tube.
+
+**Careful:** Not the overall height of the rack.
+
+**Drawings:** [1](#drawing-1)
+
+### Tube Protrusion (mm)
+
+`tube_protrusion_mm` · number in millimeters · `null` when not published.
+
+How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+
+**Measured:** Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.
+
+**Careful:** Not the whole height of the tube, part of which sits inside the rack.
+
+**Drawings:** [1](#drawing-1)
+
+### Compatible Tube
+
+`compatible_tube_name` · text · Empty text when left out.
+
+A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of it.
+
+## Materials
+
+### Rack Material
+
+`rack_material` · text · Empty text when left out.
+
+Material of the rack body, such as polypropylene or polycarbonate.
+
+### Rack Color
+
+`rack_color` · text · Empty text when left out.
+
+Color of the rack body as sold, such as clear, black or white. Excludes the lid.
+
+## Features
+
+### Rack Style
+
+`rack_style` · text · Empty text when left out.
+
+The manufacturer's name for how the rack is built, such as Azenta's HighBase and LowBase.
+
+**Known values** (others are allowed): [see definitions](vocabularies.md#tube_rack_styles)
+
+`HighBase`, `LowBase`, `1-Piece-Base`, `2-Piece-Base`, `Cryo`, `Standard`
+
+### Open Bottom
+
+`has_open_bottom` · yes/no · `null` when not published.
+
+Whether the tube positions are open underneath, so that codes on the tube bases can be read from below without lifting the tubes.
+
+### Has Lid
+
+`has_lid` · yes/no · `null` when not published.
+
+Whether the rack comes with a lid.
+
+### Twist Lock
+
+`has_twistlock` · yes/no · `null` when not published.
+
+Whether the rack stops tubes from turning, so that screw caps can be removed and replaced without holding the tubes.
+
+### Tube Lock
+
+`has_tubelock` · yes/no · `null` when not published.
+
+Whether the rack holds tubes in place so that they do not lift or fall out when the rack is moved or turned over.
+
+### Lid Lock
+
+`has_lidlock` · yes/no · `null` when not published.
+
+Whether the lid locks onto the rack instead of only resting on it.
+
+### Rack 2D Barcode
+
+`has_rack_2d_barcode` · yes/no · `null` when not published.
+
+Whether the rack itself, not its tubes, carries a 2D code such as Data Matrix.
+
+### Rack 1D Barcode
+
+`has_rack_1d_barcode` · yes/no · `null` when not published.
+
+Whether the rack itself, not its tubes, carries a linear barcode.
+
+## Handling
+
+### Default Grip Offset (mm)
+
+`default_grip_offset_mm` · number in millimeters · `null` when not published.
+
+Height at which a robot should grip the item: how far the vertical center of the gripper pads sits above the surface the item rests on.
+
+**Measured:** Vertically from the resting plane up to the vertical center of the gripper pads, with the item standing on that plane.
+
+**Careful:** Not measured to the bottom edge of the gripper pads, and not a sideways shift.
+
+**Drawings:** [1](#drawing-1)
+
+## Documentation
+
+### Manufacturer Certified
+
+`manufacturer_certified` · yes/no · `false` when left out.
+
+Whether the manufacturer itself has confirmed the values in this definition. False means the values were transcribed or measured by someone else; it does not mean they are wrong.
+
+**Careful:** Not a statement about the product's own quality certificates.
+
+### Data Sheet URL
+
+`data_sheet_url` · web address · `null` when not published.
+
+Web address of the manufacturer's data sheet, drawing or product page that the values came from.
+
+### 3D Model URL
+
+`model_url` · web address · `null` when not published.
+
+Web address of a 3D model of the labware, such as a STEP or GLB file.

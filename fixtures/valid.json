@@ -1,0 +1,177 @@
+[
+  {
+    "note": "Only a name. Everything else takes its default.",
+    "type": "plate",
+    "record": {
+      "name": "minimal"
+    }
+  },
+  {
+    "note": "Only a name. Everything else takes its default.",
+    "type": "tube",
+    "record": {
+      "name": "minimal"
+    }
+  },
+  {
+    "note": "Only a name. Everything else takes its default.",
+    "type": "tube_rack",
+    "record": {
+      "name": "minimal"
+    }
+  },
+  {
+    "note": "Only a name. Everything else takes its default.",
+    "type": "pipette_tip",
+    "record": {
+      "name": "minimal"
+    }
+  },
+  {
+    "note": "Only a name. Everything else takes its default.",
+    "type": "pipette_tip_box",
+    "record": {
+      "name": "minimal"
+    }
+  },
+  {
+    "note": "A 96-well plate with lid, partly known. Null means not published and must survive.",
+    "type": "plate",
+    "record": {
+      "name": "example_96_round",
+      "description": "Made-up example.",
+      "manufacturer": "Example",
+      "part_number": "EX-96",
+      "labware_format": "96 Well Plate",
+      "length_mm": 127.76,
+      "width_mm": 85.48,
+      "height_mm": 14.35,
+      "skirt_height_mm": 2.41,
+      "lidded_height_mm": 16.5,
+      "rows": 8,
+      "columns": 12,
+      "a1_center_x_mm": 14.38,
+      "a1_center_y_mm": 11.24,
+      "row_pitch_mm": 9,
+      "column_pitch_mm": 9,
+      "well_shape": "circular",
+      "well_length_mm": 6.9,
+      "well_width_mm": 6.9,
+      "well_depth_mm": 10.7,
+      "well_bottom_shape": "round",
+      "well_bottom_thickness_um": null,
+      "max_well_volume_ul": 360,
+      "nw_corner_notch": true,
+      "sterile": false
+    }
+  },
+  {
+    "note": "A value outside the known vocabulary is accepted.",
+    "type": "plate",
+    "record": {
+      "name": "example_new_bottom",
+      "well_bottom_shape": "wavy",
+      "skirt_type": "half-height"
+    }
+  },
+  {
+    "note": "A field from a newer schema version is kept.",
+    "type": "plate",
+    "record": {
+      "name": "example_future",
+      "height_mm": 14.35,
+      "well_bottom_angle_deg": 37.5,
+      "nested_future": {
+        "a": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "note": "Null is different from false.",
+    "type": "plate",
+    "record": {
+      "name": "example_unknown_sterile",
+      "sterile": null,
+      "treatment": null
+    }
+  },
+  {
+    "note": "A 2D-coded storage tube with its cap.",
+    "type": "tube",
+    "record": {
+      "name": "example_tube",
+      "labware_format": "96 Format",
+      "height_mm": 43.1,
+      "height_with_cap_mm": 46.3,
+      "cap_height_mm": 3.2,
+      "outer_diameter_mm": 8.2,
+      "max_volume_ul": 1100,
+      "working_volume_ul": 1000,
+      "thread_type": "external",
+      "cap_type": "screw-auto-friendly",
+      "has_cap": true,
+      "has_2d_barcode": true,
+      "minimum_temperature_c": -196,
+      "maximum_temperature_c": 121
+    }
+  },
+  {
+    "note": "A rack.",
+    "type": "tube_rack",
+    "record": {
+      "name": "example_rack",
+      "rows": 8,
+      "columns": 12,
+      "hole_diameter_mm": 8.4,
+      "hole_depth_mm": 22.4,
+      "rack_style": "HighBase",
+      "compatible_tube_name": "example_tube"
+    }
+  },
+  {
+    "note": "Lists.",
+    "type": "pipette_tip",
+    "record": {
+      "name": "example_tip",
+      "volume_ul": 1070,
+      "working_volume_ul": 1000,
+      "length_mm": 95.1,
+      "tip_type": "wide_bore",
+      "has_filter": true,
+      "pipetting_channel_compat": [
+        "1000_uL_channel"
+      ],
+      "platform_compat": [],
+      "purity_certifications": [
+        "dnase_free",
+        "rnase_free"
+      ]
+    }
+  },
+  {
+    "note": "Box height plus protrusion equals height.",
+    "type": "pipette_tip_box",
+    "record": {
+      "name": "example_box",
+      "box_height_mm": 85,
+      "tip_protrusion_mm": 25,
+      "height_mm": 110,
+      "container_format": "tip_box",
+      "rows": 8,
+      "columns": 12,
+      "compatible_tip_name": "example_tip"
+    }
+  },
+  {
+    "note": "Counts written as decimals, as a spreadsheet export does. They are still whole numbers.",
+    "type": "plate",
+    "record": {
+      "name": "whole_number_forms",
+      "rows": 8.0,
+      "columns": 1.2e1
+    }
+  }
+]

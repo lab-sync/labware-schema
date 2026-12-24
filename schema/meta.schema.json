@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "meta.schema.json",
+  "title": "Rules for a field definition",
+  "description": "Checks the x- keywords on every field in this directory. The generator applies it and then checks what a schema cannot say, such as whether a reference point exists.",
+  "type": "object",
+  "required": ["type", "description", "x-label", "x-group"],
+  "properties": {
+    "type": {
+      "oneOf": [
+        { "enum": ["string", "boolean", "array"] },
+        {
+          "type": "array",
+          "prefixItems": [{ "enum": ["string", "number", "integer", "boolean"] }, { "const": "null" }],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "items": { "const": { "type": "string" } },
+    "format": { "const": "uri" },
+    "default": { "type": ["string", "boolean", "array", "null"] },
+    "description": { "type": "string", "minLength": 20, "pattern": "\\.$" },
+    "x-measurement": { "type": "string", "minLength": 20, "pattern": "\\.$" },
+    "x-from": { "type": "string" },
+    "x-to": { "type": "string" },
+    "x-not": { "type": "string", "pattern": "^Not .*\\.$" },
+    "x-standard": { "type": "string", "pattern": "^ANSI/SLAS [0-9]-20[0-9]{2}" },
+    "x-vocabulary": { "type": "string" },
+    "x-label": { "type": "string", "minLength": 2 },
+    "x-group": { "type": "string", "minLength": 2 },
+    "x-unit": { "enum": ["mm", "um", "uL", "C"] },
+    "x-suggested": { "type": "string" },
+    "x-inferable": { "const": true }
+  },
+  "dependentRequired": { "x-from": ["x-to"], "x-to": ["x-from"], "x-unit": ["x-measurement"] },
+  "additionalProperties": false
+}

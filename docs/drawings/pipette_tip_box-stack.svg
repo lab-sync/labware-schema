@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>Tip boxes in a stack; tips reach into the box above (dashed)</title>
+<rect width="560" height="380" fill="#ffffff"/>
+<path d="M60 320 L510 320" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<text x="510" y="335" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<path d="M200 320 L206 290 L222 290 L230 242 L340 242 L348 290 L364 290 L370 320Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M200 242 L206 212 L222 212 L230 164 L340 164 L348 212 L364 212 L370 242Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M200 164 L206 134 L222 134 L230 86 L340 86 L348 134 L364 134 L370 164Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M246 220 L264 220 L262 242 L248 242Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M276 220 L294 220 L292 242 L278 242Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M306 220 L324 220 L322 242 L308 242Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M246 142 L264 142 L262 164 L248 164Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M276 142 L294 142 L292 164 L278 164Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M306 142 L324 142 L322 164 L308 164Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M246 64 L264 64 L262 86 L248 86Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M276 64 L294 64 L292 86 L278 86Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M306 64 L324 64 L322 86 L308 86Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="stack_height_mm">
+<path d="M373 242 L415 242" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M373 320 L415 320" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M410 242 L410 320" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="410,242 407,250 413,250" fill="#1d4ed8"/>
+<polygon points="410,320 413,312 407,312" fill="#1d4ed8"/>
+<text x="417" y="285" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Height</text>
+</g>
+<g data-field="stack_height_mm">
+<path d="M373 164 L415 164" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M373 242 L415 242" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M410 164 L410 242" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="410,164 407,172 413,172" fill="#1d4ed8"/>
+<polygon points="410,242 413,234 407,234" fill="#1d4ed8"/>
+<text x="417" y="207" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Height</text>
+</g>
+<g data-field="height_mm">
+<path d="M227 64 L160 64" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M197 164 L160 164" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M165 64 L165 164" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="165,64 162,72 168,72" fill="#1d4ed8"/>
+<polygon points="165,164 168,156 162,156" fill="#1d4ed8"/>
+<text x="158" y="118" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
+</g>
+<text x="285" y="362" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Without lids</text>
+</svg>
