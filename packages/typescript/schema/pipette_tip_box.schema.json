@@ -14,7 +14,7 @@
     "pipette_tip_boxes"
   ],
   "x-detect-fields": [
-    "compatible_tip_name",
+    "reference_tip_name",
     "tip_protrusion_mm",
     "container_format",
     "compatible_tip_names"
@@ -133,7 +133,7 @@
         "null"
       ],
       "default": null,
-      "description": "Overall height of the box without its lid and with a full set of tips. Tip Deck Height + Tip Protrusion = Height.",
+      "description": "Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck Height + Tip Protrusion = Height.",
       "x-measurement": "Vertically from the resting plane up to the top of the seated tips. No lid.",
       "x-from": "resting_plane",
       "x-to": "item_top",
@@ -341,7 +341,7 @@
         "null"
       ],
       "default": null,
-      "description": "How far seated tips stand up above the deck.",
+      "description": "How far the seated tips named in reference_tip_name stand above the deck.",
       "x-measurement": "Vertically from the top of the deck up to the wide end of a seated tip.",
       "x-from": "tip_deck",
       "x-to": "item_top",
@@ -351,12 +351,13 @@
       "x-unit": "mm",
       "x-inferable": true
     },
-    "compatible_tip_name": {
+    "reference_tip_name": {
       "type": "string",
       "default": "",
-      "description": "The tip the box holds, by the tip's name in the catalog or its part number.",
-      "x-label": "Compatible Tip",
-      "x-group": "Holes"
+      "description": "Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name from compatible_tip_names or leave this field empty if unknown.",
+      "x-label": "Reference Tip Name",
+      "x-group": "Compatibility",
+      "x-reference-list": "compatible_tip_names"
     },
     "box_material": {
       "type": "string",

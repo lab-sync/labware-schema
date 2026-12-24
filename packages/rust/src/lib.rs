@@ -12,6 +12,28 @@
 //! # Ok::<(), serde_json::Error>(())
 //! ```
 
+// Reuse the same fields and serde defaults to read the entire record before
+// checking references, regardless of the order of keys in the input.
+macro_rules! checked_definition {
+    ($(#[$attr:meta])* pub struct $name:ident { $($fields:tt)* }) => {
+        $(#[$attr])*
+        pub struct $name { $($fields)* }
+
+        impl<'de> serde::Deserialize<'de> for $name {
+            fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+                type Definition = $name;
+                #[derive(serde::Deserialize)]
+                #[serde(remote = "Definition")]
+                struct Fields { $($fields)* }
+
+                let record = Fields::deserialize(deserializer)?;
+                record.validate_references().map_err(serde::de::Error::custom)?;
+                Ok(record)
+            }
+        }
+    };
+}
+
 mod data;
 mod models;
 mod types;

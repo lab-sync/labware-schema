@@ -55,6 +55,7 @@ def test_generated_files_are_current(model: Model) -> None:
         ("height_mm", {"x_label": "Length (mm)"}, "label 'Length (mm)' is used twice"),
         ("height_mm", {"x_unit": "uL"}, "does not end in _ul"),
         ("height_mm", {"x_unit": "g"}, "does not end in _g"),
+        ("height_mm", {"x_reference_list": "compatible_lid_names"}, "x-reference-list requires a text field"),
         ("height_mm", {"x_unti": "mm"}, "x-unti"),
         ("well_opening_shape", {"x_vocabulary": "nonsense"}, "unknown vocabulary 'nonsense'"),
         ("sterile", {"type": "array", "default": ["x"]}, "a list defaults to an empty list"),
@@ -72,8 +73,45 @@ def test_example_keys_are_declared(model: Model) -> None:
     keys = {t.slug: {f.key for f in (*t.record_fields, *t.fields)} for t in model.types}
     for case in json.loads((ROOT / "fixtures" / "valid.json").read_text()):
         record = case["record"]
-        extras = {"well_bottom_angle_deg", "nested_future"} if record["name"] == "example_future" else set()
+        extras = {
+            "example_future": {"well_bottom_angle_deg", "nested_future"},
+            "unrelated_reference": {"reference_lid_name"},
+        }.get(record["name"], set())
         assert record.keys() - keys[case["type"]] == extras
+
+
+def test_catalog_references(model: Model) -> None:
+    lid = ("reference_lid_name", "compatible_lid_names")
+    tube = ("reference_tube_name", "compatible_tube_names")
+    tip = ("reference_tip_name", "compatible_tip_names")
+    assert {t.slug: set(t.references) for t in model.types if t.references} == {
+        "plate": {lid},
+        "tube_rack": {lid, tube},
+        "pipette_tip_box": {lid, tip},
+    }
+    types = {t.slug: t for t in model.types}
+    assert tube[0] in types["tube_rack"].detect_fields
+    assert tube[0] in types["tube_rack"].default_columns
+    assert tip[0] in types["pipette_tip_box"].detect_fields
+
+
+def test_catalog_reference_target_must_be_a_list(copy: Path) -> None:
+    path = copy / "common.schema.json"
+    doc = json.loads(path.read_text())
+    doc["$defs"]["reference_lid_name"]["x-reference-list"] = "lid_included"
+    path.write_text(json.dumps(doc))
+    with pytest.raises(SchemaError, match="x-reference-list must name a list"):
+        load(copy)
+
+
+def test_new_reference_constraint_is_breaking(model: Model, copy: Path) -> None:
+    path = copy / "common.schema.json"
+    doc = json.loads(path.read_text())
+    del doc["$defs"]["reference_lid_name"]["x-reference-list"]
+    path.write_text(json.dumps(doc))
+    found = compat.changes(load(copy), model)
+    assert len(found) == 3
+    assert all(level == "major" and "reference_list" in message for level, message in found)
 
 
 def test_well_geometry(model: Model) -> None:

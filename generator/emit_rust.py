@@ -34,9 +34,10 @@ def _default(f: Field) -> str:
 
 
 def _struct(t: LabwareType, record_fields: tuple[Field, ...]) -> list[str]:
+    derive = "Serialize" if t.references else "Serialize, Deserialize"
     out = [
         *_doc([t.description]),
-        "#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]",
+        f"#[derive(Debug, Clone, PartialEq, {derive})]",
         "#[non_exhaustive]",
         f"pub struct {t.class_name} {{",
     ]
@@ -55,6 +56,10 @@ def _struct(t: LabwareType, record_fields: tuple[Field, ...]) -> list[str]:
         "    #[serde(flatten)]",
         "    pub extra: BTreeMap<String, Value>,",
         "}",
+    ]
+    if t.references:
+        out = ["checked_definition! {", *out, "}"]
+    out += [
         "",
         f"impl {t.class_name} {{",
         "    /// A definition with a name and nothing else known.",
@@ -65,9 +70,21 @@ def _struct(t: LabwareType, record_fields: tuple[Field, ...]) -> list[str]:
         "            extra: BTreeMap::new(),",
         "        }",
         "    }",
-        "}",
-        "",
     ]
+    if t.references:
+        out += [
+            "",
+            "    /// Check reference names after editing. Deserialization runs this check automatically.",
+            "    pub fn validate_references(&self) -> Result<(), &'static str> {",
+        ]
+        for key, names in t.references:
+            out += [
+                f"        if !self.{key}.is_empty() && !self.{names}.contains(&self.{key}) {{",
+                f'            return Err("{key} must be listed in {names}");',
+                "        }",
+            ]
+        out += ["        Ok(())", "    }"]
+    out += ["}", ""]
     for f in fields:
         if f.default not in (None, "", False, []):
             out += [f"fn default_{t.slug}_{f.key}() -> {_type(f)} {{", f"    {_default(f)}", "}", ""]

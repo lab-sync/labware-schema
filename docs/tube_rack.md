@@ -274,7 +274,7 @@ How deep a tube can sit in the rack.
 
 `tube_protrusion_mm` · number in millimeters · `null` when not published.
 
-How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+How far a seated tube stands above the rack, for the tube named in reference_tube_name.
 
 **Measured:** Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.
 
@@ -286,7 +286,7 @@ How far a seated tube stands above the rack, for the tube named in Compatible Tu
 
 `seated_rim_z_mm` · number in millimeters · `null` when not published.
 
-Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if the tube is ambiguous.
+Height of the open rim for the specific tube identified by reference_tube_name. Leave unset if the tube is ambiguous.
 
 **Measured:** Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and rack lid removed.
 
@@ -296,7 +296,7 @@ Height of the open rim for the specific tube identified by Compatible Tube. Leav
 
 `seated_cap_top_z_mm` · number in millimeters · `null` when not published.
 
-Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if the tube or cap is ambiguous.
+Height of the closed cap for the specific tube identified by reference_tube_name. Leave unset if the tube or cap is ambiguous.
 
 **Measured:** Vertically from the rack resting plane up to the highest point of the fully seated tube with its cap closed and the rack lid removed.
 
@@ -304,13 +304,13 @@ Height of the closed cap for the specific tube identified by Compatible Tube. Le
 
 **Drawings:** [2](#drawing-2)
 
-### Compatible Tube
-
-`compatible_tube_name` · text · Empty text when left out.
-
-A tube the rack accepts, identified by its catalog name or manufacturer description. When reporting seated heights or protrusion, specify the exact tube used here.
-
 ## Compatibility
+
+### Reference Tube Name
+
+`reference_tube_name` · text · Empty text when left out.
+
+Catalog name of the tube used to measure the seated heights and protrusion. Use a name from compatible_tube_names or leave this field empty if unknown.
 
 ### Compatible Tube Names
 

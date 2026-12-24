@@ -1,5 +1,5 @@
 // Compiled but not run: the types must accept and refuse the right things.
-import { withDefaults, type LidDefinition, type PlateDefinition, type WellOpeningShape } from "../src/index.js";
+import { validateReferences, withDefaults, type LidDefinition, type PlateDefinition, type WellOpeningShape } from "../src/index.js";
 
 const plate: PlateDefinition = withDefaults("plate", { name: "x", well_opening_shape: "hexagonal" });
 const known: WellOpeningShape = "circular";
@@ -9,7 +9,12 @@ const innerDepth: number | null = lid.inner_depth_mm;
 const gripOffset: number | null = lid.default_grip_offset_mm;
 const referenceLid: string = plate.reference_lid_name;
 const compatibleLids: string[] = plate.compatible_lid_names;
+validateReferences("plate", plate);
+validateReferences("tube_rack", { reference_tube_name: "tube", compatible_tube_names: ["tube"] });
+validateReferences("pipette_tip_box", { reference_tip_name: "tip", compatible_tip_names: ["tip"] });
 
+// @ts-expect-error a reference is a single catalog name
+validateReferences("tube_rack", { reference_tube_name: ["tube"] });
 // @ts-expect-error venting must be a boolean or null
 withDefaults("lid", { name: "x", vented: "no" });
 // @ts-expect-error the reference is a single catalog name

@@ -15,11 +15,16 @@ lid.height_mm = Some(8.0);
 plate.compatible_lid_names.push(lid.name.clone());
 plate.reference_lid_name = lid.name.clone();
 plate.lidded_height_mm = Some(16.5);
+plate.validate_references().unwrap();
 
 let field = labware_type("plate").and_then(|t| t.field("height_mm")).unwrap();
 assert_eq!(field.label, "Height (mm)");
 println!("{}", field.measurement);
 ```
+
+Serde checks references on deserialization. Call `validate_references()` on a new or edited record.
+A nonempty lid, tube or tip reference must exactly match a name in its corresponding compatibility list.
+Leave the reference empty if unknown.
 
 The plate's `reference_lid_name` identifies the lid used for assembled measurements, regardless of list order.
 Measure `default_grip_offset_mm` on the loose lid from its own resting plane. Measure the plate's

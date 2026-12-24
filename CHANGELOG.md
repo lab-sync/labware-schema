@@ -5,7 +5,9 @@
 - Add a Lid type for rigid plate, tube rack and tip box covers, including hinged covers. Support lid
   aliases for all three types. Draw the opening, cavity depth, stacking pitch, corner notches and grip height.
 - Use `compatible_lid_names`, `compatible_tube_names` and `compatible_tip_names` for catalog name lists.
-  Set `reference_lid_name` for the assembled measurements on plates, racks and tip boxes.
+  Set `reference_lid_name`, `reference_tube_name` and `reference_tip_name` to identify the parts used for
+  measurements. All four packages reject a nonempty reference unless it exactly matches an entry in
+  its [compatibility list](README.md#catalog-references). An unknown reference defaults to empty text.
 - Measure `default_grip_offset_mm` from the loose lid's own resting plane. Use the plate's
   `default_lid_grip_offset_mm` for its seated reference lid. See [Lids](README.md#lids) for examples.
 - Separate well openings, bottom profiles and reservoir floor patterns. C-bottom wells have a flat center with a fillet.
@@ -34,8 +36,10 @@ measurement leaves `stack_pitch_mm` at `null`. Values stored under old display l
 | Plate | `plate_chimney_thickness_mm` | Plate Chimney Thickness (mm) | `perimeter_wall_thickness_mm` | Perimeter Wall Thickness (mm) |
 | Tube | `cap_height_mm` | Cap Height (mm) | `cap_projection_above_rim_mm` | Cap Projection Above Rim (mm) |
 | Tube rack | `hole_diameter_mm` | Hole Diameter (mm) | `hole_opening_length_mm` | Hole Opening Length (mm) |
+| Tube rack | `compatible_tube_name` | Compatible Tube | `reference_tube_name` | Reference Tube Name |
 | Tube rack | `has_twistlock` | Twist Lock | `prevents_tube_rotation` | Prevents Tube Rotation |
 | Tube rack, Tip box | `has_lid` | Has Lid | `lid_included` | Lid Included |
+| Tip box | `compatible_tip_name` | Compatible Tip | `reference_tip_name` | Reference Tip Name |
 | Tip box | `box_height_mm` | Box Height (mm) | `tip_deck_height_mm` | Tip Deck Height (mm) |
 | Tip box | `is_ansi_slas` | ANSI/SLAS | `has_ansi_slas_footprint` | Has ANSI/SLAS Footprint |
 | Tip box | `is_pre_sterile` | Pre-Sterile | `sterile` | Sterile |

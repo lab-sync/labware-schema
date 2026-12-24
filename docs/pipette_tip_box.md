@@ -132,7 +132,7 @@ Height up to the top of the perforated deck that supports the tips. In a multila
 
 `height_mm` · number in millimeters · `null` when not published.
 
-Overall height of the box without its lid and with a full set of tips. Tip Deck Height + Tip Protrusion = Height.
+Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck Height + Tip Protrusion = Height.
 
 **Measured:** Vertically from the resting plane up to the top of the seated tips. No lid.
 
@@ -296,7 +296,7 @@ Room for a tip below the deck.
 
 `tip_protrusion_mm` · number in millimeters · `null` when not published.
 
-How far seated tips stand up above the deck.
+How far the seated tips named in reference_tip_name stand above the deck.
 
 **Measured:** Vertically from the top of the deck up to the wide end of a seated tip.
 
@@ -304,11 +304,31 @@ How far seated tips stand up above the deck.
 
 **Drawings:** [1](#drawing-1)
 
-### Compatible Tip
+## Compatibility
 
-`compatible_tip_name` · text · Empty text when left out.
+### Reference Tip Name
 
-The tip the box holds, by the tip's name in the catalog or its part number.
+`reference_tip_name` · text · Empty text when left out.
+
+Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name from compatible_tip_names or leave this field empty if unknown.
+
+### Compatible Tip Names
+
+`compatible_tip_names` · list of text · Empty list when left out.
+
+Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An empty list means compatibility is unknown.
+
+### Pipetting Channel Compatibility
+
+`pipetting_channel_compat` · list of text · Empty list when left out.
+
+Pipetting heads or channels the tips fit, such as 1000_uL_channel or 96_multiprobe_head. An empty list means no information, not that nothing fits.
+
+### Platform Compatibility
+
+`platform_compat` · list of text · Empty list when left out.
+
+Liquid handlers the tips are made for, such as microlab_star. An empty list means no information, not that nothing fits.
 
 ## Materials
 
@@ -371,26 +391,6 @@ Whether the box and its tips can be sterilized in an autoclave.
 Whether the box base has the standard ANSI/SLAS 1 footprint with nominal dimensions of 127.76 x 85.48 mm. This field covers the footprint only.
 
 **Standard:** ANSI/SLAS 1-2004.
-
-## Compatibility
-
-### Compatible Tip Names
-
-`compatible_tip_names` · list of text · Empty list when left out.
-
-Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An empty list means compatibility is unknown.
-
-### Pipetting Channel Compatibility
-
-`pipetting_channel_compat` · list of text · Empty list when left out.
-
-Pipetting heads or channels the tips fit, such as 1000_uL_channel or 96_multiprobe_head. An empty list means no information, not that nothing fits.
-
-### Platform Compatibility
-
-`platform_compat` · list of text · Empty list when left out.
-
-Liquid handlers the tips are made for, such as microlab_star. An empty list means no information, not that nothing fits.
 
 ## Handling
 

@@ -16,9 +16,10 @@ fn whole_number<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<u32
     }
 }
 
+checked_definition! {
 /// A plate or reservoir: one or more wells in a single molded part, usually on the standard
 /// footprint.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[non_exhaustive]
 pub struct PlateDefinition {
     /// Unique identifier of the definition, usually the manufacturer and part number in lowercase,
@@ -590,6 +591,7 @@ pub struct PlateDefinition {
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
+}
 
 impl PlateDefinition {
     /// A definition with a name and nothing else known.
@@ -676,6 +678,14 @@ impl PlateDefinition {
             model_url: None,
             extra: BTreeMap::new(),
         }
+    }
+
+    /// Check reference names after editing. Deserialization runs this check automatically.
+    pub fn validate_references(&self) -> Result<(), &'static str> {
+        if !self.reference_lid_name.is_empty() && !self.compatible_lid_names.contains(&self.reference_lid_name) {
+            return Err("reference_lid_name must be listed in compatible_lid_names");
+        }
+        Ok(())
     }
 }
 
@@ -929,9 +939,10 @@ impl TubeDefinition {
     }
 }
 
+checked_definition! {
 /// A rack that holds tubes in a grid. Describes the empty rack; the tubes have their own
 /// definitions.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[non_exhaustive]
 pub struct TubeRackDefinition {
     /// Unique identifier of the definition, usually the manufacturer and part number in lowercase,
@@ -1096,7 +1107,7 @@ pub struct TubeRackDefinition {
     /// Not the overall height of the rack.
     #[serde(default)]
     pub hole_depth_mm: Option<f64>,
-    /// How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+    /// How far a seated tube stands above the rack, for the tube named in reference_tube_name.
     ///
     /// Measured: Vertically from the top of the rack up to the highest point of the closed cap,
     /// with the tube fully seated. No lid.
@@ -1104,15 +1115,15 @@ pub struct TubeRackDefinition {
     /// Not the whole height of the tube, part of which sits inside the rack.
     #[serde(default)]
     pub tube_protrusion_mm: Option<f64>,
-    /// Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if
-    /// the tube is ambiguous.
+    /// Height of the open rim for the specific tube identified by reference_tube_name. Leave unset
+    /// if the tube is ambiguous.
     ///
     /// Measured: Vertically from the rack resting plane up to the rim of the fully seated tube with
     /// the cap and rack lid removed.
     #[serde(default)]
     pub seated_rim_z_mm: Option<f64>,
-    /// Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if
-    /// the tube or cap is ambiguous.
+    /// Height of the closed cap for the specific tube identified by reference_tube_name. Leave
+    /// unset if the tube or cap is ambiguous.
     ///
     /// Measured: Vertically from the rack resting plane up to the highest point of the fully seated
     /// tube with its cap closed and the rack lid removed.
@@ -1120,10 +1131,10 @@ pub struct TubeRackDefinition {
     /// Not Tube Protrusion, which starts at the top of the rack.
     #[serde(default)]
     pub seated_cap_top_z_mm: Option<f64>,
-    /// A tube the rack accepts, identified by its catalog name or manufacturer description. When
-    /// reporting seated heights or protrusion, specify the exact tube used here.
+    /// Catalog name of the tube used to measure the seated heights and protrusion. Use a name from
+    /// compatible_tube_names or leave this field empty if unknown.
     #[serde(default)]
-    pub compatible_tube_name: String,
+    pub reference_tube_name: String,
     /// Names of the tube definitions verified to fit this rack. Use the name field of each
     /// definition. An empty list means compatibility is unknown.
     #[serde(default)]
@@ -1207,6 +1218,7 @@ pub struct TubeRackDefinition {
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
+}
 
 impl TubeRackDefinition {
     /// A definition with a name and nothing else known.
@@ -1238,7 +1250,7 @@ impl TubeRackDefinition {
             tube_protrusion_mm: None,
             seated_rim_z_mm: None,
             seated_cap_top_z_mm: None,
-            compatible_tube_name: String::new(),
+            reference_tube_name: String::new(),
             compatible_tube_names: Vec::new(),
             rack_material: String::new(),
             rack_color: String::new(),
@@ -1261,10 +1273,22 @@ impl TubeRackDefinition {
             extra: BTreeMap::new(),
         }
     }
+
+    /// Check reference names after editing. Deserialization runs this check automatically.
+    pub fn validate_references(&self) -> Result<(), &'static str> {
+        if !self.reference_tube_name.is_empty() && !self.compatible_tube_names.contains(&self.reference_tube_name) {
+            return Err("reference_tube_name must be listed in compatible_tube_names");
+        }
+        if !self.reference_lid_name.is_empty() && !self.compatible_lid_names.contains(&self.reference_lid_name) {
+            return Err("reference_lid_name must be listed in compatible_lid_names");
+        }
+        Ok(())
+    }
 }
 
+checked_definition! {
 /// A box or stack of pipette tips. Describes the box with its tips; the tip has its own definition.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[non_exhaustive]
 pub struct PipetteTipBoxDefinition {
     /// Unique identifier of the definition, usually the manufacturer and part number in lowercase,
@@ -1325,8 +1349,8 @@ pub struct PipetteTipBoxDefinition {
     /// Not the overall height, which also includes the part of the tips above the deck.
     #[serde(default)]
     pub tip_deck_height_mm: Option<f64>,
-    /// Overall height of the box without its lid and with a full set of tips. Tip Deck Height + Tip
-    /// Protrusion = Height.
+    /// Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck
+    /// Height + Tip Protrusion = Height.
     ///
     /// Measured: Vertically from the resting plane up to the top of the seated tips. No lid.
     ///
@@ -1439,16 +1463,17 @@ pub struct PipetteTipBoxDefinition {
     /// Not the thickness of the deck, and not the length of the tip.
     #[serde(default)]
     pub hole_depth_mm: Option<f64>,
-    /// How far seated tips stand up above the deck.
+    /// How far the seated tips named in reference_tip_name stand above the deck.
     ///
     /// Measured: Vertically from the top of the deck up to the wide end of a seated tip.
     ///
     /// Not how far the tips hang below the deck.
     #[serde(default)]
     pub tip_protrusion_mm: Option<f64>,
-    /// The tip the box holds, by the tip's name in the catalog or its part number.
+    /// Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name
+    /// from compatible_tip_names or leave this field empty if unknown.
     #[serde(default)]
-    pub compatible_tip_name: String,
+    pub reference_tip_name: String,
     /// Material of the box, such as polypropylene.
     #[serde(default)]
     pub box_material: String,
@@ -1529,6 +1554,7 @@ pub struct PipetteTipBoxDefinition {
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
+}
 
 impl PipetteTipBoxDefinition {
     /// A definition with a name and nothing else known.
@@ -1560,7 +1586,7 @@ impl PipetteTipBoxDefinition {
             hole_diameter_mm: None,
             hole_depth_mm: None,
             tip_protrusion_mm: None,
-            compatible_tip_name: String::new(),
+            reference_tip_name: String::new(),
             box_material: String::new(),
             box_color: String::new(),
             lid_included: None,
@@ -1581,6 +1607,17 @@ impl PipetteTipBoxDefinition {
             model_url: None,
             extra: BTreeMap::new(),
         }
+    }
+
+    /// Check reference names after editing. Deserialization runs this check automatically.
+    pub fn validate_references(&self) -> Result<(), &'static str> {
+        if !self.reference_tip_name.is_empty() && !self.compatible_tip_names.contains(&self.reference_tip_name) {
+            return Err("reference_tip_name must be listed in compatible_tip_names");
+        }
+        if !self.reference_lid_name.is_empty() && !self.compatible_lid_names.contains(&self.reference_lid_name) {
+            return Err("reference_lid_name must be listed in compatible_lid_names");
+        }
+        Ok(())
     }
 }
 

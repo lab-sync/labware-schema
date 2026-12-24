@@ -8,7 +8,17 @@ from dataclasses import replace
 from .model import Field, Model
 
 LEVELS = ("none", "patch", "minor", "major")
-BREAKING = ("label", "kind", "unit", "nullable", "default", "vocabulary", "measured_from", "measured_to")
+BREAKING = (
+    "label",
+    "kind",
+    "unit",
+    "nullable",
+    "default",
+    "vocabulary",
+    "reference_list",
+    "measured_from",
+    "measured_to",
+)
 """A consumer's stored data, types or meaning depend on these."""
 ADDITIVE = ("group", "suggested", "inferable")
 

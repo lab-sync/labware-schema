@@ -97,6 +97,7 @@ def tables(model: Model) -> str:
             f"    aliases: {js(t.aliases)},",
             f"    detectFields: {js(t.detect_fields)},",
             f"    defaultColumns: {js(t.default_columns)},",
+            f"    references: {js(t.references)},",
             "    fields: [",
             *(f"      {_table_entry(f)}," for f in t.fields),
             "    ] satisfies LabwareField[],",

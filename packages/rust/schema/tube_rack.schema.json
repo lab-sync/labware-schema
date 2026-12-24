@@ -12,7 +12,7 @@
     "tube_racks"
   ],
   "x-detect-fields": [
-    "compatible_tube_name",
+    "reference_tube_name",
     "rack_style",
     "compatible_tube_names"
   ],
@@ -22,7 +22,7 @@
     "rows",
     "columns",
     "rack_style",
-    "compatible_tube_name"
+    "reference_tube_name"
   ],
   "required": [
     "name"
@@ -309,7 +309,7 @@
         "null"
       ],
       "default": null,
-      "description": "How far a seated tube stands above the rack, for the tube named in Compatible Tube.",
+      "description": "How far a seated tube stands above the rack, for the tube named in reference_tube_name.",
       "x-measurement": "Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.",
       "x-from": "item_top",
       "x-to": "seated_tube_top",
@@ -324,7 +324,7 @@
         "null"
       ],
       "default": null,
-      "description": "Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if the tube is ambiguous.",
+      "description": "Height of the open rim for the specific tube identified by reference_tube_name. Leave unset if the tube is ambiguous.",
       "x-measurement": "Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and rack lid removed.",
       "x-from": "resting_plane",
       "x-to": "seated_tube_rim",
@@ -338,7 +338,7 @@
         "null"
       ],
       "default": null,
-      "description": "Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if the tube or cap is ambiguous.",
+      "description": "Height of the closed cap for the specific tube identified by reference_tube_name. Leave unset if the tube or cap is ambiguous.",
       "x-measurement": "Vertically from the rack resting plane up to the highest point of the fully seated tube with its cap closed and the rack lid removed.",
       "x-from": "resting_plane",
       "x-to": "seated_tube_top",
@@ -347,12 +347,13 @@
       "x-group": "Holes",
       "x-unit": "mm"
     },
-    "compatible_tube_name": {
+    "reference_tube_name": {
       "type": "string",
       "default": "",
-      "description": "A tube the rack accepts, identified by its catalog name or manufacturer description. When reporting seated heights or protrusion, specify the exact tube used here.",
-      "x-label": "Compatible Tube",
-      "x-group": "Holes"
+      "description": "Catalog name of the tube used to measure the seated heights and protrusion. Use a name from compatible_tube_names or leave this field empty if unknown.",
+      "x-label": "Reference Tube Name",
+      "x-group": "Compatibility",
+      "x-reference-list": "compatible_tube_names"
     },
     "compatible_tube_names": {
       "type": "array",

@@ -15,11 +15,16 @@ var lid = new LidDefinition { Name = "example_lid", LidType = "loose", HeightMm 
 plate.CompatibleLidNames.Add(lid.Name);
 plate.ReferenceLidName = lid.Name;
 plate.LiddedHeightMm = 16.5;
+plate.ValidateReferences();
 
 var field = LabwareTypes.Plate.Fields.First(f => f.Key == "height_mm");
 string label = field.Label;      // "Height (mm)"
 string how = field.Measurement;  // "Vertically from the resting plane up to ..."
 ```
+
+System.Text.Json checks references when reading and writing. Call `ValidateReferences()` to check edits
+before serialization. A nonempty lid, tube or tip reference must exactly match a name in its corresponding
+compatibility list. Leave the reference empty if unknown.
 
 The plate's `ReferenceLidName` identifies the lid used for assembled measurements, regardless of list order.
 Measure `DefaultGripOffsetMm` on the loose lid from its own resting plane. Measure the plate's

@@ -44,9 +44,12 @@ def models(model: Model) -> str:
     out = [
         f'"""Labware definitions as Pydantic models.\n\n{NOTICE}\n"""',
         "",
+        "from typing import Self",
+        "",
         "from pydantic import BaseModel",
         "from pydantic import ConfigDict",
         "from pydantic import Field",
+        "from pydantic import model_validator",
         "",
         "from lab_sync_labware.values import Number",
         "from lab_sync_labware.values import WholeNumber",
@@ -65,6 +68,18 @@ def models(model: Model) -> str:
         out += ["", f"class {t.class_name}(LabwareDefinition):", *_docstring([t.description], "    "), ""]
         for f in t.fields:
             out += _attribute(f)
+        if t.references:
+            out += [
+                '    @model_validator(mode="after")',
+                "    def validate_references(self) -> Self:",
+                '        """Check reference names on construction or after editing the record."""',
+            ]
+            for key, names_key in t.references:
+                out += [
+                    f"        if self.{key} and self.{key} not in self.{names_key}:",
+                    f'            raise ValueError("{key} must be empty or appear in {names_key}")',
+                ]
+            out += ["        return self", ""]
     names = ", ".join(f"{js(t.slug)}: {t.class_name}" for t in model.types)
     out += [
         "",

@@ -105,6 +105,7 @@
       "type": "string",
       "default": "",
       "description": "Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.",
+      "x-reference-list": "compatible_lid_names",
       "x-label": "Reference Lid Name",
       "x-group": "Lids"
     },

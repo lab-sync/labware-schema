@@ -9,7 +9,7 @@ using System.Text.Json.Serialization;
 namespace LabSync.Labware;
 
 /// <summary>What every labware definition has.</summary>
-public abstract class LabwareDefinition
+public abstract class LabwareDefinition : IJsonOnDeserialized, IJsonOnSerializing
 {
     private string _name = "";
     /// <summary>
@@ -39,6 +39,13 @@ public abstract class LabwareDefinition
     /// <summary>Fields the schema does not know. They are kept, and written back out.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? Extra { get; set; }
+
+    /// <summary>Check reference names after editing. JSON reads and writes run this check automatically.</summary>
+    /// <exception cref="JsonException">A nonempty reference is missing from its compatibility list.</exception>
+    public virtual void ValidateReferences() { }
+
+    void IJsonOnDeserialized.OnDeserialized() => ValidateReferences();
+    void IJsonOnSerializing.OnSerializing() => ValidateReferences();
 }
 
 /// <summary>
@@ -781,6 +788,13 @@ public sealed class PlateDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("model_url")]
     public string? ModelUrl { get; set; }
+
+    /// <inheritdoc/>
+    public override void ValidateReferences()
+    {
+        if (ReferenceLidName.Length != 0 && !CompatibleLidNames.Contains(ReferenceLidName))
+            throw new JsonException("reference_lid_name must be empty or listed in compatible_lid_names");
+    }
 }
 
 /// <summary>
@@ -1316,7 +1330,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? HoleDepthMm { get; set; }
 
     /// <summary>
-    /// <para>How far a seated tube stands above the rack, for the tube named in Compatible Tube.</para>
+    /// <para>How far a seated tube stands above the rack, for the tube named in reference_tube_name.</para>
     /// <para>Measured: Vertically from the top of the rack up to the highest point of the closed cap, with
     /// the tube fully seated. No lid.</para>
     /// <para>Not the whole height of the tube, part of which sits inside the rack.</para>
@@ -1325,8 +1339,8 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? TubeProtrusionMm { get; set; }
 
     /// <summary>
-    /// <para>Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if the
-    /// tube is ambiguous.</para>
+    /// <para>Height of the open rim for the specific tube identified by reference_tube_name. Leave unset if
+    /// the tube is ambiguous.</para>
     /// <para>Measured: Vertically from the rack resting plane up to the rim of the fully seated tube with the
     /// cap and rack lid removed.</para>
     /// </summary>
@@ -1334,8 +1348,8 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? SeatedRimZMm { get; set; }
 
     /// <summary>
-    /// <para>Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if the
-    /// tube or cap is ambiguous.</para>
+    /// <para>Height of the closed cap for the specific tube identified by reference_tube_name. Leave unset if
+    /// the tube or cap is ambiguous.</para>
     /// <para>Measured: Vertically from the rack resting plane up to the highest point of the fully seated
     /// tube with its cap closed and the rack lid removed.</para>
     /// <para>Not Tube Protrusion, which starts at the top of the rack.</para>
@@ -1343,16 +1357,16 @@ public sealed class TubeRackDefinition : LabwareDefinition
     [JsonPropertyName("seated_cap_top_z_mm")]
     public double? SeatedCapTopZMm { get; set; }
 
-    private string _compatibleTubeName = "";
+    private string _referenceTubeName = "";
     /// <summary>
-    /// A tube the rack accepts, identified by its catalog name or manufacturer description. When reporting
-    /// seated heights or protrusion, specify the exact tube used here.
+    /// Catalog name of the tube used to measure the seated heights and protrusion. Use a name from
+    /// compatible_tube_names or leave this field empty if unknown.
     /// </summary>
-    [JsonPropertyName("compatible_tube_name")]
-    public string CompatibleTubeName
+    [JsonPropertyName("reference_tube_name")]
+    public string ReferenceTubeName
     {
-        get => _compatibleTubeName;
-        set => _compatibleTubeName = value is null ? throw new JsonException("compatible_tube_name must not be null") : value;
+        get => _referenceTubeName;
+        set => _referenceTubeName = value is null ? throw new JsonException("reference_tube_name must not be null") : value;
     }
 
     private List<string> _compatibleTubeNames = new List<string>();
@@ -1515,6 +1529,15 @@ public sealed class TubeRackDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("model_url")]
     public string? ModelUrl { get; set; }
+
+    /// <inheritdoc/>
+    public override void ValidateReferences()
+    {
+        if (ReferenceTubeName.Length != 0 && !CompatibleTubeNames.Contains(ReferenceTubeName))
+            throw new JsonException("reference_tube_name must be empty or listed in compatible_tube_names");
+        if (ReferenceLidName.Length != 0 && !CompatibleLidNames.Contains(ReferenceLidName))
+            throw new JsonException("reference_lid_name must be empty or listed in compatible_lid_names");
+    }
 }
 
 /// <summary>
@@ -1613,8 +1636,8 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public double? TipDeckHeightMm { get; set; }
 
     /// <summary>
-    /// <para>Overall height of the box without its lid and with a full set of tips. Tip Deck Height + Tip
-    /// Protrusion = Height.</para>
+    /// <para>Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck Height
+    /// + Tip Protrusion = Height.</para>
     /// <para>Measured: Vertically from the resting plane up to the top of the seated tips. No lid.</para>
     /// <para>Not the height of the box without tips, which is Tip Deck Height.</para>
     /// </summary>
@@ -1744,22 +1767,23 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public double? HoleDepthMm { get; set; }
 
     /// <summary>
-    /// <para>How far seated tips stand up above the deck.</para>
+    /// <para>How far the seated tips named in reference_tip_name stand above the deck.</para>
     /// <para>Measured: Vertically from the top of the deck up to the wide end of a seated tip.</para>
     /// <para>Not how far the tips hang below the deck.</para>
     /// </summary>
     [JsonPropertyName("tip_protrusion_mm")]
     public double? TipProtrusionMm { get; set; }
 
-    private string _compatibleTipName = "";
+    private string _referenceTipName = "";
     /// <summary>
-    /// The tip the box holds, by the tip's name in the catalog or its part number.
+    /// Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name from
+    /// compatible_tip_names or leave this field empty if unknown.
     /// </summary>
-    [JsonPropertyName("compatible_tip_name")]
-    public string CompatibleTipName
+    [JsonPropertyName("reference_tip_name")]
+    public string ReferenceTipName
     {
-        get => _compatibleTipName;
-        set => _compatibleTipName = value is null ? throw new JsonException("compatible_tip_name must not be null") : value;
+        get => _referenceTipName;
+        set => _referenceTipName = value is null ? throw new JsonException("reference_tip_name must not be null") : value;
     }
 
     private string _boxMaterial = "";
@@ -1920,6 +1944,15 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("model_url")]
     public string? ModelUrl { get; set; }
+
+    /// <inheritdoc/>
+    public override void ValidateReferences()
+    {
+        if (ReferenceTipName.Length != 0 && !CompatibleTipNames.Contains(ReferenceTipName))
+            throw new JsonException("reference_tip_name must be empty or listed in compatible_tip_names");
+        if (ReferenceLidName.Length != 0 && !CompatibleLidNames.Contains(ReferenceLidName))
+            throw new JsonException("reference_lid_name must be empty or listed in compatible_lid_names");
+    }
 }
 
 /// <summary>

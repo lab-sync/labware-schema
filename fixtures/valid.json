@@ -213,7 +213,7 @@
       "hole_opening_length_mm": 8.4,
       "hole_depth_mm": 22.4,
       "rack_style": "HighBase",
-      "compatible_tube_name": "example_tube",
+      "reference_tube_name": "example_tube",
       "hole_shape": "circular",
       "height_mm": 28.0,
       "seated_rim_z_mm": 48.7,
@@ -221,8 +221,8 @@
       "tube_protrusion_mm": 23.9,
       "prevents_tube_rotation": true,
       "compatible_tube_names": [
-        "example_tube",
-        "example_other_tube"
+        "example_other_tube",
+        "example_tube"
       ],
       "lid_included": false,
       "compatible_lid_names": [
@@ -278,7 +278,7 @@
       "container_format": "tip_box",
       "rows": 8,
       "columns": 12,
-      "compatible_tip_name": "example_tip",
+      "reference_tip_name": "example_tip",
       "tip_layer_count": 1,
       "compatible_tip_names": [
         "example_tip"
@@ -369,6 +369,41 @@
       "name": "whole_number_forms",
       "rows": 8.0,
       "columns": 1.2e1
+    }
+  },
+  {
+    "note": "A known fit does not select a reference. Empty names mean no reference was specified.",
+    "type": "tube_rack",
+    "record": {
+      "name": "unknown_references",
+      "reference_tube_name": "",
+      "compatible_tube_names": [
+        "example_tube"
+      ],
+      "reference_lid_name": ""
+    }
+  },
+  {
+    "note": "A reference tip may appear anywhere in the list. A compatible lid need not be the reference.",
+    "type": "pipette_tip_box",
+    "record": {
+      "name": "box_with_alternatives",
+      "compatible_tip_names": [
+        "other_tip",
+        "example_tip"
+      ],
+      "reference_tip_name": "example_tip",
+      "compatible_lid_names": [
+        "example_box_lid"
+      ]
+    }
+  },
+  {
+    "note": "Reference fields unknown to this type remain extra data.",
+    "type": "tube",
+    "record": {
+      "name": "unrelated_reference",
+      "reference_lid_name": "other_lid"
     }
   }
 ]

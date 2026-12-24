@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
-import { LABWARE_TYPES, SCHEMA_VERSION, labwareType, withDefaults } from "../dist/index.js";
+import { LABWARE_TYPES, SCHEMA_VERSION, labwareType, validateReferences, withDefaults } from "../dist/index.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const valid = read("../../../fixtures/valid.json");
@@ -35,8 +35,15 @@ for (const { type, record } of valid) {
   });
 }
 
-for (const { type, reason, record } of invalid) {
-  test(`invalid: ${reason}`, () => assert.equal(validators[type](record), false));
+for (const { type, reason, record, validation } of invalid) {
+  test(`invalid: ${reason}`, () => {
+    if (validation === "references") {
+      assert.ok(validators[type](record), JSON.stringify(validators[type].errors));
+      assert.throws(() => withDefaults(type, record), /reference_\w+_name.*compatible_\w+_names/);
+    } else {
+      assert.equal(validators[type](record), false);
+    }
+  });
 }
 
 test("extra records", () => {
@@ -66,6 +73,28 @@ test("compatible lids do not select a reference lid implicitly", () => {
     assert.equal(item.reference_lid_name, "");
   }
   assert.equal(withDefaults("lid", { name: "loose_lid" }).default_grip_offset_mm, null);
+});
+
+test("reference checks match names exactly and can be repeated after edits", () => {
+  const rack = withDefaults("tube_rack", {
+    name: "rack",
+    reference_tube_name: "T2",
+    compatible_tube_names: ["T1", "T2"],
+    reference_lid_name: "",
+  });
+  rack.reference_tube_name = "t2";
+  assert.throws(() => validateReferences("tube_rack", rack), /reference_tube_name.*compatible_tube_names/);
+  rack.reference_tube_name = "";
+  validateReferences("tube_rack", rack);
+});
+
+test("an omitted compatibility list cannot satisfy a nonempty reference", () => {
+  assert.throws(
+    () => withDefaults("pipette_tip_box", { name: "box", reference_tip_name: "tip" }),
+    /reference_tip_name.*compatible_tip_names/,
+  );
+  const lid = withDefaults("lid", { name: "lid", reference_tip_name: "extra" });
+  assert.equal(lid.reference_tip_name, "extra");
 });
 
 test("the package and schema versions agree", () => {

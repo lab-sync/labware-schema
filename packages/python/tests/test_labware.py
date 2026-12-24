@@ -38,7 +38,8 @@ def test_valid(case: dict) -> None:
 
 @pytest.mark.parametrize("case", INVALID, ids=lambda c: c["reason"])
 def test_invalid(case: dict) -> None:
-    assert not _validator(case["type"]).is_valid(case["record"])
+    # Plain JSON Schema checks the field types. The package also checks membership across fields.
+    assert _validator(case["type"]).is_valid(case["record"]) == (case.get("validation") == "references")
     with pytest.raises(pydantic.ValidationError):
         labware.DEFINITION_BY_TYPE[case["type"]].model_validate(case["record"])
 
@@ -79,6 +80,17 @@ def test_reference_lid_can_follow_another_compatible_lid() -> None:
     restored = labware.PlateDefinition.model_validate_json(plate.model_dump_json())
     assert restored.reference_lid_name == restored.compatible_lid_names[1] == "high_lid"
     assert restored.default_lid_grip_offset_mm == 12.0
+
+
+def test_reference_validation_after_edit() -> None:
+    rack = labware.TubeRackDefinition(
+        name="rack", reference_tube_name="tube", compatible_tube_names=["tube"]
+    )
+    rack.compatible_tube_names.clear()
+    with pytest.raises(ValueError, match="reference_tube_name.*compatible_tube_names"):
+        rack.validate_references()
+    rack.reference_tube_name = ""
+    assert rack.validate_references() is rack
 
 
 def test_missing_inferable() -> None:

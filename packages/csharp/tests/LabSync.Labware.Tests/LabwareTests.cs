@@ -110,12 +110,30 @@ public class LabwareTests
     {
         var box = JsonSerializer.Deserialize<PipetteTipBoxDefinition>("""
             {
-              "name": "box", "compatible_tip_names": ["tip"],
+              "name": "box", "reference_tip_name": "tip", "compatible_tip_names": ["tip"],
               "compatible_lid_names": ["low_lid", "high_lid"], "reference_lid_name": "high_lid"
             }
             """)!;
-        Assert.AreEqual("tip", box.CompatibleTipNames.Single());
+        Assert.AreEqual("tip", box.ReferenceTipName);
+        Assert.AreEqual(box.ReferenceTipName, box.CompatibleTipNames.Single());
         Assert.AreEqual(box.CompatibleLidNames[1], box.ReferenceLidName);
+    }
+
+    [TestMethod]
+    public void ReferenceValidationAfterEdit()
+    {
+        var rack = new TubeRackDefinition { Name = "rack", ReferenceTubeName = "tube" };
+        rack.CompatibleTubeNames.Add("tube");
+        rack.ValidateReferences();
+
+        rack.CompatibleTubeNames[0] = "Tube";
+        var error = Assert.ThrowsException<JsonException>(() => rack.ValidateReferences());
+        StringAssert.Contains(error.Message, "reference_tube_name");
+        StringAssert.Contains(error.Message, "compatible_tube_names");
+        Assert.ThrowsException<JsonException>(() => JsonSerializer.Serialize(rack));
+
+        rack.ReferenceTubeName = "";
+        rack.ValidateReferences();
     }
 
     [TestMethod]

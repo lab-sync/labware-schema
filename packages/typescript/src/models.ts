@@ -1170,7 +1170,7 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   hole_depth_mm: number | null;
   /**
-   * How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+   * How far a seated tube stands above the rack, for the tube named in reference_tube_name.
    *
    * Measured: Vertically from the top of the rack up to the highest point of the closed cap, with the tube
    * fully seated. No lid.
@@ -1179,16 +1179,16 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   tube_protrusion_mm: number | null;
   /**
-   * Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if the tube is
-   * ambiguous.
+   * Height of the open rim for the specific tube identified by reference_tube_name. Leave unset if the tube
+   * is ambiguous.
    *
    * Measured: Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and
    * rack lid removed.
    */
   seated_rim_z_mm: number | null;
   /**
-   * Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if the tube or
-   * cap is ambiguous.
+   * Height of the closed cap for the specific tube identified by reference_tube_name. Leave unset if the tube
+   * or cap is ambiguous.
    *
    * Measured: Vertically from the rack resting plane up to the highest point of the fully seated tube with
    * its cap closed and the rack lid removed.
@@ -1197,10 +1197,10 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   seated_cap_top_z_mm: number | null;
   /**
-   * A tube the rack accepts, identified by its catalog name or manufacturer description. When reporting
-   * seated heights or protrusion, specify the exact tube used here.
+   * Catalog name of the tube used to measure the seated heights and protrusion. Use a name from
+   * compatible_tube_names or leave this field empty if unknown.
    */
-  compatible_tube_name: string;
+  reference_tube_name: string;
   /**
    * Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty
    * list means compatibility is unknown.
@@ -1363,8 +1363,8 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   tip_deck_height_mm: number | null;
   /**
-   * Overall height of the box without its lid and with a full set of tips. Tip Deck Height + Tip Protrusion =
-   * Height.
+   * Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck Height + Tip
+   * Protrusion = Height.
    *
    * Measured: Vertically from the resting plane up to the top of the seated tips. No lid.
    *
@@ -1488,7 +1488,7 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   hole_depth_mm: number | null;
   /**
-   * How far seated tips stand up above the deck.
+   * How far the seated tips named in reference_tip_name stand above the deck.
    *
    * Measured: Vertically from the top of the deck up to the wide end of a seated tip.
    *
@@ -1496,9 +1496,10 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   tip_protrusion_mm: number | null;
   /**
-   * The tip the box holds, by the tip's name in the catalog or its part number.
+   * Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name from
+   * compatible_tip_names or leave this field empty if unknown.
    */
-  compatible_tip_name: string;
+  reference_tip_name: string;
   /**
    * Material of the box, such as polypropylene.
    */

@@ -266,5 +266,89 @@
       "name": "x",
       "mounted_length_mm": true
     }
+  },
+  {
+    "reason": "A reference lid must match a compatible lid.",
+    "type": "plate",
+    "validation": "references",
+    "record": {
+      "name": "bad_reference",
+      "reference_lid_name": "high_lid",
+      "compatible_lid_names": [
+        "low_lid"
+      ]
+    }
+  },
+  {
+    "reason": "A rack lid must appear in the lid list even if the tube name matches.",
+    "type": "tube_rack",
+    "validation": "references",
+    "record": {
+      "name": "bad_reference",
+      "compatible_tube_names": [
+        "example_tube"
+      ],
+      "reference_tube_name": "example_tube",
+      "reference_lid_name": "example_tube",
+      "compatible_lid_names": [
+        "example_rack_lid"
+      ]
+    }
+  },
+  {
+    "reason": "A missing lid list defaults to an empty list.",
+    "type": "pipette_tip_box",
+    "validation": "references",
+    "record": {
+      "name": "bad_reference",
+      "reference_lid_name": "example_box_lid"
+    }
+  },
+  {
+    "reason": "A reference tube must match the exact case of a compatible tube name.",
+    "type": "tube_rack",
+    "validation": "references",
+    "record": {
+      "name": "bad_reference",
+      "reference_tube_name": "Example_Tube",
+      "compatible_tube_names": [
+        "example_tube"
+      ]
+    }
+  },
+  {
+    "reason": "A reference tube cannot be set without a list of compatible tubes.",
+    "type": "tube_rack",
+    "validation": "references",
+    "record": {
+      "name": "bad_reference",
+      "reference_tube_name": "example_tube"
+    }
+  },
+  {
+    "reason": "A tip name cannot be drawn from the lid list.",
+    "type": "pipette_tip_box",
+    "validation": "references",
+    "record": {
+      "name": "bad_reference",
+      "reference_tip_name": "example_box_lid",
+      "compatible_tip_names": [
+        "example_tip"
+      ],
+      "compatible_lid_names": [
+        "example_box_lid"
+      ],
+      "reference_lid_name": "example_box_lid"
+    }
+  },
+  {
+    "reason": "An empty tip list cannot contain the reference tip.",
+    "type": "pipette_tip_box",
+    "validation": "references",
+    "record": {
+      "name": "bad_reference",
+      "compatible_tip_names": [],
+      "reference_tip_name": "example_tip"
+    }
   }
 ]

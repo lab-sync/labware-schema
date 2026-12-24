@@ -13,11 +13,16 @@ lid = LidDefinition(name="example_lid", lid_type="loose", height_mm=8.0)
 plate.compatible_lid_names.append(lid.name)
 plate.reference_lid_name = lid.name
 plate.lidded_height_mm = 16.5
+plate.validate_references()
 
 field = labware_type("plate").field("height_mm")
 field.label          # "Height (mm)"
 field.measurement    # "Vertically from the resting plane up to ..."
 ```
+
+Pydantic checks references when it builds a model. Call `validate_references()` after edits.
+A nonempty lid, tube or tip reference must exactly match a name in its corresponding compatibility list.
+Leave the reference empty if unknown.
 
 The plate's `reference_lid_name` identifies the lid used for assembled measurements, regardless of list order.
 Measure `default_grip_offset_mm` on the loose lid from its own resting plane. Measure the plate's

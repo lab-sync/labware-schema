@@ -3,9 +3,12 @@
 Generated from schema/ by `python -m generator build`. Do not edit.
 """
 
+from typing import Self
+
 from pydantic import BaseModel
 from pydantic import ConfigDict
 from pydantic import Field
+from pydantic import model_validator
 
 from lab_sync_labware.values import Number
 from lab_sync_labware.values import WholeNumber
@@ -624,6 +627,13 @@ class PlateDefinition(LabwareDefinition):
     model_url: str | None = None
     """Web address of a 3D model of the labware, such as a STEP or GLB file."""
 
+    @model_validator(mode="after")
+    def validate_references(self) -> Self:
+        """Check reference names on construction or after editing the record."""
+        if self.reference_lid_name and self.reference_lid_name not in self.compatible_lid_names:
+            raise ValueError("reference_lid_name must be empty or appear in compatible_lid_names")
+        return self
+
 
 class TubeDefinition(LabwareDefinition):
     """A single tube, with or without a cap."""
@@ -993,7 +1003,7 @@ class TubeRackDefinition(LabwareDefinition):
     """
 
     tube_protrusion_mm: Number | None = None
-    """How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+    """How far a seated tube stands above the rack, for the tube named in reference_tube_name.
 
     Measured: Vertically from the top of the rack up to the highest point of the closed cap, with the tube
     fully seated. No lid.
@@ -1002,7 +1012,7 @@ class TubeRackDefinition(LabwareDefinition):
     """
 
     seated_rim_z_mm: Number | None = None
-    """Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if the tube is
+    """Height of the open rim for the specific tube identified by reference_tube_name. Leave unset if the tube is
     ambiguous.
 
     Measured: Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and
@@ -1010,8 +1020,8 @@ class TubeRackDefinition(LabwareDefinition):
     """
 
     seated_cap_top_z_mm: Number | None = None
-    """Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if the tube or
-    cap is ambiguous.
+    """Height of the closed cap for the specific tube identified by reference_tube_name. Leave unset if the tube
+    or cap is ambiguous.
 
     Measured: Vertically from the rack resting plane up to the highest point of the fully seated tube with its
     cap closed and the rack lid removed.
@@ -1019,9 +1029,9 @@ class TubeRackDefinition(LabwareDefinition):
     Not Tube Protrusion, which starts at the top of the rack.
     """
 
-    compatible_tube_name: str = ""
-    """A tube the rack accepts, identified by its catalog name or manufacturer description. When reporting seated
-    heights or protrusion, specify the exact tube used here.
+    reference_tube_name: str = ""
+    """Catalog name of the tube used to measure the seated heights and protrusion. Use a name from
+    compatible_tube_names or leave this field empty if unknown.
     """
 
     compatible_tube_names: list[str] = Field(default_factory=list)
@@ -1113,6 +1123,15 @@ class TubeRackDefinition(LabwareDefinition):
     model_url: str | None = None
     """Web address of a 3D model of the labware, such as a STEP or GLB file."""
 
+    @model_validator(mode="after")
+    def validate_references(self) -> Self:
+        """Check reference names on construction or after editing the record."""
+        if self.reference_tube_name and self.reference_tube_name not in self.compatible_tube_names:
+            raise ValueError("reference_tube_name must be empty or appear in compatible_tube_names")
+        if self.reference_lid_name and self.reference_lid_name not in self.compatible_lid_names:
+            raise ValueError("reference_lid_name must be empty or appear in compatible_lid_names")
+        return self
+
 
 class PipetteTipBoxDefinition(LabwareDefinition):
     """A box or stack of pipette tips. Describes the box with its tips; the tip has its own definition."""
@@ -1172,8 +1191,8 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     """
 
     height_mm: Number | None = None
-    """Overall height of the box without its lid and with a full set of tips. Tip Deck Height + Tip Protrusion =
-    Height.
+    """Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck Height + Tip
+    Protrusion = Height.
 
     Measured: Vertically from the resting plane up to the top of the seated tips. No lid.
 
@@ -1296,15 +1315,17 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     """
 
     tip_protrusion_mm: Number | None = None
-    """How far seated tips stand up above the deck.
+    """How far the seated tips named in reference_tip_name stand above the deck.
 
     Measured: Vertically from the top of the deck up to the wide end of a seated tip.
 
     Not how far the tips hang below the deck.
     """
 
-    compatible_tip_name: str = ""
-    """The tip the box holds, by the tip's name in the catalog or its part number."""
+    reference_tip_name: str = ""
+    """Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name from
+    compatible_tip_names or leave this field empty if unknown.
+    """
 
     box_material: str = ""
     """Material of the box, such as polypropylene."""
@@ -1390,6 +1411,15 @@ class PipetteTipBoxDefinition(LabwareDefinition):
 
     model_url: str | None = None
     """Web address of a 3D model of the labware, such as a STEP or GLB file."""
+
+    @model_validator(mode="after")
+    def validate_references(self) -> Self:
+        """Check reference names on construction or after editing the record."""
+        if self.reference_tip_name and self.reference_tip_name not in self.compatible_tip_names:
+            raise ValueError("reference_tip_name must be empty or appear in compatible_tip_names")
+        if self.reference_lid_name and self.reference_lid_name not in self.compatible_lid_names:
+            raise ValueError("reference_lid_name must be empty or appear in compatible_lid_names")
+        return self
 
 
 class PipetteTipDefinition(LabwareDefinition):

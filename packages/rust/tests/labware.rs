@@ -104,12 +104,28 @@ fn standalone_lid() {
 
 #[test]
 fn rack_catalog_names() {
-    let rack: TubeRackDefinition = serde_json::from_value(json!({
-        "name": "rack", "compatible_tube_names": ["tube"],
+    let mut rack: TubeRackDefinition = serde_json::from_value(json!({
+        "name": "rack", "reference_tube_name": "tube", "compatible_tube_names": ["tube"],
         "compatible_lid_names": ["low_lid", "high_lid"], "reference_lid_name": "high_lid"
     })).unwrap();
-    assert_eq!(rack.compatible_tube_names, ["tube"]);
+    assert_eq!(rack.reference_tube_name, rack.compatible_tube_names[0]);
     assert_eq!(rack.reference_lid_name, rack.compatible_lid_names[1]);
+
+    rack.reference_tube_name = "Tube".to_owned();
+    assert!(rack.validate_references().unwrap_err().contains("reference_tube_name"));
+    rack.reference_tube_name.clear();
+    assert!(rack.validate_references().is_ok());
+    rack.compatible_lid_names.clear();
+    assert!(rack.validate_references().unwrap_err().contains("reference_lid_name"));
+}
+
+#[test]
+fn missing_compatible_tips_report_both_fields() {
+    let err = serde_json::from_str::<PipetteTipBoxDefinition>(
+        r#"{"name":"box","reference_tip_name":"tip"}"#,
+    ).unwrap_err();
+    assert!(err.to_string().contains("reference_tip_name"));
+    assert!(err.to_string().contains("compatible_tip_names"));
 }
 
 #[test]

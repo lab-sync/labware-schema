@@ -36,6 +36,7 @@ class Field:
     suggested: str
     inferable: bool
     vocabulary: str
+    reference_list: str
     description: str
     measurement: str
     measured_from: str
@@ -69,6 +70,11 @@ class LabwareType:
     default_columns: tuple[str, ...]
     record_fields: tuple[Field, ...]
     fields: tuple[Field, ...]
+
+    @property
+    def references(self) -> tuple[tuple[str, str], ...]:
+        """Each reference field and the list of compatible names it must draw from."""
+        return tuple((f.key, f.reference_list) for f in self.fields if f.reference_list)
 
     @property
     def class_name(self) -> str:
@@ -137,6 +143,7 @@ def _field(key: str, spec: dict[str, Any]) -> Field:
         suggested=spec.get("x-suggested", ""),
         inferable=spec.get("x-inferable", False),
         vocabulary=spec.get("x-vocabulary", ""),
+        reference_list=spec.get("x-reference-list", ""),
         description=spec["description"],
         measurement=spec.get("x-measurement", ""),
         measured_from=spec.get("x-from", ""),
@@ -213,6 +220,16 @@ def load(directory: Path = SCHEMA_DIR, *, strict: bool = True) -> Model:
                 fields.append(_field(key, spec))
                 problems += _check(fields[-1], f"{slug}.{key}", points, set(raw_vocabularies))
         keys = [f.key for f in fields]
+        lists = {f.key for f in fields if f.kind == "list"}
+        for f in fields:
+            if not f.reference_list:
+                continue
+            if f.kind != "string" or f.default != "" or f.key in RECORD_KEYS:
+                problems.append(f"{slug}.{f.key}: x-reference-list requires a text field defaulting to empty text")
+            if f.reference_list not in lists:
+                problems.append(
+                    f"{slug}.{f.key}: x-reference-list must name a list on this type, got {f.reference_list!r}"
+                )
         labels = [f.label for f in fields]
         problems += [f"{slug}: label {x!r} is used twice" for x in sorted({x for x in labels if labels.count(x) > 1})]
         for keyword in ("x-detect-fields", "x-default-columns"):

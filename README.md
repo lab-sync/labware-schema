@@ -28,11 +28,38 @@ geometry and naming code is left to the apps.
 - On a tube rack, record the diameter of a circular opening or the side of a square opening once in
   `hole_opening_length_mm`. For a rectangle, record its X span there and its Y span in `hole_opening_width_mm`.
   Tip boxes use `hole_diameter_mm` for the holes in the tip deck.
-- Store compatible catalog names in `compatible_tube_names`, `compatible_tip_names` and `compatible_lid_names`.
-  Seated elevations apply to the tube specified by `compatible_tube_name`. A tip's mounted length applies to
-  `mounted_length_head_id`. Leave these measurements unset when the combination is unknown.
+- A tip's mounted length applies to the pipetting head identified by `mounted_length_head_id`.
 
-See [the example records](fixtures/valid.json) for complete examples of these fields.
+### Catalog references
+
+List the catalog names of all parts verified to fit. Use the corresponding reference field to specify
+which part you measured. For example, a rack can accept two tubes with different cap heights.
+
+| Item | Compatible parts | Reference for measurements | Measurements |
+|---|---|---|---|
+| Plate, tube rack or tip box | `compatible_lid_names` | `reference_lid_name` | [Assembled height and other lid measurements](#lids) |
+| Tube rack | `compatible_tube_names` | `reference_tube_name` | Seated rim height, cap height and protrusion |
+| Tip box | `compatible_tip_names` | `reference_tip_name` | Loaded height and tip protrusion |
+
+Each nonempty reference must exactly match a name in its own list, including case. An omitted list
+defaults to `[]`. Omit the reference or set it to `""` if unknown. List order never selects a reference.
+
+```json
+{
+  "name": "example_rack",
+  "compatible_tube_names": ["short_tube", "tall_tube"],
+  "reference_tube_name": "tall_tube",
+  "seated_rim_z_mm": 48.7
+}
+```
+
+The packages check membership when reading a record. Plain JSON Schema validators check field types
+and leave this comparison to the packages. After editing a record in memory, recheck it with
+`validate_references()` in Python or Rust, `ValidateReferences()` in C#, or
+`validateReferences(slug, record)` in TypeScript. These checks use the record's own lists and require
+no catalog lookup.
+
+See the [example records](fixtures/valid.json) for complete definitions.
 
 ### Reservoir floors
 
@@ -57,10 +84,8 @@ fall outside the lid type. Type lookup accepts `plate_lid`, `tube_rack_lid` and 
 the shorter `rack_lid` and `tip_box_lid`, and their hyphenated forms. Set `lid_included` on the covered
 item to indicate whether it ships with a lid.
 
-A plate, tube rack or tip box can fit several lids. List their catalog names in `compatible_lid_names`.
-Set `reference_lid_name` to the name from that list used for the assembled measurements. List order has
-no significance. Leave the reference empty if the lid is unknown. The packages do not look up catalog
-entries or choose a lid automatically.
+Use the same [reference lid](#catalog-references) for all assembled measurements on a given item.
+Measure a detached lid on its own, open side down.
 
 | Measurement | Where to record it | What to measure |
 |---|---|---|
@@ -116,6 +141,7 @@ A field definition is ordinary JSON Schema plus these keywords:
 | `x-not` | lookalikes | Which field it is mistaken for |
 | `x-standard` | where one applies | The ANSI/SLAS section. Cite it, don't copy its text |
 | `x-vocabulary` | categorical fields | The list of known values |
+| `x-reference-list` | catalog references | The list field that must contain the reference when it is nonempty |
 | `x-suggested` | optional | A typical value a form may offer; never applied to stored data |
 | `x-inferable` | optional | A drawing may stand in its own value when this one is missing |
 
@@ -139,7 +165,7 @@ All four packages share the number in `VERSION`. CI compares the schema with the
 |---|---|---|
 | Clearer wording | patch | patch |
 | New optional field, type, known value or constant | minor | patch |
-| Changed or removed key, label, type, unit, default or reference point | major | minor |
+| Changed or removed key, label, type, unit, default, reference point or reference list | major | minor |
 
 After changing `VERSION`, run the build so that the packages follow.
 

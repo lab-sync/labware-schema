@@ -45,6 +45,8 @@ export interface LabwareType {
   readonly aliases: readonly string[];
   readonly detectFields: readonly string[];
   readonly defaultColumns: readonly string[];
+  /** Each reference name field and the list field that must contain that name. */
+  readonly references: readonly (readonly [reference: string, compatibleNames: string])[];
   readonly fields: readonly LabwareField[];
 }
 
