@@ -8,12 +8,12 @@ using System.Text.Json;
 using LabSync.Labware;
 
 var plate = JsonSerializer.Deserialize<PlateDefinition>("""{"name": "example", "height_mm": 14.35}""")!;
-plate.HeightMm;     // 14.35
-plate.WellDepthMm;  // null: the manufacturer did not publish it
+double? height = plate.HeightMm;    // 14.35
+double? depth = plate.WellDepthMm;  // null: the manufacturer did not publish it
 
 var field = LabwareTypes.Plate.Fields.First(f => f.Key == "height_mm");
-field.Label;        // "Height (mm)"
-field.Measurement;  // "Vertically from the resting plane up to ..."
+string label = field.Label;      // "Height (mm)"
+string how = field.Measurement;  // "Vertically from the resting plane up to ..."
 ```
 
 Use System.Text.Json; Newtonsoft.Json does not see the property names. Also included: classes of known values such as

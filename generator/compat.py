@@ -40,6 +40,7 @@ def changes(old: Model, new: Model) -> list[tuple[str, str]]:
         a, b = before[slug], after[slug]
         out += _fields((*a.record_fields, *a.fields), (*b.record_fields, *b.fields), slug)
         out += [("major", f"{slug}: alias {x!r} was removed") for x in a.aliases if x not in b.aliases]
+        out += [("minor", f"{slug}: alias {x!r} was added") for x in b.aliases if x not in a.aliases]
         rest = {"record_fields": (), "fields": (), "aliases": ()}
         if replace(a, **rest) != replace(b, **rest):
             out.append(("minor", f"{slug}: title, detection or default columns changed"))
@@ -50,9 +51,13 @@ def changes(old: Model, new: Model) -> list[tuple[str, str]]:
     ):
         out += [("major", f"{what} {k} was removed or changed") for k in x if k not in y or x[k] != y[k]]
         out += [("minor", f"{what} {k} was added") for k in y if k not in x]
-    if not out and (old.points, old.vocabularies, old.constants) != (new.points, new.vocabularies, new.constants):
+    if not out and _wording(old) != _wording(new):
         out.append(("patch", "wording changed"))
     return sorted(out, key=lambda c: (-LEVELS.index(c[0]), c[1]))
+
+
+def _wording(model: Model) -> tuple[object, ...]:
+    return model.points, model.vocabularies, model.constants, model.well_grids_description
 
 
 def _values(model: Model) -> dict[str, tuple[object, ...]]:

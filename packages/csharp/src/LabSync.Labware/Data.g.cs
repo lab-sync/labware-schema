@@ -568,8 +568,8 @@ public static class LabwareTypes
             vocabulary: "",
             description: "Thickness of the material forming the bottom of the well. Given in micrometers, not millimeters: 0.19 mm is 190.",
             measurement: "Vertically through the bottom, from the inside surface at the lowest point of the well to the outside surface below it. The average over the plate where the source gives one.",
-            measuredFrom: "well_bottom_outside",
-            measuredTo: "well_inside_bottom",
+            measuredFrom: "well_inside_bottom",
+            measuredTo: "well_bottom_outside",
             notToConfuse: "Not Plate Bottom Height, which is the air gap below this material.",
             standard: "ANSI/SLAS 6-2012, section 3.10 (bottom thickness)"),
         new LabwareField(
@@ -971,9 +971,9 @@ public static class LabwareTypes
     public static LabwareType Plate { get; } = new LabwareType(
         "plate", "Plate", "Plates",
         "A plate or reservoir: one or more wells in a single molded part, usually on the standard footprint.",
-        new[] { "plates", "microplate" },
-        new[] { "well_shape", "well_bottom_shape", "max_well_volume_ul" },
-        new[] { "manufacturer", "labware_format", "rows", "columns", "height_mm", "max_well_volume_ul" },
+        new string[] { "plates", "microplate" },
+        new string[] { "well_shape", "well_bottom_shape", "max_well_volume_ul" },
+        new string[] { "manufacturer", "labware_format", "rows", "columns", "height_mm", "max_well_volume_ul" },
         PlateFields);
 
     private static readonly LabwareField[] TubeFields =
@@ -1547,9 +1547,9 @@ public static class LabwareTypes
     public static LabwareType Tube { get; } = new LabwareType(
         "tube", "Tube", "Tubes",
         "A single tube, with or without a cap.",
-        new[] { "tubes" },
-        new[] { "cap_type", "outer_diameter_mm", "max_volume_ul" },
-        new[] { "manufacturer", "labware_format", "height_mm", "outer_diameter_mm", "max_volume_ul", "cap_type" },
+        new string[] { "tubes" },
+        new string[] { "cap_type", "outer_diameter_mm", "max_volume_ul" },
+        new string[] { "manufacturer", "labware_format", "height_mm", "outer_diameter_mm", "max_volume_ul", "cap_type" },
         TubeFields);
 
     private static readonly LabwareField[] TubeRackFields =
@@ -2140,9 +2140,9 @@ public static class LabwareTypes
     public static LabwareType TubeRack { get; } = new LabwareType(
         "tube_rack", "Tube Rack", "Tube Racks",
         "A rack that holds tubes in a grid. Describes the empty rack; the tubes have their own definitions.",
-        new[] { "tube-rack", "tube-racks", "tube_racks" },
-        new[] { "compatible_tube_name", "rack_style" },
-        new[] { "manufacturer", "labware_format", "rows", "columns", "rack_style", "compatible_tube_name" },
+        new string[] { "tube-rack", "tube-racks", "tube_racks" },
+        new string[] { "compatible_tube_name", "rack_style" },
+        new string[] { "manufacturer", "labware_format", "rows", "columns", "rack_style", "compatible_tube_name" },
         TubeRackFields);
 
     private static readonly LabwareField[] PipetteTipBoxFields =
@@ -2750,9 +2750,9 @@ public static class LabwareTypes
     public static LabwareType PipetteTipBox { get; } = new LabwareType(
         "pipette_tip_box", "Tip Box", "Tip Boxes",
         "A box or stack of pipette tips. Describes the box with its tips; the tip has its own definition.",
-        new[] { "tip_box", "tip-box", "pipette-tip-box", "pipette-tip-boxes", "pipette_tip_boxes" },
-        new[] { "compatible_tip_name", "tip_protrusion_mm", "container_format" },
-        new[] { "manufacturer", "labware_format", "container_format", "rows", "columns", "height_mm" },
+        new string[] { "tip_box", "tip-box", "pipette-tip-box", "pipette-tip-boxes", "pipette_tip_boxes" },
+        new string[] { "compatible_tip_name", "tip_protrusion_mm", "container_format" },
+        new string[] { "manufacturer", "labware_format", "container_format", "rows", "columns", "height_mm" },
         PipetteTipBoxFields);
 
     private static readonly LabwareField[] PipetteTipFields =
@@ -3190,9 +3190,9 @@ public static class LabwareTypes
     public static LabwareType PipetteTip { get; } = new LabwareType(
         "pipette_tip", "Tip", "Tips",
         "A single disposable pipette tip.",
-        new[] { "tip", "tips", "pipette-tip", "pipette-tips", "pipette_tips" },
-        new[] { "shaft_outer_diameter_mm", "tip_outer_diameter_mm", "volume_ul" },
-        new[] { "manufacturer", "volume_ul", "length_mm", "has_filter", "tip_type" },
+        new string[] { "tip", "tips", "pipette-tip", "pipette-tips", "pipette_tips" },
+        new string[] { "shaft_outer_diameter_mm", "tip_outer_diameter_mm", "volume_ul" },
+        new string[] { "manufacturer", "volume_ul", "length_mm", "has_filter", "tip_type" },
         PipetteTipFields);
 
     /// <summary>Every type, most specific first: the order to try when detecting a record's type.</summary>
@@ -3205,7 +3205,7 @@ public static class ReferencePoints
     /// <summary>Definition by name.</summary>
     public static IReadOnlyDictionary<string, string> All { get; } = new Dictionary<string, string>
     {
-        ["resting_plane"] = "The flat surface the item stands on. ANSI/SLAS calls it Datum A. Every height starts here.",
+        ["resting_plane"] = "The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here.",
         ["item_top"] = "Highest point of the item without its lid. On a plate this includes chimneys; on a tip box it is the top of the seated tips; on a rack it excludes tubes.",
         ["lid_top"] = "Highest point of the lid when it is fully seated.",
         ["lid_seated"] = "Position of the lid when it rests on the plate.",
@@ -3306,7 +3306,7 @@ public static class SkirtTypes
     public const string Unskirted = "unskirted";
 
     /// <summary>Every known value with its definition.</summary>
-    public static IReadOnlyList<VocabularyValue> All { get; } = new[]
+    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("skirted", "A full-height skirt on all four sides. The standard shape for robotic handling.", "", 0, ""),
         new VocabularyValue("semi-skirted", "A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers.", "", 0, ""),
@@ -3338,7 +3338,7 @@ public static class WellShapes
     public const string Diamond = "diamond";
 
     /// <summary>Every known value with its definition.</summary>
-    public static IReadOnlyList<VocabularyValue> All { get; } = new[]
+    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("circular", "Round. Well Length and Well Width are both the diameter.", "", 0, ""),
         new VocabularyValue("square", "Four equal sides parallel to the plate's edges, usually with rounded corners.", "", 0, ""),
@@ -3422,7 +3422,7 @@ public static class WellBottomShapes
     public const string _12ColumnPyramid = "12-column-pyramid";
 
     /// <summary>Every known value with its definition.</summary>
-    public static IReadOnlyList<VocabularyValue> All { get; } = new[]
+    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("flat", "Level floor across the whole well.", "flat", 0, ""),
         new VocabularyValue("conical", "Round opening narrowing in a straight line to a point.", "conical", 0, ""),
@@ -3471,7 +3471,7 @@ public static class TubeBottomShapes
     public const string U = "u";
 
     /// <summary>Every known value with its definition.</summary>
-    public static IReadOnlyList<VocabularyValue> All { get; } = new[]
+    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("flat", "Level floor.", "flat", 0, ""),
         new VocabularyValue("round", "Rounded, dome-shaped floor.", "spheroid", 0, ""),
@@ -3513,7 +3513,7 @@ public static class TubeCapTypes
     public const string HeatSeal = "heat-seal";
 
     /// <summary>Every known value with its definition.</summary>
-    public static IReadOnlyList<VocabularyValue> All { get; } = new[]
+    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("screw", "Screws onto or into the tube.", "", 0, ""),
         new VocabularyValue("screw-auto-friendly", "Screw cap shaped so that an automated decapper can grip and turn it.", "", 0, ""),
@@ -3544,7 +3544,7 @@ public static class TubeThreadTypes
     public const string None = "none";
 
     /// <summary>Every known value with its definition.</summary>
-    public static IReadOnlyList<VocabularyValue> All { get; } = new[]
+    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("internal", "On the inside of the tube. The cap screws into it.", "", 0, ""),
         new VocabularyValue("external", "On the outside of the tube. The cap screws over it.", "", 0, ""),
@@ -3587,7 +3587,7 @@ public static class TubeRackStyles
     public const string Standard = "Standard";
 
     /// <summary>Every known value with its definition.</summary>
-    public static IReadOnlyList<VocabularyValue> All { get; } = new[]
+    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("HighBase", "Azenta (formerly FluidX) name for a rack with a taller body. It encloses more of the tube, which supports it better during automated capping and decapping but makes it harder to lift out by hand. The lid is a separate choice.", "", 0, ""),
         new VocabularyValue("LowBase", "Azenta (formerly FluidX) name for a rack with a shorter body. It leaves more of the tube exposed, which makes it easier to lift out by hand but supports it less. The lid is a separate choice.", "", 0, ""),
@@ -3623,7 +3623,7 @@ public static class TipTypes
     public const string Rocket = "rocket";
 
     /// <summary>Every known value with its definition.</summary>
-    public static IReadOnlyList<VocabularyValue> All { get; } = new[]
+    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("standard", "Ordinary tapered tip.", "", 0, ""),
         new VocabularyValue("wide_bore", "Larger opening than a standard tip of the same volume, for thick liquids or fragile samples such as cells.", "", 0, ""),
@@ -3648,7 +3648,7 @@ public static class TipBoxContainerFormats
     public const string StackedTips = "stacked_tips";
 
     /// <summary>Every known value with its definition.</summary>
-    public static IReadOnlyList<VocabularyValue> All { get; } = new[]
+    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("tip_box", "One layer of tips, each standing in its own hole in a deck.", "", 0, ""),
         new VocabularyValue("stacked_tips", "Several layers of tips packed in a stack, with no lid of their own.", "", 0, ""),
@@ -3712,16 +3712,16 @@ public static class LabwareConstants
     /// Common well counts and their layout. The pitch is set by ANSI/SLAS 4-2004 for 96, 384 and 1536 wells;
     /// for the others it is what manufacturers normally use.
     /// </summary>
-    public static IReadOnlyList<WellGrid> WellGrids { get; } = new[]
+    public static IReadOnlyList<WellGrid> WellGrids { get; } = new WellGrid[]
     {
-        new WellGrid(1, 1, 1, null, false, null),
-        new WellGrid(6, 2, 3, 39.0, false, "6 Well Plate"),
-        new WellGrid(12, 3, 4, 26.0, false, "12 Well Plate"),
-        new WellGrid(24, 4, 6, 19.3, false, "24 Well Plate"),
-        new WellGrid(48, 6, 8, 13.0, false, "48 Well Plate"),
-        new WellGrid(96, 8, 12, 9.0, true, "96 Well Plate"),
-        new WellGrid(384, 16, 24, 4.5, true, "384 Well Plate"),
-        new WellGrid(1536, 32, 48, 2.25, true, "1536 Well Plate"),
-        new WellGrid(3456, 48, 72, 1.5, false, "3456 Well Plate"),
+        new WellGrid(wells: 1, rows: 1, columns: 1, pitchMm: null, standard: false, labwareFormat: null),
+        new WellGrid(wells: 6, rows: 2, columns: 3, pitchMm: 39.0, standard: false, labwareFormat: "6 Well Plate"),
+        new WellGrid(wells: 12, rows: 3, columns: 4, pitchMm: 26.0, standard: false, labwareFormat: "12 Well Plate"),
+        new WellGrid(wells: 24, rows: 4, columns: 6, pitchMm: 19.3, standard: false, labwareFormat: "24 Well Plate"),
+        new WellGrid(wells: 48, rows: 6, columns: 8, pitchMm: 13.0, standard: false, labwareFormat: "48 Well Plate"),
+        new WellGrid(wells: 96, rows: 8, columns: 12, pitchMm: 9.0, standard: true, labwareFormat: "96 Well Plate"),
+        new WellGrid(wells: 384, rows: 16, columns: 24, pitchMm: 4.5, standard: true, labwareFormat: "384 Well Plate"),
+        new WellGrid(wells: 1536, rows: 32, columns: 48, pitchMm: 2.25, standard: true, labwareFormat: "1536 Well Plate"),
+        new WellGrid(wells: 3456, rows: 48, columns: 72, pitchMm: 1.5, standard: false, labwareFormat: "3456 Well Plate"),
     };
 }

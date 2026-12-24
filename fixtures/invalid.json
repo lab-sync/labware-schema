@@ -62,5 +62,63 @@
       "name": "x",
       "sterile": 3
     }
+  },
+  {
+    "reason": "A number cannot be text, even text that looks like one.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "height_mm": "14.35"
+    }
+  },
+  {
+    "reason": "A count cannot be text.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "rows": "8"
+    }
+  },
+  {
+    "reason": "A number cannot be true or false.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "height_mm": true
+    }
+  },
+  {
+    "reason": "A count cannot be true or false.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "rows": true
+    }
+  },
+  {
+    "reason": "A yes/no field cannot be 1.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "sterile": 1
+    }
+  },
+  {
+    "reason": "A yes/no field cannot be text.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "sterile": "yes"
+    }
+  },
+  {
+    "reason": "A list cannot hold null.",
+    "type": "pipette_tip",
+    "record": {
+      "name": "x",
+      "platform_compat": [
+        null
+      ]
+    }
   }
 ]

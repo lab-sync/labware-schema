@@ -1,7 +1,7 @@
 {
   "description": "Named points, edges and planes that measurements run between. Viewed from above, A1 is at the back left: X runs right as column numbers increase, Y runs from the back (row A) to the front, and Z runs up.",
   "points": {
-    "resting_plane": "The flat surface the item stands on. ANSI/SLAS calls it Datum A. Every height starts here.",
+    "resting_plane": "The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here.",
     "item_top": "Highest point of the item without its lid. On a plate this includes chimneys; on a tip box it is the top of the seated tips; on a rack it excludes tubes.",
     "lid_top": "Highest point of the lid when it is fully seated.",
     "lid_seated": "Position of the lid when it rests on the plate.",

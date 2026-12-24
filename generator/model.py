@@ -170,6 +170,8 @@ def _check(f: Field, where: str, points: dict[str, str], vocabularies: set[str])
         out.append(f"{where}: the key does not end in {suffix}")
     if f.nullable and f.default is not None:
         out.append(f"{where}: a nullable field defaults to null")
+    if f.kind == "list" and f.default != []:
+        out.append(f"{where}: a list defaults to an empty list")
     if not f.nullable and f.default is None and f.key != "name":
         out.append(f"{where}: a field that cannot be null needs a default")
     return out

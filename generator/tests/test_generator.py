@@ -8,8 +8,8 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from generator import compat
-from generator.__main__ import main, sync
+from generator import compat, emit_csharp, emit_rust
+from generator.__main__ import VERSIONED, main, outputs, sync
 from generator.drawings import drawings
 from generator.model import SCHEMA_DIR, Model, SchemaError, load
 
@@ -56,6 +56,7 @@ def test_generated_files_are_current(model: Model) -> None:
         ("height_mm", {"x_unit": "uL"}, "does not end in _ul"),
         ("height_mm", {"x_unti": "mm"}, "x-unti"),
         ("well_shape", {"x_vocabulary": "nonsense"}, "unknown vocabulary 'nonsense'"),
+        ("sterile", {"type": "array", "default": ["x"]}, "a list defaults to an empty list"),
     ],
 )
 def test_incomplete_definitions_are_refused(copy: Path, key: str, change: dict[str, object], message: str) -> None:
@@ -100,6 +101,34 @@ def test_adding_is_minor_and_removing_is_major(model: Model, copy: Path) -> None
     assert compat.changes(smaller, model) == [("minor", "plate.notch_depth_mm was added")]
 
 
+def test_aliases_and_the_grid_description_count_as_changes(model: Model) -> None:
+    plate, *others = model.types
+    more = replace(model, types=(replace(plate, aliases=(*plate.aliases, "another")), *others))
+    name = f"{plate.slug}: alias 'another'"
+    assert compat.changes(model, more) == [("minor", f"{name} was added")]
+    assert compat.changes(more, model) == [("major", f"{name} was removed")]
+    reworded = replace(model, well_grids_description="Something else.")
+    assert compat.changes(model, reworded) == [("patch", "wording changed")]
+
+
+def test_a_version_that_cannot_be_replaced_is_an_error(model: Model, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(VERSIONED, "packages/typescript/package.json", ("nothing like this", "{}", 1))
+    with pytest.raises(ValueError, match="found 0 of the 1 places"):
+        outputs(model)
+
+
+def test_generated_code_does_not_depend_on_what_a_schema_happens_to_hold(model: Model) -> None:
+    plate, *others = model.types
+    flag = next(f for f in plate.fields if f.kind == "boolean" and not f.nullable)
+    yes = tuple(replace(f, default=True) if f is flag else f for f in plate.fields)
+    grids = tuple(dict(reversed(g.items())) for g in model.well_grids)
+    odd = replace(model, types=(replace(plate, fields=yes, aliases=()), *others), well_grids=grids)
+    assert f"fn default_{plate.slug}_{flag.key}() -> bool {{\n    true\n}}" in emit_rust.models(odd)
+    data = emit_csharp.tables(odd)
+    assert "new string[] {  }" in data
+    assert "rows: 8" in data
+
+
 @pytest.mark.parametrize(
     ("old", "level", "lowest"),
     [
@@ -124,7 +153,9 @@ def test_too_small_a_step_is_refused(model: Model, copy: Path) -> None:
 
 
 def test_compat_command(copy: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    # A release newer than any version this repository will have.
+    (copy.parent / "VERSION").write_text("9999.0.0\n")
     assert main(["compat", str(copy.parent)]) == 1
-    assert "Since 1.2.3 this needs 1.2.3 or later" in capsys.readouterr().out
+    assert "Since 9999.0.0 this needs 9999.0.0 or later" in capsys.readouterr().out
     (copy.parent / "VERSION").write_text("0.0.1\n")
     assert main(["compat", str(copy.parent)]) == 0

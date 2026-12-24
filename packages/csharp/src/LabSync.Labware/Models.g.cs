@@ -21,7 +21,7 @@ public abstract class LabwareDefinition
     public string Name
     {
         get => _name;
-        set => _name = value ?? throw new JsonException("name must not be null");
+        set => _name = value is null ? throw new JsonException("name must not be null") : value;
     }
 
     private string _description = "";
@@ -33,7 +33,7 @@ public abstract class LabwareDefinition
     public string Description
     {
         get => _description;
-        set => _description = value ?? throw new JsonException("description must not be null");
+        set => _description = value is null ? throw new JsonException("description must not be null") : value;
     }
 
     /// <summary>Fields the schema does not know. They are kept, and written back out.</summary>
@@ -54,7 +54,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public string Manufacturer
     {
         get => _manufacturer;
-        set => _manufacturer = value ?? throw new JsonException("manufacturer must not be null");
+        set => _manufacturer = value is null ? throw new JsonException("manufacturer must not be null") : value;
     }
 
     private string _productName = "";
@@ -65,7 +65,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public string ProductName
     {
         get => _productName;
-        set => _productName = value ?? throw new JsonException("product_name must not be null");
+        set => _productName = value is null ? throw new JsonException("product_name must not be null") : value;
     }
 
     private string _partNumber = "";
@@ -77,7 +77,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public string PartNumber
     {
         get => _partNumber;
-        set => _partNumber = value ?? throw new JsonException("part_number must not be null");
+        set => _partNumber = value is null ? throw new JsonException("part_number must not be null") : value;
     }
 
     private string _labwareFormat = "";
@@ -89,7 +89,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public string LabwareFormat
     {
         get => _labwareFormat;
-        set => _labwareFormat = value ?? throw new JsonException("labware_format must not be null");
+        set => _labwareFormat = value is null ? throw new JsonException("labware_format must not be null") : value;
     }
 
     /// <summary>
@@ -166,7 +166,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public string SkirtType
     {
         get => _skirtType;
-        set => _skirtType = value ?? throw new JsonException("skirt_type must not be null");
+        set => _skirtType = value is null ? throw new JsonException("skirt_type must not be null") : value;
     }
 
     /// <summary>
@@ -231,12 +231,14 @@ public sealed class PlateDefinition : LabwareDefinition
     /// Number of rows of wells. Rows are lettered from the back (A, B, C, ...) and run left to right.
     /// </summary>
     [JsonPropertyName("rows")]
+    [JsonConverter(typeof(WholeNumberConverter))]
     public int? Rows { get; set; }
 
     /// <summary>
     /// Number of columns of wells. Columns are numbered from the left (1, 2, 3, ...) and run back to front.
     /// </summary>
     [JsonPropertyName("columns")]
+    [JsonConverter(typeof(WholeNumberConverter))]
     public int? Columns { get; set; }
 
     /// <summary>
@@ -393,7 +395,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public string PlateMaterial
     {
         get => _plateMaterial;
-        set => _plateMaterial = value ?? throw new JsonException("plate_material must not be null");
+        set => _plateMaterial = value is null ? throw new JsonException("plate_material must not be null") : value;
     }
 
     private string _plateColor = "";
@@ -404,7 +406,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public string PlateColor
     {
         get => _plateColor;
-        set => _plateColor = value ?? throw new JsonException("plate_color must not be null");
+        set => _plateColor = value is null ? throw new JsonException("plate_color must not be null") : value;
     }
 
     private string _wellBottomMaterial = "";
@@ -415,7 +417,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public string WellBottomMaterial
     {
         get => _wellBottomMaterial;
-        set => _wellBottomMaterial = value ?? throw new JsonException("well_bottom_material must not be null");
+        set => _wellBottomMaterial = value is null ? throw new JsonException("well_bottom_material must not be null") : value;
     }
 
     private string _wellBottomColor = "";
@@ -426,7 +428,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public string WellBottomColor
     {
         get => _wellBottomColor;
-        set => _wellBottomColor = value ?? throw new JsonException("well_bottom_color must not be null");
+        set => _wellBottomColor = value is null ? throw new JsonException("well_bottom_color must not be null") : value;
     }
 
     /// <summary>
@@ -603,7 +605,7 @@ public sealed class TubeDefinition : LabwareDefinition
     public string Manufacturer
     {
         get => _manufacturer;
-        set => _manufacturer = value ?? throw new JsonException("manufacturer must not be null");
+        set => _manufacturer = value is null ? throw new JsonException("manufacturer must not be null") : value;
     }
 
     private string _productName = "";
@@ -614,7 +616,7 @@ public sealed class TubeDefinition : LabwareDefinition
     public string ProductName
     {
         get => _productName;
-        set => _productName = value ?? throw new JsonException("product_name must not be null");
+        set => _productName = value is null ? throw new JsonException("product_name must not be null") : value;
     }
 
     private string _partNumber = "";
@@ -626,7 +628,7 @@ public sealed class TubeDefinition : LabwareDefinition
     public string PartNumber
     {
         get => _partNumber;
-        set => _partNumber = value ?? throw new JsonException("part_number must not be null");
+        set => _partNumber = value is null ? throw new JsonException("part_number must not be null") : value;
     }
 
     private string _labwareFormat = "";
@@ -638,7 +640,7 @@ public sealed class TubeDefinition : LabwareDefinition
     public string LabwareFormat
     {
         get => _labwareFormat;
-        set => _labwareFormat = value ?? throw new JsonException("labware_format must not be null");
+        set => _labwareFormat = value is null ? throw new JsonException("labware_format must not be null") : value;
     }
 
     /// <summary>
@@ -732,7 +734,7 @@ public sealed class TubeDefinition : LabwareDefinition
     public string ThreadType
     {
         get => _threadType;
-        set => _threadType = value ?? throw new JsonException("thread_type must not be null");
+        set => _threadType = value is null ? throw new JsonException("thread_type must not be null") : value;
     }
 
     /// <summary>
@@ -749,7 +751,7 @@ public sealed class TubeDefinition : LabwareDefinition
     public string CapType
     {
         get => _capType;
-        set => _capType = value ?? throw new JsonException("cap_type must not be null");
+        set => _capType = value is null ? throw new JsonException("cap_type must not be null") : value;
     }
 
     /// <summary>
@@ -778,7 +780,7 @@ public sealed class TubeDefinition : LabwareDefinition
     public string CapColor
     {
         get => _capColor;
-        set => _capColor = value ?? throw new JsonException("cap_color must not be null");
+        set => _capColor = value is null ? throw new JsonException("cap_color must not be null") : value;
     }
 
     /// <summary>
@@ -807,7 +809,7 @@ public sealed class TubeDefinition : LabwareDefinition
     public string Material
     {
         get => _material;
-        set => _material = value ?? throw new JsonException("material must not be null");
+        set => _material = value is null ? throw new JsonException("material must not be null") : value;
     }
 
     private string _color = "";
@@ -818,7 +820,7 @@ public sealed class TubeDefinition : LabwareDefinition
     public string Color
     {
         get => _color;
-        set => _color = value ?? throw new JsonException("color must not be null");
+        set => _color = value is null ? throw new JsonException("color must not be null") : value;
     }
 
     /// <summary>
@@ -889,7 +891,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public string Manufacturer
     {
         get => _manufacturer;
-        set => _manufacturer = value ?? throw new JsonException("manufacturer must not be null");
+        set => _manufacturer = value is null ? throw new JsonException("manufacturer must not be null") : value;
     }
 
     private string _productName = "";
@@ -900,7 +902,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public string ProductName
     {
         get => _productName;
-        set => _productName = value ?? throw new JsonException("product_name must not be null");
+        set => _productName = value is null ? throw new JsonException("product_name must not be null") : value;
     }
 
     private string _partNumber = "";
@@ -912,7 +914,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public string PartNumber
     {
         get => _partNumber;
-        set => _partNumber = value ?? throw new JsonException("part_number must not be null");
+        set => _partNumber = value is null ? throw new JsonException("part_number must not be null") : value;
     }
 
     private string _labwareFormat = "";
@@ -924,7 +926,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public string LabwareFormat
     {
         get => _labwareFormat;
-        set => _labwareFormat = value ?? throw new JsonException("labware_format must not be null");
+        set => _labwareFormat = value is null ? throw new JsonException("labware_format must not be null") : value;
     }
 
     /// <summary>
@@ -991,6 +993,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     /// right.
     /// </summary>
     [JsonPropertyName("rows")]
+    [JsonConverter(typeof(WholeNumberConverter))]
     public int? Rows { get; set; }
 
     /// <summary>
@@ -998,6 +1001,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     /// front.
     /// </summary>
     [JsonPropertyName("columns")]
+    [JsonConverter(typeof(WholeNumberConverter))]
     public int? Columns { get; set; }
 
     /// <summary>
@@ -1081,7 +1085,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public string CompatibleTubeName
     {
         get => _compatibleTubeName;
-        set => _compatibleTubeName = value ?? throw new JsonException("compatible_tube_name must not be null");
+        set => _compatibleTubeName = value is null ? throw new JsonException("compatible_tube_name must not be null") : value;
     }
 
     private string _rackMaterial = "";
@@ -1092,7 +1096,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public string RackMaterial
     {
         get => _rackMaterial;
-        set => _rackMaterial = value ?? throw new JsonException("rack_material must not be null");
+        set => _rackMaterial = value is null ? throw new JsonException("rack_material must not be null") : value;
     }
 
     private string _rackColor = "";
@@ -1103,7 +1107,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public string RackColor
     {
         get => _rackColor;
-        set => _rackColor = value ?? throw new JsonException("rack_color must not be null");
+        set => _rackColor = value is null ? throw new JsonException("rack_color must not be null") : value;
     }
 
     private string _rackStyle = "";
@@ -1114,7 +1118,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public string RackStyle
     {
         get => _rackStyle;
-        set => _rackStyle = value ?? throw new JsonException("rack_style must not be null");
+        set => _rackStyle = value is null ? throw new JsonException("rack_style must not be null") : value;
     }
 
     /// <summary>
@@ -1206,7 +1210,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public string Manufacturer
     {
         get => _manufacturer;
-        set => _manufacturer = value ?? throw new JsonException("manufacturer must not be null");
+        set => _manufacturer = value is null ? throw new JsonException("manufacturer must not be null") : value;
     }
 
     private string _productName = "";
@@ -1217,7 +1221,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public string ProductName
     {
         get => _productName;
-        set => _productName = value ?? throw new JsonException("product_name must not be null");
+        set => _productName = value is null ? throw new JsonException("product_name must not be null") : value;
     }
 
     private string _partNumber = "";
@@ -1229,7 +1233,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public string PartNumber
     {
         get => _partNumber;
-        set => _partNumber = value ?? throw new JsonException("part_number must not be null");
+        set => _partNumber = value is null ? throw new JsonException("part_number must not be null") : value;
     }
 
     private string _labwareFormat = "";
@@ -1240,7 +1244,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public string LabwareFormat
     {
         get => _labwareFormat;
-        set => _labwareFormat = value ?? throw new JsonException("labware_format must not be null");
+        set => _labwareFormat = value is null ? throw new JsonException("labware_format must not be null") : value;
     }
 
     /// <summary>
@@ -1319,6 +1323,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// Number of rows of tip positions. Rows are lettered from the back (A, B, C, ...) and run left to right.
     /// </summary>
     [JsonPropertyName("rows")]
+    [JsonConverter(typeof(WholeNumberConverter))]
     public int? Rows { get; set; }
 
     /// <summary>
@@ -1326,6 +1331,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// front.
     /// </summary>
     [JsonPropertyName("columns")]
+    [JsonConverter(typeof(WholeNumberConverter))]
     public int? Columns { get; set; }
 
     /// <summary>
@@ -1405,7 +1411,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public string CompatibleTipName
     {
         get => _compatibleTipName;
-        set => _compatibleTipName = value ?? throw new JsonException("compatible_tip_name must not be null");
+        set => _compatibleTipName = value is null ? throw new JsonException("compatible_tip_name must not be null") : value;
     }
 
     private string _boxMaterial = "";
@@ -1416,7 +1422,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public string BoxMaterial
     {
         get => _boxMaterial;
-        set => _boxMaterial = value ?? throw new JsonException("box_material must not be null");
+        set => _boxMaterial = value is null ? throw new JsonException("box_material must not be null") : value;
     }
 
     private string _boxColor = "";
@@ -1427,7 +1433,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public string BoxColor
     {
         get => _boxColor;
-        set => _boxColor = value ?? throw new JsonException("box_color must not be null");
+        set => _boxColor = value is null ? throw new JsonException("box_color must not be null") : value;
     }
 
     /// <summary>
@@ -1471,7 +1477,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public List<string> PipettingChannelCompat
     {
         get => _pipettingChannelCompat;
-        set => _pipettingChannelCompat = value ?? throw new JsonException("pipetting_channel_compat must not be null");
+        set => _pipettingChannelCompat = value is null || value.Contains(null!) ? throw new JsonException("pipetting_channel_compat must not be or contain null") : value;
     }
 
     private List<string> _platformCompat = new List<string>();
@@ -1483,7 +1489,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public List<string> PlatformCompat
     {
         get => _platformCompat;
-        set => _platformCompat = value ?? throw new JsonException("platform_compat must not be null");
+        set => _platformCompat = value is null || value.Contains(null!) ? throw new JsonException("platform_compat must not be or contain null") : value;
     }
 
     /// <summary>
@@ -1530,7 +1536,7 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     public string Manufacturer
     {
         get => _manufacturer;
-        set => _manufacturer = value ?? throw new JsonException("manufacturer must not be null");
+        set => _manufacturer = value is null ? throw new JsonException("manufacturer must not be null") : value;
     }
 
     private string _productName = "";
@@ -1541,7 +1547,7 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     public string ProductName
     {
         get => _productName;
-        set => _productName = value ?? throw new JsonException("product_name must not be null");
+        set => _productName = value is null ? throw new JsonException("product_name must not be null") : value;
     }
 
     private string _partNumber = "";
@@ -1553,7 +1559,7 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     public string PartNumber
     {
         get => _partNumber;
-        set => _partNumber = value ?? throw new JsonException("part_number must not be null");
+        set => _partNumber = value is null ? throw new JsonException("part_number must not be null") : value;
     }
 
     /// <summary>
@@ -1639,7 +1645,7 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     public string FilterMaterial
     {
         get => _filterMaterial;
-        set => _filterMaterial = value ?? throw new JsonException("filter_material must not be null");
+        set => _filterMaterial = value is null ? throw new JsonException("filter_material must not be null") : value;
     }
 
     /// <summary>
@@ -1677,7 +1683,7 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     public List<string> PipettingChannelCompat
     {
         get => _pipettingChannelCompat;
-        set => _pipettingChannelCompat = value ?? throw new JsonException("pipetting_channel_compat must not be null");
+        set => _pipettingChannelCompat = value is null || value.Contains(null!) ? throw new JsonException("pipetting_channel_compat must not be or contain null") : value;
     }
 
     private List<string> _platformCompat = new List<string>();
@@ -1689,7 +1695,7 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     public List<string> PlatformCompat
     {
         get => _platformCompat;
-        set => _platformCompat = value ?? throw new JsonException("platform_compat must not be null");
+        set => _platformCompat = value is null || value.Contains(null!) ? throw new JsonException("platform_compat must not be or contain null") : value;
     }
 
     private List<string> _purityCertifications = new List<string>();
@@ -1701,7 +1707,7 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     public List<string> PurityCertifications
     {
         get => _purityCertifications;
-        set => _purityCertifications = value ?? throw new JsonException("purity_certifications must not be null");
+        set => _purityCertifications = value is null || value.Contains(null!) ? throw new JsonException("purity_certifications must not be or contain null") : value;
     }
 
     private string _material = "";
@@ -1712,7 +1718,7 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     public string Material
     {
         get => _material;
-        set => _material = value ?? throw new JsonException("material must not be null");
+        set => _material = value is null ? throw new JsonException("material must not be null") : value;
     }
 
     private string _color = "";
@@ -1723,7 +1729,7 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     public string Color
     {
         get => _color;
-        set => _color = value ?? throw new JsonException("color must not be null");
+        set => _color = value is null ? throw new JsonException("color must not be null") : value;
     }
 
     /// <summary>

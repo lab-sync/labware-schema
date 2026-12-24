@@ -597,8 +597,8 @@ static PLATE_FIELDS: &[LabwareField] = &[
         vocabulary: "",
         description: "Thickness of the material forming the bottom of the well. Given in micrometers, not millimeters: 0.19 mm is 190.",
         measurement: "Vertically through the bottom, from the inside surface at the lowest point of the well to the outside surface below it. The average over the plate where the source gives one.",
-        measured_from: "well_bottom_outside",
-        measured_to: "well_inside_bottom",
+        measured_from: "well_inside_bottom",
+        measured_to: "well_bottom_outside",
         not_to_confuse: "Not Plate Bottom Height, which is the air gap below this material.",
         standard: "ANSI/SLAS 6-2012, section 3.10 (bottom thickness)",
     },
@@ -3372,7 +3372,7 @@ pub static LABWARE_TYPES: &[LabwareType] = &[
 
 /// What each `measured_from` and `measured_to` means, as name and definition.
 pub static REFERENCE_POINTS: &[(&str, &str)] = &[
-    ("resting_plane", "The flat surface the item stands on. ANSI/SLAS calls it Datum A. Every height starts here."),
+    ("resting_plane", "The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here."),
     ("item_top", "Highest point of the item without its lid. On a plate this includes chimneys; on a tip box it is the top of the seated tips; on a rack it excludes tubes."),
     ("lid_top", "Highest point of the lid when it is fully seated."),
     ("lid_seated", "Position of the lid when it rests on the plate."),

@@ -4,8 +4,17 @@
 
 use std::collections::BTreeMap;
 
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
+
+/// JSON has one kind of number, so 8.0 is as much a count as 8.
+fn whole_number<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<u32>, D::Error> {
+    match Option::<f64>::deserialize(deserializer)? {
+        None => Ok(None),
+        Some(n) if n.fract() == 0.0 && (0.0..=f64::from(u32::MAX)).contains(&n) => Ok(Some(n as u32)),
+        Some(n) => Err(serde::de::Error::custom(format!("{n} is not a whole number from 0 to {}", u32::MAX))),
+    }
+}
 
 /// A plate or reservoir: one or more wells in a single molded part, usually on the standard
 /// footprint.
@@ -154,11 +163,11 @@ pub struct PlateDefinition {
     pub top_of_plate_width_mm: Option<f64>,
     /// Number of rows of wells. Rows are lettered from the back (A, B, C, ...) and run left to
     /// right.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "whole_number")]
     pub rows: Option<u32>,
     /// Number of columns of wells. Columns are numbered from the left (1, 2, 3, ...) and run back
     /// to front.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "whole_number")]
     pub columns: Option<u32>,
     /// How far the center of well A1 is from the left edge of the footprint. A1 is at the back left
     /// when viewed from above.
@@ -811,11 +820,11 @@ pub struct TubeRackDefinition {
     pub lidded_height_mm: Option<f64>,
     /// Number of rows of tube positions. Rows are lettered from the back (A, B, C, ...) and run
     /// left to right.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "whole_number")]
     pub rows: Option<u32>,
     /// Number of columns of tube positions. Columns are numbered from the left (1, 2, 3, ...) and
     /// run back to front.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "whole_number")]
     pub columns: Option<u32>,
     /// How far the center of tube position A1 is from the left edge of the footprint. A1 is at the
     /// back left when viewed from above.
@@ -1087,11 +1096,11 @@ pub struct PipetteTipBoxDefinition {
     pub stack_height_mm: Option<f64>,
     /// Number of rows of tip positions. Rows are lettered from the back (A, B, C, ...) and run left
     /// to right.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "whole_number")]
     pub rows: Option<u32>,
     /// Number of columns of tip positions. Columns are numbered from the left (1, 2, 3, ...) and
     /// run back to front.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "whole_number")]
     pub columns: Option<u32>,
     /// How far the center of tip position A1 is from the left edge of the footprint. A1 is at the
     /// back left when viewed from above.

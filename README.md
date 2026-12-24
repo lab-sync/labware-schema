@@ -87,6 +87,6 @@ trust this repository, the workflow `release.yaml` and the environment `release`
 | PyPI | Account → Publishing → add a pending publisher | Published by the workflow |
 | NuGet | Account → Trusted Publishing. Set the repository variable `NUGET_USER` to the account name | Published by the workflow. On a private repository the policy lapses if nothing is published within 7 days |
 | crates.io | Crate → Settings → Trusted Publishing | **By hand**, with `cargo publish` in `packages/rust` |
-| npm | Package → Settings → Trusted Publisher | Probably **by hand**, with `npm publish` in `packages/typescript`: the setting belongs to an existing package |
+| npm | Package → Settings → Trusted Publisher | Probably **by hand**, with `npm ci && npm publish` in `packages/typescript`: the setting belongs to an existing package |
 
 The npm scope `@lab-sync` must belong to your npm organization.

@@ -5,7 +5,7 @@ from __future__ import annotations
 from .model import Field, Model
 from .text import NOTICE, js, wrap
 
-TYPES = {"string": "str", "url": "str", "integer": "int", "number": "float", "boolean": "bool"}
+TYPES = {"string": "str", "url": "str", "integer": "WholeNumber", "number": "Number", "boolean": "YesNo"}
 
 
 def _literal(value: object) -> str:
@@ -47,6 +47,10 @@ def models(model: Model) -> str:
         "from pydantic import BaseModel",
         "from pydantic import ConfigDict",
         "from pydantic import Field",
+        "",
+        "from lab_sync_labware.values import Number",
+        "from lab_sync_labware.values import WholeNumber",
+        "from lab_sync_labware.values import YesNo",
         "",
         "",
         "class LabwareDefinition(BaseModel):",

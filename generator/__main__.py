@@ -50,7 +50,9 @@ def outputs(model: Model) -> dict[str, str]:
         out[f"{base}/LICENSE"] = license_text
     for name, (pattern, replacement, count) in VERSIONED.items():
         text = (ROOT / name).read_text(encoding="utf-8")
-        out[name] = re.sub(pattern, replacement.format(model.version), text, count=count)
+        out[name], found = re.subn(pattern, replacement.format(model.version), text, count=count)
+        if found != count:
+            raise ValueError(f"{name}: found {found} of the {count} places that hold the version")
     return out
 
 

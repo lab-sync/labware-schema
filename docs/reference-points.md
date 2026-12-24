@@ -6,7 +6,7 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 
 | Name | Meaning | Used by |
 |---|---|---|
-| `resting_plane` | The flat surface the item stands on. ANSI/SLAS calls it Datum A. Every height starts here. | Box Height, Default Grip Offset, Default Lid Grip Offset, Height, Lidded Height, Lidded Stack Height, Plate Bottom Height, Skirt Height, Stack Height |
+| `resting_plane` | The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here. | Box Height, Default Grip Offset, Default Lid Grip Offset, Height, Lidded Height, Lidded Stack Height, Plate Bottom Height, Skirt Height, Stack Height |
 | `item_top` | Highest point of the item without its lid. On a plate this includes chimneys; on a tip box it is the top of the seated tips; on a rack it excludes tubes. | Height, Notch Depth, Tip Protrusion, Tube Protrusion |
 | `lid_top` | Highest point of the lid when it is fully seated. | Lidded Height |
 | `lid_seated` | Position of the lid when it rests on the plate. | Lid Lift Height |

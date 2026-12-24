@@ -45,6 +45,8 @@ def _struct(t: LabwareType, record_fields: tuple[Field, ...]) -> list[str]:
         out += _doc(f.doc, "    ")
         if f.default not in (None, "", False, []):
             out.append(f'    #[serde(default = "default_{t.slug}_{f.key}")]')
+        elif f.kind == "integer":
+            out.append('    #[serde(default, deserialize_with = "whole_number")]')
         elif f.key != "name":
             out.append("    #[serde(default)]")
         out.append(f"    pub {f.key}: {_type(f)},")
@@ -68,7 +70,7 @@ def _struct(t: LabwareType, record_fields: tuple[Field, ...]) -> list[str]:
     ]
     for f in fields:
         if f.default not in (None, "", False, []):
-            out += [f"fn default_{t.slug}_{f.key}() -> String {{", f"    {js(f.default)}.to_owned()", "}", ""]
+            out += [f"fn default_{t.slug}_{f.key}() -> {_type(f)} {{", f"    {_default(f)}", "}", ""]
     return out
 
 
@@ -81,8 +83,17 @@ def models(model: Model) -> str:
         "",
         "use std::collections::BTreeMap;",
         "",
-        "use serde::{Deserialize, Serialize};",
+        "use serde::{Deserialize, Deserializer, Serialize};",
         "use serde_json::Value;",
+        "",
+        "/// JSON has one kind of number, so 8.0 is as much a count as 8.",
+        "fn whole_number<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<u32>, D::Error> {",
+        "    match Option::<f64>::deserialize(deserializer)? {",
+        "        None => Ok(None),",
+        "        Some(n) if n.fract() == 0.0 && (0.0..=f64::from(u32::MAX)).contains(&n) => Ok(Some(n as u32)),",
+        '        Some(n) => Err(serde::de::Error::custom(format!("{n} is not a whole number from 0 to {}", u32::MAX))),',
+        "    }",
+        "}",
         "",
     ]
     for t in model.types:

@@ -29,18 +29,22 @@ def _property(f: Field) -> list[str]:
     if f.key == "name":
         out.append("    [JsonRequired]")
     if f.kind == "list" or (not f.nullable and f.kind in ("string", "url")):
-        # The setter refuses null, which System.Text.Json would otherwise store in a non-nullable property.
+        # The setter refuses null, which System.Text.Json would otherwise store in a non-nullable property or list.
         kind, start = ("List<string>", "new List<string>()") if f.kind == "list" else ("string", js(f.default or ""))
         backing = f"_{name[0].lower()}{name[1:]}"
         out.insert(0, f"    private {kind} {backing} = {start};")
+        refused = "value is null || value.Contains(null!)" if f.kind == "list" else "value is null"
+        message = f"{f.key} must not {'be or contain' if f.kind == 'list' else 'be'} null"
         out += [
             f"    public {kind} {name}",
             "    {",
             f"        get => {backing};",
-            f"        set => {backing} = value ?? throw new JsonException({js(f.key + ' must not be null')});",
+            f"        set => {backing} = {refused} ? throw new JsonException({js(message)}) : value;",
             "    }",
         ]
     else:
+        if f.kind == "integer":
+            out.append("    [JsonConverter(typeof(WholeNumberConverter))]")
         default = f" = {_literal(f.default)};" if f.default else ""
         out.append(f"    public {TYPES[f.kind]}{'?' if f.nullable else ''} {name} {{ get; set; }}{default}")
     return [*out, ""]
@@ -101,7 +105,7 @@ def _table_field(f: Field) -> list[str]:
 
 
 def _array(values: tuple[str, ...]) -> str:
-    return f"new[] {{ {', '.join(js(v) for v in values)} }}"
+    return f"new string[] {{ {', '.join(js(v) for v in values)} }}"
 
 
 def _type(t: LabwareType) -> list[str]:
@@ -161,7 +165,7 @@ def tables(model: Model) -> str:
                 f"    public const string {leading_digit(pascal(x.value))} = {js(x.value)};",
             ]
         out += ["", "    /// <summary>Every known value with its definition.</summary>"]
-        out += ["    public static IReadOnlyList<VocabularyValue> All { get; } = new[]", "    {"]
+        out += ["    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]", "    {"]
         for x in v.values:
             args = [x.value, x.description, x.family, x.feature_count, x.feature_layout]
             out.append(f"        new VocabularyValue({', '.join(js(a) for a in args)}),")
@@ -177,8 +181,10 @@ def tables(model: Model) -> str:
             "",
         ]
     out += [*_doc([model.well_grids_description], "    ")]
-    out += ["    public static IReadOnlyList<WellGrid> WellGrids { get; } = new[]", "    {"]
-    out += [f"        new WellGrid({', '.join(_literal(v) for v in g.values())})," for g in model.well_grids]
+    out += ["    public static IReadOnlyList<WellGrid> WellGrids { get; } = new WellGrid[]", "    {"]
+    for g in model.well_grids:
+        names = {k: pascal(k)[0].lower() + pascal(k)[1:] for k in g}
+        out.append(f"        new WellGrid({', '.join(f'{names[k]}: {_literal(v)}' for k, v in g.items())}),")
     return "\n".join([*out, "    };", "}"]) + "\n"
 
 
