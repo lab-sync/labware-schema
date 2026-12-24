@@ -29,8 +29,8 @@ geometry and naming code is left to the apps.
 - On a plate whose wells stand apart underneath, such as a PCR plate, record the sheet they hang from in
   `deck_thickness_mm` and the side wall of one well in `well_wall_thickness_mm`. `skirt_type` says whether a
   skirt surrounds them. A [semi-skirt](docs/drawings/plate-semi-skirt.svg) hangs from the deck and ends above
-  the resting plane: record how far it reaches down in `semi_skirt_drop_mm`, and set `flange_height_mm` to
-  0 unless the plate also has a flange at its base.
+  the resting plane: record how far it reaches down in `semi_skirt_drop_mm` and set `flange_height_mm` to 0.
+  On a skirted or unskirted plate, set `semi_skirt_drop_mm` to 0.
 - A well's opening and bottom have independent shapes. For a C-bottom, set `well_bottom_shape` to `"c"` and
   record the inside fillet radius when known. The corner radius of a rectangular opening is measured from above.
 - On a tube rack, record the diameter of a circular opening or the side of a square opening once in

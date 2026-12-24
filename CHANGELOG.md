@@ -30,7 +30,9 @@ tip box leaves `flange_height_mm` at `null`.
   `skirt_type` they describe a plate whose wells hang under a thin deck as separate tubes, such as a PCR
   plate. All three are optional and default to `null`.
 - `semi_skirt_drop_mm` is measured down from the top deck, since a semi-skirt ends above the resting plane.
-  `skirt_height_mm` keeps its meaning: the height of a full skirt above the resting plane.
+  It is 0 on a skirted or unskirted plate. `skirt_height_mm` keeps its meaning, the height of a skirt at the
+  base of the plate above the resting plane, and is 0 on a semi-skirted plate.
+- Describe `semi-skirted` in the skirt types as a skirt that hangs from the top deck.
 - Draw a [semi-skirted plate in section](docs/drawings/plate-semi-skirt.svg).
 
 ## 0.2.0

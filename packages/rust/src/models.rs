@@ -84,8 +84,8 @@ pub struct PlateDefinition {
     #[serde(default)]
     pub empty_mass_g: Option<f64>,
     /// Height of the flange, the wider rim around the base of the plate. ANSI/SLAS calls it the
-    /// bottom outside flange; it is often loosely called the skirt. 0 on a plate with no flange, as
-    /// on a semi-skirted or unskirted plate.
+    /// bottom outside flange; it is often loosely called the skirt. 0 on a plate with no flange,
+    /// which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.
     ///
     /// Measured: Vertically from the resting plane to the top edge of the flange where the outside
     /// wall steps inward. Measure away from any raised center projection.
@@ -142,8 +142,8 @@ pub struct PlateDefinition {
     #[serde(default = "default_plate_skirt_type")]
     pub skirt_type: String,
     /// How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the
-    /// deck and ends above the resting plane, leaving the lower part of the wells exposed. Applies
-    /// only when Skirt Type is semi-skirted.
+    /// deck and ends above the resting plane, leaving the lower part of the wells exposed. 0 on a
+    /// skirted or unskirted plate.
     ///
     /// Measured: Vertically from the top deck down to the lower edge of the skirt, on a long side
     /// of the plate. Away from any notch or cutout in the skirt.
