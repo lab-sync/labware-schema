@@ -79,14 +79,21 @@ If one registry fails, run the failed job again. Those that already have the ver
 
 ### Setting up the registries, once
 
-No tokens are stored here. Create a GitHub environment named `release` with a required reviewer, then have each registry
-trust this repository, the workflow `release.yaml` and the environment `release`:
+No tokens are stored here. Each registry trusts this repository instead. First:
+
+- Keep the repository public. On most GitHub plans a private one can't require an approval before publishing.
+- Create a GitHub environment named `release` with a required reviewer, and allow only tags matching `v*` to use it.
+- Set the repository variable `NUGET_USER` to the nuget.org username (not the email address) that adds the policy below.
+
+Then add a trusted publisher in each registry, with owner `lab-sync`, repository `labware-schema`, workflow `release.yaml`
+and environment `release`:
 
 | Registry | Where | First version |
 |---|---|---|
 | PyPI | Account → Publishing → add a pending publisher | Published by the workflow |
-| NuGet | Account → Trusted Publishing. Set the repository variable `NUGET_USER` to the account name | Published by the workflow. On a private repository the policy lapses if nothing is published within 7 days |
-| crates.io | Crate → Settings → Trusted Publishing | **By hand**, with `cargo publish` in `packages/rust` |
-| npm | Package → Settings → Trusted Publisher | Probably **by hand**, with `npm ci && npm publish` in `packages/typescript`: the setting belongs to an existing package |
+| NuGet | Account → Trusted Publishing, with `Lab-Sync` as the package owner | Published by the workflow |
+| crates.io | Crate → Settings → Trusted Publishing | **By hand**: the setting belongs to an existing crate |
+| npm | Package → Settings → Trusted publishing. Under allowed actions, tick `npm publish` | **By hand**: the setting belongs to an existing package |
 
-The npm scope `@lab-sync` must belong to your npm organization.
+Publish the two by hand as 0.0.1, so that the workflow can publish the first real version everywhere. Set npm up last: its
+setting expires if nothing is published within 2 days.
