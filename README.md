@@ -19,6 +19,10 @@ geometry and naming code is left to the apps.
 
 - Use `stack_pitch_mm` for the height added by each subsequent item. For a stack of identical unlidded plates,
   the total is `height_mm + (n - 1) * stack_pitch_mm`.
+- Measure `skirt_height_mm` away from the [raised section](docs/drawings/plate-skirt-projection.svg) at the center of a plate's long side.
+  `skirt_center_projection_length_mm` spans that section along X. Both heights start at the resting plane,
+  so a `skirt_center_projection_height_mm` of 6.10 on a 2.41 mm skirt gives a 3.69 mm rise.
+  Set both projection dimensions to 0 if absent and leave each unknown dimension null.
 - A well's opening and bottom have independent shapes. For a C-bottom, set `well_bottom_shape` to `"c"` and
   record the inside fillet radius when known. The corner radius of a rectangular opening is measured from above.
 - Use `rows` and `columns` for separate cavities. A single reservoir with 96 pyramids has one row and one column,

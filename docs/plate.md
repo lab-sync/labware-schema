@@ -22,61 +22,67 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 <a id="drawing-3"></a>
 
-**Drawing 3. Plate from above: footprint and well positions**
+**Drawing 3. Front view of the centered skirt projection on a long side**
 
-![Plate from above: footprint and well positions](drawings/plate-top.svg)
+![Front view of the centered skirt projection on a long side](drawings/plate-skirt-projection.svg)
 
 <a id="drawing-4"></a>
 
-**Drawing 4. One well, cut through the middle and from above**
+**Drawing 4. Plate from above: footprint and well positions**
 
-![One well, cut through the middle and from above](drawings/plate-well.svg)
+![Plate from above: footprint and well positions](drawings/plate-top.svg)
 
 <a id="drawing-5"></a>
 
-**Drawing 5. Well Length and Well Width for each well opening shape**
+**Drawing 5. One well, cut through the middle and from above**
 
-![Well Length and Well Width for each well opening shape](drawings/plate-well-shapes.svg)
+![One well, cut through the middle and from above](drawings/plate-well.svg)
 
 <a id="drawing-6"></a>
 
-**Drawing 6. Inside floor elevations across a flat-bottom plate**
+**Drawing 6. Well Length and Well Width for each well opening shape**
 
-![Inside floor elevations across a flat-bottom plate](drawings/plate-elevation.svg)
+![Well Length and Well Width for each well opening shape](drawings/plate-well-shapes.svg)
 
 <a id="drawing-7"></a>
 
-**Drawing 7. Well bottom fillet in section and opening corner from above**
+**Drawing 7. Inside floor elevations across a flat-bottom plate**
 
-![Well bottom fillet in section and opening corner from above](drawings/plate-radii.svg)
+![Inside floor elevations across a flat-bottom plate](drawings/plate-elevation.svg)
 
 <a id="drawing-8"></a>
 
-**Drawing 8. One reservoir cavity with a patterned floor, from above**
+**Drawing 8. Well bottom fillet in section and opening corner from above**
 
-![One reservoir cavity with a patterned floor, from above](drawings/plate-floor.svg)
+![Well bottom fillet in section and opening corner from above](drawings/plate-radii.svg)
 
 <a id="drawing-9"></a>
 
-**Drawing 9. Raised rims, cut through the edge of the plate**
+**Drawing 9. One reservoir cavity with a patterned floor, from above**
 
-![Raised rims, cut through the edge of the plate](drawings/plate-chimneys.svg)
+![One reservoir cavity with a patterned floor, from above](drawings/plate-floor.svg)
 
 <a id="drawing-10"></a>
 
-**Drawing 10. Corner notches, from above and from the front**
+**Drawing 10. Raised rims, cut through the edge of the plate**
 
-![Corner notches, from above and from the front](drawings/plate-notches.svg)
+![Raised rims, cut through the edge of the plate](drawings/plate-chimneys.svg)
 
 <a id="drawing-11"></a>
 
-**Drawing 11. Lids: height, gripping and lifting**
+**Drawing 11. Corner notches, from above and from the front**
 
-![Lids: height, gripping and lifting](drawings/plate-lids.svg)
+![Corner notches, from above and from the front](drawings/plate-notches.svg)
 
 <a id="drawing-12"></a>
 
-**Drawing 12. Plates in a stack**
+**Drawing 12. Lids: height, gripping and lifting**
+
+![Lids: height, gripping and lifting](drawings/plate-lids.svg)
+
+<a id="drawing-13"></a>
+
+**Drawing 13. Plates in a stack**
 
 ![Plates in a stack](drawings/plate-stack.svg)
 
@@ -132,7 +138,7 @@ Outside length of the base footprint, along the direction in which column number
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
 
-**Drawings:** [1](#drawing-1), [3](#drawing-3)
+**Drawings:** [1](#drawing-1), [4](#drawing-4)
 
 ### Width (mm)
 
@@ -146,7 +152,7 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
 
-**Drawings:** [2](#drawing-2), [3](#drawing-3)
+**Drawings:** [2](#drawing-2), [4](#drawing-4)
 
 ### Height (mm)
 
@@ -160,7 +166,7 @@ Overall height of the plate without a lid. Includes well chimneys and a perimete
 
 **Standard:** ANSI/SLAS 2-2004, section 4.1.1.2 (overall plate height).
 
-**Drawings:** [1](#drawing-1), [9](#drawing-9), [12](#drawing-12)
+**Drawings:** [1](#drawing-1), [10](#drawing-10), [13](#drawing-13)
 
 ### Empty Mass (g)
 
@@ -176,13 +182,39 @@ Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the 
 
 Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt.
 
-**Measured:** Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps inward.
+**Measured:** Vertically from the resting plane to the top edge of the skirt where the outside wall steps inward. Measure away from any raised center projection.
 
 **Careful:** Not the external clearance under the wells.
 
 **Standard:** ANSI/SLAS 3-2004 (flange height).
 
-**Drawings:** [1](#drawing-1)
+**Drawings:** [1](#drawing-1), [3](#drawing-3)
+
+### Skirt Center Projection Length (mm)
+
+`skirt_center_projection_length_mm` · number in millimeters · `null` when not published.
+
+Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the skirt has no center projection.
+
+**Measured:** Along X between the left and right edges of the projection where it rises from the ordinary skirt. Measure one projection even when both long sides have one.
+
+**Standard:** ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1.
+
+**Drawings:** [3](#drawing-3)
+
+### Skirt Center Projection Height (mm)
+
+`skirt_center_projection_height_mm` · number in millimeters · `null` when not published.
+
+Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center projection.
+
+**Measured:** Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Skirt Height to get the rise above the surrounding skirt.
+
+**Careful:** Not the additional rise above the surrounding skirt.
+
+**Standard:** ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1.
+
+**Drawings:** [3](#drawing-3)
 
 ### Lidded Height (mm)
 
@@ -194,7 +226,7 @@ Overall height of the plate with its lid fully seated.
 
 **Careful:** Not the height of the lid by itself or the pitch between successive lidded plates.
 
-**Drawings:** [11](#drawing-11), [12](#drawing-12)
+**Drawings:** [12](#drawing-12), [13](#drawing-13)
 
 ### Well Bottom Clearance (mm)
 
@@ -208,7 +240,7 @@ Gap under the wells: how far the outside of the well bottoms sits above the surf
 
 **Standard:** ANSI/SLAS 2-2004, section 4.1.3 (external clearance to the plate bottom).
 
-**Drawings:** [4](#drawing-4)
+**Drawings:** [5](#drawing-5)
 
 ### Skirt Type
 
@@ -314,7 +346,7 @@ How far the center of well A1 is from the left edge of the footprint. A1 is at t
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [3](#drawing-3)
+**Drawings:** [4](#drawing-4)
 
 ### A1 Center Y (mm)
 
@@ -328,7 +360,7 @@ How far the center of well A1 is from the back edge of the footprint, the edge n
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [3](#drawing-3)
+**Drawings:** [4](#drawing-4)
 
 ### Row Pitch (mm)
 
@@ -342,7 +374,7 @@ Spacing between adjacent rows of wells or cavities, such as A and B. Use Floor R
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [3](#drawing-3)
+**Drawings:** [4](#drawing-4)
 
 ### Column Pitch (mm)
 
@@ -356,7 +388,7 @@ Spacing between adjacent columns of wells or cavities, such as 1 and 2. Use Floo
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [3](#drawing-3)
+**Drawings:** [4](#drawing-4)
 
 ## Well
 
@@ -406,7 +438,7 @@ Inside size of the well opening along X. The diameter of a circular well; the co
 
 **Careful:** Not the size at the bottom of the well, which is smaller when the walls taper.
 
-**Drawings:** [4](#drawing-4), [5](#drawing-5)
+**Drawings:** [5](#drawing-5), [6](#drawing-6)
 
 ### Well Width (mm)
 
@@ -418,7 +450,7 @@ Inside size of the well opening along Y. The same as Well Length on circular, sq
 
 **Careful:** Not the size at the bottom of the well, which is smaller when the walls taper.
 
-**Drawings:** [4](#drawing-4), [5](#drawing-5)
+**Drawings:** [5](#drawing-5), [6](#drawing-6)
 
 ### Well Opening Corner Radius (mm)
 
@@ -430,7 +462,7 @@ Inside radius of a rounded corner on a square, rectangular or diamond-shaped ope
 
 **Careful:** Not the radius where the wall meets the floor.
 
-**Drawings:** [7](#drawing-7)
+**Drawings:** [8](#drawing-8)
 
 ### Well Depth (mm)
 
@@ -444,7 +476,7 @@ Full inside depth of the well, down to its deepest point.
 
 **Standard:** ANSI/SLAS 6-2012, section 3.9 (well depth).
 
-**Drawings:** [4](#drawing-4), [9](#drawing-9)
+**Drawings:** [5](#drawing-5), [10](#drawing-10)
 
 ### Well Bottom Shape
 
@@ -468,7 +500,7 @@ Inside size of the well along X at the level where the shaped bottom begins. On 
 
 **Standard:** ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells).
 
-**Drawings:** [4](#drawing-4)
+**Drawings:** [5](#drawing-5)
 
 ### Well Bottom Edge Width (mm)
 
@@ -482,7 +514,7 @@ Inside size of the well along Y at the level where the shaped bottom begins. On 
 
 **Standard:** ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells).
 
-**Drawings:** [4](#drawing-4)
+**Drawings:** [5](#drawing-5)
 
 ### Well Bottom Transition Depth (mm)
 
@@ -494,7 +526,7 @@ Depth at which the straight part of the well ends and the shaped bottom begins. 
 
 **Careful:** Not the height of the shaped bottom itself (that is Well Depth minus this value), and not the gap under the plate.
 
-**Drawings:** [4](#drawing-4)
+**Drawings:** [5](#drawing-5)
 
 ### Well Bottom Fillet Radius (mm)
 
@@ -506,7 +538,7 @@ Inside radius of the curved transition from the side wall to a flat floor, as on
 
 **Careful:** Not the radius of a fully rounded U-bottom or the corner radius seen from above.
 
-**Drawings:** [7](#drawing-7)
+**Drawings:** [8](#drawing-8)
 
 ### Well Bottom Thickness (um)
 
@@ -520,7 +552,7 @@ Thickness of the material forming the bottom of the well. Given in micrometers, 
 
 **Standard:** ANSI/SLAS 6-2012, section 3.10 (bottom thickness).
 
-**Drawings:** [4](#drawing-4)
+**Drawings:** [5](#drawing-5)
 
 ### Well Bottom Elevation (mm)
 
@@ -534,7 +566,7 @@ Nominal height of the inside floor of a flat-bottom well above the resting plane
 
 **Standard:** ANSI/SLAS 6-2012, section 3.6 (well bottom elevation).
 
-**Drawings:** [6](#drawing-6)
+**Drawings:** [7](#drawing-7)
 
 ### Well Bottom Elevation Variation (mm)
 
@@ -548,7 +580,7 @@ Maximum permitted difference in well bottom elevation across one flat-bottom pla
 
 **Standard:** ANSI/SLAS 6-2012, section 3.7 (well bottom elevation variation).
 
-**Drawings:** [6](#drawing-6)
+**Drawings:** [7](#drawing-7)
 
 ## Reservoir Floor
 
@@ -584,7 +616,7 @@ Distance along X from the left inside edge of the cavity opening to the center o
 
 **Careful:** Not a distance from the outside of the plate.
 
-**Drawings:** [8](#drawing-8)
+**Drawings:** [9](#drawing-9)
 
 ### Floor First Center Y (mm)
 
@@ -596,7 +628,7 @@ Distance along Y from the back inside edge of the cavity opening to the center o
 
 **Careful:** Not a distance from the outside of the plate.
 
-**Drawings:** [8](#drawing-8)
+**Drawings:** [9](#drawing-9)
 
 ### Floor Row Pitch (mm)
 
@@ -608,7 +640,7 @@ Spacing along Y between adjacent rows of floor features in a single reservoir ca
 
 **Careful:** Not the spacing between rows of separate cavities.
 
-**Drawings:** [8](#drawing-8)
+**Drawings:** [9](#drawing-9)
 
 ### Floor Column Pitch (mm)
 
@@ -620,7 +652,7 @@ Spacing along X between adjacent columns of floor features in a single reservoir
 
 **Careful:** Not the spacing between columns of separate cavities.
 
-**Drawings:** [8](#drawing-8)
+**Drawings:** [9](#drawing-9)
 
 ## Materials
 
@@ -674,7 +706,7 @@ Vertical pitch between identical plates stacked without lids. A stack of n plate
 
 **Careful:** Not the overall height of one plate, and not the height of a whole stack.
 
-**Drawings:** [12](#drawing-12)
+**Drawings:** [13](#drawing-13)
 
 ### Lidded Stack Pitch (mm)
 
@@ -686,7 +718,7 @@ Vertical pitch between identical plates stacked with lids on every plate. A stac
 
 **Careful:** Not the overall height of one lidded plate, which is Lidded Height.
 
-**Drawings:** [12](#drawing-12)
+**Drawings:** [13](#drawing-13)
 
 ### Lid Lift Height (mm)
 
@@ -698,7 +730,7 @@ How far a robot should raise the lid straight up when removing it, so that it cl
 
 **Careful:** Not the thickness or height of the lid.
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [12](#drawing-12)
 
 ### Default Grip Offset (mm)
 
@@ -722,7 +754,7 @@ Height at which a robot should grip the lid while it is on the plate: how far th
 
 **Careful:** Not measured from the top of the plate or from the bottom of the lid.
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [12](#drawing-12)
 
 ## Corner Notches
 
@@ -734,7 +766,7 @@ Whether the back left corner of the body, the one next to well A1, is cut off at
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [10](#drawing-10)
+**Drawings:** [11](#drawing-11)
 
 ### NE Corner Notch
 
@@ -744,7 +776,7 @@ Whether the back right corner of the body, next to the last column of row A, is 
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [10](#drawing-10)
+**Drawings:** [11](#drawing-11)
 
 ### SW Corner Notch
 
@@ -754,7 +786,7 @@ Whether the front left corner of the body, next to column 1 of the last row, is 
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [10](#drawing-10)
+**Drawings:** [11](#drawing-11)
 
 ### SE Corner Notch
 
@@ -764,7 +796,7 @@ Whether the front right corner of the body, next to the last well, is cut off at
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [10](#drawing-10)
+**Drawings:** [11](#drawing-11)
 
 ### Notch Depth (mm)
 
@@ -776,7 +808,7 @@ How far down the corner notches reach. A notch that stops at the skirt has a dep
 
 **Careful:** Not how far the notch cuts in from the corner when seen from above.
 
-**Drawings:** [10](#drawing-10)
+**Drawings:** [11](#drawing-11)
 
 ## Chimneys
 
@@ -790,7 +822,7 @@ Height of the raised collar around each well. The well opening is at the top of 
 
 **Careful:** Not the height of the perimeter wall around the whole plate.
 
-**Drawings:** [9](#drawing-9)
+**Drawings:** [10](#drawing-10)
 
 ### Well Chimney Thickness (mm)
 
@@ -800,7 +832,7 @@ Wall thickness of the raised collar around each well.
 
 **Measured:** Horizontally from the inside face of the collar to its outside face.
 
-**Drawings:** [9](#drawing-9)
+**Drawings:** [10](#drawing-10)
 
 ### Perimeter Wall Height (mm)
 
@@ -812,7 +844,7 @@ Height of the raised wall around the outer edge of the plate's top. The top deck
 
 **Careful:** Not the collar around each well, which is Well Chimney Height.
 
-**Drawings:** [9](#drawing-9)
+**Drawings:** [10](#drawing-10)
 
 ### Plate Chimney Thickness (mm)
 
@@ -822,7 +854,7 @@ Thickness of the raised wall around the outer edge of the plate's top.
 
 **Measured:** Horizontally from the inside face of the wall to its outside face.
 
-**Drawings:** [9](#drawing-9)
+**Drawings:** [10](#drawing-10)
 
 ## Treatment & Sterility
 

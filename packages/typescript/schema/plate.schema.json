@@ -113,12 +113,45 @@
       ],
       "default": null,
       "description": "Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt.",
-      "x-measurement": "Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps inward.",
+      "x-measurement": "Vertically from the resting plane to the top edge of the skirt where the outside wall steps inward. Measure away from any raised center projection.",
       "x-from": "resting_plane",
       "x-to": "skirt_top",
       "x-not": "Not the external clearance under the wells.",
       "x-standard": "ANSI/SLAS 3-2004 (flange height)",
       "x-label": "Skirt Height (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "skirt_center_projection_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the skirt has no center projection.",
+      "x-measurement": "Along X between the left and right edges of the projection where it rises from the ordinary skirt. Measure one projection even when both long sides have one.",
+      "x-from": "skirt_center_projection_left",
+      "x-to": "skirt_center_projection_right",
+      "x-standard": "ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1",
+      "x-label": "Skirt Center Projection Length (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "skirt_center_projection_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center projection.",
+      "x-measurement": "Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Skirt Height to get the rise above the surrounding skirt.",
+      "x-from": "resting_plane",
+      "x-to": "skirt_center_projection_top",
+      "x-not": "Not the additional rise above the surrounding skirt.",
+      "x-standard": "ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1",
+      "x-label": "Skirt Center Projection Height (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true

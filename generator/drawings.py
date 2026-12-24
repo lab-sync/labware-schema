@@ -55,6 +55,36 @@ def _plate_side(labels: Labels, name: str, title: str, axis: str) -> Drawing:
     return d
 
 
+def _plate_skirt_projection(labels: Labels) -> Drawing:
+    d = Drawing(
+        "plate-skirt-projection", "Front view of the centered skirt projection on a long side", 900, 295, labels
+    )
+    x, r, base, skirt, raised = 170, 710, 250, 220, 166
+    center = (x + r) / 2
+    left, right = center - 66, center + 66
+    d.plane(base, 40, 870)
+    _body(d, x, base, r - x, skirt, 82)
+    # The raised center is continuous with the flange on either side.
+    d.poly(
+        [
+            (x, base),
+            (x + 6, skirt),
+            (left, skirt),
+            (left, raised),
+            (right, raised),
+            (right, skirt),
+            (r - 6, skirt),
+            (r, base),
+        ],
+        SHADE,
+    )
+    d.line(center, 68, center, base + 12, GREY, "10 3 2 3")
+    d.h("skirt_center_projection_length_mm", left, right, 47, raised)
+    d.v("skirt_height_mm", skirt, base, 133, x + 6, x, side="left")
+    d.v("skirt_center_projection_height_mm", raised, base, 745, right, r)
+    return d
+
+
 def _grid_top(labels: Labels, name: str, title: str) -> Drawing:
     d = Drawing(name, title, 860, 530, labels)
     s, x, y = 4.2, 170, 80
@@ -459,6 +489,7 @@ def drawings(t: LabwareType) -> list[Drawing]:
         return [
             _plate_side(labels, "plate-front", "Plate from the front: heights and lengths along X", "length"),
             _plate_side(labels, "plate-side", "Plate from the side: widths along Y", "width"),
+            _plate_skirt_projection(labels),
             _grid_top(labels, "plate-top", "Plate from above: footprint and well positions"),
             _plate_well(labels),
             _plate_shapes(labels),

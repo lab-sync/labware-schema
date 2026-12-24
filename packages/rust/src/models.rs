@@ -85,14 +85,34 @@ pub struct PlateDefinition {
     /// Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt
     /// the bottom outside flange. 0 on a plate with no skirt.
     ///
-    /// Measured: Vertically from the resting plane up to the top edge of the skirt, where the
-    /// outside wall steps inward.
+    /// Measured: Vertically from the resting plane to the top edge of the skirt where the outside
+    /// wall steps inward. Measure away from any raised center projection.
     ///
     /// Not the external clearance under the wells.
     ///
     /// Standard: ANSI/SLAS 3-2004 (flange height).
     #[serde(default)]
     pub skirt_height_mm: Option<f64>,
+    /// Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the
+    /// skirt has no center projection.
+    ///
+    /// Measured: Along X between the left and right edges of the projection where it rises from the
+    /// ordinary skirt. Measure one projection even when both long sides have one.
+    ///
+    /// Standard: ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1.
+    #[serde(default)]
+    pub skirt_center_projection_length_mm: Option<f64>,
+    /// Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center
+    /// projection.
+    ///
+    /// Measured: Vertically from the resting plane to the top edge of the center projection. If the
+    /// projection is present, subtract Skirt Height to get the rise above the surrounding skirt.
+    ///
+    /// Not the additional rise above the surrounding skirt.
+    ///
+    /// Standard: ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1.
+    #[serde(default)]
+    pub skirt_center_projection_height_mm: Option<f64>,
     /// Overall height of the plate with its lid fully seated.
     ///
     /// Measured: Vertically from the resting plane up to the highest point of the lid, with the lid
@@ -579,6 +599,8 @@ impl PlateDefinition {
             height_mm: None,
             empty_mass_g: None,
             skirt_height_mm: None,
+            skirt_center_projection_length_mm: None,
+            skirt_center_projection_height_mm: None,
             lidded_height_mm: None,
             well_bottom_clearance_mm: None,
             skirt_type: "skirted".to_owned(),

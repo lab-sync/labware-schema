@@ -122,6 +122,22 @@
     }
   },
   {
+    "reason": "The skirt projection length must be a number in millimeters or null.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "skirt_center_projection_length_mm": "24 mm"
+    }
+  },
+  {
+    "reason": "A presence flag cannot specify the skirt projection height.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "skirt_center_projection_height_mm": true
+    }
+  },
+  {
     "reason": "The well opening shape must be text or null.",
     "type": "plate",
     "record": {

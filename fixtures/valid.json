@@ -47,6 +47,8 @@
       "width_mm": 85.48,
       "height_mm": 14.35,
       "skirt_height_mm": 2.41,
+      "skirt_center_projection_length_mm": 24,
+      "skirt_center_projection_height_mm": 6.1,
       "lidded_height_mm": 16.5,
       "rows": 8,
       "columns": 12,
@@ -78,6 +80,16 @@
       ],
       "stack_pitch_mm": 13.6,
       "lidded_stack_pitch_mm": 15.8
+    }
+  },
+  {
+    "note": "The skirt has a uniform height with no center projection.",
+    "type": "plate",
+    "record": {
+      "name": "uniform_skirt",
+      "skirt_height_mm": 2.41,
+      "skirt_center_projection_length_mm": 0,
+      "skirt_center_projection_height_mm": 0
     }
   },
   {

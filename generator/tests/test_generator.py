@@ -90,6 +90,18 @@ def test_well_geometry(model: Model) -> None:
     assert fields["floor_first_center_y_mm"].measured_from == "well_opening_back"
 
 
+def test_skirt_center_projection(model: Model) -> None:
+    plate = next(t for t in model.types if t.slug == "plate")
+    fields = {f.key: f for f in plate.fields}
+    length = fields["skirt_center_projection_length_mm"]
+    height = fields["skirt_center_projection_height_mm"]
+    assert length.default is None and height.default is None
+    assert length.measured_from == "skirt_center_projection_left"
+    assert length.measured_to == "skirt_center_projection_right"
+    assert height.measured_from == fields["skirt_height_mm"].measured_from == "resting_plane"
+    assert height.measured_to == "skirt_center_projection_top"
+
+
 def test_every_distance_is_drawn_and_no_label_collides(model: Model) -> None:
     for t in model.types:
         figures = drawings(t)

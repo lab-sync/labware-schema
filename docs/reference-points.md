@@ -6,12 +6,15 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 
 | Name | Meaning | Used by |
 |---|---|---|
-| `resting_plane` | The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here. | Default Grip Offset, Default Lid Grip Offset, Height, Lidded Height, Lidded Stack Pitch, Seated Cap Top Z, Seated Rim Z, Skirt Height, Stack Pitch, Tip Deck Height, Well Bottom Clearance, Well Bottom Elevation |
+| `resting_plane` | The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here. | Default Grip Offset, Default Lid Grip Offset, Height, Lidded Height, Lidded Stack Pitch, Seated Cap Top Z, Seated Rim Z, Skirt Center Projection Height, Skirt Height, Stack Pitch, Tip Deck Height, Well Bottom Clearance, Well Bottom Elevation |
 | `item_top` | Highest point of the item without its lid. On a plate this includes chimneys; on a tip box it is the top of the seated tips; on a rack it excludes tubes. | Height, Notch Depth, Tip Protrusion, Tube Protrusion |
 | `lid_top` | Highest point of the lid when it is fully seated. | Lidded Height |
 | `lid_seated` | Position of the lid when it rests on the plate. | Lid Lift Height |
 | `lid_raised` | Position of the lid when a robot may start moving it sideways. | Lid Lift Height |
-| `skirt_top` | Top edge of the skirt, where the outside wall steps inward to the body. | Skirt Height |
+| `skirt_top` | Top edge of the skirt where the outside wall steps inward to the body, away from any center projection. | Skirt Height |
+| `skirt_center_projection_left` | Edge of the raised section on a long side of the skirt nearest column 1, at the ordinary skirt height. | Skirt Center Projection Length |
+| `skirt_center_projection_right` | Edge of the raised section on a long side of the skirt nearest the last column, at the ordinary skirt height. | Skirt Center Projection Length |
+| `skirt_center_projection_top` | Top edge of the raised section centered on a long side of the skirt. | Skirt Center Projection Height |
 | `top_deck` | Flat top surface of the plate between the wells. The highest surface unless the plate has chimneys. | Perimeter Wall Height, Well Chimney Height |
 | `grip_pad_center` | Vertical center of the gripper pads while gripping the item. | Default Grip Offset |
 | `lid_grip_pad_center` | Vertical center of the gripper pads while gripping the lid on the plate. | Default Lid Grip Offset |
