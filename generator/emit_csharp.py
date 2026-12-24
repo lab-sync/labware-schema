@@ -61,7 +61,7 @@ def models(model: Model) -> str:
         "namespace LabSync.Labware;",
         "",
         "/// <summary>What every labware definition has.</summary>",
-        "public abstract class LabwareDefinition",
+        "public abstract class LabwareDefinition : IJsonOnDeserialized, IJsonOnSerializing",
         "{",
     ]
     for f in model.types[0].record_fields:
@@ -70,12 +70,29 @@ def models(model: Model) -> str:
         "    /// <summary>Fields the schema does not know. They are kept, and written back out.</summary>",
         "    [JsonExtensionData]",
         "    public Dictionary<string, JsonElement>? Extra { get; set; }",
+        "",
+        "    /// <summary>Check reference names after editing. JSON reads and writes run this check automatically.</summary>",
+        '    /// <exception cref="JsonException">A nonempty reference is missing from its compatibility list.</exception>',
+        "    public virtual void ValidateReferences() { }",
+        "",
+        "    void IJsonOnDeserialized.OnDeserialized() => ValidateReferences();",
+        "    void IJsonOnSerializing.OnSerializing() => ValidateReferences();",
         "}",
     ]
     for t in model.types:
         out += ["", *_doc([t.description], ""), f"public sealed class {t.class_name} : LabwareDefinition", "{"]
         for f in t.fields:
             out += _property(f)
+        if t.references:
+            out += ["    /// <inheritdoc/>", "    public override void ValidateReferences()", "    {"]
+            for key, list_key in t.references:
+                name = pascal(key)
+                message = js(f"{key} must be empty or listed in {list_key}")
+                out += [
+                    f"        if ({name}.Length != 0 && !{pascal(list_key)}.Contains({name}))",
+                    f"            throw new JsonException({message});",
+                ]
+            out += ["    }", ""]
         out[-1] = "}"
     return "\n".join(out) + "\n"
 
@@ -133,7 +150,7 @@ def tables(model: Model) -> str:
     """``Data.g.cs``."""
     out = [*HEADER, "using System.Collections.Generic;", "", "namespace LabSync.Labware;", ""]
     out += [
-        "/// <summary>The five labware types and their field tables.</summary>",
+        "/// <summary>Labware types and their field tables.</summary>",
         "public static class LabwareTypes",
         "{",
     ]
@@ -167,7 +184,7 @@ def tables(model: Model) -> str:
         out += ["", "    /// <summary>Every known value with its definition.</summary>"]
         out += ["    public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]", "    {"]
         for x in v.values:
-            args = [x.value, x.description, x.family, x.feature_count, x.feature_layout]
+            args = [x.value, x.description, x.family]
             out.append(f"        new VocabularyValue({', '.join(js(a) for a in args)}),")
         out += ["    };", "}", ""]
     out += ["/// <summary>Numbers shared by every consumer. Lengths are millimeters.</summary>"]

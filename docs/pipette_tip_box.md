@@ -16,13 +16,19 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 <a id="drawing-2"></a>
 
-**Drawing 2. Tip box from above: footprint and tip positions**
+**Drawing 2. Deck spacing within a stack of nested tip layers**
 
-![Tip box from above: footprint and tip positions](drawings/pipette_tip_box-top.svg)
+![Deck spacing within a stack of nested tip layers](drawings/pipette_tip_box-layers.svg)
 
 <a id="drawing-3"></a>
 
-**Drawing 3. Tip boxes in a stack; tips reach into the box above (dashed)**
+**Drawing 3. Tip box from above: footprint and tip positions**
+
+![Tip box from above: footprint and tip positions](drawings/pipette_tip_box-top.svg)
+
+<a id="drawing-4"></a>
+
+**Drawing 4. Tip boxes in a stack; tips reach into the box above (dashed)**
 
 ![Tip boxes in a stack; tips reach into the box above (dashed)](drawings/pipette_tip_box-stack.svg)
 
@@ -74,7 +80,13 @@ How the tips are packed: each in its own hole, or nested inside one another in s
 
 `tip_box`, `stacked_tips`
 
-## Footprint
+### Tip Layer Count
+
+`tip_layer_count` · whole number · `null` when not published.
+
+Number of layers of tips supplied together. A single deck of tips counts as one layer regardless of its row and column counts.
+
+## Dimensions
 
 ### Length (mm)
 
@@ -88,7 +100,7 @@ Outside length of the base footprint, along the direction in which column number
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
 
-**Drawings:** [1](#drawing-1), [2](#drawing-2)
+**Drawings:** [1](#drawing-1), [3](#drawing-3)
 
 ### Width (mm)
 
@@ -102,13 +114,13 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
-### Box Height (mm)
+### Tip Deck Height (mm)
 
-`box_height_mm` · number in millimeters · `null` when not published.
+`tip_deck_height_mm` · number in millimeters · `null` when not published.
 
-Height of the box up to the deck, the perforated surface the tips hang in.
+Height up to the top of the perforated deck that supports the tips. In a multilayer stack use the uppermost seated deck.
 
 **Measured:** Vertically from the resting plane up to the top of the deck. No lid.
 
@@ -120,19 +132,27 @@ Height of the box up to the deck, the perforated surface the tips hang in.
 
 `height_mm` · number in millimeters · `null` when not published.
 
-Overall height of the box without its lid and with a full set of tips. Box Height + Tip Protrusion = Height.
+Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck Height + Tip Protrusion = Height.
 
 **Measured:** Vertically from the resting plane up to the top of the seated tips. No lid.
 
-**Careful:** Not the height of the box without tips, which is Box Height.
+**Careful:** Not the height of the box without tips, which is Tip Deck Height.
 
-**Drawings:** [1](#drawing-1), [3](#drawing-3)
+**Drawings:** [1](#drawing-1), [4](#drawing-4)
+
+### Empty Mass (g)
+
+`empty_mass_g` · number in grams · `null` when not published.
+
+Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
+
+**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ### Lidded Height (mm)
 
 `lidded_height_mm` · number in millimeters · `null` when not published.
 
-Overall height of the box with its lid closed.
+Overall height of the tip box with the lid named in reference_lid_name fully seated.
 
 **Measured:** Vertically from the resting plane up to the highest point of the closed lid.
 
@@ -152,17 +172,29 @@ Height of the skirt, the wider rim around the base of the box.
 
 **Drawings:** [1](#drawing-1)
 
-### Stack Height (mm)
+### Stack Pitch (mm)
 
-`stack_height_mm` · number in millimeters · `null` when not published.
+`stack_pitch_mm` · number in millimeters · `null` when not published.
 
-Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Height.
+Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Pitch.
 
 **Measured:** Vertically from the resting plane of one box to the resting plane of an identical box stacked directly on it. No lids.
 
 **Careful:** Not the overall height of one box, and not the height of a whole stack.
 
-**Drawings:** [3](#drawing-3)
+**Drawings:** [4](#drawing-4)
+
+### Layer Pitch (mm)
+
+`layer_pitch_mm` · number in millimeters · `null` when not published.
+
+Height between adjacent tip decks within one stack of tips. Leave unset for a single layer.
+
+**Measured:** Vertically from the top of one deck to the top of the next deck above it, with both layers fully seated as supplied.
+
+**Careful:** Not the pitch between two complete boxes stacked on each other.
+
+**Drawings:** [2](#drawing-2)
 
 ## Grid
 
@@ -190,7 +222,7 @@ How far the center of tip position A1 is from the left edge of the footprint. A1
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### A1 Center Y (mm)
 
@@ -204,7 +236,7 @@ How far the center of tip position A1 is from the back edge of the footprint, th
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Row Pitch (mm)
 
@@ -218,7 +250,7 @@ Spacing between neighboring rows, such as A and B.
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Column Pitch (mm)
 
@@ -232,7 +264,7 @@ Spacing between neighboring columns, such as 1 and 2.
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ## Holes
 
@@ -264,7 +296,7 @@ Room for a tip below the deck.
 
 `tip_protrusion_mm` · number in millimeters · `null` when not published.
 
-How far seated tips stand up above the deck.
+How far the seated tips named in reference_tip_name stand above the deck.
 
 **Measured:** Vertically from the top of the deck up to the wide end of a seated tip.
 
@@ -272,11 +304,31 @@ How far seated tips stand up above the deck.
 
 **Drawings:** [1](#drawing-1)
 
-### Compatible Tip
+## Compatibility
 
-`compatible_tip_name` · text · Empty text when left out.
+### Reference Tip Name
 
-The tip the box holds, by the tip's name in the catalog or its part number.
+`reference_tip_name` · text · Empty text when left out.
+
+Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name from compatible_tip_names or leave this field empty if unknown.
+
+### Compatible Tip Names
+
+`compatible_tip_names` · list of text · Empty list when left out.
+
+Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An empty list means compatibility is unknown.
+
+### Pipetting Channel Compatibility
+
+`pipetting_channel_compat` · list of text · Empty list when left out.
+
+Pipetting heads or channels the tips fit, such as 1000_uL_channel or 96_multiprobe_head. An empty list means no information, not that nothing fits.
+
+### Platform Compatibility
+
+`platform_compat` · list of text · Empty list when left out.
+
+Liquid handlers the tips are made for, such as microlab_star. An empty list means no information, not that nothing fits.
 
 ## Materials
 
@@ -292,13 +344,27 @@ Material of the box, such as polypropylene.
 
 Color of the box body as sold, such as clear or blue. Excludes the lid and the tips.
 
+## Lids
+
+### Lid Included
+
+`lid_included` · yes/no · `null` when not published.
+
+Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.
+
+### Compatible Lid Names
+
+`compatible_lid_names` · list of text · Empty list when left out.
+
+Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.
+
+### Reference Lid Name
+
+`reference_lid_name` · text · Empty text when left out.
+
+Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.
+
 ## Features
-
-### Has Lid
-
-`has_lid` · yes/no · `null` when not published.
-
-Whether the box comes with a lid.
 
 ### Filtered
 
@@ -306,9 +372,9 @@ Whether the box comes with a lid.
 
 Whether the tips in the box have filters.
 
-### Pre-Sterile
+### Sterile
 
-`is_pre_sterile` · yes/no · `null` when not published.
+`sterile` · yes/no · `null` when not published.
 
 Whether the box of tips is sold sterile.
 
@@ -318,27 +384,13 @@ Whether the box of tips is sold sterile.
 
 Whether the box and its tips can be sterilized in an autoclave.
 
-### ANSI/SLAS
+### Has ANSI/SLAS Footprint
 
-`is_ansi_slas` · yes/no · `null` when not published.
+`has_ansi_slas_footprint` · yes/no · `null` when not published.
 
-Whether the base of the box has the standard 127.76 x 85.48 mm footprint, so it fits a standard nest.
+Whether the box base has the standard ANSI/SLAS 1 footprint with nominal dimensions of 127.76 x 85.48 mm. This field covers the footprint only.
 
 **Standard:** ANSI/SLAS 1-2004.
-
-## Compatibility
-
-### Pipetting Channel Compatibility
-
-`pipetting_channel_compat` · list of text · Empty list when left out.
-
-Pipetting heads or channels the tips fit, such as 1000_uL_channel or 96_multiprobe_head. An empty list means no information, not that nothing fits.
-
-### Platform Compatibility
-
-`platform_compat` · list of text · Empty list when left out.
-
-Liquid handlers the tips are made for, such as microlab_star. An empty list means no information, not that nothing fits.
 
 ## Handling
 
@@ -355,6 +407,18 @@ Height at which a robot should grip the item: how far the vertical center of the
 **Drawings:** [1](#drawing-1)
 
 ## Documentation
+
+### Definition Revision
+
+`definition_revision` · text · `null` when not published.
+
+Revision assigned to this catalog definition independently of the schema package version. Preserve the original revision text.
+
+### Source Revision
+
+`source_revision` · text · `null` when not published.
+
+Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any leading zeros.
 
 ### Manufacturer Certified
 

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 340" width="940" height="340" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>A loose lid and a stack of identical nesting lids, cut through the middle</title>
+<rect width="940" height="340" fill="#ffffff"/>
+<path d="M40 275 L910 275" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<text x="910" y="290" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<path d="M140 275 L140 203 L158 203 L158 177 L402 177 L402 203 L420 203 L420 275 L410 275 L410 213 L392 213 L392 187 L168 187 L168 213 L150 213 L150 275Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M510 275 L510 203 L528 203 L528 177 L772 177 L772 203 L790 203 L790 275 L780 275 L780 213 L762 213 L762 187 L538 187 L538 213 L520 213 L520 275Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M510 203 L510 131 L528 131 L528 105 L772 105 L772 131 L790 131 L790 203 L780 203 L780 141 L762 141 L762 115 L538 115 L538 141 L520 141 L520 203Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M510 131 L510 59 L528 59 L528 33 L772 33 L772 59 L790 59 L790 131 L780 131 L780 69 L762 69 L762 43 L538 43 L538 69 L520 69 L520 131Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="height_mm">
+<path d="M155 177 L100 177" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M137 275 L100 275" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M105 177 L105 275" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="105,177 102,185 108,185" fill="#1d4ed8"/>
+<polygon points="105,275 108,267 102,267" fill="#1d4ed8"/>
+<text x="98" y="230" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
+</g>
+<g data-field="inner_depth_mm">
+<path d="M280 187 L280 275" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="280,187 277,195 283,195" fill="#1d4ed8"/>
+<polygon points="280,275 283,267 277,267" fill="#1d4ed8"/>
+<text x="287" y="235" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Inner Depth</text>
+</g>
+<g data-field="stack_pitch_mm">
+<path d="M793 203 L830 203" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M793 275 L830 275" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M825 203 L825 275" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="825,203 822,211 828,211" fill="#1d4ed8"/>
+<polygon points="825,275 828,267 822,267" fill="#1d4ed8"/>
+<text x="832" y="243" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Pitch</text>
+</g>
+<g data-field="stack_pitch_mm">
+<path d="M793 131 L830 131" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M793 203 L830 203" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M825 131 L825 203" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="825,131 822,139 828,139" fill="#1d4ed8"/>
+<polygon points="825,203 828,195 822,195" fill="#1d4ed8"/>
+<text x="832" y="171" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Pitch</text>
+</g>
+<text x="280" y="319" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Loose lid</text>
+<text x="650" y="319" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Three stacked lids</text>
+</svg>

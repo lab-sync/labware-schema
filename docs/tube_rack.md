@@ -16,13 +16,19 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 <a id="drawing-2"></a>
 
-**Drawing 2. Rack from above: footprint and tube positions**
+**Drawing 2. Rack opening and seated tube heights without a rack lid**
 
-![Rack from above: footprint and tube positions](drawings/tube_rack-top.svg)
+![Rack opening and seated tube heights without a rack lid](drawings/tube_rack-fit.svg)
 
 <a id="drawing-3"></a>
 
-**Drawing 3. Racks in a stack**
+**Drawing 3. Rack from above: footprint and tube positions**
+
+![Rack from above: footprint and tube positions](drawings/tube_rack-top.svg)
+
+<a id="drawing-4"></a>
+
+**Drawing 4. Racks in a stack**
 
 ![Racks in a stack](drawings/tube_rack-stack.svg)
 
@@ -64,7 +70,7 @@ The manufacturer's catalog or order number (SKU) for exactly this item. Variants
 
 Short name for the kind of rack, normally the number of tube positions, such as "96 Format" or "24 Tube Rack".
 
-## Footprint
+## Dimensions
 
 ### Length (mm)
 
@@ -78,7 +84,7 @@ Outside length of the base footprint, along the direction in which column number
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
 
-**Drawings:** [1](#drawing-1), [2](#drawing-2)
+**Drawings:** [1](#drawing-1), [3](#drawing-3)
 
 ### Width (mm)
 
@@ -92,7 +98,7 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Height (mm)
 
@@ -104,7 +110,15 @@ Height of the rack body by itself, without tubes or a lid.
 
 **Careful:** Not the height with tubes in place, which is Height plus Tube Protrusion.
 
-**Drawings:** [1](#drawing-1), [3](#drawing-3)
+**Drawings:** [1](#drawing-1), [4](#drawing-4)
+
+### Empty Mass (g)
+
+`empty_mass_g` · number in grams · `null` when not published.
+
+Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
+
+**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
 ### Skirt Height (mm)
 
@@ -118,23 +132,23 @@ Height of the skirt, the wider rim around the base of the rack.
 
 **Drawings:** [1](#drawing-1)
 
-### Stack Height (mm)
+### Stack Pitch (mm)
 
-`stack_height_mm` · number in millimeters · `null` when not published.
+`stack_pitch_mm` · number in millimeters · `null` when not published.
 
-Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x Stack Height.
+Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x Stack Pitch.
 
 **Measured:** Vertically from the resting plane of one rack to the resting plane of an identical rack stacked directly on it. No lids or tubes.
 
 **Careful:** Not the overall height of one rack, and not the height of a whole stack.
 
-**Drawings:** [3](#drawing-3)
+**Drawings:** [4](#drawing-4)
 
 ### Lidded Height (mm)
 
 `lidded_height_mm` · number in millimeters · `null` when not published.
 
-Overall height of the rack with its lid fully seated.
+Overall height of the rack with the lid named in reference_lid_name fully seated.
 
 **Measured:** Vertically from the resting plane up to the highest point of the lid, with the lid closed on the rack.
 
@@ -168,7 +182,7 @@ How far the center of tube position A1 is from the left edge of the footprint. A
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### A1 Center Y (mm)
 
@@ -182,7 +196,7 @@ How far the center of tube position A1 is from the back edge of the footprint, t
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Row Pitch (mm)
 
@@ -196,7 +210,7 @@ Spacing between neighboring rows, such as A and B.
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Column Pitch (mm)
 
@@ -210,21 +224,39 @@ Spacing between neighboring columns, such as 1 and 2.
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ## Holes
 
-### Hole Diameter (mm)
+### Hole Shape
 
-`hole_diameter_mm` · number in millimeters · `null` when not published.
+`hole_shape` · text · `null` when not published.
 
-Inside size of the hole each tube sits in. For a square hole, the distance between opposite walls.
+Outline of a tube position at its opening, viewed from above.
 
-**Measured:** Horizontally across the inside of the hole at its opening.
+**Known values** (others are allowed): [see definitions](vocabularies.md#hole_shapes)
 
-**Careful:** Not the diameter of the tube, which is a little smaller.
+`circular`, `square`, `rectangular`
 
-**Drawings:** [1](#drawing-1)
+### Hole Opening Length (mm)
+
+`hole_opening_length_mm` · number in millimeters · `null` when not published.
+
+Inside span of a tube position along X. For circular and square holes, record only this span. Use the diameter for a circle and the distance between opposite walls for a square.
+
+**Measured:** Horizontally along X between the left and right inside faces of the empty rack opening.
+
+**Drawings:** [1](#drawing-1), [2](#drawing-2)
+
+### Hole Opening Width (mm)
+
+`hole_opening_width_mm` · number in millimeters · `null` when not published.
+
+Inside span of a rectangular tube position along Y. For circular and square holes, leave this unset and use Hole Opening Length for both axes.
+
+**Measured:** Horizontally along Y between the back and front inside faces of the empty rack opening.
+
+**Drawings:** [2](#drawing-2)
 
 ### Hole Depth (mm)
 
@@ -242,7 +274,7 @@ How deep a tube can sit in the rack.
 
 `tube_protrusion_mm` · number in millimeters · `null` when not published.
 
-How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+How far a seated tube stands above the rack, for the tube named in reference_tube_name.
 
 **Measured:** Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.
 
@@ -250,11 +282,41 @@ How far a seated tube stands above the rack, for the tube named in Compatible Tu
 
 **Drawings:** [1](#drawing-1)
 
-### Compatible Tube
+### Seated Rim Z (mm)
 
-`compatible_tube_name` · text · Empty text when left out.
+`seated_rim_z_mm` · number in millimeters · `null` when not published.
 
-A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of it.
+Height of the open rim for the specific tube identified by reference_tube_name. Leave unset if the tube is ambiguous.
+
+**Measured:** Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and rack lid removed.
+
+**Drawings:** [2](#drawing-2)
+
+### Seated Cap Top Z (mm)
+
+`seated_cap_top_z_mm` · number in millimeters · `null` when not published.
+
+Height of the closed cap for the specific tube identified by reference_tube_name. Leave unset if the tube or cap is ambiguous.
+
+**Measured:** Vertically from the rack resting plane up to the highest point of the fully seated tube with its cap closed and the rack lid removed.
+
+**Careful:** Not Tube Protrusion, which starts at the top of the rack.
+
+**Drawings:** [2](#drawing-2)
+
+## Compatibility
+
+### Reference Tube Name
+
+`reference_tube_name` · text · Empty text when left out.
+
+Catalog name of the tube used to measure the seated heights and protrusion. Use a name from compatible_tube_names or leave this field empty if unknown.
+
+### Compatible Tube Names
+
+`compatible_tube_names` · list of text · Empty list when left out.
+
+Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty list means compatibility is unknown.
 
 ## Materials
 
@@ -288,29 +350,17 @@ The manufacturer's name for how the rack is built, such as Azenta's HighBase and
 
 Whether the tube positions are open underneath, so that codes on the tube bases can be read from below without lifting the tubes.
 
-### Has Lid
+### Prevents Tube Rotation
 
-`has_lid` · yes/no · `null` when not published.
+`prevents_tube_rotation` · yes/no · `null` when not published.
 
-Whether the rack comes with a lid.
-
-### Twist Lock
-
-`has_twistlock` · yes/no · `null` when not published.
-
-Whether the rack stops tubes from turning, so that screw caps can be removed and replaced without holding the tubes.
+Whether the rack keeps tubes from turning during screw cap removal or replacement, for example with a TwistLock feature.
 
 ### Tube Lock
 
 `has_tubelock` · yes/no · `null` when not published.
 
 Whether the rack holds tubes in place so that they do not lift or fall out when the rack is moved or turned over.
-
-### Lid Lock
-
-`has_lidlock` · yes/no · `null` when not published.
-
-Whether the lid locks onto the rack instead of only resting on it.
 
 ### Rack 2D Barcode
 
@@ -323,6 +373,32 @@ Whether the rack itself, not its tubes, carries a 2D code such as Data Matrix.
 `has_rack_1d_barcode` · yes/no · `null` when not published.
 
 Whether the rack itself, not its tubes, carries a linear barcode.
+
+## Lids
+
+### Lid Included
+
+`lid_included` · yes/no · `null` when not published.
+
+Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.
+
+### Compatible Lid Names
+
+`compatible_lid_names` · list of text · Empty list when left out.
+
+Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.
+
+### Reference Lid Name
+
+`reference_lid_name` · text · Empty text when left out.
+
+Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.
+
+### Lid Lock
+
+`has_lidlock` · yes/no · `null` when not published.
+
+Whether a lock engages on this rack with the lid named in reference_lid_name. Record true for a confirmed lock, false for a confirmed nonlocking fit and null if unknown. Use this field for the pair even if the lid design is classified as locking.
 
 ## Handling
 
@@ -339,6 +415,18 @@ Height at which a robot should grip the item: how far the vertical center of the
 **Drawings:** [1](#drawing-1)
 
 ## Documentation
+
+### Definition Revision
+
+`definition_revision` · text · `null` when not published.
+
+Revision assigned to this catalog definition independently of the schema package version. Preserve the original revision text.
+
+### Source Revision
+
+`source_revision` · text · `null` when not published.
+
+Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any leading zeros.
 
 ### Manufacturer Certified
 

@@ -1,4 +1,4 @@
-//! Definitions of plates, tubes, racks and pipette tips, generated from one shared schema.
+//! Definitions of plates, lids, tubes, tube racks, pipette tips and tip boxes from one shared schema.
 //!
 //! ```
 //! use lab_sync_labware::{labware_type, PlateDefinition};
@@ -11,6 +11,28 @@
 //! println!("{}: {}", field.label, field.measurement);
 //! # Ok::<(), serde_json::Error>(())
 //! ```
+
+// Reuse the same fields and serde defaults to read the entire record before
+// checking references, regardless of the order of keys in the input.
+macro_rules! checked_definition {
+    ($(#[$attr:meta])* pub struct $name:ident { $($fields:tt)* }) => {
+        $(#[$attr])*
+        pub struct $name { $($fields)* }
+
+        impl<'de> serde::Deserialize<'de> for $name {
+            fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+                type Definition = $name;
+                #[derive(serde::Deserialize)]
+                #[serde(remote = "Definition")]
+                struct Fields { $($fields)* }
+
+                let record = Fields::deserialize(deserializer)?;
+                record.validate_references().map_err(serde::de::Error::custom)?;
+                Ok(record)
+            }
+        }
+    };
+}
 
 mod data;
 mod models;
@@ -32,6 +54,7 @@ pub fn labware_type(slug: &str) -> Option<&'static LabwareType> {
 pub static SCHEMAS: &[(&str, &str)] = &[
     ("common.schema.json", include_str!("../schema/common.schema.json")),
     ("plate.schema.json", include_str!("../schema/plate.schema.json")),
+    ("lid.schema.json", include_str!("../schema/lid.schema.json")),
     ("tube.schema.json", include_str!("../schema/tube.schema.json")),
     ("tube_rack.schema.json", include_str!("../schema/tube_rack.schema.json")),
     ("pipette_tip.schema.json", include_str!("../schema/pipette_tip.schema.json")),

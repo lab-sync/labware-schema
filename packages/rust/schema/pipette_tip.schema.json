@@ -16,7 +16,9 @@
   "x-detect-fields": [
     "shaft_outer_diameter_mm",
     "tip_outer_diameter_mm",
-    "volume_ul"
+    "volume_ul",
+    "mounted_length_head_id",
+    "nominal_volume_ul"
   ],
   "x-default-columns": [
     "manufacturer",
@@ -43,6 +45,18 @@
     },
     "part_number": {
       "$ref": "common.schema.json#/$defs/part_number"
+    },
+    "nominal_volume_ul": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Tip size stated by the manufacturer on the package or in the catalog. The actual capacity may be larger.",
+      "x-measurement": "Use the labeled size of one tip in microliters. Leave unset if only a capacity or working range is given.",
+      "x-label": "Nominal Volume (uL)",
+      "x-group": "Volume",
+      "x-unit": "uL"
     },
     "volume_ul": {
       "type": [
@@ -97,9 +111,37 @@
       "x-to": "tip_narrow_end",
       "x-not": "Not the length that sticks out once the tip is on a pipette, which is shorter.",
       "x-label": "Length (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
+    },
+    "mounted_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Distance the fully mounted tip projects below the reference plane of the head identified by Mounted Length Head ID.",
+      "x-measurement": "Along the tip axis from the specified head datum down to the open end of a fully seated tip. Leave unset if the head or datum is unknown.",
+      "x-from": "pipette_head_datum",
+      "x-to": "tip_narrow_end",
+      "x-not": "Not the overall length of the loose tip.",
+      "x-label": "Mounted Length (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm"
+    },
+    "mounted_length_head_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Identifier of the pipetting head whose mounting datum applies to Mounted Length. Other compatible heads may have different mounting depths.",
+      "x-label": "Mounted Length Head ID",
+      "x-group": "Dimensions"
     },
     "shaft_outer_diameter_mm": {
       "type": [
@@ -113,7 +155,7 @@
       "x-to": "wide_end_outside_right",
       "x-not": "Not the outside diameter at the narrow end, which is Tip Outer Diameter.",
       "x-label": "Shaft Outer Diameter (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -129,7 +171,7 @@
       "x-to": "wide_end_inside_right",
       "x-not": "Not the size of the opening liquid passes through, which is Tip Inner Diameter.",
       "x-label": "Shaft Inner Diameter (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -145,7 +187,7 @@
       "x-to": "narrow_end_outside_right",
       "x-not": "Not the outside diameter at the wide end, which is Shaft Outer Diameter.",
       "x-label": "Tip Outer Diameter (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -161,7 +203,7 @@
       "x-to": "narrow_end_inside_right",
       "x-not": "Not the inside diameter at the wide end, which is Shaft Inner Diameter.",
       "x-label": "Tip Inner Diameter (mm)",
-      "x-group": "Geometry",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -271,6 +313,12 @@
       "description": "Color of the tip body as sold, such as clear or black. Black usually means a conductive tip.",
       "x-label": "Color",
       "x-group": "Materials"
+    },
+    "definition_revision": {
+      "$ref": "common.schema.json#/$defs/definition_revision"
+    },
+    "source_revision": {
+      "$ref": "common.schema.json#/$defs/source_revision"
     },
     "manufacturer_certified": {
       "$ref": "common.schema.json#/$defs/manufacturer_certified"

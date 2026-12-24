@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" width="860" height="280" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>Well bottom fillet in section and opening corner from above</title>
+<rect width="860" height="280" fill="#ffffff"/>
+<path d="M80 35 H95 V163 A42 42 0 0 0 137 205 H293 A42 42 0 0 0 335 163 V35 H350 V163 A57 57 0 0 1 293 220 H137 A57 57 0 0 1 80 163 Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M137 153 L137 205" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="5 3"/>
+<g data-field="well_bottom_fillet_radius_mm">
+<path d="M95 163 L137 163" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="95,163 103,160 103,166" fill="#1d4ed8"/>
+<polygon points="137,163 129,166 129,160" fill="#1d4ed8"/>
+<text x="142" y="159.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Bottom</text>
+<text x="142" y="174.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Fillet Radius</text>
+</g>
+<text x="215" y="255" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C-bottom in section</text>
+<path d="M495 25 L795 25 L795 230 L495 230Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M552 40 H738 A42 42 0 0 1 780 82 V173 A42 42 0 0 1 738 215 H552 A42 42 0 0 1 510 173 V82 A42 42 0 0 1 552 40 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M552 40 L552 92" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="5 3"/>
+<g data-field="well_opening_corner_radius_mm">
+<path d="M510 82 L552 82" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="510,82 518,79 518,85" fill="#1d4ed8"/>
+<polygon points="552,82 544,85 544,79" fill="#1d4ed8"/>
+<text x="557" y="78.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Well Opening</text>
+<text x="557" y="93.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Corner Radius</text>
+</g>
+<text x="645" y="255" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Rounded rectangle from above</text>
+</svg>

@@ -14,6 +14,12 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 ![A tip, cut through the middle](drawings/pipette_tip-section.svg)
 
+<a id="drawing-2"></a>
+
+**Drawing 2. Tip mounted on its reference head**
+
+![Tip mounted on its reference head](drawings/pipette_tip-mounted.svg)
+
 ## Identification
 
 ### Name
@@ -48,6 +54,14 @@ The manufacturer's catalog or order number (SKU) for exactly this item. Variants
 
 ## Volume
 
+### Nominal Volume (uL)
+
+`nominal_volume_ul` · number in microliters · `null` when not published.
+
+Tip size stated by the manufacturer on the package or in the catalog. The actual capacity may be larger.
+
+**Measured:** Use the labeled size of one tip in microliters. Leave unset if only a capacity or working range is given.
+
 ### Volume (uL)
 
 `volume_ul` · number in microliters · `null` when not published.
@@ -76,7 +90,7 @@ Volume left in the tip after it has been emptied as far as it can be.
 
 **Measured:** As published by the manufacturer. Depends on the pipetting method.
 
-## Geometry
+## Dimensions
 
 ### Length (mm)
 
@@ -89,6 +103,32 @@ Overall length of the tip by itself.
 **Careful:** Not the length that sticks out once the tip is on a pipette, which is shorter.
 
 **Drawings:** [1](#drawing-1)
+
+### Empty Mass (g)
+
+`empty_mass_g` · number in grams · `null` when not published.
+
+Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
+
+**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
+
+### Mounted Length (mm)
+
+`mounted_length_mm` · number in millimeters · `null` when not published.
+
+Distance the fully mounted tip projects below the reference plane of the head identified by Mounted Length Head ID.
+
+**Measured:** Along the tip axis from the specified head datum down to the open end of a fully seated tip. Leave unset if the head or datum is unknown.
+
+**Careful:** Not the overall length of the loose tip.
+
+**Drawings:** [2](#drawing-2)
+
+### Mounted Length Head ID
+
+`mounted_length_head_id` · text · `null` when not published.
+
+Identifier of the pipetting head whose mounting datum applies to Mounted Length. Other compatible heads may have different mounting depths.
 
 ### Shaft Outer Diameter (mm)
 
@@ -217,6 +257,18 @@ Material of the tip, such as polypropylene. Excludes the filter.
 Color of the tip body as sold, such as clear or black. Black usually means a conductive tip.
 
 ## Documentation
+
+### Definition Revision
+
+`definition_revision` · text · `null` when not published.
+
+Revision assigned to this catalog definition independently of the schema package version. Preserve the original revision text.
+
+### Source Revision
+
+`source_revision` · text · `null` when not published.
+
+Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any leading zeros.
 
 ### Manufacturer Certified
 

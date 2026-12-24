@@ -42,6 +42,7 @@ fn convert<T: DeserializeOwned + Serialize>(record: &Value) -> serde_json::Resul
 fn through_struct(slug: &str, record: &Value) -> serde_json::Result<Value> {
     match slug {
         "plate" => convert::<PlateDefinition>(record),
+        "lid" => convert::<LidDefinition>(record),
         "tube" => convert::<TubeDefinition>(record),
         "tube_rack" => convert::<TubeRackDefinition>(record),
         "pipette_tip" => convert::<PipetteTipDefinition>(record),
@@ -86,4 +87,51 @@ fn new_matches_reading_only_a_name() {
     assert_eq!(read, PlateDefinition::new("x"));
     let read: PipetteTipDefinition = serde_json::from_value(json!({"name": "x"})).unwrap();
     assert_eq!(read, PipetteTipDefinition::new("x"));
+}
+
+#[test]
+fn standalone_lid() {
+    let lid: LidDefinition = serde_json::from_value(json!({
+        "name": "example_lid", "vented": false, "default_grip_offset_mm": 3.5
+    })).unwrap();
+    for alias in ["plate_lid", "tube-rack-lid", "pipette-tip-box-lid"] {
+        assert_eq!(labware_type(alias).unwrap().slug, "lid");
+    }
+    assert_eq!(lid.vented, Some(false));
+    assert_eq!(lid.inner_depth_mm, None);
+    assert_eq!(lid.default_grip_offset_mm, Some(3.5));
+}
+
+#[test]
+fn rack_catalog_names() {
+    let mut rack: TubeRackDefinition = serde_json::from_value(json!({
+        "name": "rack", "reference_tube_name": "tube", "compatible_tube_names": ["tube"],
+        "compatible_lid_names": ["low_lid", "high_lid"], "reference_lid_name": "high_lid"
+    })).unwrap();
+    assert_eq!(rack.reference_tube_name, rack.compatible_tube_names[0]);
+    assert_eq!(rack.reference_lid_name, rack.compatible_lid_names[1]);
+
+    rack.reference_tube_name = "Tube".to_owned();
+    assert!(rack.validate_references().unwrap_err().contains("reference_tube_name"));
+    rack.reference_tube_name.clear();
+    assert!(rack.validate_references().is_ok());
+    rack.compatible_lid_names.clear();
+    assert!(rack.validate_references().unwrap_err().contains("reference_lid_name"));
+}
+
+#[test]
+fn missing_compatible_tips_report_both_fields() {
+    let err = serde_json::from_str::<PipetteTipBoxDefinition>(
+        r#"{"name":"box","reference_tip_name":"tip"}"#,
+    ).unwrap_err();
+    assert!(err.to_string().contains("reference_tip_name"));
+    assert!(err.to_string().contains("compatible_tip_names"));
+}
+
+#[test]
+fn every_type_has_an_embedded_schema() {
+    for t in LABWARE_TYPES {
+        let filename = format!("{}.schema.json", t.slug);
+        assert!(SCHEMAS.iter().any(|(name, _)| *name == filename), "{filename}");
+    }
 }

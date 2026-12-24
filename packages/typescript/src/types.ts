@@ -5,12 +5,12 @@ export type FieldKind = "string" | "integer" | "number" | "boolean" | "list" | "
 export interface LabwareField {
   /** Name in a record, such as `height_mm`. */
   readonly key: string;
-  /** Name shown to people, such as `Height (mm)`. Never changes: some apps store values under it. */
+  /** Name shown to people, such as `Height (mm)`. Store values by field key. */
   readonly label: string;
   /** Heading the field is shown under. */
   readonly group: string;
   readonly kind: FieldKind;
-  /** `mm`, `um`, `uL`, `C` or empty. */
+  /** `mm`, `um`, `uL`, `C`, `g` or empty. */
   readonly unit: string;
   /** Whether `null` is allowed. It means the manufacturer did not publish the value. */
   readonly nullable: boolean;
@@ -45,6 +45,8 @@ export interface LabwareType {
   readonly aliases: readonly string[];
   readonly detectFields: readonly string[];
   readonly defaultColumns: readonly string[];
+  /** Each reference name field and the list field that must contain that name. */
+  readonly references: readonly (readonly [reference: string, compatibleNames: string])[];
   readonly fields: readonly LabwareField[];
 }
 
@@ -54,9 +56,6 @@ export interface VocabularyValue {
   readonly description: string;
   /** For bottom shapes, the geometry shared by several names, such as `conical`. */
   readonly family?: string;
-  /** For a patterned reservoir floor, the total number of pyramids or troughs. */
-  readonly featureCount?: number;
-  readonly featureLayout?: "grid" | "row" | "column";
 }
 
 /** The layout of a common well count. `standard` is true where ANSI/SLAS sets the pitch. */

@@ -1,9 +1,9 @@
 [package]
 name = "lab-sync-labware"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.82"
-description = "Definitions of plates, tubes, racks and pipette tips, with every field precisely described."
+description = "Field definitions for plates, lids, tubes, tube racks, pipette tips and tip boxes."
 license = "MIT"
 repository = "https://github.com/lab-sync/labware-schema"
 readme = "README.md"

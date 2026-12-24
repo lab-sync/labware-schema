@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>Lid corner notches in the orientation of the covered item</title>
+<rect width="980" height="330" fill="#ffffff"/>
+<path d="M172 60 L388 60 L410 82 L410 213 L388 235 L172 235 L150 213 L150 82Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="nw_corner_notch">
+<path d="M161 71 L138 46" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<circle cx="161" cy="71" r="3" fill="#1d4ed8"/>
+<text x="134" y="50" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NW Corner Notch</text>
+</g>
+<g data-field="sw_corner_notch">
+<path d="M161 224 L138 249" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<circle cx="161" cy="224" r="3" fill="#1d4ed8"/>
+<text x="134" y="253" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">SW Corner Notch</text>
+</g>
+<g data-field="ne_corner_notch">
+<path d="M399 71 L422 46" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<circle cx="399" cy="71" r="3" fill="#1d4ed8"/>
+<text x="426" y="50" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">NE Corner Notch</text>
+</g>
+<g data-field="se_corner_notch">
+<path d="M399 224 L422 249" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<circle cx="399" cy="224" r="3" fill="#1d4ed8"/>
+<text x="426" y="253" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">SE Corner Notch</text>
+</g>
+<text x="280" y="32" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Back (row A side)</text>
+<text x="176" y="96" text-anchor="start" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">A1 below</text>
+<text x="280" y="262" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Front</text>
+<text x="280" y="300" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">From above</text>
+<path d="M553 188 L900 188" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M585 108 L845 108 L845 188 L585 188Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M585 108 L607 108 L607 188 L585 188Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M823 108 L845 108 L845 188 L823 188Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="notch_depth_mm">
+<path d="M848 108 L880 108" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M848 188 L880 188" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M875 108 L875 188" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="875,108 872,116 878,116" fill="#1d4ed8"/>
+<polygon points="875,188 878,180 872,180" fill="#1d4ed8"/>
+<text x="882" y="152" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Notch Depth</text>
+</g>
+<text x="715" y="300" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">From the front, full-height notches shaded</text>
+</svg>

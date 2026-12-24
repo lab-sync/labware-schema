@@ -1,11 +1,14 @@
-"""The five labware definitions as Pydantic models.
+"""Labware definitions as Pydantic models.
 
 Generated from schema/ by `python -m generator build`. Do not edit.
 """
 
+from typing import Self
+
 from pydantic import BaseModel
 from pydantic import ConfigDict
 from pydantic import Field
+from pydantic import model_validator
 
 from lab_sync_labware.values import Number
 from lab_sync_labware.values import WholeNumber
@@ -71,39 +74,68 @@ class PlateDefinition(LabwareDefinition):
     """
 
     height_mm: Number | None = None
-    """Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if the plate has
+    """Overall height of the plate without a lid. Includes well chimneys and a perimeter wall if the plate has
     them.
 
     Measured: Vertically from the resting plane up to the highest point of the plate. No lid, seal or
     contents.
 
-    Not the height one plate adds to a stack, which is Stack Height.
+    Not the pitch between successive plates in a stack.
 
     Standard: ANSI/SLAS 2-2004, section 4.1.1.2 (overall plate height).
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
     """
 
     skirt_height_mm: Number | None = None
     """Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom
     outside flange. 0 on a plate with no skirt.
 
-    Measured: Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps
-    inward.
+    Measured: Vertically from the resting plane to the top edge of the skirt where the outside wall steps
+    inward. Measure away from any raised center projection.
 
-    Not the gap under the wells, which is Plate Bottom Height.
+    Not the external clearance under the wells.
 
     Standard: ANSI/SLAS 3-2004 (flange height).
     """
 
+    skirt_center_projection_length_mm: Number | None = None
+    """Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the skirt has no
+    center projection.
+
+    Measured: Along X between the left and right edges of the projection where it rises from the ordinary
+    skirt. Measure one projection even when both long sides have one.
+
+    Standard: ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1.
+    """
+
+    skirt_center_projection_height_mm: Number | None = None
+    """Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center projection.
+
+    Measured: Vertically from the resting plane to the top edge of the center projection. If the projection is
+    present, subtract Skirt Height to get the rise above the surrounding skirt.
+
+    Not the additional rise above the surrounding skirt.
+
+    Standard: ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1.
+    """
+
     lidded_height_mm: Number | None = None
-    """Overall height of the plate with its lid fully seated.
+    """Overall height of the plate with the lid named in reference_lid_name fully seated.
 
     Measured: Vertically from the resting plane up to the highest point of the lid, with the lid resting on
     the plate.
 
-    Not the height of the lid by itself, and not Lidded Stack Height.
+    Not the height of the lid by itself or the pitch between successive lidded plates.
     """
 
-    plate_bottom_height_mm: Number | None = None
+    well_bottom_clearance_mm: Number | None = None
     """Gap under the wells: how far the outside of the well bottoms sits above the surface the plate rests on.
     Also called external clearance to the plate bottom.
 
@@ -127,7 +159,7 @@ class PlateDefinition(LabwareDefinition):
     Measured: Horizontally along X between the left and right outside faces of the skirt, at the height of the
     top of the skirt.
 
-    Not the length of the body just above the skirt, which is Above Skirt Length.
+    Not the length of the body at its base, just above the skirt.
     """
 
     top_of_skirt_width_mm: Number | None = None
@@ -136,10 +168,10 @@ class PlateDefinition(LabwareDefinition):
     Measured: Horizontally along Y between the back and front outside faces of the skirt, at the height of the
     top of the skirt.
 
-    Not the width of the body just above the skirt, which is Above Skirt Width.
+    Not the width of the body just above the skirt, which is Body Base Width.
     """
 
-    above_skirt_length_mm: Number | None = None
+    body_base_length_mm: Number | None = None
     """Outside length of the plate body where it rises from the skirt, after the wall has stepped inward.
 
     Measured: Horizontally along X between the left and right outside faces of the body, just above the top of
@@ -148,7 +180,7 @@ class PlateDefinition(LabwareDefinition):
     Not the length of the skirt itself, which is Top of Skirt Length.
     """
 
-    above_skirt_width_mm: Number | None = None
+    body_base_width_mm: Number | None = None
     """Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.
 
     Measured: Horizontally along Y between the back and front outside faces of the body, just above the top of
@@ -201,11 +233,11 @@ class PlateDefinition(LabwareDefinition):
     """
 
     row_pitch_mm: Number | None = None
-    """Spacing between neighboring rows of wells, such as A and B. On a reservoir with a single cavity, the
-    spacing of the pyramids or troughs in its floor along Y instead.
+    """Spacing between adjacent rows of wells or cavities, such as A and B. Use Floor Row Pitch for the pattern
+    inside a cavity.
 
-    Measured: Horizontally along Y from the center of a well in one row to the center of the well in the same
-    column of the next row. 0 when there is only one row and no floor pattern along Y.
+    Measured: Horizontally along Y between the centers of wells in the same column of successive rows. Zero
+    for a single row, even when the floor has a pattern.
 
     Not the gap between the walls of two wells, and not the spacing within a row, which is Column Pitch.
 
@@ -213,11 +245,11 @@ class PlateDefinition(LabwareDefinition):
     """
 
     column_pitch_mm: Number | None = None
-    """Spacing between neighboring columns of wells, such as 1 and 2. On a reservoir with a single cavity, the
-    spacing of the pyramids or troughs in its floor along X instead.
+    """Spacing between adjacent columns of wells or cavities, such as 1 and 2. Use Floor Column Pitch for the
+    pattern inside a cavity.
 
-    Measured: Horizontally along X from the center of a well in one column to the center of the well in the
-    same row of the next column. 0 when there is only one column and no floor pattern along X.
+    Measured: Horizontally along X between the centers of wells in the same row of successive columns. Zero
+    for a single column, even when the floor has a pattern.
 
     Not the gap between the walls of two wells, and not the spacing within a column, which is Row Pitch.
 
@@ -227,14 +259,28 @@ class PlateDefinition(LabwareDefinition):
     max_well_volume_ul: Number | None = None
     """Total volume one well holds when filled to the brim. Also called total well volume or full capacity.
 
-    Measured: Liquid level with the well opening, with a flat surface. Where only a smaller recommended
-    maximum is published, leave this unset and note the published figure in the description.
+    Measured: Liquid level with the well opening, with a flat surface. If only a recommended maximum is
+    published, record it under Max Working Well Volume and leave this field unset.
 
     Not the working volume, which is the smaller amount recommended for use.
     """
 
-    well_shape: str | None = None
-    """Shape of the well opening seen from above."""
+    min_working_well_volume_ul: Number | None = None
+    """The smallest volume the manufacturer recommends for use in one well or reservoir cavity.
+
+    Measured: Use the published lower working limit per well. Leave unset if the manufacturer gives only the
+    maximum working volume or the full capacity.
+    """
+
+    max_working_well_volume_ul: Number | None = None
+    """The largest volume the manufacturer recommends for use in one well or reservoir cavity.
+
+    Measured: Use the published upper working limit per well. Leave unset if the manufacturer gives only the
+    minimum working volume or the full capacity.
+    """
+
+    well_opening_shape: str | None = None
+    """Outline of a well opening viewed from above, independent of the shape of the floor."""
 
     well_length_mm: Number | None = None
     """Inside size of the well opening along X. The diameter of a circular well; the corner-to-corner distance of
@@ -253,6 +299,16 @@ class PlateDefinition(LabwareDefinition):
     Not the size at the bottom of the well, which is smaller when the walls taper.
     """
 
+    well_opening_corner_radius_mm: Number | None = None
+    """Inside radius of a rounded corner on a square, rectangular or diamond-shaped opening. Zero for a sharp
+    corner.
+
+    Measured: In the horizontal plane of the opening, from the center of the corner arc to the inside wall.
+    Leave unset for a circular opening.
+
+    Not the radius where the wall meets the floor.
+    """
+
     well_depth_mm: Number | None = None
     """Full inside depth of the well, down to its deepest point.
 
@@ -265,16 +321,16 @@ class PlateDefinition(LabwareDefinition):
     """
 
     well_bottom_shape: str | None = None
-    """Shape of the inside bottom of the well. Several names mean the same geometry; each value's definition says
-    which.
+    """Inside profile of a single well or cavity. Use patterned for a reservoir floor with an array of features.
+    Specify the shape, counts and spacing within each cavity in the Reservoir Floor fields.
     """
 
     well_bottom_edge_length_mm: Number | None = None
     """Inside size of the well along X at the level where the shaped bottom begins. On a flat well, the size of
     the flat floor.
 
-    Measured: Horizontally along X between the inside walls, at Well Bottom Edge Depth. Measured to the sharp
-    corner, ignoring any small fillet.
+    Measured: Horizontally along X between the inside walls, at Well Bottom Transition Depth. Measured to the
+    sharp corner, ignoring any small fillet.
 
     Not the size of the opening, which is Well Length.
 
@@ -285,22 +341,32 @@ class PlateDefinition(LabwareDefinition):
     """Inside size of the well along Y at the level where the shaped bottom begins. On a flat well, the size of
     the flat floor.
 
-    Measured: Horizontally along Y between the inside walls, at Well Bottom Edge Depth. Measured to the sharp
-    corner, ignoring any small fillet.
+    Measured: Horizontally along Y between the inside walls, at Well Bottom Transition Depth. Measured to the
+    sharp corner, ignoring any small fillet.
 
     Not the size of the opening, which is Well Width.
 
     Standard: ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells).
     """
 
-    well_bottom_edge_depth_mm: Number | None = None
-    """Depth at which the straight part of the well ends and the cone, dome or pyramid begins. Equal to Well
-    Depth on a flat well, and less on every other shape.
+    well_bottom_transition_depth_mm: Number | None = None
+    """Depth at which the straight part of the well ends and the shaped bottom begins. For a flat well without a
+    fillet, use the full well depth.
 
-    Measured: Vertically from the well opening down to the level where the wall turns into the shaped bottom.
+    Measured: Vertically from the well opening down to the start of the bottom profile. On a C-bottom well,
+    use the point where the wall becomes tangent to the fillet.
 
     Not the height of the shaped bottom itself (that is Well Depth minus this value), and not the gap under
     the plate.
+    """
+
+    well_bottom_fillet_radius_mm: Number | None = None
+    """Inside radius of the curved transition from the side wall to a flat floor, as on a C-bottom well.
+
+    Measured: In a vertical section perpendicular to the wall, from the center of the fillet arc to its inside
+    surface. Zero for a sharp junction.
+
+    Not the radius of a fully rounded U-bottom or the corner radius seen from above.
     """
 
     well_bottom_thickness_um: Number | None = None
@@ -310,9 +376,82 @@ class PlateDefinition(LabwareDefinition):
     Measured: Vertically through the bottom, from the inside surface at the lowest point of the well to the
     outside surface below it. The average over the plate where the source gives one.
 
-    Not Plate Bottom Height, which is the air gap below this material.
+    Not the clearance between the resting plane and the outside of the well bottom.
 
     Standard: ANSI/SLAS 6-2012, section 3.10 (bottom thickness).
+    """
+
+    well_bottom_elevation_mm: Number | None = None
+    """Nominal height of the inside floor of a flat-bottom well above the resting plane.
+
+    Measured: Vertically up from the resting plane to the inside floor at the well center. Use a published
+    nominal value for the plate.
+
+    Not the clearance to the outside of the well bottom, which excludes the bottom material.
+
+    Standard: ANSI/SLAS 6-2012, section 3.6 (well bottom elevation).
+    """
+
+    well_bottom_elevation_variation_mm: Number | None = None
+    """Maximum permitted difference in well bottom elevation across one flat-bottom plate.
+
+    Measured: Subtract the lowest elevation at any well center from the highest one on the same plate, both
+    measured from the resting plane. Record the published upper limit.
+
+    Not the variation within one well or the tolerance on nominal elevation.
+
+    Standard: ANSI/SLAS 6-2012, section 3.7 (well bottom elevation variation).
+    """
+
+    floor_feature_shape: str | None = None
+    """Shape of a repeating feature inside a reservoir cavity. Use Floor Rows and Floor Columns to specify the
+    layout within each cavity.
+    """
+
+    floor_rows: WholeNumber | None = None
+    """Number of rows of floor features in each cavity. Count features within a single cavity even when the
+    reservoir contains several cavities.
+    """
+
+    floor_columns: WholeNumber | None = None
+    """Number of columns of floor features in each cavity. Count features within a single cavity even when the
+    reservoir contains several cavities.
+    """
+
+    floor_first_center_x_mm: Number | None = None
+    """Distance along X from the left inside edge of the cavity opening to the center of the first floor feature.
+
+    Measured: In top view, measure along X from the left bound of the opening to the feature in the back row
+    and leftmost column of this cavity.
+
+    Not a distance from the outside of the plate.
+    """
+
+    floor_first_center_y_mm: Number | None = None
+    """Distance along Y from the back inside edge of the cavity opening to the center of the first floor feature.
+
+    Measured: In top view, measure along Y from the back bound of the opening to the feature in the back row
+    and leftmost column of this cavity.
+
+    Not a distance from the outside of the plate.
+    """
+
+    floor_row_pitch_mm: Number | None = None
+    """Spacing along Y between adjacent rows of floor features in a single reservoir cavity.
+
+    Measured: Measure center to center along Y between features in the same column of the pattern. Zero for a
+    single row of features.
+
+    Not the spacing between rows of separate cavities.
+    """
+
+    floor_column_pitch_mm: Number | None = None
+    """Spacing along X between adjacent columns of floor features in a single reservoir cavity.
+
+    Measured: Measure center to center along X between features in the same row of the pattern. Zero for a
+    single column of features.
+
+    Not the spacing between columns of separate cavities.
     """
 
     plate_material: str = ""
@@ -329,9 +468,24 @@ class PlateDefinition(LabwareDefinition):
     well_bottom_color: str = ""
     """Color of the well bottoms. "clear" on a black or white plate means it can be read from below."""
 
-    stack_height_mm: Number | None = None
-    """Height each extra plate adds to a stack of plates without lids. Smaller than Height when plates nest into
-    each other. A stack of n plates is Height + (n - 1) x Stack Height.
+    lid_included: YesNo | None = None
+    """Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+    this item ships without one.
+    """
+
+    compatible_lid_names: list[str] = Field(default_factory=list)
+    """Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List
+    order has no significance.
+    """
+
+    reference_lid_name: str = ""
+    """Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+    Leave it empty if the lid is unknown. Never infer the reference from list order.
+    """
+
+    stack_pitch_mm: Number | None = None
+    """Vertical pitch between identical plates stacked without lids. A stack of n plates has the height of one
+    plate plus (n - 1) times this pitch.
 
     Measured: Vertically from the resting plane of one plate to the resting plane of an identical plate
     stacked directly on it. No lids.
@@ -339,9 +493,9 @@ class PlateDefinition(LabwareDefinition):
     Not the overall height of one plate, and not the height of a whole stack.
     """
 
-    lidded_stack_height_mm: Number | None = None
-    """Height each extra plate adds to a stack in which every plate has its lid on. A stack of n lidded plates is
-    Lidded Height + (n - 1) x Lidded Stack Height.
+    lidded_stack_pitch_mm: Number | None = None
+    """Vertical pitch between identical plates, each covered by the lid named in reference_lid_name. A stack of n
+    lidded plates has the height of one lidded plate plus (n - 1) times this pitch.
 
     Measured: Vertically from the resting plane of one lidded plate to the resting plane of an identical
     lidded plate stacked directly on it.
@@ -350,8 +504,8 @@ class PlateDefinition(LabwareDefinition):
     """
 
     lid_lift_height_mm: Number | None = None
-    """How far a robot should raise the lid straight up when removing it, so that it clears the plate before
-    moving sideways.
+    """Vertical distance needed to lift the lid named in reference_lid_name clear of the plate before moving
+    sideways. Leave unset for a lid that stays attached.
 
     Measured: Vertically from the lid's seated position to its position when sideways movement may begin.
 
@@ -369,13 +523,13 @@ class PlateDefinition(LabwareDefinition):
     """
 
     default_lid_grip_offset_mm: Number | None = None
-    """Height at which a robot should grip the lid while it is on the plate: how far the vertical center of the
-    gripper pads sits above the surface the plate rests on.
+    """Height of the gripper pad centers above the plate's resting plane while gripping the seated lid named in
+    reference_lid_name.
 
     Measured: Vertically from the plate's resting plane up to the vertical center of the gripper pads, with
     the lid seated on the plate.
 
-    Not measured from the top of the plate or from the bottom of the lid.
+    Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the lid.
     """
 
     nw_corner_notch: YesNo | None = None
@@ -417,7 +571,7 @@ class PlateDefinition(LabwareDefinition):
 
     Measured: Vertically from the top deck, the flat surface between the wells, up to the rim of the collar.
 
-    Not the wall around the whole plate, which is Plate Chimney Height.
+    Not the height of the perimeter wall around the whole plate.
     """
 
     well_chimney_thickness_mm: Number | None = None
@@ -426,7 +580,7 @@ class PlateDefinition(LabwareDefinition):
     Measured: Horizontally from the inside face of the collar to its outside face.
     """
 
-    plate_chimney_height_mm: Number | None = None
+    perimeter_wall_height_mm: Number | None = None
     """Height of the raised wall around the outer edge of the plate's top. The top deck sits this far below the
     top of the wall. 0 on a plate without one.
 
@@ -436,7 +590,7 @@ class PlateDefinition(LabwareDefinition):
     Not the collar around each well, which is Well Chimney Height.
     """
 
-    plate_chimney_thickness_mm: Number | None = None
+    perimeter_wall_thickness_mm: Number | None = None
     """Thickness of the raised wall around the outer edge of the plate's top.
 
     Measured: Horizontally from the inside face of the wall to its outside face.
@@ -457,11 +611,28 @@ class PlateDefinition(LabwareDefinition):
     Not a statement about the product's own quality certificates.
     """
 
+    definition_revision: str | None = None
+    """Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    original revision text.
+    """
+
     data_sheet_url: str | None = None
     """Web address of the manufacturer's data sheet, drawing or product page that the values came from."""
 
+    source_revision: str | None = None
+    """Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+    leading zeros.
+    """
+
     model_url: str | None = None
     """Web address of a 3D model of the labware, such as a STEP or GLB file."""
+
+    @model_validator(mode="after")
+    def validate_references(self) -> Self:
+        """Check reference names on construction or after editing the record."""
+        if self.reference_lid_name and self.reference_lid_name not in self.compatible_lid_names:
+            raise ValueError("reference_lid_name must be empty or appear in compatible_lid_names")
+        return self
 
 
 class TubeDefinition(LabwareDefinition):
@@ -489,6 +660,14 @@ class TubeDefinition(LabwareDefinition):
     Measured: Along the tube's axis from its lowest outside point to its rim. Cap removed.
 
     Not the inside depth of the tube.
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
     """
 
     height_with_cap_mm: Number | None = None
@@ -519,6 +698,15 @@ class TubeDefinition(LabwareDefinition):
     """Inside diameter of the tube at its opening. Also called the bore.
 
     Measured: Across the inside of the tube at the rim. Cap removed.
+    """
+
+    inner_depth_mm: Number | None = None
+    """Interior depth of the tube, including any tapered or rounded bottom.
+
+    Measured: Along the tube axis from the rim down to the deepest point inside the empty tube with its cap
+    removed.
+
+    Not the outside height, which includes the bottom material and any supporting skirt.
     """
 
     skirt_height_mm: Number | None = None
@@ -566,8 +754,9 @@ class TubeDefinition(LabwareDefinition):
     cap_type: str = ""
     """How the cap closes the tube."""
 
-    cap_height_mm: Number | None = None
-    """How much height the closed cap adds to the tube. Height + Cap Height = Height With Cap.
+    cap_projection_above_rim_mm: Number | None = None
+    """Projection of the fully closed cap above the tube rim. Add this distance to the uncapped height to obtain
+    the height with cap.
 
     Measured: Along the tube's axis from the rim of the tube to the highest point of the closed cap.
 
@@ -622,6 +811,16 @@ class TubeDefinition(LabwareDefinition):
 
     pcr_inhibitor_free: YesNo | None = None
     """Whether the manufacturer certifies the tube free of substances that inhibit PCR."""
+
+    definition_revision: str | None = None
+    """Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    original revision text.
+    """
+
+    source_revision: str | None = None
+    """Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+    leading zeros.
+    """
 
     manufacturer_certified: YesNo = False
     """Whether the manufacturer itself has confirmed the values in this definition. False means the values were
@@ -687,6 +886,14 @@ class TubeRackDefinition(LabwareDefinition):
     Not the height with tubes in place, which is Height plus Tube Protrusion.
     """
 
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
+    """
+
     skirt_height_mm: Number | None = None
     """Height of the skirt, the wider rim around the base of the rack.
 
@@ -696,9 +903,9 @@ class TubeRackDefinition(LabwareDefinition):
     Standard: ANSI/SLAS 3-2004 (flange height).
     """
 
-    stack_height_mm: Number | None = None
+    stack_pitch_mm: Number | None = None
     """Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x
-    Stack Height.
+    Stack Pitch.
 
     Measured: Vertically from the resting plane of one rack to the resting plane of an identical rack stacked
     directly on it. No lids or tubes.
@@ -707,7 +914,7 @@ class TubeRackDefinition(LabwareDefinition):
     """
 
     lidded_height_mm: Number | None = None
-    """Overall height of the rack with its lid fully seated.
+    """Overall height of the rack with the lid named in reference_lid_name fully seated.
 
     Measured: Vertically from the resting plane up to the highest point of the lid, with the lid closed on the
     rack.
@@ -770,12 +977,21 @@ class TubeRackDefinition(LabwareDefinition):
     Standard: ANSI/SLAS 4-2004 (well column position).
     """
 
-    hole_diameter_mm: Number | None = None
-    """Inside size of the hole each tube sits in. For a square hole, the distance between opposite walls.
+    hole_shape: str | None = None
+    """Outline of a tube position at its opening, viewed from above."""
 
-    Measured: Horizontally across the inside of the hole at its opening.
+    hole_opening_length_mm: Number | None = None
+    """Inside span of a tube position along X. For circular and square holes, record only this span. Use the
+    diameter for a circle and the distance between opposite walls for a square.
 
-    Not the diameter of the tube, which is a little smaller.
+    Measured: Horizontally along X between the left and right inside faces of the empty rack opening.
+    """
+
+    hole_opening_width_mm: Number | None = None
+    """Inside span of a rectangular tube position along Y. For circular and square holes, leave this unset and
+    use Hole Opening Length for both axes.
+
+    Measured: Horizontally along Y between the back and front inside faces of the empty rack opening.
     """
 
     hole_depth_mm: Number | None = None
@@ -787,7 +1003,7 @@ class TubeRackDefinition(LabwareDefinition):
     """
 
     tube_protrusion_mm: Number | None = None
-    """How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+    """How far a seated tube stands above the rack, for the tube named in reference_tube_name.
 
     Measured: Vertically from the top of the rack up to the highest point of the closed cap, with the tube
     fully seated. No lid.
@@ -795,8 +1011,33 @@ class TubeRackDefinition(LabwareDefinition):
     Not the whole height of the tube, part of which sits inside the rack.
     """
 
-    compatible_tube_name: str = ""
-    """A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of it."""
+    seated_rim_z_mm: Number | None = None
+    """Height of the open rim for the specific tube identified by reference_tube_name. Leave unset if the tube is
+    ambiguous.
+
+    Measured: Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and
+    rack lid removed.
+    """
+
+    seated_cap_top_z_mm: Number | None = None
+    """Height of the closed cap for the specific tube identified by reference_tube_name. Leave unset if the tube
+    or cap is ambiguous.
+
+    Measured: Vertically from the rack resting plane up to the highest point of the fully seated tube with its
+    cap closed and the rack lid removed.
+
+    Not Tube Protrusion, which starts at the top of the rack.
+    """
+
+    reference_tube_name: str = ""
+    """Catalog name of the tube used to measure the seated heights and protrusion. Use a name from
+    compatible_tube_names or leave this field empty if unknown.
+    """
+
+    compatible_tube_names: list[str] = Field(default_factory=list)
+    """Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty
+    list means compatibility is unknown.
+    """
 
     rack_material: str = ""
     """Material of the rack body, such as polypropylene or polycarbonate."""
@@ -812,21 +1053,36 @@ class TubeRackDefinition(LabwareDefinition):
     without lifting the tubes.
     """
 
-    has_lid: YesNo | None = None
-    """Whether the rack comes with a lid."""
+    lid_included: YesNo | None = None
+    """Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+    this item ships without one.
+    """
 
-    has_twistlock: YesNo | None = None
-    """Whether the rack stops tubes from turning, so that screw caps can be removed and replaced without holding
-    the tubes.
+    compatible_lid_names: list[str] = Field(default_factory=list)
+    """Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List
+    order has no significance.
+    """
+
+    reference_lid_name: str = ""
+    """Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+    Leave it empty if the lid is unknown. Never infer the reference from list order.
+    """
+
+    has_lidlock: YesNo | None = None
+    """Whether a lock engages on this rack with the lid named in reference_lid_name. Record true for a confirmed
+    lock, false for a confirmed nonlocking fit and null if unknown. Use this field for the pair even if the
+    lid design is classified as locking.
+    """
+
+    prevents_tube_rotation: YesNo | None = None
+    """Whether the rack keeps tubes from turning during screw cap removal or replacement, for example with a
+    TwistLock feature.
     """
 
     has_tubelock: YesNo | None = None
     """Whether the rack holds tubes in place so that they do not lift or fall out when the rack is moved or
     turned over.
     """
-
-    has_lidlock: YesNo | None = None
-    """Whether the lid locks onto the rack instead of only resting on it."""
 
     has_rack_2d_barcode: YesNo | None = None
     """Whether the rack itself, not its tubes, carries a 2D code such as Data Matrix."""
@@ -844,6 +1100,16 @@ class TubeRackDefinition(LabwareDefinition):
     Not measured to the bottom edge of the gripper pads, and not a sideways shift.
     """
 
+    definition_revision: str | None = None
+    """Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    original revision text.
+    """
+
+    source_revision: str | None = None
+    """Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+    leading zeros.
+    """
+
     manufacturer_certified: YesNo = False
     """Whether the manufacturer itself has confirmed the values in this definition. False means the values were
     transcribed or measured by someone else; it does not mean they are wrong.
@@ -856,6 +1122,15 @@ class TubeRackDefinition(LabwareDefinition):
 
     model_url: str | None = None
     """Web address of a 3D model of the labware, such as a STEP or GLB file."""
+
+    @model_validator(mode="after")
+    def validate_references(self) -> Self:
+        """Check reference names on construction or after editing the record."""
+        if self.reference_tube_name and self.reference_tube_name not in self.compatible_tube_names:
+            raise ValueError("reference_tube_name must be empty or appear in compatible_tube_names")
+        if self.reference_lid_name and self.reference_lid_name not in self.compatible_lid_names:
+            raise ValueError("reference_lid_name must be empty or appear in compatible_lid_names")
+        return self
 
 
 class PipetteTipBoxDefinition(LabwareDefinition):
@@ -877,6 +1152,11 @@ class PipetteTipBoxDefinition(LabwareDefinition):
 
     container_format: str | None = None
     """How the tips are packed: each in its own hole, or nested inside one another in several layers."""
+
+    tip_layer_count: WholeNumber | None = None
+    """Number of layers of tips supplied together. A single deck of tips counts as one layer regardless of its
+    row and column counts.
+    """
 
     length_mm: Number | None = None
     """Outside length of the base footprint, along the direction in which column numbers increase (X). 127.76 mm
@@ -901,8 +1181,9 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
     """
 
-    box_height_mm: Number | None = None
-    """Height of the box up to the deck, the perforated surface the tips hang in.
+    tip_deck_height_mm: Number | None = None
+    """Height up to the top of the perforated deck that supports the tips. In a multilayer stack use the
+    uppermost seated deck.
 
     Measured: Vertically from the resting plane up to the top of the deck. No lid.
 
@@ -910,16 +1191,24 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     """
 
     height_mm: Number | None = None
-    """Overall height of the box without its lid and with a full set of tips. Box Height + Tip Protrusion =
-    Height.
+    """Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck Height + Tip
+    Protrusion = Height.
 
     Measured: Vertically from the resting plane up to the top of the seated tips. No lid.
 
-    Not the height of the box without tips, which is Box Height.
+    Not the height of the box without tips, which is Tip Deck Height.
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
     """
 
     lidded_height_mm: Number | None = None
-    """Overall height of the box with its lid closed.
+    """Overall height of the tip box with the lid named in reference_lid_name fully seated.
 
     Measured: Vertically from the resting plane up to the highest point of the closed lid.
 
@@ -935,14 +1224,23 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     Standard: ANSI/SLAS 3-2004 (flange height).
     """
 
-    stack_height_mm: Number | None = None
+    stack_pitch_mm: Number | None = None
     """Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the tips reach
-    up into the box above. A stack of n boxes is Height + (n - 1) x Stack Height.
+    up into the box above. A stack of n boxes is Height + (n - 1) x Stack Pitch.
 
     Measured: Vertically from the resting plane of one box to the resting plane of an identical box stacked
     directly on it. No lids.
 
     Not the overall height of one box, and not the height of a whole stack.
+    """
+
+    layer_pitch_mm: Number | None = None
+    """Height between adjacent tip decks within one stack of tips. Leave unset for a single layer.
+
+    Measured: Vertically from the top of one deck to the top of the next deck above it, with both layers fully
+    seated as supplied.
+
+    Not the pitch between two complete boxes stacked on each other.
     """
 
     rows: WholeNumber | None = None
@@ -1017,15 +1315,17 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     """
 
     tip_protrusion_mm: Number | None = None
-    """How far seated tips stand up above the deck.
+    """How far the seated tips named in reference_tip_name stand above the deck.
 
     Measured: Vertically from the top of the deck up to the wide end of a seated tip.
 
     Not how far the tips hang below the deck.
     """
 
-    compatible_tip_name: str = ""
-    """The tip the box holds, by the tip's name in the catalog or its part number."""
+    reference_tip_name: str = ""
+    """Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name from
+    compatible_tip_names or leave this field empty if unknown.
+    """
 
     box_material: str = ""
     """Material of the box, such as polypropylene."""
@@ -1033,22 +1333,40 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     box_color: str = ""
     """Color of the box body as sold, such as clear or blue. Excludes the lid and the tips."""
 
-    has_lid: YesNo | None = None
-    """Whether the box comes with a lid."""
+    lid_included: YesNo | None = None
+    """Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+    this item ships without one.
+    """
+
+    compatible_lid_names: list[str] = Field(default_factory=list)
+    """Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List
+    order has no significance.
+    """
+
+    reference_lid_name: str = ""
+    """Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+    Leave it empty if the lid is unknown. Never infer the reference from list order.
+    """
 
     is_filtered: YesNo | None = None
     """Whether the tips in the box have filters."""
 
-    is_pre_sterile: YesNo | None = None
+    sterile: YesNo | None = None
     """Whether the box of tips is sold sterile."""
 
     is_autoclavable: YesNo | None = None
     """Whether the box and its tips can be sterilized in an autoclave."""
 
-    is_ansi_slas: YesNo | None = None
-    """Whether the base of the box has the standard 127.76 x 85.48 mm footprint, so it fits a standard nest.
+    has_ansi_slas_footprint: YesNo | None = None
+    """Whether the box base has the standard ANSI/SLAS 1 footprint with nominal dimensions of 127.76 x 85.48 mm.
+    This field covers the footprint only.
 
     Standard: ANSI/SLAS 1-2004.
+    """
+
+    compatible_tip_names: list[str] = Field(default_factory=list)
+    """Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An
+    empty list means compatibility is unknown.
     """
 
     pipetting_channel_compat: list[str] = Field(default_factory=list)
@@ -1071,6 +1389,16 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     Not measured to the bottom edge of the gripper pads, and not a sideways shift.
     """
 
+    definition_revision: str | None = None
+    """Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    original revision text.
+    """
+
+    source_revision: str | None = None
+    """Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+    leading zeros.
+    """
+
     manufacturer_certified: YesNo = False
     """Whether the manufacturer itself has confirmed the values in this definition. False means the values were
     transcribed or measured by someone else; it does not mean they are wrong.
@@ -1083,6 +1411,15 @@ class PipetteTipBoxDefinition(LabwareDefinition):
 
     model_url: str | None = None
     """Web address of a 3D model of the labware, such as a STEP or GLB file."""
+
+    @model_validator(mode="after")
+    def validate_references(self) -> Self:
+        """Check reference names on construction or after editing the record."""
+        if self.reference_tip_name and self.reference_tip_name not in self.compatible_tip_names:
+            raise ValueError("reference_tip_name must be empty or appear in compatible_tip_names")
+        if self.reference_lid_name and self.reference_lid_name not in self.compatible_lid_names:
+            raise ValueError("reference_lid_name must be empty or appear in compatible_lid_names")
+        return self
 
 
 class PipetteTipDefinition(LabwareDefinition):
@@ -1097,6 +1434,13 @@ class PipetteTipDefinition(LabwareDefinition):
     part_number: str = ""
     """The manufacturer's catalog or order number (SKU) for exactly this item. Variants with different geometry
     get their own definition.
+    """
+
+    nominal_volume_ul: Number | None = None
+    """Tip size stated by the manufacturer on the package or in the catalog. The actual capacity may be larger.
+
+    Measured: Use the labeled size of one tip in microliters. Leave unset if only a capacity or working range
+    is given.
     """
 
     volume_ul: Number | None = None
@@ -1130,6 +1474,29 @@ class PipetteTipDefinition(LabwareDefinition):
     mounted.
 
     Not the length that sticks out once the tip is on a pipette, which is shorter.
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
+    """
+
+    mounted_length_mm: Number | None = None
+    """Distance the fully mounted tip projects below the reference plane of the head identified by Mounted Length
+    Head ID.
+
+    Measured: Along the tip axis from the specified head datum down to the open end of a fully seated tip.
+    Leave unset if the head or datum is unknown.
+
+    Not the overall length of the loose tip.
+    """
+
+    mounted_length_head_id: str | None = None
+    """Identifier of the pipetting head whose mounting datum applies to Mounted Length. Other compatible heads
+    may have different mounting depths.
     """
 
     shaft_outer_diameter_mm: Number | None = None
@@ -1207,6 +1574,16 @@ class PipetteTipDefinition(LabwareDefinition):
     color: str = ""
     """Color of the tip body as sold, such as clear or black. Black usually means a conductive tip."""
 
+    definition_revision: str | None = None
+    """Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    original revision text.
+    """
+
+    source_revision: str | None = None
+    """Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+    leading zeros.
+    """
+
     manufacturer_certified: YesNo = False
     """Whether the manufacturer itself has confirmed the values in this definition. False means the values were
     transcribed or measured by someone else; it does not mean they are wrong.
@@ -1221,5 +1598,176 @@ class PipetteTipDefinition(LabwareDefinition):
     """Web address of a 3D model of the labware, such as a STEP or GLB file."""
 
 
-DEFINITION_BY_TYPE: dict[str, type[LabwareDefinition]] = {"plate": PlateDefinition, "tube": TubeDefinition, "tube_rack": TubeRackDefinition, "pipette_tip_box": PipetteTipBoxDefinition, "pipette_tip": PipetteTipDefinition}
+class LidDefinition(LabwareDefinition):
+    """A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are
+    outside this type. Measure a detached lid open side down. For a permanently attached lid, leave
+    measurements that require a loose lid unset.
+    """
+
+    manufacturer: str = ""
+    """Company that makes the labware, not the distributor that sells it. Empty if unknown."""
+
+    product_name: str = ""
+    """The manufacturer's own name for the product, as printed on its catalog page or data sheet."""
+
+    part_number: str = ""
+    """The manufacturer's catalog or order number (SKU) for exactly this item. Variants with different geometry
+    get their own definition.
+    """
+
+    labware_format: str = ""
+    """Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_names on each item
+    to record known fits.
+    """
+
+    lid_type: str | None = None
+    """Primary attachment design of the lid. Use hinged if it pivots, even when it also locks. For a tube rack,
+    record whether the reference lid actually locks on that rack in has_lidlock.
+    """
+
+    length_mm: Number | None = None
+    """Maximum outside span of the lid along X, parallel to the long side of the item it covers.
+
+    Measured: Measure between the leftmost and rightmost surfaces, including any projecting tabs or hinge
+    parts.
+    """
+
+    width_mm: Number | None = None
+    """Maximum outside span of the lid along Y, parallel to the short side of the item it covers.
+
+    Measured: Measure between the backmost and frontmost surfaces, including any projecting tabs or hinge
+    parts.
+    """
+
+    height_mm: Number | None = None
+    """Overall height of the lid resting on its own, including any raised stacking rim.
+
+    Measured: Place the lid open side down and measure vertically from its resting plane to its highest point.
+
+    Not the height of the covered item or the height the lid adds when seated.
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
+    """
+
+    inner_length_mm: Number | None = None
+    """Clear span along X inside the lower opening that fits over the covered item.
+
+    Measured: Measure between the inside faces of the left and right walls at the lower rim, midway between
+    the front and back.
+    """
+
+    inner_width_mm: Number | None = None
+    """Clear span along Y inside the lower opening that fits over the covered item.
+
+    Measured: Measure between the inside faces of the back and front walls at the lower rim, midway between
+    the left and right ends.
+    """
+
+    inner_depth_mm: Number | None = None
+    """Depth of the cavity inside the lid at the center of its opening. Internal features elsewhere can reduce
+    local clearance.
+
+    Measured: Measure vertically from the plane of the lower opening to the inner face of the roof at the
+    center of the lid.
+    """
+
+    stack_pitch_mm: Number | None = None
+    """Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids cannot be
+    stacked separately.
+
+    Measured: Measure vertically from the resting plane of one lid to that of the next lid stacked directly on
+    it, both open side down.
+
+    Not the pitch of a stack of covered plates.
+    """
+
+    default_grip_offset_mm: Number | None = None
+    """Height of the gripper pad centers when picking up the lid on its own. Leave unset if the lid cannot be
+    handled separately.
+
+    Measured: Rest the detached lid open side down. Measure vertically from its resting plane to the center of
+    the gripper pads on the side walls.
+
+    Not the grip height of a seated lid. That measurement is default_lid_grip_offset_mm on the plate.
+    """
+
+    nw_corner_notch: YesNo | None = None
+    """Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this corner is
+    over A1.
+    """
+
+    ne_corner_notch: YesNo | None = None
+    """Whether the lid's back right corner is chamfered. Viewed from above with the lid seated, this corner is
+    over the last column of row A.
+    """
+
+    sw_corner_notch: YesNo | None = None
+    """Whether the lid's front left corner is chamfered. Viewed from above with the lid seated, this corner is
+    over column 1 of the last row.
+    """
+
+    se_corner_notch: YesNo | None = None
+    """Whether the lid's front right corner is chamfered. Viewed from above with the lid seated, this corner is
+    over the last column of the last row.
+    """
+
+    notch_depth_mm: Number | None = None
+    """How far down the lid's corner chamfers extend. A full-height chamfer reaches the resting plane and has the
+    same depth as the lid's height.
+
+    Measured: Measure vertically from the highest point of the lid to the lower end of the chamfer. Use 0 for
+    a lid with no corner notches. Leave unset if depths differ or are unknown.
+
+    Not the horizontal distance cut away from the corner.
+    """
+
+    material: str = ""
+    """Primary material of the lid body, such as polystyrene or polypropylene."""
+
+    color: str = ""
+    """Color of the lid body as sold, such as clear or black."""
+
+    vented: YesNo | None = None
+    """Whether the lid is designed to allow gas exchange through vents or intentional gaps when seated."""
+
+    has_condensation_rings: YesNo | None = None
+    """Whether the underside has individual rings aligned with the wells to guide condensation."""
+
+    sterile: YesNo | None = None
+    """Whether the manufacturer supplies the lid sterile."""
+
+    is_autoclavable: YesNo | None = None
+    """Whether the manufacturer specifies that the lid can be autoclaved."""
+
+    definition_revision: str | None = None
+    """Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    original revision text.
+    """
+
+    source_revision: str | None = None
+    """Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+    leading zeros.
+    """
+
+    manufacturer_certified: YesNo = False
+    """Whether the manufacturer itself has confirmed the values in this definition. False means the values were
+    transcribed or measured by someone else; it does not mean they are wrong.
+
+    Not a statement about the product's own quality certificates.
+    """
+
+    data_sheet_url: str | None = None
+    """Web address of the manufacturer's data sheet, drawing or product page that the values came from."""
+
+    model_url: str | None = None
+    """Web address of a 3D model of the labware, such as a STEP or GLB file."""
+
+
+DEFINITION_BY_TYPE: dict[str, type[LabwareDefinition]] = {"plate": PlateDefinition, "tube": TubeDefinition, "tube_rack": TubeRackDefinition, "pipette_tip_box": PipetteTipBoxDefinition, "pipette_tip": PipetteTipDefinition, "lid": LidDefinition}
 """The model for each labware type's slug."""

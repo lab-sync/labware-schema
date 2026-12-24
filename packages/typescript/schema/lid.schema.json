@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lid.schema.json",
+  "title": "Lid",
+  "description": "A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are outside this type. Measure a detached lid open side down. For a permanently attached lid, leave measurements that require a loose lid unset.",
+  "type": "object",
+  "x-type": "lid",
+  "x-title-plural": "Lids",
+  "x-aliases": [
+    "lids",
+    "plate_lid",
+    "plate-lid",
+    "rack_lid",
+    "rack-lid",
+    "tube_rack_lid",
+    "tube-rack-lid",
+    "tip_box_lid",
+    "tip-box-lid",
+    "pipette_tip_box_lid",
+    "pipette-tip-box-lid"
+  ],
+  "x-detect-fields": [
+    "lid_type",
+    "inner_length_mm",
+    "inner_width_mm",
+    "has_condensation_rings"
+  ],
+  "x-default-columns": [
+    "manufacturer",
+    "part_number",
+    "lid_type",
+    "length_mm",
+    "width_mm",
+    "height_mm"
+  ],
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/description"
+    },
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/manufacturer"
+    },
+    "product_name": {
+      "$ref": "common.schema.json#/$defs/product_name"
+    },
+    "part_number": {
+      "$ref": "common.schema.json#/$defs/part_number"
+    },
+    "labware_format": {
+      "type": "string",
+      "default": "",
+      "description": "Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_names on each item to record known fits.",
+      "x-label": "Format",
+      "x-group": "Identification"
+    },
+    "lid_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Primary attachment design of the lid. Use hinged if it pivots, even when it also locks. For a tube rack, record whether the reference lid actually locks on that rack in has_lidlock.",
+      "x-vocabulary": "lid_types",
+      "x-label": "Lid Type",
+      "x-group": "Identification"
+    },
+    "length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Maximum outside span of the lid along X, parallel to the long side of the item it covers.",
+      "x-measurement": "Measure between the leftmost and rightmost surfaces, including any projecting tabs or hinge parts.",
+      "x-from": "lid_outer_left",
+      "x-to": "lid_outer_right",
+      "x-label": "Length (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Maximum outside span of the lid along Y, parallel to the short side of the item it covers.",
+      "x-measurement": "Measure between the backmost and frontmost surfaces, including any projecting tabs or hinge parts.",
+      "x-from": "lid_outer_back",
+      "x-to": "lid_outer_front",
+      "x-label": "Width (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Overall height of the lid resting on its own, including any raised stacking rim.",
+      "x-measurement": "Place the lid open side down and measure vertically from its resting plane to its highest point.",
+      "x-from": "resting_plane",
+      "x-to": "item_top",
+      "x-not": "Not the height of the covered item or the height the lid adds when seated.",
+      "x-label": "Height (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
+    },
+    "inner_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Clear span along X inside the lower opening that fits over the covered item.",
+      "x-measurement": "Measure between the inside faces of the left and right walls at the lower rim, midway between the front and back.",
+      "x-from": "lid_inner_left",
+      "x-to": "lid_inner_right",
+      "x-label": "Inner Length (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "inner_width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Clear span along Y inside the lower opening that fits over the covered item.",
+      "x-measurement": "Measure between the inside faces of the back and front walls at the lower rim, midway between the left and right ends.",
+      "x-from": "lid_inner_back",
+      "x-to": "lid_inner_front",
+      "x-label": "Inner Width (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "inner_depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Depth of the cavity inside the lid at the center of its opening. Internal features elsewhere can reduce local clearance.",
+      "x-measurement": "Measure vertically from the plane of the lower opening to the inner face of the roof at the center of the lid.",
+      "x-from": "lid_opening",
+      "x-to": "lid_inner_roof",
+      "x-label": "Inner Depth (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "stack_pitch_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids cannot be stacked separately.",
+      "x-measurement": "Measure vertically from the resting plane of one lid to that of the next lid stacked directly on it, both open side down.",
+      "x-from": "resting_plane",
+      "x-to": "next_item_resting_plane",
+      "x-not": "Not the pitch of a stack of covered plates.",
+      "x-label": "Stack Pitch (mm)",
+      "x-group": "Stacking",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "default_grip_offset_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the gripper pad centers when picking up the lid on its own. Leave unset if the lid cannot be handled separately.",
+      "x-measurement": "Rest the detached lid open side down. Measure vertically from its resting plane to the center of the gripper pads on the side walls.",
+      "x-from": "resting_plane",
+      "x-to": "grip_pad_center",
+      "x-not": "Not the grip height of a seated lid. That measurement is default_lid_grip_offset_mm on the plate.",
+      "x-label": "Default Grip Offset (mm)",
+      "x-group": "Handling",
+      "x-unit": "mm"
+    },
+    "nw_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this corner is over A1.",
+      "x-label": "NW Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "ne_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the lid's back right corner is chamfered. Viewed from above with the lid seated, this corner is over the last column of row A.",
+      "x-label": "NE Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "sw_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the lid's front left corner is chamfered. Viewed from above with the lid seated, this corner is over column 1 of the last row.",
+      "x-label": "SW Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "se_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the lid's front right corner is chamfered. Viewed from above with the lid seated, this corner is over the last column of the last row.",
+      "x-label": "SE Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "notch_depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far down the lid's corner chamfers extend. A full-height chamfer reaches the resting plane and has the same depth as the lid's height.",
+      "x-measurement": "Measure vertically from the highest point of the lid to the lower end of the chamfer. Use 0 for a lid with no corner notches. Leave unset if depths differ or are unknown.",
+      "x-from": "item_top",
+      "x-to": "notch_bottom",
+      "x-not": "Not the horizontal distance cut away from the corner.",
+      "x-label": "Notch Depth (mm)",
+      "x-group": "Corner Notches",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "material": {
+      "type": "string",
+      "default": "",
+      "description": "Primary material of the lid body, such as polystyrene or polypropylene.",
+      "x-label": "Material",
+      "x-group": "Materials"
+    },
+    "color": {
+      "type": "string",
+      "default": "",
+      "description": "Color of the lid body as sold, such as clear or black.",
+      "x-label": "Color",
+      "x-group": "Materials"
+    },
+    "vented": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the lid is designed to allow gas exchange through vents or intentional gaps when seated.",
+      "x-label": "Vented",
+      "x-group": "Features"
+    },
+    "has_condensation_rings": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the underside has individual rings aligned with the wells to guide condensation.",
+      "x-label": "Condensation Rings",
+      "x-group": "Features"
+    },
+    "sterile": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the manufacturer supplies the lid sterile.",
+      "x-label": "Sterile",
+      "x-group": "Features"
+    },
+    "is_autoclavable": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the manufacturer specifies that the lid can be autoclaved.",
+      "x-label": "Autoclavable",
+      "x-group": "Features"
+    },
+    "definition_revision": {
+      "$ref": "common.schema.json#/$defs/definition_revision"
+    },
+    "source_revision": {
+      "$ref": "common.schema.json#/$defs/source_revision"
+    },
+    "manufacturer_certified": {
+      "$ref": "common.schema.json#/$defs/manufacturer_certified"
+    },
+    "data_sheet_url": {
+      "$ref": "common.schema.json#/$defs/data_sheet_url"
+    },
+    "model_url": {
+      "$ref": "common.schema.json#/$defs/model_url"
+    }
+  }
+}

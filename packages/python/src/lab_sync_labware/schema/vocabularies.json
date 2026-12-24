@@ -18,7 +18,7 @@
         }
       ]
     },
-    "well_shapes": {
+    "well_opening_shapes": {
       "description": "Shape of a well opening seen from above.",
       "values": [
         {
@@ -68,14 +68,9 @@
           "family": "pyramid"
         },
         {
-          "value": "16-row-pyramid",
-          "description": "Reservoir with 16 row-shaped cavities, each with one long pyramid-shaped floor.",
-          "family": "pyramid"
-        },
-        {
-          "value": "24-column-pyramid",
-          "description": "Reservoir with 24 column-shaped cavities, each with one long pyramid-shaped floor.",
-          "family": "pyramid"
+          "value": "patterned",
+          "description": "A reservoir floor with a repeated shape. Specify its geometry and layout per cavity in the Reservoir Floor fields.",
+          "family": "patterned"
         },
         {
           "value": "spheroid",
@@ -94,43 +89,8 @@
         },
         {
           "value": "c",
-          "description": "C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the apps draw it fully rounded.",
-          "family": "spheroid"
-        },
-        {
-          "value": "24-pyramid",
-          "description": "Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities.",
-          "family": "multi_pyramid",
-          "feature_count": 24,
-          "feature_layout": "grid"
-        },
-        {
-          "value": "96-pyramid",
-          "description": "Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns.",
-          "family": "multi_pyramid",
-          "feature_count": 96,
-          "feature_layout": "grid"
-        },
-        {
-          "value": "384-pyramid",
-          "description": "Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns.",
-          "family": "multi_pyramid",
-          "feature_count": 384,
-          "feature_layout": "grid"
-        },
-        {
-          "value": "8-row-pyramid",
-          "description": "Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8 row-shaped cavities.",
-          "family": "multi_pyramid",
-          "feature_count": 8,
-          "feature_layout": "row"
-        },
-        {
-          "value": "12-column-pyramid",
-          "description": "Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of 12 column-shaped cavities.",
-          "family": "multi_pyramid",
-          "feature_count": 12,
-          "feature_layout": "column"
+          "description": "C-bottom. The floor has a flat center and rounded transitions to the walls. Well Bottom Fillet Radius describes the transition in vertical section.",
+          "family": "filleted_flat"
         }
       ]
     },
@@ -270,6 +230,61 @@
         {
           "value": "stacked_tips",
           "description": "Several layers of tips packed in a stack, with no lid of their own."
+        }
+      ]
+    },
+    "floor_feature_shapes": {
+      "description": "Shape of each repeating feature in the floor of one reservoir cavity.",
+      "values": [
+        {
+          "value": "pyramid",
+          "description": "A depression with sloping faces meeting at a point."
+        },
+        {
+          "value": "row_trough",
+          "description": "A trough extending along X, parallel to a row of wells. Count parallel troughs along Y."
+        },
+        {
+          "value": "column_trough",
+          "description": "A trough extending along Y, parallel to a column of wells. Count parallel troughs along X."
+        }
+      ]
+    },
+    "lid_types": {
+      "description": "Primary attachment design of the lid. A tube rack records locking for a specific lid separately in has_lidlock.",
+      "values": [
+        {
+          "value": "loose",
+          "description": "Rests on the item and lifts straight off."
+        },
+        {
+          "value": "snap_on",
+          "description": "Flexible edges or tabs snap over a mating feature."
+        },
+        {
+          "value": "locking",
+          "description": "Removable lid designed to engage a latch or lock on a mating item. Fit alone does not confirm that the lock engages."
+        },
+        {
+          "value": "hinged",
+          "description": "Pivots about a hinge and stays attached when open, with or without a latch."
+        }
+      ]
+    },
+    "hole_shapes": {
+      "description": "Inside outline of a tube position at the top of the rack, viewed from above.",
+      "values": [
+        {
+          "value": "circular",
+          "description": "Round opening. Record the diameter once as Hole Opening Length."
+        },
+        {
+          "value": "square",
+          "description": "Four equal sides. Record the distance between opposite walls once as Hole Opening Length."
+        },
+        {
+          "value": "rectangular",
+          "description": "Four sides with unequal spans. Record Hole Opening Length along X and Hole Opening Width along Y."
         }
       ]
     }

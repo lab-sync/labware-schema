@@ -11,10 +11,10 @@ class LabwareField:
 
     Attributes:
         key: Name in a record, such as ``height_mm``.
-        label: Name shown to people, such as ``Height (mm)``. Never changes: some apps store values under it.
+        label: Name shown to people, such as ``Height (mm)``. Store values by field key.
         group: Heading the field is shown under.
         kind: ``string``, ``integer``, ``number``, ``boolean``, ``list`` (of strings) or ``url``.
-        unit: ``mm``, ``um``, ``uL``, ``C`` or empty.
+        unit: ``mm``, ``um``, ``uL``, ``C``, ``g`` or empty.
         nullable: Whether ``None`` is allowed. It means the manufacturer did not publish the value.
         default: Value when a record leaves the field out. An empty tuple for a list.
         suggested: Typical value a form may offer. Never applied to stored data.
@@ -76,15 +76,11 @@ class VocabularyValue:
         value: The value as stored.
         description: What it means.
         family: For bottom shapes, the geometry shared by several names, such as ``conical``.
-        feature_count: For a patterned reservoir floor, the total number of pyramids or troughs.
-        feature_layout: ``grid``, ``row`` or ``column`` for a patterned floor.
     """
 
     value: str
     description: str
     family: str = ""
-    feature_count: int = 0
-    feature_layout: str = ""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

@@ -16,7 +16,7 @@ export type SkirtType =
  *
  * Any other text is allowed too; these are the known values.
  */
-export type WellShape =
+export type WellOpeningShape =
   | "circular"
   | "square"
   | "rectangular"
@@ -34,17 +34,11 @@ export type WellBottomShape =
   | "pcr"
   | "v"
   | "pyramid"
-  | "16-row-pyramid"
-  | "24-column-pyramid"
+  | "patterned"
   | "spheroid"
   | "round"
   | "u"
   | "c"
-  | "24-pyramid"
-  | "96-pyramid"
-  | "384-pyramid"
-  | "8-row-pyramid"
-  | "12-column-pyramid"
   | (string & {});
 
 /**
@@ -122,6 +116,41 @@ export type TipBoxContainerFormat =
   | (string & {});
 
 /**
+ * Shape of each repeating feature in the floor of one reservoir cavity.
+ *
+ * Any other text is allowed too; these are the known values.
+ */
+export type FloorFeatureShape =
+  | "pyramid"
+  | "row_trough"
+  | "column_trough"
+  | (string & {});
+
+/**
+ * Primary attachment design of the lid. A tube rack records locking for a specific lid separately in
+ * has_lidlock.
+ *
+ * Any other text is allowed too; these are the known values.
+ */
+export type LidType =
+  | "loose"
+  | "snap_on"
+  | "locking"
+  | "hinged"
+  | (string & {});
+
+/**
+ * Inside outline of a tube position at the top of the rack, viewed from above.
+ *
+ * Any other text is allowed too; these are the known values.
+ */
+export type HoleShape =
+  | "circular"
+  | "square"
+  | "rectangular"
+  | (string & {});
+
+/**
  * What every labware definition has.
  */
 export interface LabwareDefinition {
@@ -184,36 +213,65 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   width_mm: number | null;
   /**
-   * Overall height of the plate without a lid. Includes well chimneys and a perimeter chimney if the plate
-   * has them.
+   * Overall height of the plate without a lid. Includes well chimneys and a perimeter wall if the plate has
+   * them.
    *
    * Measured: Vertically from the resting plane up to the highest point of the plate. No lid, seal or
    * contents.
    *
-   * Not the height one plate adds to a stack, which is Stack Height.
+   * Not the pitch between successive plates in a stack.
    *
    * Standard: ANSI/SLAS 2-2004, section 4.1.1.2 (overall plate height).
    */
   height_mm: number | null;
   /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
+  /**
    * Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom
    * outside flange. 0 on a plate with no skirt.
    *
-   * Measured: Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps
-   * inward.
+   * Measured: Vertically from the resting plane to the top edge of the skirt where the outside wall steps
+   * inward. Measure away from any raised center projection.
    *
-   * Not the gap under the wells, which is Plate Bottom Height.
+   * Not the external clearance under the wells.
    *
    * Standard: ANSI/SLAS 3-2004 (flange height).
    */
   skirt_height_mm: number | null;
   /**
-   * Overall height of the plate with its lid fully seated.
+   * Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the skirt has no
+   * center projection.
+   *
+   * Measured: Along X between the left and right edges of the projection where it rises from the ordinary
+   * skirt. Measure one projection even when both long sides have one.
+   *
+   * Standard: ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1.
+   */
+  skirt_center_projection_length_mm: number | null;
+  /**
+   * Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center projection.
+   *
+   * Measured: Vertically from the resting plane to the top edge of the center projection. If the projection
+   * is present, subtract Skirt Height to get the rise above the surrounding skirt.
+   *
+   * Not the additional rise above the surrounding skirt.
+   *
+   * Standard: ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1.
+   */
+  skirt_center_projection_height_mm: number | null;
+  /**
+   * Overall height of the plate with the lid named in reference_lid_name fully seated.
    *
    * Measured: Vertically from the resting plane up to the highest point of the lid, with the lid resting on
    * the plate.
    *
-   * Not the height of the lid by itself, and not Lidded Stack Height.
+   * Not the height of the lid by itself or the pitch between successive lidded plates.
    */
   lidded_height_mm: number | null;
   /**
@@ -228,7 +286,7 @@ export interface PlateDefinition extends LabwareDefinition {
    *
    * Standard: ANSI/SLAS 2-2004, section 4.1.3 (external clearance to the plate bottom).
    */
-  plate_bottom_height_mm: number | null;
+  well_bottom_clearance_mm: number | null;
   /**
    * How much of a skirt surrounds the base of the plate. This decides how the plate sits in a nest and
    * whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.
@@ -240,7 +298,7 @@ export interface PlateDefinition extends LabwareDefinition {
    * Measured: Horizontally along X between the left and right outside faces of the skirt, at the height of
    * the top of the skirt.
    *
-   * Not the length of the body just above the skirt, which is Above Skirt Length.
+   * Not the length of the body at its base, just above the skirt.
    */
   top_of_skirt_length_mm: number | null;
   /**
@@ -249,7 +307,7 @@ export interface PlateDefinition extends LabwareDefinition {
    * Measured: Horizontally along Y between the back and front outside faces of the skirt, at the height of
    * the top of the skirt.
    *
-   * Not the width of the body just above the skirt, which is Above Skirt Width.
+   * Not the width of the body just above the skirt, which is Body Base Width.
    */
   top_of_skirt_width_mm: number | null;
   /**
@@ -260,7 +318,7 @@ export interface PlateDefinition extends LabwareDefinition {
    *
    * Not the length of the skirt itself, which is Top of Skirt Length.
    */
-  above_skirt_length_mm: number | null;
+  body_base_length_mm: number | null;
   /**
    * Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.
    *
@@ -269,7 +327,7 @@ export interface PlateDefinition extends LabwareDefinition {
    *
    * Not the width of the skirt itself, which is Top of Skirt Width.
    */
-  above_skirt_width_mm: number | null;
+  body_base_width_mm: number | null;
   /**
    * Outside length of the plate body at its top face. This is the part a lid, or the plate stacked above,
    * fits around.
@@ -316,11 +374,11 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   a1_center_y_mm: number | null;
   /**
-   * Spacing between neighboring rows of wells, such as A and B. On a reservoir with a single cavity, the
-   * spacing of the pyramids or troughs in its floor along Y instead.
+   * Spacing between adjacent rows of wells or cavities, such as A and B. Use Floor Row Pitch for the pattern
+   * inside a cavity.
    *
-   * Measured: Horizontally along Y from the center of a well in one row to the center of the well in the same
-   * column of the next row. 0 when there is only one row and no floor pattern along Y.
+   * Measured: Horizontally along Y between the centers of wells in the same column of successive rows. Zero
+   * for a single row, even when the floor has a pattern.
    *
    * Not the gap between the walls of two wells, and not the spacing within a row, which is Column Pitch.
    *
@@ -328,11 +386,11 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   row_pitch_mm: number | null;
   /**
-   * Spacing between neighboring columns of wells, such as 1 and 2. On a reservoir with a single cavity, the
-   * spacing of the pyramids or troughs in its floor along X instead.
+   * Spacing between adjacent columns of wells or cavities, such as 1 and 2. Use Floor Column Pitch for the
+   * pattern inside a cavity.
    *
-   * Measured: Horizontally along X from the center of a well in one column to the center of the well in the
-   * same row of the next column. 0 when there is only one column and no floor pattern along X.
+   * Measured: Horizontally along X between the centers of wells in the same row of successive columns. Zero
+   * for a single column, even when the floor has a pattern.
    *
    * Not the gap between the walls of two wells, and not the spacing within a column, which is Row Pitch.
    *
@@ -342,16 +400,30 @@ export interface PlateDefinition extends LabwareDefinition {
   /**
    * Total volume one well holds when filled to the brim. Also called total well volume or full capacity.
    *
-   * Measured: Liquid level with the well opening, with a flat surface. Where only a smaller recommended
-   * maximum is published, leave this unset and note the published figure in the description.
+   * Measured: Liquid level with the well opening, with a flat surface. If only a recommended maximum is
+   * published, record it under Max Working Well Volume and leave this field unset.
    *
    * Not the working volume, which is the smaller amount recommended for use.
    */
   max_well_volume_ul: number | null;
   /**
-   * Shape of the well opening seen from above.
+   * The smallest volume the manufacturer recommends for use in one well or reservoir cavity.
+   *
+   * Measured: Use the published lower working limit per well. Leave unset if the manufacturer gives only the
+   * maximum working volume or the full capacity.
    */
-  well_shape: WellShape | null;
+  min_working_well_volume_ul: number | null;
+  /**
+   * The largest volume the manufacturer recommends for use in one well or reservoir cavity.
+   *
+   * Measured: Use the published upper working limit per well. Leave unset if the manufacturer gives only the
+   * minimum working volume or the full capacity.
+   */
+  max_working_well_volume_ul: number | null;
+  /**
+   * Outline of a well opening viewed from above, independent of the shape of the floor.
+   */
+  well_opening_shape: WellOpeningShape | null;
   /**
    * Inside size of the well opening along X. The diameter of a circular well; the corner-to-corner distance
    * of a diamond well.
@@ -370,6 +442,16 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   well_width_mm: number | null;
   /**
+   * Inside radius of a rounded corner on a square, rectangular or diamond-shaped opening. Zero for a sharp
+   * corner.
+   *
+   * Measured: In the horizontal plane of the opening, from the center of the corner arc to the inside wall.
+   * Leave unset for a circular opening.
+   *
+   * Not the radius where the wall meets the floor.
+   */
+  well_opening_corner_radius_mm: number | null;
+  /**
    * Full inside depth of the well, down to its deepest point.
    *
    * Measured: Vertically from the well opening down to the lowest point inside the well. Where wells have
@@ -381,16 +463,16 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   well_depth_mm: number | null;
   /**
-   * Shape of the inside bottom of the well. Several names mean the same geometry; each value's definition
-   * says which.
+   * Inside profile of a single well or cavity. Use patterned for a reservoir floor with an array of features.
+   * Specify the shape, counts and spacing within each cavity in the Reservoir Floor fields.
    */
   well_bottom_shape: WellBottomShape | null;
   /**
    * Inside size of the well along X at the level where the shaped bottom begins. On a flat well, the size of
    * the flat floor.
    *
-   * Measured: Horizontally along X between the inside walls, at Well Bottom Edge Depth. Measured to the sharp
-   * corner, ignoring any small fillet.
+   * Measured: Horizontally along X between the inside walls, at Well Bottom Transition Depth. Measured to the
+   * sharp corner, ignoring any small fillet.
    *
    * Not the size of the opening, which is Well Length.
    *
@@ -401,8 +483,8 @@ export interface PlateDefinition extends LabwareDefinition {
    * Inside size of the well along Y at the level where the shaped bottom begins. On a flat well, the size of
    * the flat floor.
    *
-   * Measured: Horizontally along Y between the inside walls, at Well Bottom Edge Depth. Measured to the sharp
-   * corner, ignoring any small fillet.
+   * Measured: Horizontally along Y between the inside walls, at Well Bottom Transition Depth. Measured to the
+   * sharp corner, ignoring any small fillet.
    *
    * Not the size of the opening, which is Well Width.
    *
@@ -410,15 +492,25 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   well_bottom_edge_width_mm: number | null;
   /**
-   * Depth at which the straight part of the well ends and the cone, dome or pyramid begins. Equal to Well
-   * Depth on a flat well, and less on every other shape.
+   * Depth at which the straight part of the well ends and the shaped bottom begins. For a flat well without a
+   * fillet, use the full well depth.
    *
-   * Measured: Vertically from the well opening down to the level where the wall turns into the shaped bottom.
+   * Measured: Vertically from the well opening down to the start of the bottom profile. On a C-bottom well,
+   * use the point where the wall becomes tangent to the fillet.
    *
    * Not the height of the shaped bottom itself (that is Well Depth minus this value), and not the gap under
    * the plate.
    */
-  well_bottom_edge_depth_mm: number | null;
+  well_bottom_transition_depth_mm: number | null;
+  /**
+   * Inside radius of the curved transition from the side wall to a flat floor, as on a C-bottom well.
+   *
+   * Measured: In a vertical section perpendicular to the wall, from the center of the fillet arc to its
+   * inside surface. Zero for a sharp junction.
+   *
+   * Not the radius of a fully rounded U-bottom or the corner radius seen from above.
+   */
+  well_bottom_fillet_radius_mm: number | null;
   /**
    * Thickness of the material forming the bottom of the well. Given in micrometers, not millimeters: 0.19 mm
    * is 190.
@@ -426,11 +518,86 @@ export interface PlateDefinition extends LabwareDefinition {
    * Measured: Vertically through the bottom, from the inside surface at the lowest point of the well to the
    * outside surface below it. The average over the plate where the source gives one.
    *
-   * Not Plate Bottom Height, which is the air gap below this material.
+   * Not the clearance between the resting plane and the outside of the well bottom.
    *
    * Standard: ANSI/SLAS 6-2012, section 3.10 (bottom thickness).
    */
   well_bottom_thickness_um: number | null;
+  /**
+   * Nominal height of the inside floor of a flat-bottom well above the resting plane.
+   *
+   * Measured: Vertically up from the resting plane to the inside floor at the well center. Use a published
+   * nominal value for the plate.
+   *
+   * Not the clearance to the outside of the well bottom, which excludes the bottom material.
+   *
+   * Standard: ANSI/SLAS 6-2012, section 3.6 (well bottom elevation).
+   */
+  well_bottom_elevation_mm: number | null;
+  /**
+   * Maximum permitted difference in well bottom elevation across one flat-bottom plate.
+   *
+   * Measured: Subtract the lowest elevation at any well center from the highest one on the same plate, both
+   * measured from the resting plane. Record the published upper limit.
+   *
+   * Not the variation within one well or the tolerance on nominal elevation.
+   *
+   * Standard: ANSI/SLAS 6-2012, section 3.7 (well bottom elevation variation).
+   */
+  well_bottom_elevation_variation_mm: number | null;
+  /**
+   * Shape of a repeating feature inside a reservoir cavity. Use Floor Rows and Floor Columns to specify the
+   * layout within each cavity.
+   */
+  floor_feature_shape: FloorFeatureShape | null;
+  /**
+   * Number of rows of floor features in each cavity. Count features within a single cavity even when the
+   * reservoir contains several cavities.
+   */
+  floor_rows: number | null;
+  /**
+   * Number of columns of floor features in each cavity. Count features within a single cavity even when the
+   * reservoir contains several cavities.
+   */
+  floor_columns: number | null;
+  /**
+   * Distance along X from the left inside edge of the cavity opening to the center of the first floor
+   * feature.
+   *
+   * Measured: In top view, measure along X from the left bound of the opening to the feature in the back row
+   * and leftmost column of this cavity.
+   *
+   * Not a distance from the outside of the plate.
+   */
+  floor_first_center_x_mm: number | null;
+  /**
+   * Distance along Y from the back inside edge of the cavity opening to the center of the first floor
+   * feature.
+   *
+   * Measured: In top view, measure along Y from the back bound of the opening to the feature in the back row
+   * and leftmost column of this cavity.
+   *
+   * Not a distance from the outside of the plate.
+   */
+  floor_first_center_y_mm: number | null;
+  /**
+   * Spacing along Y between adjacent rows of floor features in a single reservoir cavity.
+   *
+   * Measured: Measure center to center along Y between features in the same column of the pattern. Zero for a
+   * single row of features.
+   *
+   * Not the spacing between rows of separate cavities.
+   */
+  floor_row_pitch_mm: number | null;
+  /**
+   * Spacing along X between adjacent columns of floor features in a single reservoir cavity.
+   *
+   * Measured: Measure center to center along X between features in the same row of the pattern. Zero for a
+   * single column of features.
+   *
+   * Not the spacing between columns of separate cavities.
+   */
+  floor_column_pitch_mm: number | null;
   /**
    * Material of the plate body, such as polystyrene or polypropylene. Use the well bottom fields for a bottom
    * made of something else.
@@ -449,28 +616,43 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   well_bottom_color: string;
   /**
-   * Height each extra plate adds to a stack of plates without lids. Smaller than Height when plates nest into
-   * each other. A stack of n plates is Height + (n - 1) x Stack Height.
+   * Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+   * this item ships without one.
+   */
+  lid_included: boolean | null;
+  /**
+   * Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown.
+   * List order has no significance.
+   */
+  compatible_lid_names: string[];
+  /**
+   * Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+   * Leave it empty if the lid is unknown. Never infer the reference from list order.
+   */
+  reference_lid_name: string;
+  /**
+   * Vertical pitch between identical plates stacked without lids. A stack of n plates has the height of one
+   * plate plus (n - 1) times this pitch.
    *
    * Measured: Vertically from the resting plane of one plate to the resting plane of an identical plate
    * stacked directly on it. No lids.
    *
    * Not the overall height of one plate, and not the height of a whole stack.
    */
-  stack_height_mm: number | null;
+  stack_pitch_mm: number | null;
   /**
-   * Height each extra plate adds to a stack in which every plate has its lid on. A stack of n lidded plates
-   * is Lidded Height + (n - 1) x Lidded Stack Height.
+   * Vertical pitch between identical plates, each covered by the lid named in reference_lid_name. A stack of
+   * n lidded plates has the height of one lidded plate plus (n - 1) times this pitch.
    *
    * Measured: Vertically from the resting plane of one lidded plate to the resting plane of an identical
    * lidded plate stacked directly on it.
    *
    * Not the overall height of one lidded plate, which is Lidded Height.
    */
-  lidded_stack_height_mm: number | null;
+  lidded_stack_pitch_mm: number | null;
   /**
-   * How far a robot should raise the lid straight up when removing it, so that it clears the plate before
-   * moving sideways.
+   * Vertical distance needed to lift the lid named in reference_lid_name clear of the plate before moving
+   * sideways. Leave unset for a lid that stays attached.
    *
    * Measured: Vertically from the lid's seated position to its position when sideways movement may begin.
    *
@@ -488,13 +670,13 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   default_grip_offset_mm: number | null;
   /**
-   * Height at which a robot should grip the lid while it is on the plate: how far the vertical center of the
-   * gripper pads sits above the surface the plate rests on.
+   * Height of the gripper pad centers above the plate's resting plane while gripping the seated lid named in
+   * reference_lid_name.
    *
    * Measured: Vertically from the plate's resting plane up to the vertical center of the gripper pads, with
    * the lid seated on the plate.
    *
-   * Not measured from the top of the plate or from the bottom of the lid.
+   * Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the lid.
    */
   default_lid_grip_offset_mm: number | null;
   /**
@@ -536,7 +718,7 @@ export interface PlateDefinition extends LabwareDefinition {
    *
    * Measured: Vertically from the top deck, the flat surface between the wells, up to the rim of the collar.
    *
-   * Not the wall around the whole plate, which is Plate Chimney Height.
+   * Not the height of the perimeter wall around the whole plate.
    */
   well_chimney_height_mm: number | null;
   /**
@@ -554,13 +736,13 @@ export interface PlateDefinition extends LabwareDefinition {
    *
    * Not the collar around each well, which is Well Chimney Height.
    */
-  plate_chimney_height_mm: number | null;
+  perimeter_wall_height_mm: number | null;
   /**
    * Thickness of the raised wall around the outer edge of the plate's top.
    *
    * Measured: Horizontally from the inside face of the wall to its outside face.
    */
-  plate_chimney_thickness_mm: number | null;
+  perimeter_wall_thickness_mm: number | null;
   /**
    * Surface treatment or coating inside the wells, such as "tissue culture treated" or "low binding". "not
    * treated" means the source says so.
@@ -578,9 +760,19 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   manufacturer_certified: boolean;
   /**
+   * Revision assigned to this catalog definition independently of the schema package version. Preserve the
+   * original revision text.
+   */
+  definition_revision: string | null;
+  /**
    * Web address of the manufacturer's data sheet, drawing or product page that the values came from.
    */
   data_sheet_url: string | null;
+  /**
+   * Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+   * leading zeros.
+   */
+  source_revision: string | null;
   /**
    * Web address of a 3D model of the labware, such as a STEP or GLB file.
    */
@@ -618,6 +810,14 @@ export interface TubeDefinition extends LabwareDefinition {
    */
   height_mm: number | null;
   /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
+  /**
    * Height of the tube with its cap fully closed.
    *
    * Measured: Along the tube's axis from its lowest outside point to the highest point of the cap.
@@ -647,6 +847,15 @@ export interface TubeDefinition extends LabwareDefinition {
    * Measured: Across the inside of the tube at the rim. Cap removed.
    */
   inner_diameter_mm: number | null;
+  /**
+   * Interior depth of the tube, including any tapered or rounded bottom.
+   *
+   * Measured: Along the tube axis from the rim down to the deepest point inside the empty tube with its cap
+   * removed.
+   *
+   * Not the outside height, which includes the bottom material and any supporting skirt.
+   */
+  inner_depth_mm: number | null;
   /**
    * Height of the skirt at the base of the tube, the ring that lets a round or conical tube stand by itself.
    * 0 on a tube without one.
@@ -696,13 +905,14 @@ export interface TubeDefinition extends LabwareDefinition {
    */
   cap_type: TubeCapType;
   /**
-   * How much height the closed cap adds to the tube. Height + Cap Height = Height With Cap.
+   * Projection of the fully closed cap above the tube rim. Add this distance to the uncapped height to obtain
+   * the height with cap.
    *
    * Measured: Along the tube's axis from the rim of the tube to the highest point of the closed cap.
    *
    * Not the full height of the cap by itself, part of which sits over or inside the tube.
    */
-  cap_height_mm: number | null;
+  cap_projection_above_rim_mm: number | null;
   /**
    * Outside diameter of the cap by itself.
    *
@@ -760,6 +970,16 @@ export interface TubeDefinition extends LabwareDefinition {
    * Whether the manufacturer certifies the tube free of substances that inhibit PCR.
    */
   pcr_inhibitor_free: boolean | null;
+  /**
+   * Revision assigned to this catalog definition independently of the schema package version. Preserve the
+   * original revision text.
+   */
+  definition_revision: string | null;
+  /**
+   * Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+   * leading zeros.
+   */
+  source_revision: string | null;
   /**
    * Whether the manufacturer itself has confirmed the values in this definition. False means the values were
    * transcribed or measured by someone else; it does not mean they are wrong.
@@ -832,6 +1052,14 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   height_mm: number | null;
   /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
+  /**
    * Height of the skirt, the wider rim around the base of the rack.
    *
    * Measured: Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps
@@ -842,16 +1070,16 @@ export interface TubeRackDefinition extends LabwareDefinition {
   skirt_height_mm: number | null;
   /**
    * Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x
-   * Stack Height.
+   * Stack Pitch.
    *
    * Measured: Vertically from the resting plane of one rack to the resting plane of an identical rack stacked
    * directly on it. No lids or tubes.
    *
    * Not the overall height of one rack, and not the height of a whole stack.
    */
-  stack_height_mm: number | null;
+  stack_pitch_mm: number | null;
   /**
-   * Overall height of the rack with its lid fully seated.
+   * Overall height of the rack with the lid named in reference_lid_name fully seated.
    *
    * Measured: Vertically from the resting plane up to the highest point of the lid, with the lid closed on
    * the rack.
@@ -916,13 +1144,23 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   column_pitch_mm: number | null;
   /**
-   * Inside size of the hole each tube sits in. For a square hole, the distance between opposite walls.
-   *
-   * Measured: Horizontally across the inside of the hole at its opening.
-   *
-   * Not the diameter of the tube, which is a little smaller.
+   * Outline of a tube position at its opening, viewed from above.
    */
-  hole_diameter_mm: number | null;
+  hole_shape: HoleShape | null;
+  /**
+   * Inside span of a tube position along X. For circular and square holes, record only this span. Use the
+   * diameter for a circle and the distance between opposite walls for a square.
+   *
+   * Measured: Horizontally along X between the left and right inside faces of the empty rack opening.
+   */
+  hole_opening_length_mm: number | null;
+  /**
+   * Inside span of a rectangular tube position along Y. For circular and square holes, leave this unset and
+   * use Hole Opening Length for both axes.
+   *
+   * Measured: Horizontally along Y between the back and front inside faces of the empty rack opening.
+   */
+  hole_opening_width_mm: number | null;
   /**
    * How deep a tube can sit in the rack.
    *
@@ -932,7 +1170,7 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   hole_depth_mm: number | null;
   /**
-   * How far a seated tube stands above the rack, for the tube named in Compatible Tube.
+   * How far a seated tube stands above the rack, for the tube named in reference_tube_name.
    *
    * Measured: Vertically from the top of the rack up to the highest point of the closed cap, with the tube
    * fully seated. No lid.
@@ -941,9 +1179,33 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   tube_protrusion_mm: number | null;
   /**
-   * A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of it.
+   * Height of the open rim for the specific tube identified by reference_tube_name. Leave unset if the tube
+   * is ambiguous.
+   *
+   * Measured: Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and
+   * rack lid removed.
    */
-  compatible_tube_name: string;
+  seated_rim_z_mm: number | null;
+  /**
+   * Height of the closed cap for the specific tube identified by reference_tube_name. Leave unset if the tube
+   * or cap is ambiguous.
+   *
+   * Measured: Vertically from the rack resting plane up to the highest point of the fully seated tube with
+   * its cap closed and the rack lid removed.
+   *
+   * Not Tube Protrusion, which starts at the top of the rack.
+   */
+  seated_cap_top_z_mm: number | null;
+  /**
+   * Catalog name of the tube used to measure the seated heights and protrusion. Use a name from
+   * compatible_tube_names or leave this field empty if unknown.
+   */
+  reference_tube_name: string;
+  /**
+   * Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty
+   * list means compatibility is unknown.
+   */
+  compatible_tube_names: string[];
   /**
    * Material of the rack body, such as polypropylene or polycarbonate.
    */
@@ -962,23 +1224,36 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   has_open_bottom: boolean | null;
   /**
-   * Whether the rack comes with a lid.
+   * Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+   * this item ships without one.
    */
-  has_lid: boolean | null;
+  lid_included: boolean | null;
   /**
-   * Whether the rack stops tubes from turning, so that screw caps can be removed and replaced without holding
-   * the tubes.
+   * Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown.
+   * List order has no significance.
    */
-  has_twistlock: boolean | null;
+  compatible_lid_names: string[];
+  /**
+   * Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+   * Leave it empty if the lid is unknown. Never infer the reference from list order.
+   */
+  reference_lid_name: string;
+  /**
+   * Whether a lock engages on this rack with the lid named in reference_lid_name. Record true for a confirmed
+   * lock, false for a confirmed nonlocking fit and null if unknown. Use this field for the pair even if the
+   * lid design is classified as locking.
+   */
+  has_lidlock: boolean | null;
+  /**
+   * Whether the rack keeps tubes from turning during screw cap removal or replacement, for example with a
+   * TwistLock feature.
+   */
+  prevents_tube_rotation: boolean | null;
   /**
    * Whether the rack holds tubes in place so that they do not lift or fall out when the rack is moved or
    * turned over.
    */
   has_tubelock: boolean | null;
-  /**
-   * Whether the lid locks onto the rack instead of only resting on it.
-   */
-  has_lidlock: boolean | null;
   /**
    * Whether the rack itself, not its tubes, carries a 2D code such as Data Matrix.
    */
@@ -997,6 +1272,16 @@ export interface TubeRackDefinition extends LabwareDefinition {
    * Not measured to the bottom edge of the gripper pads, and not a sideways shift.
    */
   default_grip_offset_mm: number | null;
+  /**
+   * Revision assigned to this catalog definition independently of the schema package version. Preserve the
+   * original revision text.
+   */
+  definition_revision: string | null;
+  /**
+   * Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+   * leading zeros.
+   */
+  source_revision: string | null;
   /**
    * Whether the manufacturer itself has confirmed the values in this definition. False means the values were
    * transcribed or measured by someone else; it does not mean they are wrong.
@@ -1040,6 +1325,11 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   container_format: TipBoxContainerFormat | null;
   /**
+   * Number of layers of tips supplied together. A single deck of tips counts as one layer regardless of its
+   * row and column counts.
+   */
+  tip_layer_count: number | null;
+  /**
    * Outside length of the base footprint, along the direction in which column numbers increase (X). 127.76 mm
    * on standard-footprint labware.
    *
@@ -1064,24 +1354,33 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   width_mm: number | null;
   /**
-   * Height of the box up to the deck, the perforated surface the tips hang in.
+   * Height up to the top of the perforated deck that supports the tips. In a multilayer stack use the
+   * uppermost seated deck.
    *
    * Measured: Vertically from the resting plane up to the top of the deck. No lid.
    *
    * Not the overall height, which also includes the part of the tips above the deck.
    */
-  box_height_mm: number | null;
+  tip_deck_height_mm: number | null;
   /**
-   * Overall height of the box without its lid and with a full set of tips. Box Height + Tip Protrusion =
-   * Height.
+   * Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck Height + Tip
+   * Protrusion = Height.
    *
    * Measured: Vertically from the resting plane up to the top of the seated tips. No lid.
    *
-   * Not the height of the box without tips, which is Box Height.
+   * Not the height of the box without tips, which is Tip Deck Height.
    */
   height_mm: number | null;
   /**
-   * Overall height of the box with its lid closed.
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
+  /**
+   * Overall height of the tip box with the lid named in reference_lid_name fully seated.
    *
    * Measured: Vertically from the resting plane up to the highest point of the closed lid.
    *
@@ -1099,14 +1398,23 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
   skirt_height_mm: number | null;
   /**
    * Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the tips reach
-   * up into the box above. A stack of n boxes is Height + (n - 1) x Stack Height.
+   * up into the box above. A stack of n boxes is Height + (n - 1) x Stack Pitch.
    *
    * Measured: Vertically from the resting plane of one box to the resting plane of an identical box stacked
    * directly on it. No lids.
    *
    * Not the overall height of one box, and not the height of a whole stack.
    */
-  stack_height_mm: number | null;
+  stack_pitch_mm: number | null;
+  /**
+   * Height between adjacent tip decks within one stack of tips. Leave unset for a single layer.
+   *
+   * Measured: Vertically from the top of one deck to the top of the next deck above it, with both layers
+   * fully seated as supplied.
+   *
+   * Not the pitch between two complete boxes stacked on each other.
+   */
+  layer_pitch_mm: number | null;
   /**
    * Number of rows of tip positions. Rows are lettered from the back (A, B, C, ...) and run left to right.
    */
@@ -1180,7 +1488,7 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   hole_depth_mm: number | null;
   /**
-   * How far seated tips stand up above the deck.
+   * How far the seated tips named in reference_tip_name stand above the deck.
    *
    * Measured: Vertically from the top of the deck up to the wide end of a seated tip.
    *
@@ -1188,9 +1496,10 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   tip_protrusion_mm: number | null;
   /**
-   * The tip the box holds, by the tip's name in the catalog or its part number.
+   * Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name from
+   * compatible_tip_names or leave this field empty if unknown.
    */
-  compatible_tip_name: string;
+  reference_tip_name: string;
   /**
    * Material of the box, such as polypropylene.
    */
@@ -1200,9 +1509,20 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   box_color: string;
   /**
-   * Whether the box comes with a lid.
+   * Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when
+   * this item ships without one.
    */
-  has_lid: boolean | null;
+  lid_included: boolean | null;
+  /**
+   * Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown.
+   * List order has no significance.
+   */
+  compatible_lid_names: string[];
+  /**
+   * Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+   * Leave it empty if the lid is unknown. Never infer the reference from list order.
+   */
+  reference_lid_name: string;
   /**
    * Whether the tips in the box have filters.
    */
@@ -1210,17 +1530,23 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
   /**
    * Whether the box of tips is sold sterile.
    */
-  is_pre_sterile: boolean | null;
+  sterile: boolean | null;
   /**
    * Whether the box and its tips can be sterilized in an autoclave.
    */
   is_autoclavable: boolean | null;
   /**
-   * Whether the base of the box has the standard 127.76 x 85.48 mm footprint, so it fits a standard nest.
+   * Whether the box base has the standard ANSI/SLAS 1 footprint with nominal dimensions of 127.76 x 85.48 mm.
+   * This field covers the footprint only.
    *
    * Standard: ANSI/SLAS 1-2004.
    */
-  is_ansi_slas: boolean | null;
+  has_ansi_slas_footprint: boolean | null;
+  /**
+   * Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An
+   * empty list means compatibility is unknown.
+   */
+  compatible_tip_names: string[];
   /**
    * Pipetting heads or channels the tips fit, such as 1000_uL_channel or 96_multiprobe_head. An empty list
    * means no information, not that nothing fits.
@@ -1241,6 +1567,16 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    * Not measured to the bottom edge of the gripper pads, and not a sideways shift.
    */
   default_grip_offset_mm: number | null;
+  /**
+   * Revision assigned to this catalog definition independently of the schema package version. Preserve the
+   * original revision text.
+   */
+  definition_revision: string | null;
+  /**
+   * Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+   * leading zeros.
+   */
+  source_revision: string | null;
   /**
    * Whether the manufacturer itself has confirmed the values in this definition. False means the values were
    * transcribed or measured by someone else; it does not mean they are wrong.
@@ -1276,6 +1612,13 @@ export interface PipetteTipDefinition extends LabwareDefinition {
    */
   part_number: string;
   /**
+   * Tip size stated by the manufacturer on the package or in the catalog. The actual capacity may be larger.
+   *
+   * Measured: Use the labeled size of one tip in microliters. Leave unset if only a capacity or working range
+   * is given.
+   */
+  nominal_volume_ul: number | null;
+  /**
    * Total volume the tip holds when filled completely. A filter tip is full when liquid reaches the filter.
    *
    * Measured: From the open end of the tip up to the filter, or up to the end of the pipette when there is no
@@ -1308,6 +1651,29 @@ export interface PipetteTipDefinition extends LabwareDefinition {
    * Not the length that sticks out once the tip is on a pipette, which is shorter.
    */
   length_mm: number | null;
+  /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
+  /**
+   * Distance the fully mounted tip projects below the reference plane of the head identified by Mounted
+   * Length Head ID.
+   *
+   * Measured: Along the tip axis from the specified head datum down to the open end of a fully seated tip.
+   * Leave unset if the head or datum is unknown.
+   *
+   * Not the overall length of the loose tip.
+   */
+  mounted_length_mm: number | null;
+  /**
+   * Identifier of the pipetting head whose mounting datum applies to Mounted Length. Other compatible heads
+   * may have different mounting depths.
+   */
+  mounted_length_head_id: string | null;
   /**
    * Outside diameter of the tip at its wide end, where it fits on the pipette.
    *
@@ -1390,6 +1756,199 @@ export interface PipetteTipDefinition extends LabwareDefinition {
    */
   color: string;
   /**
+   * Revision assigned to this catalog definition independently of the schema package version. Preserve the
+   * original revision text.
+   */
+  definition_revision: string | null;
+  /**
+   * Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+   * leading zeros.
+   */
+  source_revision: string | null;
+  /**
+   * Whether the manufacturer itself has confirmed the values in this definition. False means the values were
+   * transcribed or measured by someone else; it does not mean they are wrong.
+   *
+   * Not a statement about the product's own quality certificates.
+   */
+  manufacturer_certified: boolean;
+  /**
+   * Web address of the manufacturer's data sheet, drawing or product page that the values came from.
+   */
+  data_sheet_url: string | null;
+  /**
+   * Web address of a 3D model of the labware, such as a STEP or GLB file.
+   */
+  model_url: string | null;
+}
+
+/**
+ * A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are
+ * outside this type. Measure a detached lid open side down. For a permanently attached lid, leave
+ * measurements that require a loose lid unset.
+ */
+export interface LidDefinition extends LabwareDefinition {
+  /**
+   * Company that makes the labware, not the distributor that sells it. Empty if unknown.
+   */
+  manufacturer: string;
+  /**
+   * The manufacturer's own name for the product, as printed on its catalog page or data sheet.
+   */
+  product_name: string;
+  /**
+   * The manufacturer's catalog or order number (SKU) for exactly this item. Variants with different geometry
+   * get their own definition.
+   */
+  part_number: string;
+  /**
+   * Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_names on each
+   * item to record known fits.
+   */
+  labware_format: string;
+  /**
+   * Primary attachment design of the lid. Use hinged if it pivots, even when it also locks. For a tube rack,
+   * record whether the reference lid actually locks on that rack in has_lidlock.
+   */
+  lid_type: LidType | null;
+  /**
+   * Maximum outside span of the lid along X, parallel to the long side of the item it covers.
+   *
+   * Measured: Measure between the leftmost and rightmost surfaces, including any projecting tabs or hinge
+   * parts.
+   */
+  length_mm: number | null;
+  /**
+   * Maximum outside span of the lid along Y, parallel to the short side of the item it covers.
+   *
+   * Measured: Measure between the backmost and frontmost surfaces, including any projecting tabs or hinge
+   * parts.
+   */
+  width_mm: number | null;
+  /**
+   * Overall height of the lid resting on its own, including any raised stacking rim.
+   *
+   * Measured: Place the lid open side down and measure vertically from its resting plane to its highest
+   * point.
+   *
+   * Not the height of the covered item or the height the lid adds when seated.
+   */
+  height_mm: number | null;
+  /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
+  /**
+   * Clear span along X inside the lower opening that fits over the covered item.
+   *
+   * Measured: Measure between the inside faces of the left and right walls at the lower rim, midway between
+   * the front and back.
+   */
+  inner_length_mm: number | null;
+  /**
+   * Clear span along Y inside the lower opening that fits over the covered item.
+   *
+   * Measured: Measure between the inside faces of the back and front walls at the lower rim, midway between
+   * the left and right ends.
+   */
+  inner_width_mm: number | null;
+  /**
+   * Depth of the cavity inside the lid at the center of its opening. Internal features elsewhere can reduce
+   * local clearance.
+   *
+   * Measured: Measure vertically from the plane of the lower opening to the inner face of the roof at the
+   * center of the lid.
+   */
+  inner_depth_mm: number | null;
+  /**
+   * Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids cannot be
+   * stacked separately.
+   *
+   * Measured: Measure vertically from the resting plane of one lid to that of the next lid stacked directly
+   * on it, both open side down.
+   *
+   * Not the pitch of a stack of covered plates.
+   */
+  stack_pitch_mm: number | null;
+  /**
+   * Height of the gripper pad centers when picking up the lid on its own. Leave unset if the lid cannot be
+   * handled separately.
+   *
+   * Measured: Rest the detached lid open side down. Measure vertically from its resting plane to the center
+   * of the gripper pads on the side walls.
+   *
+   * Not the grip height of a seated lid. That measurement is default_lid_grip_offset_mm on the plate.
+   */
+  default_grip_offset_mm: number | null;
+  /**
+   * Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this corner is
+   * over A1.
+   */
+  nw_corner_notch: boolean | null;
+  /**
+   * Whether the lid's back right corner is chamfered. Viewed from above with the lid seated, this corner is
+   * over the last column of row A.
+   */
+  ne_corner_notch: boolean | null;
+  /**
+   * Whether the lid's front left corner is chamfered. Viewed from above with the lid seated, this corner is
+   * over column 1 of the last row.
+   */
+  sw_corner_notch: boolean | null;
+  /**
+   * Whether the lid's front right corner is chamfered. Viewed from above with the lid seated, this corner is
+   * over the last column of the last row.
+   */
+  se_corner_notch: boolean | null;
+  /**
+   * How far down the lid's corner chamfers extend. A full-height chamfer reaches the resting plane and has
+   * the same depth as the lid's height.
+   *
+   * Measured: Measure vertically from the highest point of the lid to the lower end of the chamfer. Use 0 for
+   * a lid with no corner notches. Leave unset if depths differ or are unknown.
+   *
+   * Not the horizontal distance cut away from the corner.
+   */
+  notch_depth_mm: number | null;
+  /**
+   * Primary material of the lid body, such as polystyrene or polypropylene.
+   */
+  material: string;
+  /**
+   * Color of the lid body as sold, such as clear or black.
+   */
+  color: string;
+  /**
+   * Whether the lid is designed to allow gas exchange through vents or intentional gaps when seated.
+   */
+  vented: boolean | null;
+  /**
+   * Whether the underside has individual rings aligned with the wells to guide condensation.
+   */
+  has_condensation_rings: boolean | null;
+  /**
+   * Whether the manufacturer supplies the lid sterile.
+   */
+  sterile: boolean | null;
+  /**
+   * Whether the manufacturer specifies that the lid can be autoclaved.
+   */
+  is_autoclavable: boolean | null;
+  /**
+   * Revision assigned to this catalog definition independently of the schema package version. Preserve the
+   * original revision text.
+   */
+  definition_revision: string | null;
+  /**
+   * Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+   * leading zeros.
+   */
+  source_revision: string | null;
+  /**
    * Whether the manufacturer itself has confirmed the values in this definition. False means the values were
    * transcribed or measured by someone else; it does not mean they are wrong.
    *
@@ -1415,6 +1974,7 @@ export interface DefinitionByType {
   tube_rack: TubeRackDefinition;
   pipette_tip_box: PipetteTipBoxDefinition;
   pipette_tip: PipetteTipDefinition;
+  lid: LidDefinition;
 }
 
 /**

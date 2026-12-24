@@ -10,12 +10,15 @@ from .svg import FILL, GREY, LIQUID, SHADE, Drawing
 Labels = Mapping[str, str]
 
 
-def _pads(d: Drawing, left: float, right: float, y: float) -> None:
-    """Gripper pads holding an item at height ``y``."""
-    for x in (left - 14, right):
-        d.rect(x, y - 13, 14, 26, SHADE)
-    d.line(left - 34, y, left - 14, y, GREY, "8 3 2 3")
-    d.line(right + 14, y, right + 34, y, GREY, "8 3 2 3")
+def _grip_markers(d: Drawing, left: float, right: float, y: float) -> None:
+    """Inward chevrons touch the two walls at the measured grip height."""
+    for tip, outward in ((left, -1), (right, 1)):
+        tail = tip + 14 * outward
+        d.poly(
+            [(tail, y - 13), (tip, y), (tail, y + 13), (tail, y + 8), (tip + 5 * outward, y), (tail, y - 8)],
+            SHADE,
+        )
+        d.line(tip + 34 * outward, y, tail, y, GREY, "8 3 2 3")
 
 
 def _body(d: Drawing, x: float, base: float, w: float, skirt: float, top: float, fill: str = FILL) -> None:
@@ -43,14 +46,44 @@ def _plate_side(labels: Labels, name: str, title: str, axis: str) -> Drawing:
     d.plane(base, 110, 850)
     _body(d, x, base, r - x, skirt, top)
     d.h(f"top_of_plate_{axis}_mm", x + 30, r - 30, 130, top)
-    d.h(f"above_skirt_{axis}_mm", x + 22, r - 22, 95, skirt)
+    d.h(f"body_base_{axis}_mm", x + 22, r - 22, 95, skirt)
     d.h(f"top_of_skirt_{axis}_mm", x + 6, r - 6, 60, skirt)
     d.h(f"{axis}_mm", x, r, 375, base, side="below")
     if axis == "length":
-        _pads(d, x + 26, r - 26, 225)
+        _grip_markers(d, x + 26, r - 26, 225)
         d.v("default_grip_offset_mm", 225, base, 185, x - 5, x, side="left")
         d.v("skirt_height_mm", skirt, base, 655, r - 6, r)
         d.v("height_mm", top, base, 740, r - 30, r)
+    return d
+
+
+def _plate_skirt_projection(labels: Labels) -> Drawing:
+    d = Drawing(
+        "plate-skirt-projection", "Front view of the centered skirt projection on a long side", 900, 295, labels
+    )
+    x, r, base, skirt, raised = 170, 710, 250, 220, 166
+    center = (x + r) / 2
+    left, right = center - 66, center + 66
+    d.plane(base, 40, 870)
+    _body(d, x, base, r - x, skirt, 82)
+    # The raised center is continuous with the flange on either side.
+    d.poly(
+        [
+            (x, base),
+            (x + 6, skirt),
+            (left, skirt),
+            (left, raised),
+            (right, raised),
+            (right, skirt),
+            (r - 6, skirt),
+            (r, base),
+        ],
+        SHADE,
+    )
+    d.line(center, 68, center, base + 12, GREY, "10 3 2 3")
+    d.h("skirt_center_projection_length_mm", left, right, 47, raised)
+    d.v("skirt_height_mm", skirt, base, 133, x + 6, x, side="left")
+    d.v("skirt_center_projection_height_mm", raised, base, 745, right, r)
     return d
 
 
@@ -78,6 +111,15 @@ def _grid_top(labels: Labels, name: str, title: str) -> Drawing:
     return d
 
 
+def _notch_labels(d: Drawing, x: int, y: int, w: int, h: int, n: int, inset: int = 0) -> None:
+    """Point to the midpoint of each chamfer, allowing for a wider flange underneath."""
+    m = inset + n / 2
+    d.note("nw_corner_notch", x + m, y + m, x - 12, y - 14, "end")
+    d.note("sw_corner_notch", x + m, y + h - m, x - 12, y + h + 14, "end")
+    d.note("ne_corner_notch", x + w - m, y + m, x + w + 12, y - 14, "start")
+    d.note("se_corner_notch", x + w - m, y + h - m, x + w + 12, y + h + 14, "start")
+
+
 def _plate_notches(labels: Labels) -> Drawing:
     d = Drawing("plate-notches", "Corner notches, from above and from the front", 860, 330, labels)
     x, y, w, h, n = 150, 60, 260, 175, 22
@@ -86,11 +128,7 @@ def _plate_notches(labels: Labels) -> Drawing:
     d.poly([(a + n, b), (c - n, b), (c, b + n), (c, e - n), (c - n, e), (a + n, e), (a, e - n), (a, b + n)], LIQUID)
     d.circle(a + 32, b + 32, 11, FILL)
     d.text(a + 32, b + 36, "A1", bold=True)
-    m = n / 2
-    d.note("nw_corner_notch", a + m, b + m, x - 12, y - 14, "end")
-    d.note("sw_corner_notch", a + m, e - m, x - 12, y + h + 14, "end")
-    d.note("ne_corner_notch", c - m, b + m, x + w + 12, y - 14, "start")
-    d.note("se_corner_notch", c - m, e - m, x + w + 12, y + h + 14, "start")
+    _notch_labels(d, x, y, w, h, n, inset=9)
     d.text(x + w / 2, 300, "From above", color=GREY)
     fx, fr, base, skirt, top = 590, 750, 235, 200, 90
     d.plane(base, 560, 800, "")
@@ -114,10 +152,10 @@ def _plate_well(labels: Labels) -> Drawing:
             (x - 16, top + 16), (x - 45, top + 16)])  # fmt: skip
     d.h("well_length_mm", x, r, 55, top)
     d.h("well_bottom_edge_length_mm", x + inset, r - inset, edge)
-    d.v("well_bottom_edge_depth_mm", top, edge, 485, r + 45, r - inset + 14)
+    d.v("well_bottom_transition_depth_mm", top, edge, 485, r + 45, r - inset + 14)
     d.v("well_depth_mm", top, tip, 590, r + 45, mid)
     d.v("well_bottom_thickness_um", tip, under, 105, mid, mid - 20, side="left")
-    d.v("plate_bottom_height_mm", under, base, 340, mid + 20, side="right")
+    d.v("well_bottom_clearance_mm", under, base, 340, mid + 20, side="right")
     d.text(mid, 465, "Cut through the well", color=GREY)
     u, v, w, h = 710, 140, 190, 170
     d.rect(u, v, w, h, LIQUID)
@@ -132,7 +170,7 @@ def _plate_well(labels: Labels) -> Drawing:
 
 
 def _plate_shapes(labels: Labels) -> Drawing:
-    d = Drawing("plate-well-shapes", "What Well Length and Well Width mean for each well shape", 910, 230, labels)
+    d = Drawing("plate-well-shapes", "Well Length and Well Width for each well opening shape", 910, 230, labels)
     for i, shape in enumerate(("circular", "square", "rectangular", "diamond")):
         c, m = 155 + i * 215, 105
         a, b = (62, 38) if shape == "rectangular" else (40, 40)
@@ -149,11 +187,71 @@ def _plate_shapes(labels: Labels) -> Drawing:
     return d
 
 
+def _plate_elevation(labels: Labels) -> Drawing:
+    d = Drawing("plate-elevation", "Inside floor elevations across a flat-bottom plate", 840, 305, labels)
+    base, nominal, low, high = 240, 158, 178, 138
+    d.plane(base, 40, 805)
+    # Exaggerate the difference between the two extreme wells on the same plate.
+    d.path(
+        "M180 240 V50 H220 V158 H320 V50 H360 V178 H460 V50 H500 V138 H600 V50 H640 V240 H625 V65 "
+        "H615 V153 H485 V65 H475 V193 H345 V65 H335 V173 H205 V65 H195 V240 Z"
+    )
+    for c, y, label in ((270, nominal, "Nominal"), (410, low, "Lowest"), (550, high, "Highest")):
+        d.text(c, 22, label, color=GREY)
+        d.line(c, 32, c, y, GREY, "8 3 2 3")
+    d.v("well_bottom_elevation_mm", nominal, base, 142, 270, 180, side="left")
+    d.v("well_bottom_elevation_variation_mm", high, low, 688, 550, 410)
+    d.text(410, 285, "Inside floors on one plate, with the differences exaggerated", color=GREY)
+    return d
+
+
+def _plate_radii(labels: Labels) -> Drawing:
+    d = Drawing("plate-radii", "Well bottom fillet in section and opening corner from above", 860, 280, labels)
+    # Radius to the tangent point on the wall. The flat center of a C-bottom remains visible.
+    d.path(
+        "M80 35 H95 V163 A42 42 0 0 0 137 205 H293 A42 42 0 0 0 335 163 V35 H350 V163 "
+        "A57 57 0 0 1 293 220 H137 A57 57 0 0 1 80 163 Z"
+    )
+    d.line(137, 153, 137, 205, GREY, "5 3")
+    d.h("well_bottom_fillet_radius_mm", 95, 137, 163, side="right")
+    d.text(215, 255, "C-bottom in section", color=GREY)
+    d.rect(495, 25, 300, 205)
+    d.path(
+        "M552 40 H738 A42 42 0 0 1 780 82 V173 A42 42 0 0 1 738 215 "
+        "H552 A42 42 0 0 1 510 173 V82 A42 42 0 0 1 552 40 Z",
+        LIQUID,
+    )
+    d.line(552, 40, 552, 92, GREY, "5 3")
+    d.h("well_opening_corner_radius_mm", 510, 552, 82, side="right")
+    d.text(645, 255, "Rounded rectangle from above", color=GREY)
+    return d
+
+
+def _plate_floor(labels: Labels) -> Drawing:
+    d = Drawing("plate-floor", "One reservoir cavity with a patterned floor, from above", 820, 415, labels)
+    x, y, pitch = 220, 100, 64
+    d.rect(x - 18, y - 18, 6 * pitch + 36, 4 * pitch + 36)
+    d.rect(x, y, 6 * pitch, 4 * pitch, LIQUID)
+    for row in range(4):
+        for col in range(6):
+            a, b = x + col * pitch, y + row * pitch
+            d.line(a, b, a + pitch, b + pitch, SHADE)
+            d.line(a, b + pitch, a + pitch, b, SHADE)
+            d.circle(a + pitch / 2, b + pitch / 2, 2, GREY)
+    cx, cy = x + pitch / 2, y + pitch / 2
+    d.h("floor_first_center_x_mm", x, cx, 50, y, cy, side="left")
+    d.v("floor_first_center_y_mm", y, cy, 165, x, cx, side="left")
+    d.h("floor_column_pitch_mm", cx, cx + pitch, 50, cy, side="right")
+    d.v("floor_row_pitch_mm", cy, cy + pitch, 165, cx, side="left")
+    d.text(x + 3 * pitch, 401, "One opening, with a dot at the center of each floor feature", color=GREY)
+    return d
+
+
 def _plate_chimneys(labels: Labels) -> Drawing:
     d = Drawing("plate-chimneys", "Raised rims, cut through the edge of the plate", 930, 420, labels)
     deck, rim, wall, base = 190, 140, 100, 365
     d.plane(base, 130, 900)
-    # Outer wall with the perimeter chimney, then the deck with two collared wells.
+    # Perimeter wall followed by the deck with two collared wells.
     outline: list[tuple[float, float]] = [(190, base), (190, wall), (208, wall), (208, deck)]
     for x in (290, 550):
         outline += [
@@ -170,8 +268,8 @@ def _plate_chimneys(labels: Labels) -> Drawing:
     for x in (550, 290):
         outline += [(x + 126, deck + 14), (x + 120, 314), (x + 10, 314), (x + 4, deck + 14)]
     d.poly([*outline, (208, deck + 14), (208, base)])
-    d.v("plate_chimney_height_mm", wall, deck, 160, 190, side="left")
-    d.h("plate_chimney_thickness_mm", 190, 208, 65, wall, side="right")
+    d.v("perimeter_wall_height_mm", wall, deck, 160, 190, side="left")
+    d.h("perimeter_wall_thickness_mm", 190, 208, 65, wall, side="right")
     d.h("well_chimney_thickness_mm", 404, 420, 115, rim, side="right")
     d.v("well_chimney_height_mm", rim, deck, 445, 420, None)
     d.v("well_depth_mm", rim, 300, 755, 680, 658)
@@ -194,7 +292,7 @@ def _plate_lids(labels: Labels) -> Drawing:
     for x in (190, 560):
         _body(d, x, base, 170, skirt, top)
     _lid(d, 213, 124, top - 8, top + 24)
-    _pads(d, 213, 337, 178)
+    _grip_markers(d, 213, 337, 178)
     d.v("lidded_height_mm", top - 8, base, 400, 337, 360)
     d.v("default_lid_grip_offset_mm", 178, base, 135, 180, 190, side="left")
     _lid(d, 583, 124, top - 8, top + 24, dash=True)
@@ -202,6 +300,108 @@ def _plate_lids(labels: Labels) -> Drawing:
     d.v("lid_lift_height_mm", 82, top - 8, 750, 707)
     d.text(275, 325, "Lid seated and gripped", color=GREY)
     d.text(645, 325, "Lid raised (dashed: seated)", color=GREY)
+    return d
+
+
+def _lid_opening(labels: Labels) -> Drawing:
+    d = Drawing("lid-opening", "Loose lid from below, showing the clear opening and outside spans", 820, 420, labels)
+    x, y, w, h, wall = 166, 68, 458, 278, 16
+    d.rect(x, y, w, h, "#bfdbfe")
+    d.rect(x + wall, y + wall, w - 2 * wall, h - 2 * wall, LIQUID)
+    d.h("length_mm", x, x + w, 35, y)
+    d.v("width_mm", y, y + h, x - 36, x, side="left")
+    d.h("inner_length_mm", x + wall, x + w - wall, y + h + 32, y + h - wall, side="below")
+    d.v("inner_width_mm", y + wall, y + h - wall, x + w + 36, x + w - wall)
+    d.text(x + w / 2, y + h / 2, "Lower opening", color=GREY)
+    return d
+
+
+def _lid_notches(labels: Labels) -> Drawing:
+    d = Drawing("lid-notches", "Lid corner notches in the orientation of the covered item", 980, 330, labels)
+    x, y, w, h, n = 150, 60, 260, 175, 22
+    r, bottom = x + w, y + h
+    d.poly(
+        [
+            (x + n, y),
+            (r - n, y),
+            (r, y + n),
+            (r, bottom - n),
+            (r - n, bottom),
+            (x + n, bottom),
+            (x, bottom - n),
+            (x, y + n),
+        ],
+        "#bfdbfe",
+    )
+    _notch_labels(d, x, y, w, h, n)
+    d.text(x + w / 2, 32, "Back (row A side)", color=GREY)
+    d.text(x + 26, y + 36, "A1 below", "start", GREY)
+    d.text(x + w / 2, 262, "Front", color=GREY)
+    d.text(x + w / 2, 300, "From above", color=GREY)
+
+    fx, top, base = 585, 108, 188
+    d.plane(base, fx - 32, fx + w + 55, "")
+    d.rect(fx, top, w, base - top, "#bfdbfe")
+    for side in (fx, fx + w - n):
+        d.rect(side, top, n, base - top, SHADE)
+    d.v("notch_depth_mm", top, base, fx + w + 30, fx + w)
+    d.text(fx + w / 2, 300, "From the front, full-height notches shaded", color=GREY)
+    return d
+
+
+def _lid_stack(labels: Labels) -> Drawing:
+    d = Drawing(
+        "lid-stack", "A loose lid and a stack of identical nesting lids, cut through the middle", 940, 340, labels
+    )
+    single, stack = 140, 510
+    base, height, pitch, width, wall, inset = 275, 98, 72, 280, 10, 18
+    d.plane(base, 40, 910)
+    # The lower rim of each lid rests on the shoulder of the one below it.
+    for x, count in ((single, 1), (stack, 3)):
+        r = x + width
+        a, b = x + inset, r - inset
+        for i in range(count):
+            bottom = base - i * pitch
+            step, top = bottom - pitch, bottom - height
+            d.poly(
+                [
+                    (x, bottom),
+                    (x, step),
+                    (a, step),
+                    (a, top),
+                    (b, top),
+                    (b, step),
+                    (r, step),
+                    (r, bottom),
+                    (r - wall, bottom),
+                    (r - wall, step + wall),
+                    (b - wall, step + wall),
+                    (b - wall, top + wall),
+                    (a + wall, top + wall),
+                    (a + wall, step + wall),
+                    (x + wall, step + wall),
+                    (x + wall, bottom),
+                ],
+                "#bfdbfe",
+            )
+    d.v("height_mm", base - height, base, single - 35, single + inset, single, side="left")
+    d.v("inner_depth_mm", base - height + wall, base, single + width / 2)
+    for bottom in (base, base - pitch):
+        d.v("stack_pitch_mm", bottom - pitch, bottom, stack + width + 35, stack + width)
+    d.text(single + width / 2, 319, "Loose lid", color=GREY)
+    d.text(stack + width / 2, 319, "Three stacked lids", color=GREY)
+    return d
+
+
+def _lid_grip(labels: Labels) -> Drawing:
+    d = Drawing("lid-grip", "Grip height of a loose lid resting open side down", 760, 190, labels)
+    left, right, top, grip, base = 208, 636, 42, 94, 146
+    d.plane(base, 55, 722, "Lid resting plane")
+    _lid(d, left, right - left, top, base)
+    _grip_markers(d, left, right, grip)
+    d.line(left + 8, grip, right - 8, grip, GREY, "8 3 2 3")
+    d.text((left + right) / 2, grip - 8, "Center of gripper pads", color=GREY)
+    d.v("default_grip_offset_mm", grip, base, 135, left - 34, left, side="left")
     return d
 
 
@@ -219,8 +419,8 @@ def _stack(labels: Labels, name: str, title: str, *, lidded: bool = False, tips:
             for c in (255, 285, 315):
                 d.poly([(c - 9, y - 22), (c + 9, y - 22), (c + 7, y), (c - 7, y)], LIQUID, dash=i < 2)
     top = base - 2 * add
-    d.v("stack_height_mm", base - add, base, 410, 370)
-    d.v("stack_height_mm", top, base - add, 410, 370)
+    d.v("stack_pitch_mm", base - add, base, 410, 370)
+    d.v("stack_pitch_mm", top, base - add, 410, 370)
     d.v("height_mm", top - h, top, 165, 230, 200, side="left")
     d.text(285, 362, "Without lids", color=GREY)
     if lidded:
@@ -228,7 +428,7 @@ def _stack(labels: Labels, name: str, title: str, *, lidded: bool = False, tips:
         for y in (base, above):
             _body(d, 580, y, 170, y - 30, y - h)
             _lid(d, 603, 124, y - h - 8, y - h + 20)
-        d.v("lidded_stack_height_mm", above, base, 772, 750)
+        d.v("lidded_stack_pitch_mm", above, base, 772, 750)
         d.v("lidded_height_mm", above - h - 8, above, 550, 603, 580, side="left")
         d.text(665, 362, "With lids", color=GREY)
     return d
@@ -245,6 +445,7 @@ def _tube(labels: Labels) -> Drawing:
     d.h("inner_diameter_mm", 269, 341, 95, rim)
     d.h("outer_diameter_mm", 260, 350, 435, base, side="below")
     d.v("height_mm", rim, base, 210, 260, side="left")
+    d.v("inner_depth_mm", rim, 378, 365, 350, 305)
     d.v("skirt_height_mm", skirt, base, 390, 350)
     d.text(305, 485, "Cap removed", color=GREY)
     x = 590
@@ -264,7 +465,7 @@ def _tube(labels: Labels) -> Drawing:
     d.h("cap_outer_diameter_mm", x - 14, x + 104, 50, 85)
     d.h("outer_diameter_with_cap_mm", x - 14, x + 104, 435, 180, side="below")
     d.v("height_with_cap_mm", 85, base, 545, x - 14, x, side="left")
-    d.v("cap_height_mm", 85, rim, 735, x + 104, x + 92)
+    d.v("cap_projection_above_rim_mm", 85, rim, 735, x + 104, x + 92)
     d.text(635, 485, "Cap closed", color=GREY)
     return d
 
@@ -284,15 +485,39 @@ def _rack_side(labels: Labels) -> Drawing:
     d.line(445, top, 445, base, GREY, "10 3 2 3")
     d.poly([(x + 6, 185), (x + 6, 100), (r - 6, 100), (r - 6, 185)], "none", dash=True, closed=False)
     d.text(330, 118, "lid (dashed)", color=GREY)
-    _pads(d, x + 14, r - 14, 225)
+    _grip_markers(d, x + 14, r - 14, 225)
     d.v("default_grip_offset_mm", 225, base, 195, x - 16, x, side="left")
-    d.h("hole_diameter_mm", 485, 525, 140, top)
+    d.h("hole_opening_length_mm", 485, 525, 140, top, side="left")
+    d.text(440, 65, "For a round hole, the opening length along X is its diameter.", color=GREY)
     d.v("hole_depth_mm", top, 280, 475, 485, side="left")
     d.v("tube_protrusion_mm", 122, top, 655, 593, r - 14)
     d.v("skirt_height_mm", skirt, base, 655, r)
     d.v("height_mm", top, base, 755, r - 14, r)
     d.v("lidded_height_mm", 100, base, 820, r - 6, r)
     d.h("length_mm", x, r, 375, base, side="below")
+    return d
+
+
+def _rack_fit(labels: Labels) -> Drawing:
+    d = Drawing("tube_rack-fit", "Rack opening and seated tube heights without a rack lid", 960, 345, labels)
+    d.rect(50, 92, 220, 180)
+    d.rect(80, 122, 160, 120, LIQUID)
+    d.h("hole_opening_length_mm", 80, 240, 63, 122)
+    d.v("hole_opening_width_mm", 122, 242, 294, 240)
+
+    # The same tube seated twice, with and without its cap.
+    base, rim, cap = 275, 81, 48
+    d.plane(base, 418, 890)
+    d.rect(535, 140, 240, base - 140)
+    for x in (565, 685):
+        d.rect(x - 4, 140, 68, 115, LIQUID)
+        d.rect(x, rim, 60, 255 - rim)
+        d.rect(x + 8, rim, 44, 244 - rim, LIQUID)
+    d.rect(678, cap, 74, 58, "#bfdbfe")
+    d.v("seated_rim_z_mm", rim, base, 492, 565, 535, side="left")
+    d.v("seated_cap_top_z_mm", cap, base, 803, 752, 775)
+    d.text(160, 320, "Opening from above", color=GREY)
+    d.text(655, 320, "Reference tube seated in the rack", color=GREY)
     return d
 
 
@@ -314,6 +539,31 @@ def _tip(labels: Labels) -> Drawing:
     return d
 
 
+def _mounted_tip(labels: Labels) -> Drawing:
+    d = Drawing("pipette_tip-mounted", "Tip mounted on its reference head", 540, 350, labels)
+    d.rect(158, 30, 124, 48, SHADE)
+    d.poly([(192, 78), (248, 78), (243, 152), (197, 152)], "#bfdbfe")
+    d.path("M185 105 H194 L198 160 L214 308 H208 L189 160 Z")
+    d.path("M255 105 H246 L242 160 L226 308 H232 L251 160 Z")
+    d.plane(152, 25, 290, "")
+    d.text(150, 143, "Head datum", "end", GREY)
+    d.v("mounted_length_mm", 152, 308, 342, 250, 232)
+    d.text(220, 331, "Orifice", color=GREY)
+    return d
+
+
+def _box_layers(labels: Labels) -> Drawing:
+    d = Drawing("pipette_tip_box-layers", "Deck spacing within a stack of nested tip layers", 550, 365, labels)
+    for y in (201, 132, 63):
+        d.rect(82, y, 260, 12)
+        for c in (130, 212, 294):
+            d.poly([(c - 23, y - 27), (c + 23, y - 27), (c + 5, y + 120), (c - 5, y + 120)], LIQUID)
+    for y in (63, 132):
+        d.v("layer_pitch_mm", y, y + 69, 386, 342)
+    d.text(212, 348, "Three decks in one stack", color=GREY)
+    return d
+
+
 def _box_side(labels: Labels) -> Drawing:
     d = Drawing("pipette_tip_box-side", "Tip box from the front, with the right half cut open", 1010, 460, labels)
     x, r, base, skirt, top, tips = 260, 640, 385, 345, 215, 165
@@ -329,13 +579,13 @@ def _box_side(labels: Labels) -> Drawing:
     d.line(450, top - 10, 450, base, GREY, "10 3 2 3")
     d.poly([(x + 6, 240), (x + 6, 110), (r - 6, 110), (r - 6, 240)], "none", dash=True, closed=False)
     d.text(330, 128, "lid (dashed)", color=GREY)
-    _pads(d, x + 14, r - 14, 285)
+    _grip_markers(d, x + 14, r - 14, 285)
     d.v("default_grip_offset_mm", 285, base, 195, x - 16, x, side="left")
     d.v("tip_protrusion_mm", tips, top, 235, 287, x + 14, side="left")
     d.h("hole_diameter_mm", 476, 504, 190, top)
     d.v("hole_depth_mm", top, 372, 490, None, None)
     d.v("skirt_height_mm", skirt, base, 660, r)
-    d.v("box_height_mm", top, base, 758, r - 14, r)
+    d.v("tip_deck_height_mm", top, base, 758, r - 14, r)
     d.v("height_mm", tips, base, 838, 593, r)
     d.v("lidded_height_mm", 110, base, 900, r - 6, r)
     d.h("length_mm", x, r, 425, base, side="below")
@@ -349,26 +599,34 @@ def drawings(t: LabwareType) -> list[Drawing]:
         return [
             _plate_side(labels, "plate-front", "Plate from the front: heights and lengths along X", "length"),
             _plate_side(labels, "plate-side", "Plate from the side: widths along Y", "width"),
+            _plate_skirt_projection(labels),
             _grid_top(labels, "plate-top", "Plate from above: footprint and well positions"),
             _plate_well(labels),
             _plate_shapes(labels),
+            _plate_elevation(labels),
+            _plate_radii(labels),
+            _plate_floor(labels),
             _plate_chimneys(labels),
             _plate_notches(labels),
             _plate_lids(labels),
             _stack(labels, "plate-stack", "Plates in a stack", lidded=True),
         ]
+    if t.slug == "lid":
+        return [_lid_opening(labels), _lid_stack(labels), _lid_notches(labels), _lid_grip(labels)]
     if t.slug == "tube":
         return [_tube(labels)]
     if t.slug == "tube_rack":
         return [
             _rack_side(labels),
+            _rack_fit(labels),
             _grid_top(labels, "tube_rack-top", "Rack from above: footprint and tube positions"),
             _stack(labels, "tube_rack-stack", "Racks in a stack"),
         ]
     if t.slug == "pipette_tip":
-        return [_tip(labels)]
+        return [_tip(labels), _mounted_tip(labels)]
     return [
         _box_side(labels),
+        _box_layers(labels),
         _grid_top(labels, "pipette_tip_box-top", "Tip box from above: footprint and tip positions"),
         _stack(
             labels, "pipette_tip_box-stack", "Tip boxes in a stack; tips reach into the box above (dashed)", tips=True

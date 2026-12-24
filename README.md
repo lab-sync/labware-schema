@@ -1,6 +1,6 @@
 # Labware schema
 
-One definition of the data that describes plates, tubes, racks and pipette tips, published for four languages.
+One schema for plates, lids, tubes, tube racks, pipette tips and tip boxes, published for four languages.
 
 **[Field reference](docs/README.md)**: what every field means and how it is measured, with drawings.
 
@@ -14,6 +14,102 @@ One definition of the data that describes plates, tubes, racks and pipette tips,
 Each package holds the same things: a class per labware type, a table describing every field (label, unit, definition,
 measurement), the known values of the categorical fields, shared constants, and the schema files themselves. Drawing,
 geometry and naming code is left to the apps.
+
+## Describing labware
+
+- Use `stack_pitch_mm` for the height added by each subsequent item. For a stack of identical unlidded plates,
+  the total is `height_mm + (n - 1) * stack_pitch_mm`.
+- Measure `skirt_height_mm` away from the [raised section](docs/drawings/plate-skirt-projection.svg) at the center of a plate's long side.
+  `skirt_center_projection_length_mm` spans that section along X. Both heights start at the resting plane,
+  so a `skirt_center_projection_height_mm` of 6.10 on a 2.41 mm skirt gives a 3.69 mm rise.
+  Set both projection dimensions to 0 if absent and leave each unknown dimension null.
+- A well's opening and bottom have independent shapes. For a C-bottom, set `well_bottom_shape` to `"c"` and
+  record the inside fillet radius when known. The corner radius of a rectangular opening is measured from above.
+- On a tube rack, record the diameter of a circular opening or the side of a square opening once in
+  `hole_opening_length_mm`. For a rectangle, record its X span there and its Y span in `hole_opening_width_mm`.
+  Tip boxes use `hole_diameter_mm` for the holes in the tip deck.
+- A tip's mounted length applies to the pipetting head identified by `mounted_length_head_id`.
+
+### Catalog references
+
+List the catalog names of all parts verified to fit. Use the corresponding reference field to specify
+which part you measured. For example, a rack can accept two tubes with different cap heights.
+
+| Item | Compatible parts | Reference for measurements | Measurements |
+|---|---|---|---|
+| Plate, tube rack or tip box | `compatible_lid_names` | `reference_lid_name` | [Assembled height and other lid measurements](#lids) |
+| Tube rack | `compatible_tube_names` | `reference_tube_name` | Seated rim height, cap height and protrusion |
+| Tip box | `compatible_tip_names` | `reference_tip_name` | Loaded height and tip protrusion |
+
+Each nonempty reference must exactly match a name in its own list, including case. An omitted list
+defaults to `[]`. Omit the reference or set it to `""` if unknown. List order never selects a reference.
+
+```json
+{
+  "name": "example_rack",
+  "compatible_tube_names": ["short_tube", "tall_tube"],
+  "reference_tube_name": "tall_tube",
+  "seated_rim_z_mm": 48.7
+}
+```
+
+The packages check membership when reading a record. Plain JSON Schema validators check field types
+and leave this comparison to the packages. After editing a record in memory, recheck it with
+`validate_references()` in Python or Rust, `ValidateReferences()` in C#, or
+`validateReferences(slug, record)` in TypeScript. These checks use the record's own lists and require
+no catalog lookup.
+
+See the [example records](fixtures/valid.json) for complete definitions.
+
+### Reservoir floors
+
+Use `rows` and `columns` to count separate cavities. Use `well_bottom_shape: "pyramid"` for a single
+pyramidal bottom in each cavity. For a repeating pattern, set `well_bottom_shape` to `"patterned"` and
+describe the layout **within one cavity**.
+
+| Features in one cavity | `floor_feature_shape` | `floor_rows` | `floor_columns` |
+|---|---|---|---|
+| 96 pyramids in an 8 × 12 grid | `pyramid` | 8 | 12 |
+| 8 troughs running along X | `row_trough` | 8 | 1 |
+| 12 troughs running along Y | `column_trough` | 1 | 12 |
+
+For a single cavity, set `rows` and `columns` to 1 and both `row_pitch_mm` and `column_pitch_mm` to 0.
+Record the spacing between features in `floor_row_pitch_mm` (Y) and `floor_column_pitch_mm` (X).
+Measure the first feature center from the back-left bounds of the cavity opening.
+
+### Lids
+
+Give each rigid [lid](docs/lid.md) its own definition. This includes hinged covers. Sealing mats and films
+fall outside the lid type. Type lookup accepts `plate_lid`, `tube_rack_lid` and `pipette_tip_box_lid`,
+the shorter `rack_lid` and `tip_box_lid`, and their hyphenated forms. Set `lid_included` on the covered
+item to indicate whether it ships with a lid.
+
+Use the same [reference lid](#catalog-references) for all assembled measurements on a given item.
+Measure a detached lid on its own, open side down.
+
+| Measurement | Where to record it | What to measure |
+|---|---|---|
+| Assembled height | `lidded_height_mm` on the plate, rack or box | From the item's resting plane to the top of the seated reference lid |
+| Covered stack pitch | `lidded_stack_pitch_mm` on the plate | Extra height per plate with the same reference lid on each plate |
+| [Seated grip](docs/drawings/plate-lids.svg) | `default_lid_grip_offset_mm` on the plate | From the plate's resting plane to the pad centers on the reference lid |
+| Lift clearance | `lid_lift_height_mm` on the plate | Vertical travel to clear the plate before moving the reference lid sideways |
+| [Loose grip](docs/drawings/lid-grip.svg) | `default_grip_offset_mm` on the lid | From the detached lid's own resting plane to the pad centers, open side down |
+| Loose stack pitch | `stack_pitch_mm` on the lid | Extra height per detached lid in a stack of identical lids |
+
+In the [examples](fixtures/valid.json), `example_96_round` fits two lids. The second one, `example_lid`,
+is the reference. It is 8 mm tall and overlaps the 14.35 mm plate, giving a measured assembly height
+of 16.5 mm. Its lower rim sits 8.5 mm above the plate's resting plane. The same grip point is 4 mm above
+the bench for the loose lid and 12.5 mm above the bench for the seated lid.
+
+Use `lid_type` for the attachment design. A cover that pivots is `hinged` even if it also latches.
+Leave standalone measurements such as grip height and stack pitch unset for a permanently attached cover.
+Use `locking` for a removable lid designed to engage a lock. For a specific rack and reference lid,
+`has_lidlock` takes precedence. Set it to `true` if the lock engages, `false` if the lid fits without
+locking, or `null` if unknown.
+
+Record each lid's corner notches independently. Look down at the seated lid with A1 at the back left (NW),
+even when the source drawing shows the underside. `notch_depth_mm` runs down from the top of the lid.
+The example plate has a notch at A1 and its lid has four uncut corners.
 
 ## Changing the schema
 
@@ -39,12 +135,13 @@ A field definition is ordinary JSON Schema plus these keywords:
 |---|---|---|
 | `description` | every field | What it is |
 | `x-label`, `x-group` | every field | Name shown to people, and the heading it goes under |
-| `x-unit` | measurements | `mm`, `um`, `uL` or `C`; the key ends in the same unit |
+| `x-unit` | measurements | `mm`, `um`, `uL`, `C` or `g`; the key ends in the same unit |
 | `x-measurement` | anything with a unit | Where it starts and ends, in which direction, and the state of the item |
 | `x-from`, `x-to` | every length in mm | The two reference points |
 | `x-not` | lookalikes | Which field it is mistaken for |
 | `x-standard` | where one applies | The ANSI/SLAS section. Cite it, don't copy its text |
 | `x-vocabulary` | categorical fields | The list of known values |
+| `x-reference-list` | catalog references | The list field that must contain the reference when it is nonempty |
 | `x-suggested` | optional | A typical value a form may offer; never applied to stored data |
 | `x-inferable` | optional | A drawing may stand in its own value when this one is missing |
 
@@ -53,9 +150,12 @@ Every new distance must also appear in a drawing (`generator/drawings.py`). The 
 ### Rules
 
 - **`null` means the manufacturer did not publish the value.** Every language keeps it apart from 0 and "no".
-- **Labels are permanent.** Some apps store values under the label.
+- **Store values by field key.** Labels are for display.
 - **Known values are not a closed list.** A record with another value is valid.
 - **Unknown fields are kept,** so older software can read newer records.
+
+The [0.2.0 changelog](CHANGELOG.md) lists the changed keys, labels and measurement conventions.
+An old key survives as an extra field and leaves its replacement at the default value.
 
 ## Versioning
 
@@ -65,14 +165,14 @@ All four packages share the number in `VERSION`. CI compares the schema with the
 |---|---|---|
 | Clearer wording | patch | patch |
 | New optional field, type, known value or constant | minor | patch |
-| Changed or removed key, label, type, unit, default or reference point | major | minor |
+| Changed or removed key, label, type, unit, default, reference point or reference list | major | minor |
 
 After changing `VERSION`, run the build so that the packages follow.
 
 ## Releasing
 
 1. Update `VERSION` and `CHANGELOG.md`, run the build, and merge.
-2. Tag the merge commit, such as `v0.1.0`, and push the tag.
+2. Tag the merge commit, such as `v0.2.0`, and push the tag.
 3. Approve the `release` environment when the checks have passed.
 
 If one registry fails, run the failed job again. Those that already have the version are skipped.

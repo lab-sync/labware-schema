@@ -11,10 +11,10 @@
 <path d="M445 165 L445 335" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 3 2 3"/>
 <path d="M256 185 L256 100 L624 100 L624 185" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
 <text x="330" y="118" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">lid (dashed)</text>
-<path d="M250 212 L264 212 L264 238 L250 238Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M616 212 L630 212 L630 238 L616 238Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M250 212 L264 225 L250 238 L250 233 L259 225 L250 217Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M230 225 L250 225" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
-<path d="M630 225 L650 225" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
+<path d="M630 212 L616 225 L630 238 L630 233 L621 225 L630 217Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M650 225 L630 225" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
 <g data-field="default_grip_offset_mm">
 <path d="M231 225 L190 225" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M247 335 L190 335" stroke="#93c5fd" stroke-width="1" fill="none"/>
@@ -24,14 +24,16 @@
 <text x="188" y="276.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Default Grip</text>
 <text x="188" y="291.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Offset</text>
 </g>
-<g data-field="hole_diameter_mm">
+<g data-field="hole_opening_length_mm">
 <path d="M485 162 L485 135" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M525 162 L525 135" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M485 140 L525 140" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="485,140 493,137 493,143" fill="#1d4ed8"/>
 <polygon points="525,140 517,143 517,137" fill="#1d4ed8"/>
-<text x="505" y="134" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Hole Diameter</text>
+<text x="480" y="136.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Hole Opening</text>
+<text x="480" y="151.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Length</text>
 </g>
+<text x="440" y="65" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">For a round hole, the opening length along X is its diameter.</text>
 <g data-field="hole_depth_mm">
 <path d="M482 165 L470 165" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M482 280 L470 280" stroke="#93c5fd" stroke-width="1" fill="none"/>

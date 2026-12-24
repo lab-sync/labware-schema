@@ -97,6 +97,7 @@ def tables(model: Model) -> str:
             f"    aliases: {js(t.aliases)},",
             f"    detectFields: {js(t.detect_fields)},",
             f"    defaultColumns: {js(t.default_columns)},",
+            f"    references: {js(t.references)},",
             "    fields: [",
             *(f"      {_table_entry(f)}," for f in t.fields),
             "    ] satisfies LabwareField[],",
@@ -118,7 +119,6 @@ def tables(model: Model) -> str:
         for x in v.values:
             entry: dict[str, object] = {"value": x.value, "description": x.description}
             entry |= {"family": x.family} if x.family else {}
-            entry |= {"featureCount": x.feature_count, "featureLayout": x.feature_layout} if x.feature_count else {}
             out.append(f"    {js(entry)},")
         out.append("  ],")
     out += ["};", ""]

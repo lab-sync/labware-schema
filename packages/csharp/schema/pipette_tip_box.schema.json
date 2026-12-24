@@ -14,9 +14,10 @@
     "pipette_tip_boxes"
   ],
   "x-detect-fields": [
-    "compatible_tip_name",
+    "reference_tip_name",
     "tip_protrusion_mm",
-    "container_format"
+    "container_format",
+    "compatible_tip_names"
   ],
   "x-default-columns": [
     "manufacturer",
@@ -64,6 +65,16 @@
       "x-group": "Identification",
       "x-inferable": true
     },
+    "tip_layer_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Number of layers of tips supplied together. A single deck of tips counts as one layer regardless of its row and column counts.",
+      "x-label": "Tip Layer Count",
+      "x-group": "Identification"
+    },
     "length_mm": {
       "type": [
         "number",
@@ -77,7 +88,7 @@
       "x-not": "Not the length of the narrower body above the skirt.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)",
       "x-label": "Length (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-suggested": "127.76",
       "x-inferable": true
@@ -95,24 +106,24 @@
       "x-not": "Not the width of the narrower body above the skirt.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)",
       "x-label": "Width (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-suggested": "85.48",
       "x-inferable": true
     },
-    "box_height_mm": {
+    "tip_deck_height_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Height of the box up to the deck, the perforated surface the tips hang in.",
+      "description": "Height up to the top of the perforated deck that supports the tips. In a multilayer stack use the uppermost seated deck.",
       "x-measurement": "Vertically from the resting plane up to the top of the deck. No lid.",
       "x-from": "resting_plane",
       "x-to": "tip_deck",
       "x-not": "Not the overall height, which also includes the part of the tips above the deck.",
-      "x-label": "Box Height (mm)",
-      "x-group": "Footprint",
+      "x-label": "Tip Deck Height (mm)",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -122,15 +133,18 @@
         "null"
       ],
       "default": null,
-      "description": "Overall height of the box without its lid and with a full set of tips. Box Height + Tip Protrusion = Height.",
+      "description": "Overall height of the open box loaded with the tips named in reference_tip_name. Tip Deck Height + Tip Protrusion = Height.",
       "x-measurement": "Vertically from the resting plane up to the top of the seated tips. No lid.",
       "x-from": "resting_plane",
       "x-to": "item_top",
-      "x-not": "Not the height of the box without tips, which is Box Height.",
+      "x-not": "Not the height of the box without tips, which is Tip Deck Height.",
       "x-label": "Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
     "lidded_height_mm": {
       "type": [
@@ -138,13 +152,13 @@
         "null"
       ],
       "default": null,
-      "description": "Overall height of the box with its lid closed.",
+      "description": "Overall height of the tip box with the lid named in reference_lid_name fully seated.",
       "x-measurement": "Vertically from the resting plane up to the highest point of the closed lid.",
       "x-from": "resting_plane",
       "x-to": "lid_top",
       "x-not": "Not the height of the lid by itself.",
       "x-label": "Lidded Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -160,25 +174,40 @@
       "x-to": "skirt_top",
       "x-standard": "ANSI/SLAS 3-2004 (flange height)",
       "x-label": "Skirt Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
-    "stack_height_mm": {
+    "stack_pitch_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Height.",
+      "description": "Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Pitch.",
       "x-measurement": "Vertically from the resting plane of one box to the resting plane of an identical box stacked directly on it. No lids.",
       "x-from": "resting_plane",
       "x-to": "next_item_resting_plane",
       "x-not": "Not the overall height of one box, and not the height of a whole stack.",
-      "x-label": "Stack Height (mm)",
-      "x-group": "Footprint",
+      "x-label": "Stack Pitch (mm)",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "layer_pitch_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height between adjacent tip decks within one stack of tips. Leave unset for a single layer.",
+      "x-measurement": "Vertically from the top of one deck to the top of the next deck above it, with both layers fully seated as supplied.",
+      "x-from": "tip_deck",
+      "x-to": "next_tip_deck",
+      "x-not": "Not the pitch between two complete boxes stacked on each other.",
+      "x-label": "Layer Pitch (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm"
     },
     "rows": {
       "type": [
@@ -312,7 +341,7 @@
         "null"
       ],
       "default": null,
-      "description": "How far seated tips stand up above the deck.",
+      "description": "How far the seated tips named in reference_tip_name stand above the deck.",
       "x-measurement": "Vertically from the top of the deck up to the wide end of a seated tip.",
       "x-from": "tip_deck",
       "x-to": "item_top",
@@ -322,12 +351,13 @@
       "x-unit": "mm",
       "x-inferable": true
     },
-    "compatible_tip_name": {
+    "reference_tip_name": {
       "type": "string",
       "default": "",
-      "description": "The tip the box holds, by the tip's name in the catalog or its part number.",
-      "x-label": "Compatible Tip",
-      "x-group": "Holes"
+      "description": "Catalog name of the tip used to measure the loaded box height and tip protrusion. Use a name from compatible_tip_names or leave this field empty if unknown.",
+      "x-label": "Reference Tip Name",
+      "x-group": "Compatibility",
+      "x-reference-list": "compatible_tip_names"
     },
     "box_material": {
       "type": "string",
@@ -343,16 +373,14 @@
       "x-label": "Box Color",
       "x-group": "Materials"
     },
-    "has_lid": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "default": null,
-      "description": "Whether the box comes with a lid.",
-      "x-label": "Has Lid",
-      "x-group": "Features",
-      "x-inferable": true
+    "lid_included": {
+      "$ref": "common.schema.json#/$defs/lid_included"
+    },
+    "compatible_lid_names": {
+      "$ref": "common.schema.json#/$defs/compatible_lid_names"
+    },
+    "reference_lid_name": {
+      "$ref": "common.schema.json#/$defs/reference_lid_name"
     },
     "is_filtered": {
       "type": [
@@ -365,14 +393,14 @@
       "x-group": "Features",
       "x-inferable": true
     },
-    "is_pre_sterile": {
+    "sterile": {
       "type": [
         "boolean",
         "null"
       ],
       "default": null,
       "description": "Whether the box of tips is sold sterile.",
-      "x-label": "Pre-Sterile",
+      "x-label": "Sterile",
       "x-group": "Features",
       "x-inferable": true
     },
@@ -387,17 +415,27 @@
       "x-group": "Features",
       "x-inferable": true
     },
-    "is_ansi_slas": {
+    "has_ansi_slas_footprint": {
       "type": [
         "boolean",
         "null"
       ],
       "default": null,
-      "description": "Whether the base of the box has the standard 127.76 x 85.48 mm footprint, so it fits a standard nest.",
+      "description": "Whether the box base has the standard ANSI/SLAS 1 footprint with nominal dimensions of 127.76 x 85.48 mm. This field covers the footprint only.",
       "x-standard": "ANSI/SLAS 1-2004",
-      "x-label": "ANSI/SLAS",
+      "x-label": "Has ANSI/SLAS Footprint",
       "x-group": "Features",
       "x-inferable": true
+    },
+    "compatible_tip_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An empty list means compatibility is unknown.",
+      "x-label": "Compatible Tip Names",
+      "x-group": "Compatibility"
     },
     "pipetting_channel_compat": {
       "type": "array",
@@ -433,6 +471,12 @@
       "x-label": "Default Grip Offset (mm)",
       "x-group": "Handling",
       "x-unit": "mm"
+    },
+    "definition_revision": {
+      "$ref": "common.schema.json#/$defs/definition_revision"
+    },
+    "source_revision": {
+      "$ref": "common.schema.json#/$defs/source_revision"
     },
     "manufacturer_certified": {
       "$ref": "common.schema.json#/$defs/manufacturer_certified"

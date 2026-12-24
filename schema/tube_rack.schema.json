@@ -12,8 +12,9 @@
     "tube_racks"
   ],
   "x-detect-fields": [
-    "compatible_tube_name",
-    "rack_style"
+    "reference_tube_name",
+    "rack_style",
+    "compatible_tube_names"
   ],
   "x-default-columns": [
     "manufacturer",
@@ -21,7 +22,7 @@
     "rows",
     "columns",
     "rack_style",
-    "compatible_tube_name"
+    "reference_tube_name"
   ],
   "required": [
     "name"
@@ -62,7 +63,7 @@
       "x-not": "Not the length of the narrower body above the skirt.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)",
       "x-label": "Length (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-suggested": "127.76",
       "x-inferable": true
@@ -80,7 +81,7 @@
       "x-not": "Not the width of the narrower body above the skirt.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)",
       "x-label": "Width (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-suggested": "85.48",
       "x-inferable": true
@@ -97,9 +98,12 @@
       "x-to": "item_top",
       "x-not": "Not the height with tubes in place, which is Height plus Tube Protrusion.",
       "x-label": "Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
     "skirt_height_mm": {
       "type": [
@@ -113,23 +117,23 @@
       "x-to": "skirt_top",
       "x-standard": "ANSI/SLAS 3-2004 (flange height)",
       "x-label": "Skirt Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
-    "stack_height_mm": {
+    "stack_pitch_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x Stack Height.",
+      "description": "Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x Stack Pitch.",
       "x-measurement": "Vertically from the resting plane of one rack to the resting plane of an identical rack stacked directly on it. No lids or tubes.",
       "x-from": "resting_plane",
       "x-to": "next_item_resting_plane",
       "x-not": "Not the overall height of one rack, and not the height of a whole stack.",
-      "x-label": "Stack Height (mm)",
-      "x-group": "Footprint",
+      "x-label": "Stack Pitch (mm)",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -139,13 +143,13 @@
         "null"
       ],
       "default": null,
-      "description": "Overall height of the rack with its lid fully seated.",
+      "description": "Overall height of the rack with the lid named in reference_lid_name fully seated.",
       "x-measurement": "Vertically from the resting plane up to the highest point of the lid, with the lid closed on the rack.",
       "x-from": "resting_plane",
       "x-to": "lid_top",
       "x-not": "Not the height of the lid by itself.",
       "x-label": "Lidded Height (mm)",
-      "x-group": "Footprint",
+      "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
@@ -243,21 +247,45 @@
       "x-suggested": "9.0",
       "x-inferable": true
     },
-    "hole_diameter_mm": {
+    "hole_shape": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Outline of a tube position at its opening, viewed from above.",
+      "x-vocabulary": "hole_shapes",
+      "x-label": "Hole Shape",
+      "x-group": "Holes"
+    },
+    "hole_opening_length_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Inside size of the hole each tube sits in. For a square hole, the distance between opposite walls.",
-      "x-measurement": "Horizontally across the inside of the hole at its opening.",
+      "description": "Inside span of a tube position along X. For circular and square holes, record only this span. Use the diameter for a circle and the distance between opposite walls for a square.",
+      "x-measurement": "Horizontally along X between the left and right inside faces of the empty rack opening.",
       "x-from": "hole_left",
       "x-to": "hole_right",
-      "x-not": "Not the diameter of the tube, which is a little smaller.",
-      "x-label": "Hole Diameter (mm)",
+      "x-label": "Hole Opening Length (mm)",
       "x-group": "Holes",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "hole_opening_width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside span of a rectangular tube position along Y. For circular and square holes, leave this unset and use Hole Opening Length for both axes.",
+      "x-measurement": "Horizontally along Y between the back and front inside faces of the empty rack opening.",
+      "x-from": "hole_back",
+      "x-to": "hole_front",
+      "x-label": "Hole Opening Width (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm"
     },
     "hole_depth_mm": {
       "type": [
@@ -281,7 +309,7 @@
         "null"
       ],
       "default": null,
-      "description": "How far a seated tube stands above the rack, for the tube named in Compatible Tube.",
+      "description": "How far a seated tube stands above the rack, for the tube named in reference_tube_name.",
       "x-measurement": "Vertically from the top of the rack up to the highest point of the closed cap, with the tube fully seated. No lid.",
       "x-from": "item_top",
       "x-to": "seated_tube_top",
@@ -290,12 +318,52 @@
       "x-group": "Holes",
       "x-unit": "mm"
     },
-    "compatible_tube_name": {
+    "seated_rim_z_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the open rim for the specific tube identified by reference_tube_name. Leave unset if the tube is ambiguous.",
+      "x-measurement": "Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and rack lid removed.",
+      "x-from": "resting_plane",
+      "x-to": "seated_tube_rim",
+      "x-label": "Seated Rim Z (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm"
+    },
+    "seated_cap_top_z_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the closed cap for the specific tube identified by reference_tube_name. Leave unset if the tube or cap is ambiguous.",
+      "x-measurement": "Vertically from the rack resting plane up to the highest point of the fully seated tube with its cap closed and the rack lid removed.",
+      "x-from": "resting_plane",
+      "x-to": "seated_tube_top",
+      "x-not": "Not Tube Protrusion, which starts at the top of the rack.",
+      "x-label": "Seated Cap Top Z (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm"
+    },
+    "reference_tube_name": {
       "type": "string",
       "default": "",
-      "description": "A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of it.",
-      "x-label": "Compatible Tube",
-      "x-group": "Holes"
+      "description": "Catalog name of the tube used to measure the seated heights and protrusion. Use a name from compatible_tube_names or leave this field empty if unknown.",
+      "x-label": "Reference Tube Name",
+      "x-group": "Compatibility",
+      "x-reference-list": "compatible_tube_names"
+    },
+    "compatible_tube_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty list means compatibility is unknown.",
+      "x-label": "Compatible Tube Names",
+      "x-group": "Compatibility"
     },
     "rack_material": {
       "type": "string",
@@ -330,25 +398,34 @@
       "x-group": "Features",
       "x-inferable": true
     },
-    "has_lid": {
+    "lid_included": {
+      "$ref": "common.schema.json#/$defs/lid_included"
+    },
+    "compatible_lid_names": {
+      "$ref": "common.schema.json#/$defs/compatible_lid_names"
+    },
+    "reference_lid_name": {
+      "$ref": "common.schema.json#/$defs/reference_lid_name"
+    },
+    "has_lidlock": {
       "type": [
         "boolean",
         "null"
       ],
       "default": null,
-      "description": "Whether the rack comes with a lid.",
-      "x-label": "Has Lid",
-      "x-group": "Features",
+      "description": "Whether a lock engages on this rack with the lid named in reference_lid_name. Record true for a confirmed lock, false for a confirmed nonlocking fit and null if unknown. Use this field for the pair even if the lid design is classified as locking.",
+      "x-label": "Lid Lock",
+      "x-group": "Lids",
       "x-inferable": true
     },
-    "has_twistlock": {
+    "prevents_tube_rotation": {
       "type": [
         "boolean",
         "null"
       ],
       "default": null,
-      "description": "Whether the rack stops tubes from turning, so that screw caps can be removed and replaced without holding the tubes.",
-      "x-label": "Twist Lock",
+      "description": "Whether the rack keeps tubes from turning during screw cap removal or replacement, for example with a TwistLock feature.",
+      "x-label": "Prevents Tube Rotation",
       "x-group": "Features",
       "x-inferable": true
     },
@@ -360,17 +437,6 @@
       "default": null,
       "description": "Whether the rack holds tubes in place so that they do not lift or fall out when the rack is moved or turned over.",
       "x-label": "Tube Lock",
-      "x-group": "Features",
-      "x-inferable": true
-    },
-    "has_lidlock": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "default": null,
-      "description": "Whether the lid locks onto the rack instead of only resting on it.",
-      "x-label": "Lid Lock",
       "x-group": "Features",
       "x-inferable": true
     },
@@ -410,6 +476,12 @@
       "x-label": "Default Grip Offset (mm)",
       "x-group": "Handling",
       "x-unit": "mm"
+    },
+    "definition_revision": {
+      "$ref": "common.schema.json#/$defs/definition_revision"
+    },
+    "source_revision": {
+      "$ref": "common.schema.json#/$defs/source_revision"
     },
     "manufacturer_certified": {
       "$ref": "common.schema.json#/$defs/manufacturer_certified"

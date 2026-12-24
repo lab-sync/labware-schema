@@ -32,7 +32,7 @@ public sealed class LabwareField
     /// <summary>Name in a record, such as <c>height_mm</c>.</summary>
     public string Key { get; }
 
-    /// <summary>Name shown to people, such as "Height (mm)". Never changes: some apps store values under it.</summary>
+    /// <summary>Name shown to people, such as "Height (mm)". Store values by field key.</summary>
     public string Label { get; }
 
     /// <summary>Heading the field is shown under.</summary>
@@ -41,7 +41,7 @@ public sealed class LabwareField
     /// <summary>string, integer, number, boolean, list (of strings) or url.</summary>
     public string Kind { get; }
 
-    /// <summary>mm, um, uL, C or empty.</summary>
+    /// <summary>mm, um, uL, C, g or empty.</summary>
     public string Unit { get; }
 
     /// <summary>Whether null is allowed. It means the manufacturer did not publish the value.</summary>
@@ -123,13 +123,11 @@ public sealed class LabwareType
 /// <summary>One known value of a categorical field.</summary>
 public sealed class VocabularyValue
 {
-    internal VocabularyValue(string value, string description, string family, int featureCount, string featureLayout)
+    internal VocabularyValue(string value, string description, string family)
     {
         Value = value;
         Description = description;
         Family = family;
-        FeatureCount = featureCount;
-        FeatureLayout = featureLayout;
     }
 
     /// <summary>The value as stored.</summary>
@@ -140,12 +138,6 @@ public sealed class VocabularyValue
 
     /// <summary>For bottom shapes, the geometry shared by several names, such as "conical".</summary>
     public string Family { get; }
-
-    /// <summary>For a patterned reservoir floor, the total number of pyramids or troughs; otherwise 0.</summary>
-    public int FeatureCount { get; }
-
-    /// <summary>"grid", "row" or "column" for a patterned floor; otherwise empty.</summary>
-    public string FeatureLayout { get; }
 }
 
 /// <summary>The layout of a common well count.</summary>

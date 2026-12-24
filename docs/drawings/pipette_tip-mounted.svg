@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 350" width="540" height="350" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>Tip mounted on its reference head</title>
+<rect width="540" height="350" fill="#ffffff"/>
+<path d="M158 30 L282 30 L282 78 L158 78Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M192 78 L248 78 L243 152 L197 152Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M185 105 H194 L198 160 L214 308 H208 L189 160 Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M255 105 H246 L242 160 L226 308 H232 L251 160 Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M25 152 L290 152" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<text x="150" y="143" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Head datum</text>
+<g data-field="mounted_length_mm">
+<path d="M253 152 L347 152" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M235 308 L347 308" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M342 152 L342 308" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="342,152 339,160 345,160" fill="#1d4ed8"/>
+<polygon points="342,308 345,300 339,300" fill="#1d4ed8"/>
+<text x="349" y="234" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Mounted Length</text>
+</g>
+<text x="220" y="331" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Orifice</text>
+</svg>

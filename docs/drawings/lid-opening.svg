@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>Loose lid from below, showing the clear opening and outside spans</title>
+<rect width="820" height="420" fill="#ffffff"/>
+<path d="M166 68 L624 68 L624 346 L166 346Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M182 84 L608 84 L608 330 L182 330Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="length_mm">
+<path d="M166 65 L166 30" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M624 65 L624 30" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M166 35 L624 35" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="166,35 174,32 174,38" fill="#1d4ed8"/>
+<polygon points="624,35 616,38 616,32" fill="#1d4ed8"/>
+<text x="395" y="29" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Length</text>
+</g>
+<g data-field="width_mm">
+<path d="M163 68 L125 68" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M163 346 L125 346" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M130 68 L130 346" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="130,68 127,76 133,76" fill="#1d4ed8"/>
+<polygon points="130,346 133,338 127,338" fill="#1d4ed8"/>
+<text x="123" y="211" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Width</text>
+</g>
+<g data-field="inner_length_mm">
+<path d="M182 333 L182 383" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M608 333 L608 383" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M182 378 L608 378" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="182,378 190,375 190,381" fill="#1d4ed8"/>
+<polygon points="608,378 600,381 600,375" fill="#1d4ed8"/>
+<text x="395" y="394" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Inner Length</text>
+</g>
+<g data-field="inner_width_mm">
+<path d="M611 84 L665 84" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M611 330 L665 330" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M660 84 L660 330" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="660,84 657,92 663,92" fill="#1d4ed8"/>
+<polygon points="660,330 663,322 657,322" fill="#1d4ed8"/>
+<text x="667" y="211" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Inner Width</text>
+</g>
+<text x="395" y="207" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Lower opening</text>
+</svg>

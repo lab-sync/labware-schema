@@ -12,6 +12,7 @@ public class LabwareTests
     private static readonly Dictionary<string, Type> Definitions = new()
     {
         ["plate"] = typeof(PlateDefinition),
+        ["lid"] = typeof(LidDefinition),
         ["tube"] = typeof(TubeDefinition),
         ["tube_rack"] = typeof(TubeRackDefinition),
         ["pipette_tip"] = typeof(PipetteTipDefinition),
@@ -87,6 +88,52 @@ public class LabwareTests
                 RoundTrip(item!);
             }
         }
+    }
+
+    [TestMethod]
+    public void StandaloneLid()
+    {
+        var lid = JsonSerializer.Deserialize<LidDefinition>(
+            """{"name": "example_lid", "lid_type": "loose", "vented": false, "default_grip_offset_mm": 3.5}""")!;
+        foreach (var alias in new[] { "plate_lid", "rack_lid", "tip_box_lid" })
+        {
+            Assert.AreSame(LabwareTypes.Lid, LabwareTypes.All.Single(t => t.Aliases.Contains(alias)));
+        }
+        Assert.AreEqual("loose", lid.LidType);
+        Assert.IsTrue(lid.Vented is false);
+        Assert.IsNull(lid.InnerDepthMm);
+        Assert.AreEqual(3.5, lid.DefaultGripOffsetMm);
+    }
+
+    [TestMethod]
+    public void TipBoxCatalogNames()
+    {
+        var box = JsonSerializer.Deserialize<PipetteTipBoxDefinition>("""
+            {
+              "name": "box", "reference_tip_name": "tip", "compatible_tip_names": ["tip"],
+              "compatible_lid_names": ["low_lid", "high_lid"], "reference_lid_name": "high_lid"
+            }
+            """)!;
+        Assert.AreEqual("tip", box.ReferenceTipName);
+        Assert.AreEqual(box.ReferenceTipName, box.CompatibleTipNames.Single());
+        Assert.AreEqual(box.CompatibleLidNames[1], box.ReferenceLidName);
+    }
+
+    [TestMethod]
+    public void ReferenceValidationAfterEdit()
+    {
+        var rack = new TubeRackDefinition { Name = "rack", ReferenceTubeName = "tube" };
+        rack.CompatibleTubeNames.Add("tube");
+        rack.ValidateReferences();
+
+        rack.CompatibleTubeNames[0] = "Tube";
+        var error = Assert.ThrowsException<JsonException>(() => rack.ValidateReferences());
+        StringAssert.Contains(error.Message, "reference_tube_name");
+        StringAssert.Contains(error.Message, "compatible_tube_names");
+        Assert.ThrowsException<JsonException>(() => JsonSerializer.Serialize(rack));
+
+        rack.ReferenceTubeName = "";
+        rack.ValidateReferences();
     }
 
     [TestMethod]

@@ -12,13 +12,13 @@
 <polygon points="590,130 582,133 582,127" fill="#1d4ed8"/>
 <text x="430" y="124" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Top of Plate Length</text>
 </g>
-<g data-field="above_skirt_length_mm">
+<g data-field="body_base_length_mm">
 <path d="M262 282 L262 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M598 282 L598 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M262 95 L598 95" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="262,95 270,92 270,98" fill="#1d4ed8"/>
 <polygon points="598,95 590,98 590,92" fill="#1d4ed8"/>
-<text x="430" y="89" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Above Skirt Length</text>
+<text x="430" y="89" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Body Base Length</text>
 </g>
 <g data-field="top_of_skirt_length_mm">
 <path d="M246 282 L246 55" stroke="#93c5fd" stroke-width="1" fill="none"/>
@@ -36,10 +36,10 @@
 <polygon points="620,375 612,378 612,372" fill="#1d4ed8"/>
 <text x="430" y="391" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Length</text>
 </g>
-<path d="M252 212 L266 212 L266 238 L252 238Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M594 212 L608 212 L608 238 L594 238Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M252 212 L266 225 L252 238 L252 233 L261 225 L252 217Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M232 225 L252 225" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
-<path d="M608 225 L628 225" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
+<path d="M608 212 L594 225 L608 238 L608 233 L599 225 L608 217Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M628 225 L608 225" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
 <g data-field="default_grip_offset_mm">
 <path d="M232 225 L180 225" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M237 335 L180 335" stroke="#93c5fd" stroke-width="1" fill="none"/>

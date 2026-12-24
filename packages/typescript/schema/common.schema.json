@@ -68,6 +68,66 @@
       "description": "Web address of a 3D model of the labware, such as a STEP or GLB file.",
       "x-label": "3D Model URL",
       "x-group": "Documentation"
+    },
+    "empty_mass_g": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.",
+      "x-measurement": "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
+      "x-label": "Empty Mass (g)",
+      "x-group": "Dimensions",
+      "x-unit": "g"
+    },
+    "lid_included": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.",
+      "x-label": "Lid Included",
+      "x-group": "Lids"
+    },
+    "compatible_lid_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.",
+      "x-label": "Compatible Lid Names",
+      "x-group": "Lids"
+    },
+    "reference_lid_name": {
+      "type": "string",
+      "default": "",
+      "description": "Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.",
+      "x-reference-list": "compatible_lid_names",
+      "x-label": "Reference Lid Name",
+      "x-group": "Lids"
+    },
+    "definition_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Revision assigned to this catalog definition independently of the schema package version. Preserve the original revision text.",
+      "x-label": "Definition Revision",
+      "x-group": "Documentation"
+    },
+    "source_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any leading zeros.",
+      "x-label": "Source Revision",
+      "x-group": "Documentation"
     }
   }
 }

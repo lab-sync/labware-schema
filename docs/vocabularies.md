@@ -14,9 +14,9 @@ How much of a skirt surrounds the base of a plate. Used by [Plate: Skirt Type](p
 | `semi-skirted` | A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers. |
 | `unskirted` | No skirt. The plate rests on its wells or in a holder. |
 
-## well_shapes
+## well_opening_shapes
 
-Shape of a well opening seen from above. Used by [Plate: Well Shape](plate.md).
+Shape of a well opening seen from above. Used by [Plate: Well Opening Shape](plate.md).
 
 | Value | Meaning |
 |---|---|
@@ -36,17 +36,11 @@ Shape of the inside bottom of a well. The family groups names that mean the same
 | `pcr` | conical | The steep cone of a PCR well. Same geometry family as conical. |
 | `v` | conical | V-bottom. Another name for conical. |
 | `pyramid` | pyramid | Flat sides narrowing to a point, one pyramid per well. |
-| `16-row-pyramid` | pyramid | Reservoir with 16 row-shaped cavities, each with one long pyramid-shaped floor. |
-| `24-column-pyramid` | pyramid | Reservoir with 24 column-shaped cavities, each with one long pyramid-shaped floor. |
+| `patterned` | patterned | A reservoir floor with a repeated shape. Specify its geometry and layout per cavity in the Reservoir Floor fields. |
 | `spheroid` | spheroid | Rounded, dome-shaped floor. |
 | `round` | spheroid | Round bottom. Another name for spheroid. |
 | `u` | spheroid | U-bottom. Another name for spheroid. |
-| `c` | spheroid | C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the apps draw it fully rounded. |
-| `24-pyramid` | multi_pyramid | Reservoir floor tiled with 24 small pyramids in total, divided evenly between its cavities. |
-| `96-pyramid` | multi_pyramid | Reservoir floor tiled with 96 small pyramids, 8 rows by 12 columns. |
-| `384-pyramid` | multi_pyramid | Reservoir floor tiled with 384 small pyramids, 16 rows by 24 columns. |
-| `8-row-pyramid` | multi_pyramid | Reservoir with 8 troughs running along X: all 8 in the floor of a single cavity, or one in each of 8 row-shaped cavities. |
-| `12-column-pyramid` | multi_pyramid | Reservoir with 12 troughs running along Y: all 12 in the floor of a single cavity, or one in each of 12 column-shaped cavities. |
+| `c` | filleted_flat | C-bottom. The floor has a flat center and rounded transitions to the walls. Well Bottom Fillet Radius describes the transition in vertical section. |
 
 ## tube_bottom_shapes
 
@@ -115,3 +109,34 @@ How the tips in a box are packed. Used by [Tip Box: Container Format](pipette_ti
 |---|---|
 | `tip_box` | One layer of tips, each standing in its own hole in a deck. |
 | `stacked_tips` | Several layers of tips packed in a stack, with no lid of their own. |
+
+## floor_feature_shapes
+
+Shape of each repeating feature in the floor of one reservoir cavity. Used by [Plate: Floor Feature Shape](plate.md).
+
+| Value | Meaning |
+|---|---|
+| `pyramid` | A depression with sloping faces meeting at a point. |
+| `row_trough` | A trough extending along X, parallel to a row of wells. Count parallel troughs along Y. |
+| `column_trough` | A trough extending along Y, parallel to a column of wells. Count parallel troughs along X. |
+
+## lid_types
+
+Primary attachment design of the lid. A tube rack records locking for a specific lid separately in has_lidlock. Used by [Lid: Lid Type](lid.md).
+
+| Value | Meaning |
+|---|---|
+| `loose` | Rests on the item and lifts straight off. |
+| `snap_on` | Flexible edges or tabs snap over a mating feature. |
+| `locking` | Removable lid designed to engage a latch or lock on a mating item. Fit alone does not confirm that the lock engages. |
+| `hinged` | Pivots about a hinge and stays attached when open, with or without a latch. |
+
+## hole_shapes
+
+Inside outline of a tube position at the top of the rack, viewed from above. Used by [Tube Rack: Hole Shape](tube_rack.md).
+
+| Value | Meaning |
+|---|---|
+| `circular` | Round opening. Record the diameter once as Hole Opening Length. |
+| `square` | Four equal sides. Record the distance between opposite walls once as Hole Opening Length. |
+| `rectangular` | Four sides with unequal spans. Record Hole Opening Length along X and Hole Opening Width along Y. |
