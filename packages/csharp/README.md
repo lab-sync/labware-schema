@@ -2,6 +2,12 @@
 
 This package describes plates, lids, tubes, tube racks, pipette tips and tip boxes in .NET 8 and .NET Framework 4.8. Your editor shows each field’s meaning and how to measure it.
 
+[labware-db.com](https://labware-db.com) and Lab Sync's software both use the
+[labware schema](https://github.com/lab-sync/labware-schema) behind this package. It is intended as a general, open and
+comprehensive labware schema, so that instruments and software across the life sciences can describe labware
+consistently. We welcome community contributions: see the
+[contribution guide](https://github.com/lab-sync/labware-schema/blob/main/CONTRIBUTING.md).
+
 ```csharp
 using System.Linq;
 using System.Text.Json;
