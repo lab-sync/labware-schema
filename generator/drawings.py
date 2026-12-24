@@ -43,7 +43,8 @@ def _plate_side(labels: Labels, name: str, title: str, axis: str) -> Drawing:
     d.plane(base, 110, 850)
     _body(d, x, base, r - x, skirt, top)
     d.h(f"top_of_plate_{axis}_mm", x + 30, r - 30, 130, top)
-    d.h(f"above_skirt_{axis}_mm", x + 22, r - 22, 95, skirt)
+    body_key = "body_base_length_mm" if axis == "length" else "above_skirt_width_mm"
+    d.h(body_key, x + 22, r - 22, 95, skirt)
     d.h(f"top_of_skirt_{axis}_mm", x + 6, r - 6, 60, skirt)
     d.h(f"{axis}_mm", x, r, 375, base, side="below")
     if axis == "length":
@@ -114,10 +115,10 @@ def _plate_well(labels: Labels) -> Drawing:
             (x - 16, top + 16), (x - 45, top + 16)])  # fmt: skip
     d.h("well_length_mm", x, r, 55, top)
     d.h("well_bottom_edge_length_mm", x + inset, r - inset, edge)
-    d.v("well_bottom_edge_depth_mm", top, edge, 485, r + 45, r - inset + 14)
+    d.v("well_bottom_transition_depth_mm", top, edge, 485, r + 45, r - inset + 14)
     d.v("well_depth_mm", top, tip, 590, r + 45, mid)
     d.v("well_bottom_thickness_um", tip, under, 105, mid, mid - 20, side="left")
-    d.v("plate_bottom_height_mm", under, base, 340, mid + 20, side="right")
+    d.v("well_bottom_clearance_mm", under, base, 340, mid + 20, side="right")
     d.text(mid, 465, "Cut through the well", color=GREY)
     u, v, w, h = 710, 140, 190, 170
     d.rect(u, v, w, h, LIQUID)
@@ -132,7 +133,7 @@ def _plate_well(labels: Labels) -> Drawing:
 
 
 def _plate_shapes(labels: Labels) -> Drawing:
-    d = Drawing("plate-well-shapes", "What Well Length and Well Width mean for each well shape", 910, 230, labels)
+    d = Drawing("plate-well-shapes", "Well Length and Well Width for each well opening shape", 910, 230, labels)
     for i, shape in enumerate(("circular", "square", "rectangular", "diamond")):
         c, m = 155 + i * 215, 105
         a, b = (62, 38) if shape == "rectangular" else (40, 40)
@@ -149,11 +150,71 @@ def _plate_shapes(labels: Labels) -> Drawing:
     return d
 
 
+def _plate_elevation(labels: Labels) -> Drawing:
+    d = Drawing("plate-elevation", "Inside floor elevations across a flat-bottom plate", 840, 305, labels)
+    base, nominal, low, high = 240, 158, 178, 138
+    d.plane(base, 40, 805)
+    # Exaggerate the difference between the two extreme wells on the same plate.
+    d.path(
+        "M180 240 V50 H220 V158 H320 V50 H360 V178 H460 V50 H500 V138 H600 V50 H640 V240 H625 V65 "
+        "H615 V153 H485 V65 H475 V193 H345 V65 H335 V173 H205 V65 H195 V240 Z"
+    )
+    for c, y, label in ((270, nominal, "Nominal"), (410, low, "Lowest"), (550, high, "Highest")):
+        d.text(c, 22, label, color=GREY)
+        d.line(c, 32, c, y, GREY, "8 3 2 3")
+    d.v("well_bottom_elevation_mm", nominal, base, 142, 270, 180, side="left")
+    d.v("well_bottom_elevation_variation_mm", high, low, 688, 550, 410)
+    d.text(410, 285, "Inside floors on one plate, with the differences exaggerated", color=GREY)
+    return d
+
+
+def _plate_radii(labels: Labels) -> Drawing:
+    d = Drawing("plate-radii", "Well bottom fillet in section and opening corner from above", 860, 280, labels)
+    # Radius to the tangent point on the wall. The flat center of a C-bottom remains visible.
+    d.path(
+        "M80 35 H95 V163 A42 42 0 0 0 137 205 H293 A42 42 0 0 0 335 163 V35 H350 V163 "
+        "A57 57 0 0 1 293 220 H137 A57 57 0 0 1 80 163 Z"
+    )
+    d.line(137, 153, 137, 205, GREY, "5 3")
+    d.h("well_bottom_fillet_radius_mm", 95, 137, 163, side="right")
+    d.text(215, 255, "C-bottom in section", color=GREY)
+    d.rect(495, 25, 300, 205)
+    d.path(
+        "M552 40 H738 A42 42 0 0 1 780 82 V173 A42 42 0 0 1 738 215 "
+        "H552 A42 42 0 0 1 510 173 V82 A42 42 0 0 1 552 40 Z",
+        LIQUID,
+    )
+    d.line(552, 40, 552, 92, GREY, "5 3")
+    d.h("well_opening_corner_radius_mm", 510, 552, 82, side="right")
+    d.text(645, 255, "Rounded rectangle from above", color=GREY)
+    return d
+
+
+def _plate_floor(labels: Labels) -> Drawing:
+    d = Drawing("plate-floor", "One reservoir cavity with a patterned floor, from above", 820, 415, labels)
+    x, y, pitch = 220, 100, 64
+    d.rect(x - 18, y - 18, 6 * pitch + 36, 4 * pitch + 36)
+    d.rect(x, y, 6 * pitch, 4 * pitch, LIQUID)
+    for row in range(4):
+        for col in range(6):
+            a, b = x + col * pitch, y + row * pitch
+            d.line(a, b, a + pitch, b + pitch, SHADE)
+            d.line(a, b + pitch, a + pitch, b, SHADE)
+            d.circle(a + pitch / 2, b + pitch / 2, 2, GREY)
+    cx, cy = x + pitch / 2, y + pitch / 2
+    d.h("floor_first_center_x_mm", x, cx, 50, y, cy, side="left")
+    d.v("floor_first_center_y_mm", y, cy, 165, x, cx, side="left")
+    d.h("floor_column_pitch_mm", cx, cx + pitch, 50, cy, side="right")
+    d.v("floor_row_pitch_mm", cy, cy + pitch, 165, cx, side="left")
+    d.text(x + 3 * pitch, 401, "One opening, with a dot at the center of each floor feature", color=GREY)
+    return d
+
+
 def _plate_chimneys(labels: Labels) -> Drawing:
     d = Drawing("plate-chimneys", "Raised rims, cut through the edge of the plate", 930, 420, labels)
     deck, rim, wall, base = 190, 140, 100, 365
     d.plane(base, 130, 900)
-    # Outer wall with the perimeter chimney, then the deck with two collared wells.
+    # Perimeter wall followed by the deck with two collared wells.
     outline: list[tuple[float, float]] = [(190, base), (190, wall), (208, wall), (208, deck)]
     for x in (290, 550):
         outline += [
@@ -170,7 +231,7 @@ def _plate_chimneys(labels: Labels) -> Drawing:
     for x in (550, 290):
         outline += [(x + 126, deck + 14), (x + 120, 314), (x + 10, 314), (x + 4, deck + 14)]
     d.poly([*outline, (208, deck + 14), (208, base)])
-    d.v("plate_chimney_height_mm", wall, deck, 160, 190, side="left")
+    d.v("perimeter_wall_height_mm", wall, deck, 160, 190, side="left")
     d.h("plate_chimney_thickness_mm", 190, 208, 65, wall, side="right")
     d.h("well_chimney_thickness_mm", 404, 420, 115, rim, side="right")
     d.v("well_chimney_height_mm", rim, deck, 445, 420, None)
@@ -219,8 +280,8 @@ def _stack(labels: Labels, name: str, title: str, *, lidded: bool = False, tips:
             for c in (255, 285, 315):
                 d.poly([(c - 9, y - 22), (c + 9, y - 22), (c + 7, y), (c - 7, y)], LIQUID, dash=i < 2)
     top = base - 2 * add
-    d.v("stack_height_mm", base - add, base, 410, 370)
-    d.v("stack_height_mm", top, base - add, 410, 370)
+    d.v("stack_pitch_mm", base - add, base, 410, 370)
+    d.v("stack_pitch_mm", top, base - add, 410, 370)
     d.v("height_mm", top - h, top, 165, 230, 200, side="left")
     d.text(285, 362, "Without lids", color=GREY)
     if lidded:
@@ -228,7 +289,7 @@ def _stack(labels: Labels, name: str, title: str, *, lidded: bool = False, tips:
         for y in (base, above):
             _body(d, 580, y, 170, y - 30, y - h)
             _lid(d, 603, 124, y - h - 8, y - h + 20)
-        d.v("lidded_stack_height_mm", above, base, 772, 750)
+        d.v("lidded_stack_pitch_mm", above, base, 772, 750)
         d.v("lidded_height_mm", above - h - 8, above, 550, 603, 580, side="left")
         d.text(665, 362, "With lids", color=GREY)
     return d
@@ -245,6 +306,7 @@ def _tube(labels: Labels) -> Drawing:
     d.h("inner_diameter_mm", 269, 341, 95, rim)
     d.h("outer_diameter_mm", 260, 350, 435, base, side="below")
     d.v("height_mm", rim, base, 210, 260, side="left")
+    d.v("inner_depth_mm", rim, 378, 365, 350, 305)
     d.v("skirt_height_mm", skirt, base, 390, 350)
     d.text(305, 485, "Cap removed", color=GREY)
     x = 590
@@ -264,7 +326,7 @@ def _tube(labels: Labels) -> Drawing:
     d.h("cap_outer_diameter_mm", x - 14, x + 104, 50, 85)
     d.h("outer_diameter_with_cap_mm", x - 14, x + 104, 435, 180, side="below")
     d.v("height_with_cap_mm", 85, base, 545, x - 14, x, side="left")
-    d.v("cap_height_mm", 85, rim, 735, x + 104, x + 92)
+    d.v("cap_projection_above_rim_mm", 85, rim, 735, x + 104, x + 92)
     d.text(635, 485, "Cap closed", color=GREY)
     return d
 
@@ -296,6 +358,29 @@ def _rack_side(labels: Labels) -> Drawing:
     return d
 
 
+def _rack_fit(labels: Labels) -> Drawing:
+    d = Drawing("tube_rack-fit", "Rack opening and seated tube heights without a rack lid", 960, 345, labels)
+    d.rect(50, 92, 220, 180)
+    d.rect(80, 122, 160, 120, LIQUID)
+    d.h("hole_opening_length_mm", 80, 240, 63, 122)
+    d.v("hole_opening_width_mm", 122, 242, 294, 240)
+
+    # The same tube seated twice, with and without its cap.
+    base, rim, cap = 275, 81, 48
+    d.plane(base, 418, 890)
+    d.rect(535, 140, 240, base - 140)
+    for x in (565, 685):
+        d.rect(x - 4, 140, 68, 115, LIQUID)
+        d.rect(x, rim, 60, 255 - rim)
+        d.rect(x + 8, rim, 44, 244 - rim, LIQUID)
+    d.rect(678, cap, 74, 58, "#bfdbfe")
+    d.v("seated_rim_z_mm", rim, base, 492, 565, 535, side="left")
+    d.v("seated_cap_top_z_mm", cap, base, 803, 752, 775)
+    d.text(160, 320, "Opening from above", color=GREY)
+    d.text(655, 320, "Reference tube seated in the rack", color=GREY)
+    return d
+
+
 def _tip(labels: Labels) -> Drawing:
     d = Drawing("pipette_tip-section", "A tip, cut through the middle", 760, 470, labels)
     m, top, end = 330, 110, 380
@@ -311,6 +396,31 @@ def _tip(labels: Labels) -> Drawing:
     d.v("length_mm", top, end, 220, m - 50, m - 26, side="left")
     d.text(m + 70, top + 6, "Wide end, fits on the pipette", "start", GREY)
     d.text(m + 70, end, "Narrow end, enters the well", "start", GREY)
+    return d
+
+
+def _mounted_tip(labels: Labels) -> Drawing:
+    d = Drawing("pipette_tip-mounted", "Tip mounted on its reference head", 540, 350, labels)
+    d.rect(158, 30, 124, 48, SHADE)
+    d.poly([(192, 78), (248, 78), (243, 152), (197, 152)], "#bfdbfe")
+    d.path("M185 105 H194 L198 160 L214 308 H208 L189 160 Z")
+    d.path("M255 105 H246 L242 160 L226 308 H232 L251 160 Z")
+    d.plane(152, 25, 290, "")
+    d.text(150, 143, "Head datum", "end", GREY)
+    d.v("mounted_length_mm", 152, 308, 342, 250, 232)
+    d.text(220, 331, "Orifice", color=GREY)
+    return d
+
+
+def _box_layers(labels: Labels) -> Drawing:
+    d = Drawing("pipette_tip_box-layers", "Deck spacing within a stack of nested tip layers", 550, 365, labels)
+    for y in (201, 132, 63):
+        d.rect(82, y, 260, 12)
+        for c in (130, 212, 294):
+            d.poly([(c - 23, y - 27), (c + 23, y - 27), (c + 5, y + 120), (c - 5, y + 120)], LIQUID)
+    for y in (63, 132):
+        d.v("layer_pitch_mm", y, y + 69, 386, 342)
+    d.text(212, 348, "Three decks in one stack", color=GREY)
     return d
 
 
@@ -335,7 +445,7 @@ def _box_side(labels: Labels) -> Drawing:
     d.h("hole_diameter_mm", 476, 504, 190, top)
     d.v("hole_depth_mm", top, 372, 490, None, None)
     d.v("skirt_height_mm", skirt, base, 660, r)
-    d.v("box_height_mm", top, base, 758, r - 14, r)
+    d.v("tip_deck_height_mm", top, base, 758, r - 14, r)
     d.v("height_mm", tips, base, 838, 593, r)
     d.v("lidded_height_mm", 110, base, 900, r - 6, r)
     d.h("length_mm", x, r, 425, base, side="below")
@@ -352,6 +462,9 @@ def drawings(t: LabwareType) -> list[Drawing]:
             _grid_top(labels, "plate-top", "Plate from above: footprint and well positions"),
             _plate_well(labels),
             _plate_shapes(labels),
+            _plate_elevation(labels),
+            _plate_radii(labels),
+            _plate_floor(labels),
             _plate_chimneys(labels),
             _plate_notches(labels),
             _plate_lids(labels),
@@ -362,13 +475,15 @@ def drawings(t: LabwareType) -> list[Drawing]:
     if t.slug == "tube_rack":
         return [
             _rack_side(labels),
+            _rack_fit(labels),
             _grid_top(labels, "tube_rack-top", "Rack from above: footprint and tube positions"),
             _stack(labels, "tube_rack-stack", "Racks in a stack"),
         ]
     if t.slug == "pipette_tip":
-        return [_tip(labels)]
+        return [_tip(labels), _mounted_tip(labels)]
     return [
         _box_side(labels),
+        _box_layers(labels),
         _grid_top(labels, "pipette_tip_box-top", "Tip box from above: footprint and tip positions"),
         _stack(
             labels, "pipette_tip_box-stack", "Tip boxes in a stack; tips reach into the box above (dashed)", tips=True

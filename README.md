@@ -15,6 +15,21 @@ Each package holds the same things: a class per labware type, a table describing
 measurement), the known values of the categorical fields, shared constants, and the schema files themselves. Drawing,
 geometry and naming code is left to the apps.
 
+## Describing labware
+
+- Use `stack_pitch_mm` for the height added by each subsequent item. For a stack of identical unlidded plates,
+  the total is `height_mm + (n - 1) * stack_pitch_mm`.
+- A well's opening and bottom have independent shapes. For a C-bottom, set `well_bottom_shape` to `"c"` and
+  record the inside fillet radius when known. The corner radius of a rectangular opening is measured from above.
+- Use `rows` and `columns` for separate cavities. A single reservoir with 96 pyramids has one row and one column,
+  with `floor_feature_shape` set to `"pyramid"`, `floor_rows` to 8 and `floor_columns` to 12. Floor coordinates
+  start at the back-left bounds of each opening.
+- Store compatible catalog names in `compatible_tube_ids`, `compatible_tip_ids` and `compatible_lid_ids`.
+  Seated elevations apply to the tube specified by `compatible_tube_name`. A tip's mounted length applies to
+  `mounted_length_head_id`. Leave these measurements unset when the combination is unknown.
+
+See [the example records](fixtures/valid.json) for complete examples of these fields.
+
 ## Changing the schema
 
 Edit the files in `schema/`, never the generated ones. Then:
@@ -39,7 +54,7 @@ A field definition is ordinary JSON Schema plus these keywords:
 |---|---|---|
 | `description` | every field | What it is |
 | `x-label`, `x-group` | every field | Name shown to people, and the heading it goes under |
-| `x-unit` | measurements | `mm`, `um`, `uL` or `C`; the key ends in the same unit |
+| `x-unit` | measurements | `mm`, `um`, `uL`, `C` or `g`; the key ends in the same unit |
 | `x-measurement` | anything with a unit | Where it starts and ends, in which direction, and the state of the item |
 | `x-from`, `x-to` | every length in mm | The two reference points |
 | `x-not` | lookalikes | Which field it is mistaken for |
@@ -53,7 +68,7 @@ Every new distance must also appear in a drawing (`generator/drawings.py`). The 
 ### Rules
 
 - **`null` means the manufacturer did not publish the value.** Every language keeps it apart from 0 and "no".
-- **Labels are permanent.** Some apps store values under the label.
+- **Store values by field key.** Labels are for display.
 - **Known values are not a closed list.** A record with another value is valid.
 - **Unknown fields are kept,** so older software can read newer records.
 
@@ -72,7 +87,7 @@ After changing `VERSION`, run the build so that the packages follow.
 ## Releasing
 
 1. Update `VERSION` and `CHANGELOG.md`, run the build, and merge.
-2. Tag the merge commit, such as `v0.1.0`, and push the tag.
+2. Tag the merge commit, such as `v0.2.0`, and push the tag.
 3. Approve the `release` environment when the checks have passed.
 
 If one registry fails, run the failed job again. Those that already have the version are skipped.

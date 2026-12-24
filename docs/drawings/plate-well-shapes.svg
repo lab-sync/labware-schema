@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 230" width="910" height="230" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
-<title>What Well Length and Well Width mean for each well shape</title>
+<title>Well Length and Well Width for each well opening shape</title>
 <rect width="910" height="230" fill="#ffffff"/>
 <circle cx="155" cy="105" r="40" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
 <g data-field="well_length_mm">

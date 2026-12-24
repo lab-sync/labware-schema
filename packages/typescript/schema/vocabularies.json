@@ -18,7 +18,7 @@
         }
       ]
     },
-    "well_shapes": {
+    "well_opening_shapes": {
       "description": "Shape of a well opening seen from above.",
       "values": [
         {
@@ -68,6 +68,11 @@
           "family": "pyramid"
         },
         {
+          "value": "patterned",
+          "description": "A reservoir floor with a repeated shape. Specify its geometry and layout per cavity in the Reservoir Floor fields.",
+          "family": "patterned"
+        },
+        {
           "value": "16-row-pyramid",
           "description": "Reservoir with 16 row-shaped cavities, each with one long pyramid-shaped floor.",
           "family": "pyramid"
@@ -94,8 +99,8 @@
         },
         {
           "value": "c",
-          "description": "C-bottom: a flat floor with curved edges where it meets the wall. Grouped with spheroid because the apps draw it fully rounded.",
-          "family": "spheroid"
+          "description": "C-bottom. The floor has a flat center and rounded transitions to the walls. Well Bottom Fillet Radius describes the transition in vertical section.",
+          "family": "filleted_flat"
         },
         {
           "value": "24-pyramid",
@@ -270,6 +275,40 @@
         {
           "value": "stacked_tips",
           "description": "Several layers of tips packed in a stack, with no lid of their own."
+        }
+      ]
+    },
+    "floor_feature_shapes": {
+      "description": "Shape of each repeating feature in the floor of one reservoir cavity.",
+      "values": [
+        {
+          "value": "pyramid",
+          "description": "A depression with sloping faces meeting at a point."
+        },
+        {
+          "value": "row_trough",
+          "description": "A trough extending along X, parallel to a row of wells. Count parallel troughs along Y."
+        },
+        {
+          "value": "column_trough",
+          "description": "A trough extending along Y, parallel to a column of wells. Count parallel troughs along X."
+        }
+      ]
+    },
+    "hole_shapes": {
+      "description": "Inside outline of a tube position at the top of the rack, viewed from above.",
+      "values": [
+        {
+          "value": "circular",
+          "description": "Round opening. The diameter describes both axes."
+        },
+        {
+          "value": "square",
+          "description": "Four equal sides. Measure between opposite walls."
+        },
+        {
+          "value": "rectangular",
+          "description": "Four sides with unequal spans along X and Y."
         }
       ]
     }

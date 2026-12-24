@@ -15,5 +15,5 @@ println!("{}", field.measurement);
 ```
 
 The structs are `#[non_exhaustive]`: build them with `new` or from JSON. Also included: modules of known values such
-as `well_shapes`, `REFERENCE_POINTS`, constants such as `FOOTPRINT_LENGTH_MM`, `WELL_GRIDS`, and `SCHEMAS` for
+as `well_opening_shapes`, `REFERENCE_POINTS`, constants such as `FOOTPRINT_LENGTH_MM`, `WELL_GRIDS`, and `SCHEMAS` for
 the JSON Schema text. Fields the crate does not know are kept in `extra`.

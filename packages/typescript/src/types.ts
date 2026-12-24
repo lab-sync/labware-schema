@@ -5,12 +5,12 @@ export type FieldKind = "string" | "integer" | "number" | "boolean" | "list" | "
 export interface LabwareField {
   /** Name in a record, such as `height_mm`. */
   readonly key: string;
-  /** Name shown to people, such as `Height (mm)`. Never changes: some apps store values under it. */
+  /** Name shown to people, such as `Height (mm)`. Store values by field key. */
   readonly label: string;
   /** Heading the field is shown under. */
   readonly group: string;
   readonly kind: FieldKind;
-  /** `mm`, `um`, `uL`, `C` or empty. */
+  /** `mm`, `um`, `uL`, `C`, `g` or empty. */
   readonly unit: string;
   /** Whether `null` is allowed. It means the manufacturer did not publish the value. */
   readonly nullable: boolean;

@@ -32,7 +32,7 @@ public sealed class LabwareField
     /// <summary>Name in a record, such as <c>height_mm</c>.</summary>
     public string Key { get; }
 
-    /// <summary>Name shown to people, such as "Height (mm)". Never changes: some apps store values under it.</summary>
+    /// <summary>Name shown to people, such as "Height (mm)". Store values by field key.</summary>
     public string Label { get; }
 
     /// <summary>Heading the field is shown under.</summary>
@@ -41,7 +41,7 @@ public sealed class LabwareField
     /// <summary>string, integer, number, boolean, list (of strings) or url.</summary>
     public string Kind { get; }
 
-    /// <summary>mm, um, uL, C or empty.</summary>
+    /// <summary>mm, um, uL, C, g or empty.</summary>
     public string Unit { get; }
 
     /// <summary>Whether null is allowed. It means the manufacturer did not publish the value.</summary>

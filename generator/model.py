@@ -165,7 +165,7 @@ def _check(f: Field, where: str, points: dict[str, str], vocabularies: set[str])
     label = _words(f.label.split("(")[0])
     if len(set(_words(f.description)) - set(label)) < 4:
         out.append(f"{where}: the description only repeats the label")
-    suffix = {"mm": "_mm", "um": "_um", "uL": "_ul", "C": "_c"}.get(f.unit)
+    suffix = {"mm": "_mm", "um": "_um", "uL": "_ul", "C": "_c", "g": "_g"}.get(f.unit)
     if suffix and not f.key.endswith(suffix):
         out.append(f"{where}: the key does not end in {suffix}")
     if f.nullable and f.default is not None:

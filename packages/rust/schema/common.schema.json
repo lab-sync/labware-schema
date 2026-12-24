@@ -68,6 +68,48 @@
       "description": "Web address of a 3D model of the labware, such as a STEP or GLB file.",
       "x-label": "3D Model URL",
       "x-group": "Documentation"
+    },
+    "empty_mass_g": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes and the empty tip box without tips.",
+      "x-measurement": "Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.",
+      "x-label": "Empty Mass (g)",
+      "x-group": "Dimensions",
+      "x-unit": "g"
+    },
+    "compatible_lid_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.",
+      "x-label": "Compatible Lid IDs",
+      "x-group": "Lids"
+    },
+    "definition_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Revision assigned to this catalog definition independently of the schema package version. Preserve the original revision text.",
+      "x-label": "Definition Revision",
+      "x-group": "Documentation"
+    },
+    "source_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any leading zeros.",
+      "x-label": "Source Revision",
+      "x-group": "Documentation"
     }
   }
 }

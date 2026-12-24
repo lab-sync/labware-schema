@@ -11,7 +11,7 @@ import pytest
 from generator import compat, emit_csharp, emit_rust
 from generator.__main__ import VERSIONED, main, outputs, sync
 from generator.drawings import drawings
-from generator.model import SCHEMA_DIR, Model, SchemaError, load
+from generator.model import ROOT, SCHEMA_DIR, Model, SchemaError, load
 
 
 @pytest.fixture(scope="module")
@@ -54,8 +54,9 @@ def test_generated_files_are_current(model: Model) -> None:
         ("height_mm", {"x_from": "nowhere"}, "unknown reference point 'nowhere'"),
         ("height_mm", {"x_label": "Length (mm)"}, "label 'Length (mm)' is used twice"),
         ("height_mm", {"x_unit": "uL"}, "does not end in _ul"),
+        ("height_mm", {"x_unit": "g"}, "does not end in _g"),
         ("height_mm", {"x_unti": "mm"}, "x-unti"),
-        ("well_shape", {"x_vocabulary": "nonsense"}, "unknown vocabulary 'nonsense'"),
+        ("well_opening_shape", {"x_vocabulary": "nonsense"}, "unknown vocabulary 'nonsense'"),
         ("sterile", {"type": "array", "default": ["x"]}, "a list defaults to an empty list"),
     ],
 )
@@ -64,6 +65,29 @@ def test_incomplete_definitions_are_refused(copy: Path, key: str, change: dict[s
     with pytest.raises(SchemaError) as error:
         load(copy)
     assert message in str(error.value)
+
+
+def test_example_keys_are_declared(model: Model) -> None:
+    """Round trips preserve unknown fields, so a typo in an example would otherwise pass."""
+    keys = {t.slug: {f.key for f in (*t.record_fields, *t.fields)} for t in model.types}
+    for case in json.loads((ROOT / "fixtures" / "valid.json").read_text()):
+        record = case["record"]
+        extras = {"well_bottom_angle_deg", "nested_future"} if record["name"] == "example_future" else set()
+        assert record.keys() - keys[case["type"]] == extras
+
+
+def test_well_geometry(model: Model) -> None:
+    bottoms = next(v for v in model.vocabularies if v.name == "well_bottom_shapes")
+    families = {x.value: x.family for x in bottoms.values}
+    assert families["c"] == "filleted_flat"
+    assert families["u"] == families["round"] == "spheroid"
+    plate = next(t for t in model.types if t.slug == "plate")
+    assert "well_opening_shape" in plate.detect_fields
+    fields = {f.key: f for f in plate.fields}
+    assert fields["well_bottom_clearance_mm"].measured_to == "well_bottom_outside"
+    assert fields["well_bottom_elevation_mm"].measured_to == "well_inside_bottom"
+    assert fields["floor_first_center_x_mm"].measured_from == "well_opening_left"
+    assert fields["floor_first_center_y_mm"].measured_from == "well_opening_back"
 
 
 def test_every_distance_is_drawn_and_no_label_collides(model: Model) -> None:

@@ -28,6 +28,14 @@
 <polygon points="210,400 213,392 207,392" fill="#1d4ed8"/>
 <text x="203" y="269" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
 </g>
+<g data-field="inner_depth_mm">
+<path d="M353 130 L370 130" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M308 378 L370 378" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M365 130 L365 378" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="365,130 362,138 368,138" fill="#1d4ed8"/>
+<polygon points="365,378 368,370 362,370" fill="#1d4ed8"/>
+<text x="372" y="258" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Inner Depth</text>
+</g>
 <g data-field="skirt_height_mm">
 <path d="M353 335 L395 335" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M353 400 L395 400" stroke="#93c5fd" stroke-width="1" fill="none"/>
@@ -63,13 +71,14 @@
 <text x="538" y="239" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height With</text>
 <text x="538" y="254" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap</text>
 </g>
-<g data-field="cap_height_mm">
+<g data-field="cap_projection_above_rim_mm">
 <path d="M697 85 L740 85" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M685 130 L740 130" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M735 85 L735 130" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="735,85 732,93 738,93" fill="#1d4ed8"/>
 <polygon points="735,130 738,122 732,122" fill="#1d4ed8"/>
-<text x="742" y="111.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap Height</text>
+<text x="742" y="104" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap Projection</text>
+<text x="742" y="119" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Above Rim</text>
 </g>
 <text x="635" y="485" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap closed</text>
 </svg>

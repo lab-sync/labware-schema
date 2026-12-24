@@ -4,13 +4,13 @@
 <path d="M130 365 L900 365" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
 <text x="900" y="380" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
 <path d="M190 365 L190 100 L208 100 L208 190 L290 190 L290 140 L306 140 L312 300 L398 300 L404 140 L420 140 L420 190 L550 190 L550 140 L566 140 L572 300 L658 300 L664 140 L680 140 L680 190 L720 190 L720 204 L676 204 L670 314 L560 314 L554 204 L416 204 L410 314 L300 314 L294 204 L208 204 L208 365Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<g data-field="plate_chimney_height_mm">
+<g data-field="perimeter_wall_height_mm">
 <path d="M187 100 L155 100" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M187 190 L155 190" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M160 100 L160 190" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="160,100 157,108 163,108" fill="#1d4ed8"/>
 <polygon points="160,190 163,182 157,182" fill="#1d4ed8"/>
-<text x="153" y="141.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Plate Chimney</text>
+<text x="153" y="141.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Perimeter Wall</text>
 <text x="153" y="156.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
 </g>
 <g data-field="plate_chimney_thickness_mm">

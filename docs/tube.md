@@ -110,6 +110,18 @@ Inside diameter of the tube at its opening. Also called the bore.
 
 **Drawings:** [1](#drawing-1)
 
+### Inner Depth (mm)
+
+`inner_depth_mm` · number in millimeters · `null` when not published.
+
+Interior depth of the tube, including any tapered or rounded bottom.
+
+**Measured:** Along the tube axis from the rim down to the deepest point inside the empty tube with its cap removed.
+
+**Careful:** Not the outside height, which includes the bottom material and any supporting skirt.
+
+**Drawings:** [1](#drawing-1)
+
 ### Skirt Height (mm)
 
 `skirt_height_mm` · number in millimeters · `null` when not published.
@@ -188,11 +200,11 @@ How the cap closes the tube.
 
 `screw`, `screw-auto-friendly`, `septum-tpe`, `snap`, `push`, `heat-seal`
 
-### Cap Height (mm)
+### Cap Projection Above Rim (mm)
 
-`cap_height_mm` · number in millimeters · `null` when not published.
+`cap_projection_above_rim_mm` · number in millimeters · `null` when not published.
 
-How much height the closed cap adds to the tube. Height + Cap Height = Height With Cap.
+Projection of the fully closed cap above the tube rim. Add this distance to the uncapped height to obtain the height with cap.
 
 **Measured:** Along the tube's axis from the rim of the tube to the highest point of the closed cap.
 
@@ -288,7 +300,29 @@ Whether the manufacturer certifies the tube free of enzymes that break down DNA 
 
 Whether the manufacturer certifies the tube free of substances that inhibit PCR.
 
+## Dimensions
+
+### Empty Mass (g)
+
+`empty_mass_g` · number in grams · `null` when not published.
+
+Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes and the empty tip box without tips.
+
+**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
+
 ## Documentation
+
+### Definition Revision
+
+`definition_revision` · text · `null` when not published.
+
+Revision assigned to this catalog definition independently of the schema package version. Preserve the original revision text.
+
+### Source Revision
+
+`source_revision` · text · `null` when not published.
+
+Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any leading zeros.
 
 ### Manufacturer Certified
 

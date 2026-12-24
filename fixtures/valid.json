@@ -54,7 +54,7 @@
       "a1_center_y_mm": 11.24,
       "row_pitch_mm": 9,
       "column_pitch_mm": 9,
-      "well_shape": "circular",
+      "well_opening_shape": "circular",
       "well_length_mm": 6.9,
       "well_width_mm": 6.9,
       "well_depth_mm": 10.7,
@@ -62,7 +62,22 @@
       "well_bottom_thickness_um": null,
       "max_well_volume_ul": 360,
       "nw_corner_notch": true,
-      "sterile": false
+      "sterile": false,
+      "empty_mass_g": 25.2,
+      "definition_revision": "002",
+      "source_revision": "B",
+      "body_base_length_mm": 124.0,
+      "perimeter_wall_height_mm": 0,
+      "well_bottom_clearance_mm": 3.25,
+      "well_bottom_transition_depth_mm": 7.25,
+      "min_working_well_volume_ul": 75,
+      "max_working_well_volume_ul": 200,
+      "lid_included": true,
+      "compatible_lid_ids": [
+        "example_lid"
+      ],
+      "stack_pitch_mm": 13.6,
+      "lidded_stack_pitch_mm": 15.8
     }
   },
   {
@@ -106,7 +121,7 @@
       "labware_format": "96 Format",
       "height_mm": 43.1,
       "height_with_cap_mm": 46.3,
-      "cap_height_mm": 3.2,
+      "cap_projection_above_rim_mm": 3.2,
       "outer_diameter_mm": 8.2,
       "max_volume_ul": 1100,
       "working_volume_ul": 1000,
@@ -115,11 +130,12 @@
       "has_cap": true,
       "has_2d_barcode": true,
       "minimum_temperature_c": -196,
-      "maximum_temperature_c": 121
+      "maximum_temperature_c": 121,
+      "inner_depth_mm": 40.9
     }
   },
   {
-    "note": "A rack.",
+    "note": "Heights refer to the named tube, one of two that fit this rack.",
     "type": "tube_rack",
     "record": {
       "name": "example_rack",
@@ -128,11 +144,23 @@
       "hole_diameter_mm": 8.4,
       "hole_depth_mm": 22.4,
       "rack_style": "HighBase",
-      "compatible_tube_name": "example_tube"
+      "compatible_tube_name": "example_tube",
+      "hole_shape": "circular",
+      "height_mm": 28.0,
+      "seated_rim_z_mm": 48.7,
+      "seated_cap_top_z_mm": 51.9,
+      "tube_protrusion_mm": 23.9,
+      "prevents_tube_rotation": true,
+      "compatible_tube_ids": [
+        "example_tube",
+        "example_other_tube"
+      ],
+      "compatible_lid_ids": [],
+      "stack_pitch_mm": 26
     }
   },
   {
-    "note": "Lists.",
+    "note": "The nominal size, capacity and projection on a specific head are independent.",
     "type": "pipette_tip",
     "record": {
       "name": "example_tip",
@@ -148,21 +176,88 @@
       "purity_certifications": [
         "dnase_free",
         "rnase_free"
-      ]
+      ],
+      "nominal_volume_ul": 1000,
+      "mounted_length_mm": 86.2,
+      "mounted_length_head_id": "example_1000_head"
     }
   },
   {
-    "note": "Box height plus protrusion equals height.",
+    "note": "Tip deck height plus protrusion equals loaded height.",
     "type": "pipette_tip_box",
     "record": {
       "name": "example_box",
-      "box_height_mm": 85,
+      "tip_deck_height_mm": 85,
       "tip_protrusion_mm": 25,
       "height_mm": 110,
       "container_format": "tip_box",
       "rows": 8,
       "columns": 12,
-      "compatible_tip_name": "example_tip"
+      "compatible_tip_name": "example_tip",
+      "tip_layer_count": 1,
+      "compatible_tip_ids": [
+        "example_tip"
+      ],
+      "has_ansi_slas_footprint": true,
+      "sterile": false,
+      "stack_pitch_mm": 91
+    }
+  },
+  {
+    "note": "A flat center with a fillet in vertical section and separate radii at the opening.",
+    "type": "plate",
+    "record": {
+      "name": "example_c",
+      "well_opening_shape": "square",
+      "well_opening_corner_radius_mm": 0.7,
+      "well_bottom_shape": "c",
+      "well_bottom_fillet_radius_mm": 1.2,
+      "well_bottom_elevation_mm": 2.19,
+      "well_bottom_elevation_variation_mm": 0.1,
+      "well_bottom_clearance_mm": 2,
+      "well_bottom_thickness_um": 190
+    }
+  },
+  {
+    "note": "One shared cavity with 96 floor features.",
+    "type": "plate",
+    "record": {
+      "name": "example_reservoir",
+      "rows": 1,
+      "columns": 1,
+      "row_pitch_mm": 0,
+      "column_pitch_mm": 0,
+      "well_opening_shape": "rectangular",
+      "well_bottom_shape": "patterned",
+      "floor_feature_shape": "pyramid",
+      "floor_rows": 8,
+      "floor_columns": 12,
+      "floor_row_pitch_mm": 9,
+      "floor_column_pitch_mm": 9,
+      "floor_first_center_x_mm": 4.5,
+      "floor_first_center_y_mm": 4.5
+    }
+  },
+  {
+    "note": "Unequal spans at the opening of an empty rack.",
+    "type": "tube_rack",
+    "record": {
+      "name": "example_rectangular",
+      "hole_shape": "rectangular",
+      "hole_opening_length_mm": 8.8,
+      "hole_opening_width_mm": 8.5,
+      "prevents_tube_rotation": null
+    }
+  },
+  {
+    "note": "Three decks inside one stack.",
+    "type": "pipette_tip_box",
+    "record": {
+      "name": "example_stack",
+      "container_format": "stacked_tips",
+      "tip_layer_count": 3,
+      "layer_pitch_mm": 18.5,
+      "stack_pitch_mm": null
     }
   },
   {

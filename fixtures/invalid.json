@@ -120,5 +120,71 @@
         null
       ]
     }
+  },
+  {
+    "reason": "The well opening shape must be text or null.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "well_opening_shape": 42
+    }
+  },
+  {
+    "reason": "An empty mass in grams must be numeric.",
+    "type": "tube",
+    "record": {
+      "name": "x",
+      "empty_mass_g": "10"
+    }
+  },
+  {
+    "reason": "Lid references must be strings.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "compatible_lid_ids": [
+        false
+      ]
+    }
+  },
+  {
+    "reason": "Floor feature counts must be whole numbers.",
+    "type": "plate",
+    "record": {
+      "name": "x",
+      "floor_rows": 1.5
+    }
+  },
+  {
+    "reason": "The tube rotation flag must be boolean or null.",
+    "type": "tube_rack",
+    "record": {
+      "name": "x",
+      "prevents_tube_rotation": 1
+    }
+  },
+  {
+    "reason": "Tip layers must be counted in whole numbers.",
+    "type": "pipette_tip_box",
+    "record": {
+      "name": "x",
+      "tip_layer_count": 2.5
+    }
+  },
+  {
+    "reason": "A list of compatible tips cannot be a single string.",
+    "type": "pipette_tip_box",
+    "record": {
+      "name": "x",
+      "compatible_tip_ids": "tip"
+    }
+  },
+  {
+    "reason": "Mounted length is a measurement.",
+    "type": "pipette_tip",
+    "record": {
+      "name": "x",
+      "mounted_length_mm": true
+    }
   }
 ]

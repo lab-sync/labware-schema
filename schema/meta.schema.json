@@ -29,7 +29,7 @@
     "x-vocabulary": { "type": "string" },
     "x-label": { "type": "string", "minLength": 2 },
     "x-group": { "type": "string", "minLength": 2 },
-    "x-unit": { "enum": ["mm", "um", "uL", "C"] },
+    "x-unit": { "enum": ["mm", "um", "uL", "C", "g"] },
     "x-suggested": { "type": "string" },
     "x-inferable": { "const": true }
   },

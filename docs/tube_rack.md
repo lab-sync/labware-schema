@@ -16,13 +16,19 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 <a id="drawing-2"></a>
 
-**Drawing 2. Rack from above: footprint and tube positions**
+**Drawing 2. Rack opening and seated tube heights without a rack lid**
 
-![Rack from above: footprint and tube positions](drawings/tube_rack-top.svg)
+![Rack opening and seated tube heights without a rack lid](drawings/tube_rack-fit.svg)
 
 <a id="drawing-3"></a>
 
-**Drawing 3. Racks in a stack**
+**Drawing 3. Rack from above: footprint and tube positions**
+
+![Rack from above: footprint and tube positions](drawings/tube_rack-top.svg)
+
+<a id="drawing-4"></a>
+
+**Drawing 4. Racks in a stack**
 
 ![Racks in a stack](drawings/tube_rack-stack.svg)
 
@@ -78,7 +84,7 @@ Outside length of the base footprint, along the direction in which column number
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
 
-**Drawings:** [1](#drawing-1), [2](#drawing-2)
+**Drawings:** [1](#drawing-1), [3](#drawing-3)
 
 ### Width (mm)
 
@@ -92,7 +98,7 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Height (mm)
 
@@ -104,7 +110,7 @@ Height of the rack body by itself, without tubes or a lid.
 
 **Careful:** Not the height with tubes in place, which is Height plus Tube Protrusion.
 
-**Drawings:** [1](#drawing-1), [3](#drawing-3)
+**Drawings:** [1](#drawing-1), [4](#drawing-4)
 
 ### Skirt Height (mm)
 
@@ -118,17 +124,17 @@ Height of the skirt, the wider rim around the base of the rack.
 
 **Drawings:** [1](#drawing-1)
 
-### Stack Height (mm)
+### Stack Pitch (mm)
 
-`stack_height_mm` · number in millimeters · `null` when not published.
+`stack_pitch_mm` · number in millimeters · `null` when not published.
 
-Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x Stack Height.
+Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x Stack Pitch.
 
 **Measured:** Vertically from the resting plane of one rack to the resting plane of an identical rack stacked directly on it. No lids or tubes.
 
 **Careful:** Not the overall height of one rack, and not the height of a whole stack.
 
-**Drawings:** [3](#drawing-3)
+**Drawings:** [4](#drawing-4)
 
 ### Lidded Height (mm)
 
@@ -168,7 +174,7 @@ How far the center of tube position A1 is from the left edge of the footprint. A
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### A1 Center Y (mm)
 
@@ -182,7 +188,7 @@ How far the center of tube position A1 is from the back edge of the footprint, t
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Row Pitch (mm)
 
@@ -196,7 +202,7 @@ Spacing between neighboring rows, such as A and B.
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Column Pitch (mm)
 
@@ -210,21 +216,51 @@ Spacing between neighboring columns, such as 1 and 2.
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ## Holes
+
+### Hole Shape
+
+`hole_shape` · text · `null` when not published.
+
+Outline of a tube position at its opening, viewed from above.
+
+**Known values** (others are allowed): [see definitions](vocabularies.md#hole_shapes)
+
+`circular`, `square`, `rectangular`
 
 ### Hole Diameter (mm)
 
 `hole_diameter_mm` · number in millimeters · `null` when not published.
 
-Inside size of the hole each tube sits in. For a square hole, the distance between opposite walls.
+Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width for noncircular holes.
 
 **Measured:** Horizontally across the inside of the hole at its opening.
 
 **Careful:** Not the diameter of the tube, which is a little smaller.
 
 **Drawings:** [1](#drawing-1)
+
+### Hole Opening Length (mm)
+
+`hole_opening_length_mm` · number in millimeters · `null` when not published.
+
+Inside span of a tube position along X. For a circular hole this equals the diameter.
+
+**Measured:** Horizontally along X between the left and right inside faces of the empty rack opening.
+
+**Drawings:** [2](#drawing-2)
+
+### Hole Opening Width (mm)
+
+`hole_opening_width_mm` · number in millimeters · `null` when not published.
+
+Inside span of a tube position along Y. Rectangular openings can have unequal length and width.
+
+**Measured:** Horizontally along Y between the back and front inside faces of the empty rack opening.
+
+**Drawings:** [2](#drawing-2)
 
 ### Hole Depth (mm)
 
@@ -250,11 +286,41 @@ How far a seated tube stands above the rack, for the tube named in Compatible Tu
 
 **Drawings:** [1](#drawing-1)
 
+### Seated Rim Z (mm)
+
+`seated_rim_z_mm` · number in millimeters · `null` when not published.
+
+Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if the tube is ambiguous.
+
+**Measured:** Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and rack lid removed.
+
+**Drawings:** [2](#drawing-2)
+
+### Seated Cap Top Z (mm)
+
+`seated_cap_top_z_mm` · number in millimeters · `null` when not published.
+
+Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if the tube or cap is ambiguous.
+
+**Measured:** Vertically from the rack resting plane up to the highest point of the fully seated tube with its cap closed and the rack lid removed.
+
+**Careful:** Not Tube Protrusion, which starts at the top of the rack.
+
+**Drawings:** [2](#drawing-2)
+
 ### Compatible Tube
 
 `compatible_tube_name` · text · Empty text when left out.
 
-A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of it.
+A tube the rack accepts, identified by its catalog name or manufacturer description. When reporting seated heights or protrusion, specify the exact tube used here.
+
+## Compatibility
+
+### Compatible Tube IDs
+
+`compatible_tube_ids` · list of text · Empty list when left out.
+
+Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty list means compatibility is unknown.
 
 ## Materials
 
@@ -294,11 +360,11 @@ Whether the tube positions are open underneath, so that codes on the tube bases 
 
 Whether the rack comes with a lid.
 
-### Twist Lock
+### Prevents Tube Rotation
 
-`has_twistlock` · yes/no · `null` when not published.
+`prevents_tube_rotation` · yes/no · `null` when not published.
 
-Whether the rack stops tubes from turning, so that screw caps can be removed and replaced without holding the tubes.
+Whether the rack keeps tubes from turning during screw cap removal or replacement, for example with a TwistLock feature.
 
 ### Tube Lock
 
@@ -324,6 +390,14 @@ Whether the rack itself, not its tubes, carries a 2D code such as Data Matrix.
 
 Whether the rack itself, not its tubes, carries a linear barcode.
 
+## Lids
+
+### Compatible Lid IDs
+
+`compatible_lid_ids` · list of text · Empty list when left out.
+
+Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.
+
 ## Handling
 
 ### Default Grip Offset (mm)
@@ -338,7 +412,29 @@ Height at which a robot should grip the item: how far the vertical center of the
 
 **Drawings:** [1](#drawing-1)
 
+## Dimensions
+
+### Empty Mass (g)
+
+`empty_mass_g` · number in grams · `null` when not published.
+
+Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes and the empty tip box without tips.
+
+**Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
+
 ## Documentation
+
+### Definition Revision
+
+`definition_revision` · text · `null` when not published.
+
+Revision assigned to this catalog definition independently of the schema package version. Preserve the original revision text.
+
+### Source Revision
+
+`source_revision` · text · `null` when not published.
+
+Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any leading zeros.
 
 ### Manufacturer Certified
 

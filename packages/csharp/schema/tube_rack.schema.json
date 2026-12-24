@@ -13,7 +13,8 @@
   ],
   "x-detect-fields": [
     "compatible_tube_name",
-    "rack_style"
+    "rack_style",
+    "compatible_tube_ids"
   ],
   "x-default-columns": [
     "manufacturer",
@@ -117,18 +118,18 @@
       "x-unit": "mm",
       "x-inferable": true
     },
-    "stack_height_mm": {
+    "stack_pitch_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x Stack Height.",
+      "description": "Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x Stack Pitch.",
       "x-measurement": "Vertically from the resting plane of one rack to the resting plane of an identical rack stacked directly on it. No lids or tubes.",
       "x-from": "resting_plane",
       "x-to": "next_item_resting_plane",
       "x-not": "Not the overall height of one rack, and not the height of a whole stack.",
-      "x-label": "Stack Height (mm)",
+      "x-label": "Stack Pitch (mm)",
       "x-group": "Footprint",
       "x-unit": "mm",
       "x-inferable": true
@@ -243,13 +244,24 @@
       "x-suggested": "9.0",
       "x-inferable": true
     },
+    "hole_shape": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Outline of a tube position at its opening, viewed from above.",
+      "x-vocabulary": "hole_shapes",
+      "x-label": "Hole Shape",
+      "x-group": "Holes"
+    },
     "hole_diameter_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Inside size of the hole each tube sits in. For a square hole, the distance between opposite walls.",
+      "description": "Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width for noncircular holes.",
       "x-measurement": "Horizontally across the inside of the hole at its opening.",
       "x-from": "hole_left",
       "x-to": "hole_right",
@@ -258,6 +270,34 @@
       "x-group": "Holes",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "hole_opening_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside span of a tube position along X. For a circular hole this equals the diameter.",
+      "x-measurement": "Horizontally along X between the left and right inside faces of the empty rack opening.",
+      "x-from": "hole_left",
+      "x-to": "hole_right",
+      "x-label": "Hole Opening Length (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm"
+    },
+    "hole_opening_width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside span of a tube position along Y. Rectangular openings can have unequal length and width.",
+      "x-measurement": "Horizontally along Y between the back and front inside faces of the empty rack opening.",
+      "x-from": "hole_back",
+      "x-to": "hole_front",
+      "x-label": "Hole Opening Width (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm"
     },
     "hole_depth_mm": {
       "type": [
@@ -290,12 +330,51 @@
       "x-group": "Holes",
       "x-unit": "mm"
     },
+    "seated_rim_z_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if the tube is ambiguous.",
+      "x-measurement": "Vertically from the rack resting plane up to the rim of the fully seated tube with the cap and rack lid removed.",
+      "x-from": "resting_plane",
+      "x-to": "seated_tube_rim",
+      "x-label": "Seated Rim Z (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm"
+    },
+    "seated_cap_top_z_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if the tube or cap is ambiguous.",
+      "x-measurement": "Vertically from the rack resting plane up to the highest point of the fully seated tube with its cap closed and the rack lid removed.",
+      "x-from": "resting_plane",
+      "x-to": "seated_tube_top",
+      "x-not": "Not Tube Protrusion, which starts at the top of the rack.",
+      "x-label": "Seated Cap Top Z (mm)",
+      "x-group": "Holes",
+      "x-unit": "mm"
+    },
     "compatible_tube_name": {
       "type": "string",
       "default": "",
-      "description": "A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of it.",
+      "description": "A tube the rack accepts, identified by its catalog name or manufacturer description. When reporting seated heights or protrusion, specify the exact tube used here.",
       "x-label": "Compatible Tube",
       "x-group": "Holes"
+    },
+    "compatible_tube_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty list means compatibility is unknown.",
+      "x-label": "Compatible Tube IDs",
+      "x-group": "Compatibility"
     },
     "rack_material": {
       "type": "string",
@@ -341,14 +420,17 @@
       "x-group": "Features",
       "x-inferable": true
     },
-    "has_twistlock": {
+    "compatible_lid_ids": {
+      "$ref": "common.schema.json#/$defs/compatible_lid_ids"
+    },
+    "prevents_tube_rotation": {
       "type": [
         "boolean",
         "null"
       ],
       "default": null,
-      "description": "Whether the rack stops tubes from turning, so that screw caps can be removed and replaced without holding the tubes.",
-      "x-label": "Twist Lock",
+      "description": "Whether the rack keeps tubes from turning during screw cap removal or replacement, for example with a TwistLock feature.",
+      "x-label": "Prevents Tube Rotation",
       "x-group": "Features",
       "x-inferable": true
     },
@@ -410,6 +492,15 @@
       "x-label": "Default Grip Offset (mm)",
       "x-group": "Handling",
       "x-unit": "mm"
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
+    },
+    "definition_revision": {
+      "$ref": "common.schema.json#/$defs/definition_revision"
+    },
+    "source_revision": {
+      "$ref": "common.schema.json#/$defs/source_revision"
     },
     "manufacturer_certified": {
       "$ref": "common.schema.json#/$defs/manufacturer_certified"

@@ -17,5 +17,5 @@ string how = field.Measurement;  // "Vertically from the resting plane up to ...
 ```
 
 Use System.Text.Json; Newtonsoft.Json does not see the property names. Also included: classes of known values such as
-`WellShapes`, `ReferencePoints`, `LabwareConstants`, and `LabwareSchemas.Read("plate.schema.json")` for the
+`WellOpeningShapes`, `ReferencePoints`, `LabwareConstants`, and `LabwareSchemas.Read("plate.schema.json")` for the
 JSON Schema. Fields the package does not know are kept in `Extra`.

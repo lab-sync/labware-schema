@@ -70,18 +70,25 @@ pub struct PlateDefinition {
     /// Measured: Vertically from the resting plane up to the highest point of the plate. No lid,
     /// seal or contents.
     ///
-    /// Not the height one plate adds to a stack, which is Stack Height.
+    /// Not the pitch between successive plates in a stack.
     ///
     /// Standard: ANSI/SLAS 2-2004, section 4.1.1.2 (overall plate height).
     #[serde(default)]
     pub height_mm: Option<f64>,
+    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
     /// Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt
     /// the bottom outside flange. 0 on a plate with no skirt.
     ///
     /// Measured: Vertically from the resting plane up to the top edge of the skirt, where the
     /// outside wall steps inward.
     ///
-    /// Not the gap under the wells, which is Plate Bottom Height.
+    /// Not the external clearance under the wells.
     ///
     /// Standard: ANSI/SLAS 3-2004 (flange height).
     #[serde(default)]
@@ -91,7 +98,7 @@ pub struct PlateDefinition {
     /// Measured: Vertically from the resting plane up to the highest point of the lid, with the lid
     /// resting on the plate.
     ///
-    /// Not the height of the lid by itself, and not Lidded Stack Height.
+    /// Not the height of the lid by itself or the pitch between successive lidded plates.
     #[serde(default)]
     pub lidded_height_mm: Option<f64>,
     /// Gap under the wells: how far the outside of the well bottoms sits above the surface the
@@ -105,7 +112,7 @@ pub struct PlateDefinition {
     ///
     /// Standard: ANSI/SLAS 2-2004, section 4.1.3 (external clearance to the plate bottom).
     #[serde(default)]
-    pub plate_bottom_height_mm: Option<f64>,
+    pub well_bottom_clearance_mm: Option<f64>,
     /// How much of a skirt surrounds the base of the plate. This decides how the plate sits in a
     /// nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are
     /// normally skirted.
@@ -117,7 +124,7 @@ pub struct PlateDefinition {
     /// Measured: Horizontally along X between the left and right outside faces of the skirt, at the
     /// height of the top of the skirt.
     ///
-    /// Not the length of the body just above the skirt, which is Above Skirt Length.
+    /// Not the length of the body at its base, just above the skirt.
     #[serde(default)]
     pub top_of_skirt_length_mm: Option<f64>,
     /// Outside width of the skirt at its top edge. Slightly less than Width because molded walls
@@ -137,7 +144,7 @@ pub struct PlateDefinition {
     ///
     /// Not the length of the skirt itself, which is Top of Skirt Length.
     #[serde(default)]
-    pub above_skirt_length_mm: Option<f64>,
+    pub body_base_length_mm: Option<f64>,
     /// Outside width of the plate body where it rises from the skirt, after the wall has stepped
     /// inward.
     ///
@@ -192,12 +199,11 @@ pub struct PlateDefinition {
     /// Standard: ANSI/SLAS 4-2004 (well row position).
     #[serde(default)]
     pub a1_center_y_mm: Option<f64>,
-    /// Spacing between neighboring rows of wells, such as A and B. On a reservoir with a single
-    /// cavity, the spacing of the pyramids or troughs in its floor along Y instead.
+    /// Spacing between adjacent rows of wells or cavities, such as A and B. Use Floor Row Pitch for
+    /// the pattern inside a cavity.
     ///
-    /// Measured: Horizontally along Y from the center of a well in one row to the center of the
-    /// well in the same column of the next row. 0 when there is only one row and no floor pattern
-    /// along Y.
+    /// Measured: Horizontally along Y between the centers of wells in the same column of successive
+    /// rows. Zero for a single row, even when the floor has a pattern.
     ///
     /// Not the gap between the walls of two wells, and not the spacing within a row, which is
     /// Column Pitch.
@@ -205,12 +211,11 @@ pub struct PlateDefinition {
     /// Standard: ANSI/SLAS 4-2004 (well row position).
     #[serde(default)]
     pub row_pitch_mm: Option<f64>,
-    /// Spacing between neighboring columns of wells, such as 1 and 2. On a reservoir with a single
-    /// cavity, the spacing of the pyramids or troughs in its floor along X instead.
+    /// Spacing between adjacent columns of wells or cavities, such as 1 and 2. Use Floor Column
+    /// Pitch for the pattern inside a cavity.
     ///
-    /// Measured: Horizontally along X from the center of a well in one column to the center of the
-    /// well in the same row of the next column. 0 when there is only one column and no floor
-    /// pattern along X.
+    /// Measured: Horizontally along X between the centers of wells in the same row of successive
+    /// columns. Zero for a single column, even when the floor has a pattern.
     ///
     /// Not the gap between the walls of two wells, and not the spacing within a column, which is
     /// Row Pitch.
@@ -221,16 +226,27 @@ pub struct PlateDefinition {
     /// Total volume one well holds when filled to the brim. Also called total well volume or full
     /// capacity.
     ///
-    /// Measured: Liquid level with the well opening, with a flat surface. Where only a smaller
-    /// recommended maximum is published, leave this unset and note the published figure in the
-    /// description.
+    /// Measured: Liquid level with the well opening, with a flat surface. If only a recommended
+    /// maximum is published, record it under Max Working Well Volume and leave this field unset.
     ///
     /// Not the working volume, which is the smaller amount recommended for use.
     #[serde(default)]
     pub max_well_volume_ul: Option<f64>,
-    /// Shape of the well opening seen from above.
+    /// The smallest volume the manufacturer recommends for use in one well or reservoir cavity.
+    ///
+    /// Measured: Use the published lower working limit per well. Leave unset if the manufacturer
+    /// gives only the maximum working volume or the full capacity.
     #[serde(default)]
-    pub well_shape: Option<String>,
+    pub min_working_well_volume_ul: Option<f64>,
+    /// The largest volume the manufacturer recommends for use in one well or reservoir cavity.
+    ///
+    /// Measured: Use the published upper working limit per well. Leave unset if the manufacturer
+    /// gives only the minimum working volume or the full capacity.
+    #[serde(default)]
+    pub max_working_well_volume_ul: Option<f64>,
+    /// Outline of a well opening viewed from above, independent of the shape of the floor.
+    #[serde(default)]
+    pub well_opening_shape: Option<String>,
     /// Inside size of the well opening along X. The diameter of a circular well; the
     /// corner-to-corner distance of a diamond well.
     ///
@@ -247,6 +263,15 @@ pub struct PlateDefinition {
     /// Not the size at the bottom of the well, which is smaller when the walls taper.
     #[serde(default)]
     pub well_width_mm: Option<f64>,
+    /// Inside radius of a rounded corner on a square, rectangular or diamond-shaped opening. Zero
+    /// for a sharp corner.
+    ///
+    /// Measured: In the horizontal plane of the opening, from the center of the corner arc to the
+    /// inside wall. Leave unset for a circular opening.
+    ///
+    /// Not the radius where the wall meets the floor.
+    #[serde(default)]
+    pub well_opening_corner_radius_mm: Option<f64>,
     /// Full inside depth of the well, down to its deepest point.
     ///
     /// Measured: Vertically from the well opening down to the lowest point inside the well. Where
@@ -258,15 +283,15 @@ pub struct PlateDefinition {
     /// Standard: ANSI/SLAS 6-2012, section 3.9 (well depth).
     #[serde(default)]
     pub well_depth_mm: Option<f64>,
-    /// Shape of the inside bottom of the well. Several names mean the same geometry; each value's
-    /// definition says which.
+    /// Shape of the inside bottom of the well. For a patterned reservoir, describe the repeating
+    /// features separately in the reservoir floor fields.
     #[serde(default)]
     pub well_bottom_shape: Option<String>,
     /// Inside size of the well along X at the level where the shaped bottom begins. On a flat well,
     /// the size of the flat floor.
     ///
-    /// Measured: Horizontally along X between the inside walls, at Well Bottom Edge Depth. Measured
-    /// to the sharp corner, ignoring any small fillet.
+    /// Measured: Horizontally along X between the inside walls, at Well Bottom Transition Depth.
+    /// Measured to the sharp corner, ignoring any small fillet.
     ///
     /// Not the size of the opening, which is Well Length.
     ///
@@ -276,35 +301,110 @@ pub struct PlateDefinition {
     /// Inside size of the well along Y at the level where the shaped bottom begins. On a flat well,
     /// the size of the flat floor.
     ///
-    /// Measured: Horizontally along Y between the inside walls, at Well Bottom Edge Depth. Measured
-    /// to the sharp corner, ignoring any small fillet.
+    /// Measured: Horizontally along Y between the inside walls, at Well Bottom Transition Depth.
+    /// Measured to the sharp corner, ignoring any small fillet.
     ///
     /// Not the size of the opening, which is Well Width.
     ///
     /// Standard: ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells).
     #[serde(default)]
     pub well_bottom_edge_width_mm: Option<f64>,
-    /// Depth at which the straight part of the well ends and the cone, dome or pyramid begins.
-    /// Equal to Well Depth on a flat well, and less on every other shape.
+    /// Depth at which the straight part of the well ends and the shaped bottom begins. For a flat
+    /// well without a fillet, use the full well depth.
     ///
-    /// Measured: Vertically from the well opening down to the level where the wall turns into the
-    /// shaped bottom.
+    /// Measured: Vertically from the well opening down to the start of the bottom profile. On a
+    /// C-bottom well, use the point where the wall becomes tangent to the fillet.
     ///
     /// Not the height of the shaped bottom itself (that is Well Depth minus this value), and not
     /// the gap under the plate.
     #[serde(default)]
-    pub well_bottom_edge_depth_mm: Option<f64>,
+    pub well_bottom_transition_depth_mm: Option<f64>,
+    /// Inside radius of the curved transition from the side wall to a flat floor, as on a C-bottom
+    /// well.
+    ///
+    /// Measured: In a vertical section perpendicular to the wall, from the center of the fillet arc
+    /// to its inside surface. Zero for a sharp junction.
+    ///
+    /// Not the radius of a fully rounded U-bottom or the corner radius seen from above.
+    #[serde(default)]
+    pub well_bottom_fillet_radius_mm: Option<f64>,
     /// Thickness of the material forming the bottom of the well. Given in micrometers, not
     /// millimeters: 0.19 mm is 190.
     ///
     /// Measured: Vertically through the bottom, from the inside surface at the lowest point of the
     /// well to the outside surface below it. The average over the plate where the source gives one.
     ///
-    /// Not Plate Bottom Height, which is the air gap below this material.
+    /// Not the clearance between the resting plane and the outside of the well bottom.
     ///
     /// Standard: ANSI/SLAS 6-2012, section 3.10 (bottom thickness).
     #[serde(default)]
     pub well_bottom_thickness_um: Option<f64>,
+    /// Nominal height of the inside floor of a flat-bottom well above the resting plane.
+    ///
+    /// Measured: Vertically up from the resting plane to the inside floor at the well center. Use a
+    /// published nominal value for the plate.
+    ///
+    /// Not the clearance to the outside of the well bottom, which excludes the bottom material.
+    ///
+    /// Standard: ANSI/SLAS 6-2012, section 3.6 (well bottom elevation).
+    #[serde(default)]
+    pub well_bottom_elevation_mm: Option<f64>,
+    /// Maximum permitted difference in well bottom elevation across one flat-bottom plate.
+    ///
+    /// Measured: Subtract the lowest elevation at any well center from the highest one on the same
+    /// plate, both measured from the resting plane. Record the published upper limit.
+    ///
+    /// Not the variation within one well or the tolerance on nominal elevation.
+    ///
+    /// Standard: ANSI/SLAS 6-2012, section 3.7 (well bottom elevation variation).
+    #[serde(default)]
+    pub well_bottom_elevation_variation_mm: Option<f64>,
+    /// Shape of a repeating feature inside a reservoir cavity. Use Floor Rows and Floor Columns to
+    /// specify the layout within each cavity.
+    #[serde(default)]
+    pub floor_feature_shape: Option<String>,
+    /// Number of rows of floor features in each cavity. Count features within a single cavity even
+    /// when the reservoir contains several cavities.
+    #[serde(default, deserialize_with = "whole_number")]
+    pub floor_rows: Option<u32>,
+    /// Number of columns of floor features in each cavity. Count features within a single cavity
+    /// even when the reservoir contains several cavities.
+    #[serde(default, deserialize_with = "whole_number")]
+    pub floor_columns: Option<u32>,
+    /// Distance along X from the left inside edge of the cavity opening to the center of the first
+    /// floor feature.
+    ///
+    /// Measured: In top view, measure along X from the left bound of the opening to the feature in
+    /// the back row and leftmost column of this cavity.
+    ///
+    /// Not a distance from the outside of the plate.
+    #[serde(default)]
+    pub floor_first_center_x_mm: Option<f64>,
+    /// Distance along Y from the back inside edge of the cavity opening to the center of the first
+    /// floor feature.
+    ///
+    /// Measured: In top view, measure along Y from the back bound of the opening to the feature in
+    /// the back row and leftmost column of this cavity.
+    ///
+    /// Not a distance from the outside of the plate.
+    #[serde(default)]
+    pub floor_first_center_y_mm: Option<f64>,
+    /// Spacing along Y between adjacent rows of floor features in a single reservoir cavity.
+    ///
+    /// Measured: Measure center to center along Y between features in the same column of the
+    /// pattern. Zero for a single row of features.
+    ///
+    /// Not the spacing between rows of separate cavities.
+    #[serde(default)]
+    pub floor_row_pitch_mm: Option<f64>,
+    /// Spacing along X between adjacent columns of floor features in a single reservoir cavity.
+    ///
+    /// Measured: Measure center to center along X between features in the same row of the pattern.
+    /// Zero for a single column of features.
+    ///
+    /// Not the spacing between columns of separate cavities.
+    #[serde(default)]
+    pub floor_column_pitch_mm: Option<f64>,
     /// Material of the plate body, such as polystyrene or polypropylene. Use the well bottom fields
     /// for a bottom made of something else.
     #[serde(default)]
@@ -319,24 +419,32 @@ pub struct PlateDefinition {
     /// below.
     #[serde(default)]
     pub well_bottom_color: String,
-    /// Height each extra plate adds to a stack of plates without lids. Smaller than Height when
-    /// plates nest into each other. A stack of n plates is Height + (n - 1) x Stack Height.
+    /// Whether the manufacturer supplies a lid with this plate. A separately available lid can fit
+    /// even when the plate is sold without one.
+    #[serde(default)]
+    pub lid_included: Option<bool>,
+    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is
+    /// unknown. A compatible lid may be sold separately.
+    #[serde(default)]
+    pub compatible_lid_ids: Vec<String>,
+    /// Vertical pitch between identical plates stacked without lids. A stack of n plates has the
+    /// height of one plate plus (n - 1) times this pitch.
     ///
     /// Measured: Vertically from the resting plane of one plate to the resting plane of an
     /// identical plate stacked directly on it. No lids.
     ///
     /// Not the overall height of one plate, and not the height of a whole stack.
     #[serde(default)]
-    pub stack_height_mm: Option<f64>,
-    /// Height each extra plate adds to a stack in which every plate has its lid on. A stack of n
-    /// lidded plates is Lidded Height + (n - 1) x Lidded Stack Height.
+    pub stack_pitch_mm: Option<f64>,
+    /// Vertical pitch between identical plates stacked with lids on every plate. A stack of n
+    /// lidded plates has the height of one lidded plate plus (n - 1) times this pitch.
     ///
     /// Measured: Vertically from the resting plane of one lidded plate to the resting plane of an
     /// identical lidded plate stacked directly on it.
     ///
     /// Not the overall height of one lidded plate, which is Lidded Height.
     #[serde(default)]
-    pub lidded_stack_height_mm: Option<f64>,
+    pub lidded_stack_pitch_mm: Option<f64>,
     /// How far a robot should raise the lid straight up when removing it, so that it clears the
     /// plate before moving sideways.
     ///
@@ -400,7 +508,7 @@ pub struct PlateDefinition {
     /// Measured: Vertically from the top deck, the flat surface between the wells, up to the rim of
     /// the collar.
     ///
-    /// Not the wall around the whole plate, which is Plate Chimney Height.
+    /// Not the height of the perimeter wall around the whole plate.
     #[serde(default)]
     pub well_chimney_height_mm: Option<f64>,
     /// Wall thickness of the raised collar around each well.
@@ -416,7 +524,7 @@ pub struct PlateDefinition {
     ///
     /// Not the collar around each well, which is Well Chimney Height.
     #[serde(default)]
-    pub plate_chimney_height_mm: Option<f64>,
+    pub perimeter_wall_height_mm: Option<f64>,
     /// Thickness of the raised wall around the outer edge of the plate's top.
     ///
     /// Measured: Horizontally from the inside face of the wall to its outside face.
@@ -436,10 +544,18 @@ pub struct PlateDefinition {
     /// Not a statement about the product's own quality certificates.
     #[serde(default)]
     pub manufacturer_certified: bool,
+    /// Revision assigned to this catalog definition independently of the schema package version.
+    /// Preserve the original revision text.
+    #[serde(default)]
+    pub definition_revision: Option<String>,
     /// Web address of the manufacturer's data sheet, drawing or product page that the values came
     /// from.
     #[serde(default)]
     pub data_sheet_url: Option<String>,
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text,
+    /// including any leading zeros.
+    #[serde(default)]
+    pub source_revision: Option<String>,
     /// Web address of a 3D model of the labware, such as a STEP or GLB file.
     #[serde(default)]
     pub model_url: Option<String>,
@@ -461,13 +577,14 @@ impl PlateDefinition {
             length_mm: None,
             width_mm: None,
             height_mm: None,
+            empty_mass_g: None,
             skirt_height_mm: None,
             lidded_height_mm: None,
-            plate_bottom_height_mm: None,
+            well_bottom_clearance_mm: None,
             skirt_type: "skirted".to_owned(),
             top_of_skirt_length_mm: None,
             top_of_skirt_width_mm: None,
-            above_skirt_length_mm: None,
+            body_base_length_mm: None,
             above_skirt_width_mm: None,
             top_of_plate_length_mm: None,
             top_of_plate_width_mm: None,
@@ -478,21 +595,36 @@ impl PlateDefinition {
             row_pitch_mm: None,
             column_pitch_mm: None,
             max_well_volume_ul: None,
-            well_shape: None,
+            min_working_well_volume_ul: None,
+            max_working_well_volume_ul: None,
+            well_opening_shape: None,
             well_length_mm: None,
             well_width_mm: None,
+            well_opening_corner_radius_mm: None,
             well_depth_mm: None,
             well_bottom_shape: None,
             well_bottom_edge_length_mm: None,
             well_bottom_edge_width_mm: None,
-            well_bottom_edge_depth_mm: None,
+            well_bottom_transition_depth_mm: None,
+            well_bottom_fillet_radius_mm: None,
             well_bottom_thickness_um: None,
+            well_bottom_elevation_mm: None,
+            well_bottom_elevation_variation_mm: None,
+            floor_feature_shape: None,
+            floor_rows: None,
+            floor_columns: None,
+            floor_first_center_x_mm: None,
+            floor_first_center_y_mm: None,
+            floor_row_pitch_mm: None,
+            floor_column_pitch_mm: None,
             plate_material: String::new(),
             plate_color: String::new(),
             well_bottom_material: String::new(),
             well_bottom_color: String::new(),
-            stack_height_mm: None,
-            lidded_stack_height_mm: None,
+            lid_included: None,
+            compatible_lid_ids: Vec::new(),
+            stack_pitch_mm: None,
+            lidded_stack_pitch_mm: None,
             lid_lift_height_mm: None,
             default_grip_offset_mm: None,
             default_lid_grip_offset_mm: None,
@@ -503,12 +635,14 @@ impl PlateDefinition {
             notch_depth_mm: None,
             well_chimney_height_mm: None,
             well_chimney_thickness_mm: None,
-            plate_chimney_height_mm: None,
+            perimeter_wall_height_mm: None,
             plate_chimney_thickness_mm: None,
             treatment: None,
             sterile: None,
             manufacturer_certified: false,
+            definition_revision: None,
             data_sheet_url: None,
+            source_revision: None,
             model_url: None,
             extra: BTreeMap::new(),
         }
@@ -579,6 +713,14 @@ pub struct TubeDefinition {
     /// Measured: Across the inside of the tube at the rim. Cap removed.
     #[serde(default)]
     pub inner_diameter_mm: Option<f64>,
+    /// Interior depth of the tube, including any tapered or rounded bottom.
+    ///
+    /// Measured: Along the tube axis from the rim down to the deepest point inside the empty tube
+    /// with its cap removed.
+    ///
+    /// Not the outside height, which includes the bottom material and any supporting skirt.
+    #[serde(default)]
+    pub inner_depth_mm: Option<f64>,
     /// Height of the skirt at the base of the tube, the ring that lets a round or conical tube
     /// stand by itself. 0 on a tube without one.
     ///
@@ -620,14 +762,15 @@ pub struct TubeDefinition {
     /// How the cap closes the tube.
     #[serde(default)]
     pub cap_type: String,
-    /// How much height the closed cap adds to the tube. Height + Cap Height = Height With Cap.
+    /// Projection of the fully closed cap above the tube rim. Add this distance to the uncapped
+    /// height to obtain the height with cap.
     ///
     /// Measured: Along the tube's axis from the rim of the tube to the highest point of the closed
     /// cap.
     ///
     /// Not the full height of the cap by itself, part of which sits over or inside the tube.
     #[serde(default)]
-    pub cap_height_mm: Option<f64>,
+    pub cap_projection_above_rim_mm: Option<f64>,
     /// Outside diameter of the cap by itself.
     ///
     /// Measured: Across the outside of the cap at its widest point, ignoring any hinge or tab.
@@ -675,6 +818,21 @@ pub struct TubeDefinition {
     /// Whether the manufacturer certifies the tube free of substances that inhibit PCR.
     #[serde(default)]
     pub pcr_inhibitor_free: Option<bool>,
+    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
+    /// Revision assigned to this catalog definition independently of the schema package version.
+    /// Preserve the original revision text.
+    #[serde(default)]
+    pub definition_revision: Option<String>,
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text,
+    /// including any leading zeros.
+    #[serde(default)]
+    pub source_revision: Option<String>,
     /// Whether the manufacturer itself has confirmed the values in this definition. False means the
     /// values were transcribed or measured by someone else; it does not mean they are wrong.
     ///
@@ -708,6 +866,7 @@ impl TubeDefinition {
             outer_diameter_mm: None,
             outer_diameter_with_cap_mm: None,
             inner_diameter_mm: None,
+            inner_depth_mm: None,
             skirt_height_mm: None,
             bottom_shape: None,
             max_volume_ul: None,
@@ -716,7 +875,7 @@ impl TubeDefinition {
             thread_type: String::new(),
             has_cap: None,
             cap_type: String::new(),
-            cap_height_mm: None,
+            cap_projection_above_rim_mm: None,
             cap_outer_diameter_mm: None,
             cap_color: String::new(),
             has_2d_barcode: None,
@@ -729,6 +888,9 @@ impl TubeDefinition {
             sterile: None,
             dnase_rnase_free: None,
             pcr_inhibitor_free: None,
+            empty_mass_g: None,
+            definition_revision: None,
+            source_revision: None,
             manufacturer_certified: false,
             data_sheet_url: None,
             model_url: None,
@@ -802,14 +964,14 @@ pub struct TubeRackDefinition {
     #[serde(default)]
     pub skirt_height_mm: Option<f64>,
     /// Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height +
-    /// (n - 1) x Stack Height.
+    /// (n - 1) x Stack Pitch.
     ///
     /// Measured: Vertically from the resting plane of one rack to the resting plane of an identical
     /// rack stacked directly on it. No lids or tubes.
     ///
     /// Not the overall height of one rack, and not the height of a whole stack.
     #[serde(default)]
-    pub stack_height_mm: Option<f64>,
+    pub stack_pitch_mm: Option<f64>,
     /// Overall height of the rack with its lid fully seated.
     ///
     /// Measured: Vertically from the resting plane up to the highest point of the lid, with the lid
@@ -872,14 +1034,30 @@ pub struct TubeRackDefinition {
     /// Standard: ANSI/SLAS 4-2004 (well column position).
     #[serde(default)]
     pub column_pitch_mm: Option<f64>,
-    /// Inside size of the hole each tube sits in. For a square hole, the distance between opposite
-    /// walls.
+    /// Outline of a tube position at its opening, viewed from above.
+    #[serde(default)]
+    pub hole_shape: Option<String>,
+    /// Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width
+    /// for noncircular holes.
     ///
     /// Measured: Horizontally across the inside of the hole at its opening.
     ///
     /// Not the diameter of the tube, which is a little smaller.
     #[serde(default)]
     pub hole_diameter_mm: Option<f64>,
+    /// Inside span of a tube position along X. For a circular hole this equals the diameter.
+    ///
+    /// Measured: Horizontally along X between the left and right inside faces of the empty rack
+    /// opening.
+    #[serde(default)]
+    pub hole_opening_length_mm: Option<f64>,
+    /// Inside span of a tube position along Y. Rectangular openings can have unequal length and
+    /// width.
+    ///
+    /// Measured: Horizontally along Y between the back and front inside faces of the empty rack
+    /// opening.
+    #[serde(default)]
+    pub hole_opening_width_mm: Option<f64>,
     /// How deep a tube can sit in the rack.
     ///
     /// Measured: Vertically from the opening of the hole down to the surface that supports the
@@ -896,10 +1074,30 @@ pub struct TubeRackDefinition {
     /// Not the whole height of the tube, part of which sits inside the rack.
     #[serde(default)]
     pub tube_protrusion_mm: Option<f64>,
-    /// A tube the rack is made for, by the tube's name in the catalog or the manufacturer's
-    /// description of it.
+    /// Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if
+    /// the tube is ambiguous.
+    ///
+    /// Measured: Vertically from the rack resting plane up to the rim of the fully seated tube with
+    /// the cap and rack lid removed.
+    #[serde(default)]
+    pub seated_rim_z_mm: Option<f64>,
+    /// Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if
+    /// the tube or cap is ambiguous.
+    ///
+    /// Measured: Vertically from the rack resting plane up to the highest point of the fully seated
+    /// tube with its cap closed and the rack lid removed.
+    ///
+    /// Not Tube Protrusion, which starts at the top of the rack.
+    #[serde(default)]
+    pub seated_cap_top_z_mm: Option<f64>,
+    /// A tube the rack accepts, identified by its catalog name or manufacturer description. When
+    /// reporting seated heights or protrusion, specify the exact tube used here.
     #[serde(default)]
     pub compatible_tube_name: String,
+    /// Names of the tube definitions verified to fit this rack. Use the name field of each
+    /// definition. An empty list means compatibility is unknown.
+    #[serde(default)]
+    pub compatible_tube_ids: Vec<String>,
     /// Material of the rack body, such as polypropylene or polycarbonate.
     #[serde(default)]
     pub rack_material: String,
@@ -916,10 +1114,14 @@ pub struct TubeRackDefinition {
     /// Whether the rack comes with a lid.
     #[serde(default)]
     pub has_lid: Option<bool>,
-    /// Whether the rack stops tubes from turning, so that screw caps can be removed and replaced
-    /// without holding the tubes.
+    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is
+    /// unknown. A compatible lid may be sold separately.
     #[serde(default)]
-    pub has_twistlock: Option<bool>,
+    pub compatible_lid_ids: Vec<String>,
+    /// Whether the rack keeps tubes from turning during screw cap removal or replacement, for
+    /// example with a TwistLock feature.
+    #[serde(default)]
+    pub prevents_tube_rotation: Option<bool>,
     /// Whether the rack holds tubes in place so that they do not lift or fall out when the rack is
     /// moved or turned over.
     #[serde(default)]
@@ -942,6 +1144,21 @@ pub struct TubeRackDefinition {
     /// Not measured to the bottom edge of the gripper pads, and not a sideways shift.
     #[serde(default)]
     pub default_grip_offset_mm: Option<f64>,
+    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
+    /// Revision assigned to this catalog definition independently of the schema package version.
+    /// Preserve the original revision text.
+    #[serde(default)]
+    pub definition_revision: Option<String>,
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text,
+    /// including any leading zeros.
+    #[serde(default)]
+    pub source_revision: Option<String>,
     /// Whether the manufacturer itself has confirmed the values in this definition. False means the
     /// values were transcribed or measured by someone else; it does not mean they are wrong.
     ///
@@ -974,7 +1191,7 @@ impl TubeRackDefinition {
             width_mm: None,
             height_mm: None,
             skirt_height_mm: None,
-            stack_height_mm: None,
+            stack_pitch_mm: None,
             lidded_height_mm: None,
             rows: None,
             columns: None,
@@ -982,21 +1199,31 @@ impl TubeRackDefinition {
             a1_center_y_mm: None,
             row_pitch_mm: None,
             column_pitch_mm: None,
+            hole_shape: None,
             hole_diameter_mm: None,
+            hole_opening_length_mm: None,
+            hole_opening_width_mm: None,
             hole_depth_mm: None,
             tube_protrusion_mm: None,
+            seated_rim_z_mm: None,
+            seated_cap_top_z_mm: None,
             compatible_tube_name: String::new(),
+            compatible_tube_ids: Vec::new(),
             rack_material: String::new(),
             rack_color: String::new(),
             rack_style: String::new(),
             has_open_bottom: None,
             has_lid: None,
-            has_twistlock: None,
+            compatible_lid_ids: Vec::new(),
+            prevents_tube_rotation: None,
             has_tubelock: None,
             has_lidlock: None,
             has_rack_2d_barcode: None,
             has_rack_1d_barcode: None,
             default_grip_offset_mm: None,
+            empty_mass_g: None,
+            definition_revision: None,
+            source_revision: None,
             manufacturer_certified: false,
             data_sheet_url: None,
             model_url: None,
@@ -1033,6 +1260,10 @@ pub struct PipetteTipBoxDefinition {
     /// layers.
     #[serde(default)]
     pub container_format: Option<String>,
+    /// Number of layers of tips supplied together. A single deck of tips counts as one layer
+    /// regardless of its row and column counts.
+    #[serde(default, deserialize_with = "whole_number")]
+    pub tip_layer_count: Option<u32>,
     /// Outside length of the base footprint, along the direction in which column numbers increase
     /// (X). 127.76 mm on standard-footprint labware.
     ///
@@ -1055,19 +1286,20 @@ pub struct PipetteTipBoxDefinition {
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
     #[serde(default)]
     pub width_mm: Option<f64>,
-    /// Height of the box up to the deck, the perforated surface the tips hang in.
+    /// Height up to the top of the perforated deck that supports the tips. In a multilayer stack
+    /// use the uppermost seated deck.
     ///
     /// Measured: Vertically from the resting plane up to the top of the deck. No lid.
     ///
     /// Not the overall height, which also includes the part of the tips above the deck.
     #[serde(default)]
-    pub box_height_mm: Option<f64>,
-    /// Overall height of the box without its lid and with a full set of tips. Box Height + Tip
+    pub tip_deck_height_mm: Option<f64>,
+    /// Overall height of the box without its lid and with a full set of tips. Tip Deck Height + Tip
     /// Protrusion = Height.
     ///
     /// Measured: Vertically from the resting plane up to the top of the seated tips. No lid.
     ///
-    /// Not the height of the box without tips, which is Box Height.
+    /// Not the height of the box without tips, which is Tip Deck Height.
     #[serde(default)]
     pub height_mm: Option<f64>,
     /// Overall height of the box with its lid closed.
@@ -1086,14 +1318,22 @@ pub struct PipetteTipBoxDefinition {
     #[serde(default)]
     pub skirt_height_mm: Option<f64>,
     /// Height each extra box adds to a stack of boxes without lids. Smaller than Height, because
-    /// the tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Height.
+    /// the tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Pitch.
     ///
     /// Measured: Vertically from the resting plane of one box to the resting plane of an identical
     /// box stacked directly on it. No lids.
     ///
     /// Not the overall height of one box, and not the height of a whole stack.
     #[serde(default)]
-    pub stack_height_mm: Option<f64>,
+    pub stack_pitch_mm: Option<f64>,
+    /// Height between adjacent tip decks within one stack of tips. Leave unset for a single layer.
+    ///
+    /// Measured: Vertically from the top of one deck to the top of the next deck above it, with
+    /// both layers fully seated as supplied.
+    ///
+    /// Not the pitch between two complete boxes stacked on each other.
+    #[serde(default)]
+    pub layer_pitch_mm: Option<f64>,
     /// Number of rows of tip positions. Rows are lettered from the back (A, B, C, ...) and run left
     /// to right.
     #[serde(default, deserialize_with = "whole_number")]
@@ -1180,21 +1420,29 @@ pub struct PipetteTipBoxDefinition {
     /// Whether the box comes with a lid.
     #[serde(default)]
     pub has_lid: Option<bool>,
+    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is
+    /// unknown. A compatible lid may be sold separately.
+    #[serde(default)]
+    pub compatible_lid_ids: Vec<String>,
     /// Whether the tips in the box have filters.
     #[serde(default)]
     pub is_filtered: Option<bool>,
     /// Whether the box of tips is sold sterile.
     #[serde(default)]
-    pub is_pre_sterile: Option<bool>,
+    pub sterile: Option<bool>,
     /// Whether the box and its tips can be sterilized in an autoclave.
     #[serde(default)]
     pub is_autoclavable: Option<bool>,
-    /// Whether the base of the box has the standard 127.76 x 85.48 mm footprint, so it fits a
-    /// standard nest.
+    /// Whether the box base has the standard ANSI/SLAS 1 footprint with nominal dimensions of
+    /// 127.76 x 85.48 mm. This field covers the footprint only.
     ///
     /// Standard: ANSI/SLAS 1-2004.
     #[serde(default)]
-    pub is_ansi_slas: Option<bool>,
+    pub has_ansi_slas_footprint: Option<bool>,
+    /// Names of the pipette tip definitions verified to fit this box. Use the name field of each
+    /// definition. An empty list means compatibility is unknown.
+    #[serde(default)]
+    pub compatible_tip_ids: Vec<String>,
     /// Pipetting heads or channels the tips fit, such as 1000_uL_channel or 96_multiprobe_head. An
     /// empty list means no information, not that nothing fits.
     #[serde(default)]
@@ -1212,6 +1460,21 @@ pub struct PipetteTipBoxDefinition {
     /// Not measured to the bottom edge of the gripper pads, and not a sideways shift.
     #[serde(default)]
     pub default_grip_offset_mm: Option<f64>,
+    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
+    /// Revision assigned to this catalog definition independently of the schema package version.
+    /// Preserve the original revision text.
+    #[serde(default)]
+    pub definition_revision: Option<String>,
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text,
+    /// including any leading zeros.
+    #[serde(default)]
+    pub source_revision: Option<String>,
     /// Whether the manufacturer itself has confirmed the values in this definition. False means the
     /// values were transcribed or measured by someone else; it does not mean they are wrong.
     ///
@@ -1241,13 +1504,15 @@ impl PipetteTipBoxDefinition {
             part_number: String::new(),
             labware_format: String::new(),
             container_format: None,
+            tip_layer_count: None,
             length_mm: None,
             width_mm: None,
-            box_height_mm: None,
+            tip_deck_height_mm: None,
             height_mm: None,
             lidded_height_mm: None,
             skirt_height_mm: None,
-            stack_height_mm: None,
+            stack_pitch_mm: None,
+            layer_pitch_mm: None,
             rows: None,
             columns: None,
             a1_center_x_mm: None,
@@ -1261,13 +1526,18 @@ impl PipetteTipBoxDefinition {
             box_material: String::new(),
             box_color: String::new(),
             has_lid: None,
+            compatible_lid_ids: Vec::new(),
             is_filtered: None,
-            is_pre_sterile: None,
+            sterile: None,
             is_autoclavable: None,
-            is_ansi_slas: None,
+            has_ansi_slas_footprint: None,
+            compatible_tip_ids: Vec::new(),
             pipetting_channel_compat: Vec::new(),
             platform_compat: Vec::new(),
             default_grip_offset_mm: None,
+            empty_mass_g: None,
+            definition_revision: None,
+            source_revision: None,
             manufacturer_certified: false,
             data_sheet_url: None,
             model_url: None,
@@ -1297,6 +1567,13 @@ pub struct PipetteTipDefinition {
     /// different geometry get their own definition.
     #[serde(default)]
     pub part_number: String,
+    /// Tip size stated by the manufacturer on the package or in the catalog. The actual capacity
+    /// may be larger.
+    ///
+    /// Measured: Use the labeled size of one tip in microliters. Leave unset if only a capacity or
+    /// working range is given.
+    #[serde(default)]
+    pub nominal_volume_ul: Option<f64>,
     /// Total volume the tip holds when filled completely. A filter tip is full when liquid reaches
     /// the filter.
     ///
@@ -1327,6 +1604,19 @@ pub struct PipetteTipDefinition {
     /// Not the length that sticks out once the tip is on a pipette, which is shorter.
     #[serde(default)]
     pub length_mm: Option<f64>,
+    /// Distance the fully mounted tip projects below the reference plane of the head identified by
+    /// Mounted Length Head ID.
+    ///
+    /// Measured: Along the tip axis from the specified head datum down to the open end of a fully
+    /// seated tip. Leave unset if the head or datum is unknown.
+    ///
+    /// Not the overall length of the loose tip.
+    #[serde(default)]
+    pub mounted_length_mm: Option<f64>,
+    /// Identifier of the pipetting head whose mounting datum applies to Mounted Length. Other
+    /// compatible heads may have different mounting depths.
+    #[serde(default)]
+    pub mounted_length_head_id: Option<String>,
     /// Outside diameter of the tip at its wide end, where it fits on the pipette.
     ///
     /// Measured: Across the outside of the tip at its wide end.
@@ -1394,6 +1684,21 @@ pub struct PipetteTipDefinition {
     /// Color of the tip body as sold, such as clear or black. Black usually means a conductive tip.
     #[serde(default)]
     pub color: String,
+    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
+    /// Revision assigned to this catalog definition independently of the schema package version.
+    /// Preserve the original revision text.
+    #[serde(default)]
+    pub definition_revision: Option<String>,
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text,
+    /// including any leading zeros.
+    #[serde(default)]
+    pub source_revision: Option<String>,
     /// Whether the manufacturer itself has confirmed the values in this definition. False means the
     /// values were transcribed or measured by someone else; it does not mean they are wrong.
     ///
@@ -1421,10 +1726,13 @@ impl PipetteTipDefinition {
             manufacturer: String::new(),
             product_name: String::new(),
             part_number: String::new(),
+            nominal_volume_ul: None,
             volume_ul: None,
             working_volume_ul: None,
             dead_volume_ul: None,
             length_mm: None,
+            mounted_length_mm: None,
+            mounted_length_head_id: None,
             shaft_outer_diameter_mm: None,
             shaft_inner_diameter_mm: None,
             tip_outer_diameter_mm: None,
@@ -1440,6 +1748,9 @@ impl PipetteTipDefinition {
             purity_certifications: Vec::new(),
             material: String::new(),
             color: String::new(),
+            empty_mass_g: None,
+            definition_revision: None,
+            source_revision: None,
             manufacturer_certified: false,
             data_sheet_url: None,
             model_url: None,

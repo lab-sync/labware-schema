@@ -119,18 +119,27 @@ public sealed class PlateDefinition : LabwareDefinition
     /// plate has them.</para>
     /// <para>Measured: Vertically from the resting plane up to the highest point of the plate. No lid, seal
     /// or contents.</para>
-    /// <para>Not the height one plate adds to a stack, which is Stack Height.</para>
+    /// <para>Not the pitch between successive plates in a stack.</para>
     /// <para>Standard: ANSI/SLAS 2-2004, section 4.1.1.2 (overall plate height).</para>
     /// </summary>
     [JsonPropertyName("height_mm")]
     public double? HeightMm { get; set; }
 
     /// <summary>
+    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
+
+    /// <summary>
     /// <para>Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the
     /// bottom outside flange. 0 on a plate with no skirt.</para>
     /// <para>Measured: Vertically from the resting plane up to the top edge of the skirt, where the outside
     /// wall steps inward.</para>
-    /// <para>Not the gap under the wells, which is Plate Bottom Height.</para>
+    /// <para>Not the external clearance under the wells.</para>
     /// <para>Standard: ANSI/SLAS 3-2004 (flange height).</para>
     /// </summary>
     [JsonPropertyName("skirt_height_mm")]
@@ -140,7 +149,7 @@ public sealed class PlateDefinition : LabwareDefinition
     /// <para>Overall height of the plate with its lid fully seated.</para>
     /// <para>Measured: Vertically from the resting plane up to the highest point of the lid, with the lid
     /// resting on the plate.</para>
-    /// <para>Not the height of the lid by itself, and not Lidded Stack Height.</para>
+    /// <para>Not the height of the lid by itself or the pitch between successive lidded plates.</para>
     /// </summary>
     [JsonPropertyName("lidded_height_mm")]
     public double? LiddedHeightMm { get; set; }
@@ -154,8 +163,8 @@ public sealed class PlateDefinition : LabwareDefinition
     /// Bottom Thickness.</para>
     /// <para>Standard: ANSI/SLAS 2-2004, section 4.1.3 (external clearance to the plate bottom).</para>
     /// </summary>
-    [JsonPropertyName("plate_bottom_height_mm")]
-    public double? PlateBottomHeightMm { get; set; }
+    [JsonPropertyName("well_bottom_clearance_mm")]
+    public double? WellBottomClearanceMm { get; set; }
 
     private string _skirtType = "skirted";
     /// <summary>
@@ -174,7 +183,7 @@ public sealed class PlateDefinition : LabwareDefinition
     /// inward.</para>
     /// <para>Measured: Horizontally along X between the left and right outside faces of the skirt, at the
     /// height of the top of the skirt.</para>
-    /// <para>Not the length of the body just above the skirt, which is Above Skirt Length.</para>
+    /// <para>Not the length of the body at its base, just above the skirt.</para>
     /// </summary>
     [JsonPropertyName("top_of_skirt_length_mm")]
     public double? TopOfSkirtLengthMm { get; set; }
@@ -196,8 +205,8 @@ public sealed class PlateDefinition : LabwareDefinition
     /// the top of the skirt.</para>
     /// <para>Not the length of the skirt itself, which is Top of Skirt Length.</para>
     /// </summary>
-    [JsonPropertyName("above_skirt_length_mm")]
-    public double? AboveSkirtLengthMm { get; set; }
+    [JsonPropertyName("body_base_length_mm")]
+    public double? BodyBaseLengthMm { get; set; }
 
     /// <summary>
     /// <para>Outside width of the plate body where it rises from the skirt, after the wall has stepped
@@ -265,10 +274,10 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? A1CenterYMm { get; set; }
 
     /// <summary>
-    /// <para>Spacing between neighboring rows of wells, such as A and B. On a reservoir with a single cavity,
-    /// the spacing of the pyramids or troughs in its floor along Y instead.</para>
-    /// <para>Measured: Horizontally along Y from the center of a well in one row to the center of the well in
-    /// the same column of the next row. 0 when there is only one row and no floor pattern along Y.</para>
+    /// <para>Spacing between adjacent rows of wells or cavities, such as A and B. Use Floor Row Pitch for the
+    /// pattern inside a cavity.</para>
+    /// <para>Measured: Horizontally along Y between the centers of wells in the same column of successive
+    /// rows. Zero for a single row, even when the floor has a pattern.</para>
     /// <para>Not the gap between the walls of two wells, and not the spacing within a row, which is Column
     /// Pitch.</para>
     /// <para>Standard: ANSI/SLAS 4-2004 (well row position).</para>
@@ -277,11 +286,10 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? RowPitchMm { get; set; }
 
     /// <summary>
-    /// <para>Spacing between neighboring columns of wells, such as 1 and 2. On a reservoir with a single
-    /// cavity, the spacing of the pyramids or troughs in its floor along X instead.</para>
-    /// <para>Measured: Horizontally along X from the center of a well in one column to the center of the well
-    /// in the same row of the next column. 0 when there is only one column and no floor pattern along
-    /// X.</para>
+    /// <para>Spacing between adjacent columns of wells or cavities, such as 1 and 2. Use Floor Column Pitch
+    /// for the pattern inside a cavity.</para>
+    /// <para>Measured: Horizontally along X between the centers of wells in the same row of successive
+    /// columns. Zero for a single column, even when the floor has a pattern.</para>
     /// <para>Not the gap between the walls of two wells, and not the spacing within a column, which is Row
     /// Pitch.</para>
     /// <para>Standard: ANSI/SLAS 4-2004 (well column position).</para>
@@ -292,19 +300,34 @@ public sealed class PlateDefinition : LabwareDefinition
     /// <summary>
     /// <para>Total volume one well holds when filled to the brim. Also called total well volume or full
     /// capacity.</para>
-    /// <para>Measured: Liquid level with the well opening, with a flat surface. Where only a smaller
-    /// recommended maximum is published, leave this unset and note the published figure in the
-    /// description.</para>
+    /// <para>Measured: Liquid level with the well opening, with a flat surface. If only a recommended maximum
+    /// is published, record it under Max Working Well Volume and leave this field unset.</para>
     /// <para>Not the working volume, which is the smaller amount recommended for use.</para>
     /// </summary>
     [JsonPropertyName("max_well_volume_ul")]
     public double? MaxWellVolumeUl { get; set; }
 
     /// <summary>
-    /// Shape of the well opening seen from above.
+    /// <para>The smallest volume the manufacturer recommends for use in one well or reservoir cavity.</para>
+    /// <para>Measured: Use the published lower working limit per well. Leave unset if the manufacturer gives
+    /// only the maximum working volume or the full capacity.</para>
     /// </summary>
-    [JsonPropertyName("well_shape")]
-    public string? WellShape { get; set; }
+    [JsonPropertyName("min_working_well_volume_ul")]
+    public double? MinWorkingWellVolumeUl { get; set; }
+
+    /// <summary>
+    /// <para>The largest volume the manufacturer recommends for use in one well or reservoir cavity.</para>
+    /// <para>Measured: Use the published upper working limit per well. Leave unset if the manufacturer gives
+    /// only the minimum working volume or the full capacity.</para>
+    /// </summary>
+    [JsonPropertyName("max_working_well_volume_ul")]
+    public double? MaxWorkingWellVolumeUl { get; set; }
+
+    /// <summary>
+    /// Outline of a well opening viewed from above, independent of the shape of the floor.
+    /// </summary>
+    [JsonPropertyName("well_opening_shape")]
+    public string? WellOpeningShape { get; set; }
 
     /// <summary>
     /// <para>Inside size of the well opening along X. The diameter of a circular well; the corner-to-corner
@@ -325,6 +348,16 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? WellWidthMm { get; set; }
 
     /// <summary>
+    /// <para>Inside radius of a rounded corner on a square, rectangular or diamond-shaped opening. Zero for a
+    /// sharp corner.</para>
+    /// <para>Measured: In the horizontal plane of the opening, from the center of the corner arc to the
+    /// inside wall. Leave unset for a circular opening.</para>
+    /// <para>Not the radius where the wall meets the floor.</para>
+    /// </summary>
+    [JsonPropertyName("well_opening_corner_radius_mm")]
+    public double? WellOpeningCornerRadiusMm { get; set; }
+
+    /// <summary>
     /// <para>Full inside depth of the well, down to its deepest point.</para>
     /// <para>Measured: Vertically from the well opening down to the lowest point inside the well. Where wells
     /// have chimneys, the opening is the rim of the chimney.</para>
@@ -336,8 +369,8 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? WellDepthMm { get; set; }
 
     /// <summary>
-    /// Shape of the inside bottom of the well. Several names mean the same geometry; each value's definition
-    /// says which.
+    /// Shape of the inside bottom of the well. For a patterned reservoir, describe the repeating features
+    /// separately in the reservoir floor fields.
     /// </summary>
     [JsonPropertyName("well_bottom_shape")]
     public string? WellBottomShape { get; set; }
@@ -345,8 +378,8 @@ public sealed class PlateDefinition : LabwareDefinition
     /// <summary>
     /// <para>Inside size of the well along X at the level where the shaped bottom begins. On a flat well, the
     /// size of the flat floor.</para>
-    /// <para>Measured: Horizontally along X between the inside walls, at Well Bottom Edge Depth. Measured to
-    /// the sharp corner, ignoring any small fillet.</para>
+    /// <para>Measured: Horizontally along X between the inside walls, at Well Bottom Transition Depth.
+    /// Measured to the sharp corner, ignoring any small fillet.</para>
     /// <para>Not the size of the opening, which is Well Length.</para>
     /// <para>Standard: ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells).</para>
     /// </summary>
@@ -356,8 +389,8 @@ public sealed class PlateDefinition : LabwareDefinition
     /// <summary>
     /// <para>Inside size of the well along Y at the level where the shaped bottom begins. On a flat well, the
     /// size of the flat floor.</para>
-    /// <para>Measured: Horizontally along Y between the inside walls, at Well Bottom Edge Depth. Measured to
-    /// the sharp corner, ignoring any small fillet.</para>
+    /// <para>Measured: Horizontally along Y between the inside walls, at Well Bottom Transition Depth.
+    /// Measured to the sharp corner, ignoring any small fillet.</para>
     /// <para>Not the size of the opening, which is Well Width.</para>
     /// <para>Standard: ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells).</para>
     /// </summary>
@@ -365,26 +398,117 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? WellBottomEdgeWidthMm { get; set; }
 
     /// <summary>
-    /// <para>Depth at which the straight part of the well ends and the cone, dome or pyramid begins. Equal to
-    /// Well Depth on a flat well, and less on every other shape.</para>
-    /// <para>Measured: Vertically from the well opening down to the level where the wall turns into the
-    /// shaped bottom.</para>
+    /// <para>Depth at which the straight part of the well ends and the shaped bottom begins. For a flat well
+    /// without a fillet, use the full well depth.</para>
+    /// <para>Measured: Vertically from the well opening down to the start of the bottom profile. On a
+    /// C-bottom well, use the point where the wall becomes tangent to the fillet.</para>
     /// <para>Not the height of the shaped bottom itself (that is Well Depth minus this value), and not the
     /// gap under the plate.</para>
     /// </summary>
-    [JsonPropertyName("well_bottom_edge_depth_mm")]
-    public double? WellBottomEdgeDepthMm { get; set; }
+    [JsonPropertyName("well_bottom_transition_depth_mm")]
+    public double? WellBottomTransitionDepthMm { get; set; }
+
+    /// <summary>
+    /// <para>Inside radius of the curved transition from the side wall to a flat floor, as on a C-bottom
+    /// well.</para>
+    /// <para>Measured: In a vertical section perpendicular to the wall, from the center of the fillet arc to
+    /// its inside surface. Zero for a sharp junction.</para>
+    /// <para>Not the radius of a fully rounded U-bottom or the corner radius seen from above.</para>
+    /// </summary>
+    [JsonPropertyName("well_bottom_fillet_radius_mm")]
+    public double? WellBottomFilletRadiusMm { get; set; }
 
     /// <summary>
     /// <para>Thickness of the material forming the bottom of the well. Given in micrometers, not millimeters:
     /// 0.19 mm is 190.</para>
     /// <para>Measured: Vertically through the bottom, from the inside surface at the lowest point of the well
     /// to the outside surface below it. The average over the plate where the source gives one.</para>
-    /// <para>Not Plate Bottom Height, which is the air gap below this material.</para>
+    /// <para>Not the clearance between the resting plane and the outside of the well bottom.</para>
     /// <para>Standard: ANSI/SLAS 6-2012, section 3.10 (bottom thickness).</para>
     /// </summary>
     [JsonPropertyName("well_bottom_thickness_um")]
     public double? WellBottomThicknessUm { get; set; }
+
+    /// <summary>
+    /// <para>Nominal height of the inside floor of a flat-bottom well above the resting plane.</para>
+    /// <para>Measured: Vertically up from the resting plane to the inside floor at the well center. Use a
+    /// published nominal value for the plate.</para>
+    /// <para>Not the clearance to the outside of the well bottom, which excludes the bottom material.</para>
+    /// <para>Standard: ANSI/SLAS 6-2012, section 3.6 (well bottom elevation).</para>
+    /// </summary>
+    [JsonPropertyName("well_bottom_elevation_mm")]
+    public double? WellBottomElevationMm { get; set; }
+
+    /// <summary>
+    /// <para>Maximum permitted difference in well bottom elevation across one flat-bottom plate.</para>
+    /// <para>Measured: Subtract the lowest elevation at any well center from the highest one on the same
+    /// plate, both measured from the resting plane. Record the published upper limit.</para>
+    /// <para>Not the variation within one well or the tolerance on nominal elevation.</para>
+    /// <para>Standard: ANSI/SLAS 6-2012, section 3.7 (well bottom elevation variation).</para>
+    /// </summary>
+    [JsonPropertyName("well_bottom_elevation_variation_mm")]
+    public double? WellBottomElevationVariationMm { get; set; }
+
+    /// <summary>
+    /// Shape of a repeating feature inside a reservoir cavity. Use Floor Rows and Floor Columns to specify
+    /// the layout within each cavity.
+    /// </summary>
+    [JsonPropertyName("floor_feature_shape")]
+    public string? FloorFeatureShape { get; set; }
+
+    /// <summary>
+    /// Number of rows of floor features in each cavity. Count features within a single cavity even when the
+    /// reservoir contains several cavities.
+    /// </summary>
+    [JsonPropertyName("floor_rows")]
+    [JsonConverter(typeof(WholeNumberConverter))]
+    public int? FloorRows { get; set; }
+
+    /// <summary>
+    /// Number of columns of floor features in each cavity. Count features within a single cavity even when
+    /// the reservoir contains several cavities.
+    /// </summary>
+    [JsonPropertyName("floor_columns")]
+    [JsonConverter(typeof(WholeNumberConverter))]
+    public int? FloorColumns { get; set; }
+
+    /// <summary>
+    /// <para>Distance along X from the left inside edge of the cavity opening to the center of the first
+    /// floor feature.</para>
+    /// <para>Measured: In top view, measure along X from the left bound of the opening to the feature in the
+    /// back row and leftmost column of this cavity.</para>
+    /// <para>Not a distance from the outside of the plate.</para>
+    /// </summary>
+    [JsonPropertyName("floor_first_center_x_mm")]
+    public double? FloorFirstCenterXMm { get; set; }
+
+    /// <summary>
+    /// <para>Distance along Y from the back inside edge of the cavity opening to the center of the first
+    /// floor feature.</para>
+    /// <para>Measured: In top view, measure along Y from the back bound of the opening to the feature in the
+    /// back row and leftmost column of this cavity.</para>
+    /// <para>Not a distance from the outside of the plate.</para>
+    /// </summary>
+    [JsonPropertyName("floor_first_center_y_mm")]
+    public double? FloorFirstCenterYMm { get; set; }
+
+    /// <summary>
+    /// <para>Spacing along Y between adjacent rows of floor features in a single reservoir cavity.</para>
+    /// <para>Measured: Measure center to center along Y between features in the same column of the pattern.
+    /// Zero for a single row of features.</para>
+    /// <para>Not the spacing between rows of separate cavities.</para>
+    /// </summary>
+    [JsonPropertyName("floor_row_pitch_mm")]
+    public double? FloorRowPitchMm { get; set; }
+
+    /// <summary>
+    /// <para>Spacing along X between adjacent columns of floor features in a single reservoir cavity.</para>
+    /// <para>Measured: Measure center to center along X between features in the same row of the pattern. Zero
+    /// for a single column of features.</para>
+    /// <para>Not the spacing between columns of separate cavities.</para>
+    /// </summary>
+    [JsonPropertyName("floor_column_pitch_mm")]
+    public double? FloorColumnPitchMm { get; set; }
 
     private string _plateMaterial = "";
     /// <summary>
@@ -432,24 +556,43 @@ public sealed class PlateDefinition : LabwareDefinition
     }
 
     /// <summary>
-    /// <para>Height each extra plate adds to a stack of plates without lids. Smaller than Height when plates
-    /// nest into each other. A stack of n plates is Height + (n - 1) x Stack Height.</para>
+    /// Whether the manufacturer supplies a lid with this plate. A separately available lid can fit even when
+    /// the plate is sold without one.
+    /// </summary>
+    [JsonPropertyName("lid_included")]
+    public bool? LidIncluded { get; set; }
+
+    private List<string> _compatibleLidIds = new List<string>();
+    /// <summary>
+    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
+    /// compatible lid may be sold separately.
+    /// </summary>
+    [JsonPropertyName("compatible_lid_ids")]
+    public List<string> CompatibleLidIds
+    {
+        get => _compatibleLidIds;
+        set => _compatibleLidIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_lid_ids must not be or contain null") : value;
+    }
+
+    /// <summary>
+    /// <para>Vertical pitch between identical plates stacked without lids. A stack of n plates has the height
+    /// of one plate plus (n - 1) times this pitch.</para>
     /// <para>Measured: Vertically from the resting plane of one plate to the resting plane of an identical
     /// plate stacked directly on it. No lids.</para>
     /// <para>Not the overall height of one plate, and not the height of a whole stack.</para>
     /// </summary>
-    [JsonPropertyName("stack_height_mm")]
-    public double? StackHeightMm { get; set; }
+    [JsonPropertyName("stack_pitch_mm")]
+    public double? StackPitchMm { get; set; }
 
     /// <summary>
-    /// <para>Height each extra plate adds to a stack in which every plate has its lid on. A stack of n lidded
-    /// plates is Lidded Height + (n - 1) x Lidded Stack Height.</para>
+    /// <para>Vertical pitch between identical plates stacked with lids on every plate. A stack of n lidded
+    /// plates has the height of one lidded plate plus (n - 1) times this pitch.</para>
     /// <para>Measured: Vertically from the resting plane of one lidded plate to the resting plane of an
     /// identical lidded plate stacked directly on it.</para>
     /// <para>Not the overall height of one lidded plate, which is Lidded Height.</para>
     /// </summary>
-    [JsonPropertyName("lidded_stack_height_mm")]
-    public double? LiddedStackHeightMm { get; set; }
+    [JsonPropertyName("lidded_stack_pitch_mm")]
+    public double? LiddedStackPitchMm { get; set; }
 
     /// <summary>
     /// <para>How far a robot should raise the lid straight up when removing it, so that it clears the plate
@@ -528,7 +671,7 @@ public sealed class PlateDefinition : LabwareDefinition
     /// a plate without them.</para>
     /// <para>Measured: Vertically from the top deck, the flat surface between the wells, up to the rim of the
     /// collar.</para>
-    /// <para>Not the wall around the whole plate, which is Plate Chimney Height.</para>
+    /// <para>Not the height of the perimeter wall around the whole plate.</para>
     /// </summary>
     [JsonPropertyName("well_chimney_height_mm")]
     public double? WellChimneyHeightMm { get; set; }
@@ -547,8 +690,8 @@ public sealed class PlateDefinition : LabwareDefinition
     /// perimeter wall.</para>
     /// <para>Not the collar around each well, which is Well Chimney Height.</para>
     /// </summary>
-    [JsonPropertyName("plate_chimney_height_mm")]
-    public double? PlateChimneyHeightMm { get; set; }
+    [JsonPropertyName("perimeter_wall_height_mm")]
+    public double? PerimeterWallHeightMm { get; set; }
 
     /// <summary>
     /// <para>Thickness of the raised wall around the outer edge of the plate's top.</para>
@@ -580,10 +723,24 @@ public sealed class PlateDefinition : LabwareDefinition
     public bool ManufacturerCertified { get; set; }
 
     /// <summary>
+    /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    /// original revision text.
+    /// </summary>
+    [JsonPropertyName("definition_revision")]
+    public string? DefinitionRevision { get; set; }
+
+    /// <summary>
     /// Web address of the manufacturer's data sheet, drawing or product page that the values came from.
     /// </summary>
     [JsonPropertyName("data_sheet_url")]
     public string? DataSheetUrl { get; set; }
+
+    /// <summary>
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text, including
+    /// any leading zeros.
+    /// </summary>
+    [JsonPropertyName("source_revision")]
+    public string? SourceRevision { get; set; }
 
     /// <summary>
     /// Web address of a 3D model of the labware, such as a STEP or GLB file.
@@ -686,6 +843,15 @@ public sealed class TubeDefinition : LabwareDefinition
     public double? InnerDiameterMm { get; set; }
 
     /// <summary>
+    /// <para>Interior depth of the tube, including any tapered or rounded bottom.</para>
+    /// <para>Measured: Along the tube axis from the rim down to the deepest point inside the empty tube with
+    /// its cap removed.</para>
+    /// <para>Not the outside height, which includes the bottom material and any supporting skirt.</para>
+    /// </summary>
+    [JsonPropertyName("inner_depth_mm")]
+    public double? InnerDepthMm { get; set; }
+
+    /// <summary>
     /// <para>Height of the skirt at the base of the tube, the ring that lets a round or conical tube stand by
     /// itself. 0 on a tube without one.</para>
     /// <para>Measured: Along the tube's axis from the lowest edge of the skirt to its top, where it meets the
@@ -755,13 +921,14 @@ public sealed class TubeDefinition : LabwareDefinition
     }
 
     /// <summary>
-    /// <para>How much height the closed cap adds to the tube. Height + Cap Height = Height With Cap.</para>
+    /// <para>Projection of the fully closed cap above the tube rim. Add this distance to the uncapped height
+    /// to obtain the height with cap.</para>
     /// <para>Measured: Along the tube's axis from the rim of the tube to the highest point of the closed
     /// cap.</para>
     /// <para>Not the full height of the cap by itself, part of which sits over or inside the tube.</para>
     /// </summary>
-    [JsonPropertyName("cap_height_mm")]
-    public double? CapHeightMm { get; set; }
+    [JsonPropertyName("cap_projection_above_rim_mm")]
+    public double? CapProjectionAboveRimMm { get; set; }
 
     /// <summary>
     /// <para>Outside diameter of the cap by itself.</para>
@@ -856,6 +1023,29 @@ public sealed class TubeDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("pcr_inhibitor_free")]
     public bool? PcrInhibitorFree { get; set; }
+
+    /// <summary>
+    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
+
+    /// <summary>
+    /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    /// original revision text.
+    /// </summary>
+    [JsonPropertyName("definition_revision")]
+    public string? DefinitionRevision { get; set; }
+
+    /// <summary>
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text, including
+    /// any leading zeros.
+    /// </summary>
+    [JsonPropertyName("source_revision")]
+    public string? SourceRevision { get; set; }
 
     /// <summary>
     /// <para>Whether the manufacturer itself has confirmed the values in this definition. False means the
@@ -971,13 +1161,13 @@ public sealed class TubeRackDefinition : LabwareDefinition
 
     /// <summary>
     /// <para>Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n
-    /// - 1) x Stack Height.</para>
+    /// - 1) x Stack Pitch.</para>
     /// <para>Measured: Vertically from the resting plane of one rack to the resting plane of an identical
     /// rack stacked directly on it. No lids or tubes.</para>
     /// <para>Not the overall height of one rack, and not the height of a whole stack.</para>
     /// </summary>
-    [JsonPropertyName("stack_height_mm")]
-    public double? StackHeightMm { get; set; }
+    [JsonPropertyName("stack_pitch_mm")]
+    public double? StackPitchMm { get; set; }
 
     /// <summary>
     /// <para>Overall height of the rack with its lid fully seated.</para>
@@ -1050,13 +1240,36 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? ColumnPitchMm { get; set; }
 
     /// <summary>
-    /// <para>Inside size of the hole each tube sits in. For a square hole, the distance between opposite
-    /// walls.</para>
+    /// Outline of a tube position at its opening, viewed from above.
+    /// </summary>
+    [JsonPropertyName("hole_shape")]
+    public string? HoleShape { get; set; }
+
+    /// <summary>
+    /// <para>Inside diameter of a circular tube position. Use Hole Opening Length and Hole Opening Width for
+    /// noncircular holes.</para>
     /// <para>Measured: Horizontally across the inside of the hole at its opening.</para>
     /// <para>Not the diameter of the tube, which is a little smaller.</para>
     /// </summary>
     [JsonPropertyName("hole_diameter_mm")]
     public double? HoleDiameterMm { get; set; }
+
+    /// <summary>
+    /// <para>Inside span of a tube position along X. For a circular hole this equals the diameter.</para>
+    /// <para>Measured: Horizontally along X between the left and right inside faces of the empty rack
+    /// opening.</para>
+    /// </summary>
+    [JsonPropertyName("hole_opening_length_mm")]
+    public double? HoleOpeningLengthMm { get; set; }
+
+    /// <summary>
+    /// <para>Inside span of a tube position along Y. Rectangular openings can have unequal length and
+    /// width.</para>
+    /// <para>Measured: Horizontally along Y between the back and front inside faces of the empty rack
+    /// opening.</para>
+    /// </summary>
+    [JsonPropertyName("hole_opening_width_mm")]
+    public double? HoleOpeningWidthMm { get; set; }
 
     /// <summary>
     /// <para>How deep a tube can sit in the rack.</para>
@@ -1076,16 +1289,47 @@ public sealed class TubeRackDefinition : LabwareDefinition
     [JsonPropertyName("tube_protrusion_mm")]
     public double? TubeProtrusionMm { get; set; }
 
+    /// <summary>
+    /// <para>Height of the open rim for the specific tube identified by Compatible Tube. Leave unset if the
+    /// tube is ambiguous.</para>
+    /// <para>Measured: Vertically from the rack resting plane up to the rim of the fully seated tube with the
+    /// cap and rack lid removed.</para>
+    /// </summary>
+    [JsonPropertyName("seated_rim_z_mm")]
+    public double? SeatedRimZMm { get; set; }
+
+    /// <summary>
+    /// <para>Height of the closed cap for the specific tube identified by Compatible Tube. Leave unset if the
+    /// tube or cap is ambiguous.</para>
+    /// <para>Measured: Vertically from the rack resting plane up to the highest point of the fully seated
+    /// tube with its cap closed and the rack lid removed.</para>
+    /// <para>Not Tube Protrusion, which starts at the top of the rack.</para>
+    /// </summary>
+    [JsonPropertyName("seated_cap_top_z_mm")]
+    public double? SeatedCapTopZMm { get; set; }
+
     private string _compatibleTubeName = "";
     /// <summary>
-    /// A tube the rack is made for, by the tube's name in the catalog or the manufacturer's description of
-    /// it.
+    /// A tube the rack accepts, identified by its catalog name or manufacturer description. When reporting
+    /// seated heights or protrusion, specify the exact tube used here.
     /// </summary>
     [JsonPropertyName("compatible_tube_name")]
     public string CompatibleTubeName
     {
         get => _compatibleTubeName;
         set => _compatibleTubeName = value is null ? throw new JsonException("compatible_tube_name must not be null") : value;
+    }
+
+    private List<string> _compatibleTubeIds = new List<string>();
+    /// <summary>
+    /// Names of the tube definitions verified to fit this rack. Use the name field of each definition. An
+    /// empty list means compatibility is unknown.
+    /// </summary>
+    [JsonPropertyName("compatible_tube_ids")]
+    public List<string> CompatibleTubeIds
+    {
+        get => _compatibleTubeIds;
+        set => _compatibleTubeIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_tube_ids must not be or contain null") : value;
     }
 
     private string _rackMaterial = "";
@@ -1134,12 +1378,24 @@ public sealed class TubeRackDefinition : LabwareDefinition
     [JsonPropertyName("has_lid")]
     public bool? HasLid { get; set; }
 
+    private List<string> _compatibleLidIds = new List<string>();
     /// <summary>
-    /// Whether the rack stops tubes from turning, so that screw caps can be removed and replaced without
-    /// holding the tubes.
+    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
+    /// compatible lid may be sold separately.
     /// </summary>
-    [JsonPropertyName("has_twistlock")]
-    public bool? HasTwistlock { get; set; }
+    [JsonPropertyName("compatible_lid_ids")]
+    public List<string> CompatibleLidIds
+    {
+        get => _compatibleLidIds;
+        set => _compatibleLidIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_lid_ids must not be or contain null") : value;
+    }
+
+    /// <summary>
+    /// Whether the rack keeps tubes from turning during screw cap removal or replacement, for example with a
+    /// TwistLock feature.
+    /// </summary>
+    [JsonPropertyName("prevents_tube_rotation")]
+    public bool? PreventsTubeRotation { get; set; }
 
     /// <summary>
     /// Whether the rack holds tubes in place so that they do not lift or fall out when the rack is moved or
@@ -1175,6 +1431,29 @@ public sealed class TubeRackDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("default_grip_offset_mm")]
     public double? DefaultGripOffsetMm { get; set; }
+
+    /// <summary>
+    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
+
+    /// <summary>
+    /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    /// original revision text.
+    /// </summary>
+    [JsonPropertyName("definition_revision")]
+    public string? DefinitionRevision { get; set; }
+
+    /// <summary>
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text, including
+    /// any leading zeros.
+    /// </summary>
+    [JsonPropertyName("source_revision")]
+    public string? SourceRevision { get; set; }
 
     /// <summary>
     /// <para>Whether the manufacturer itself has confirmed the values in this definition. False means the
@@ -1254,6 +1533,14 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public string? ContainerFormat { get; set; }
 
     /// <summary>
+    /// Number of layers of tips supplied together. A single deck of tips counts as one layer regardless of
+    /// its row and column counts.
+    /// </summary>
+    [JsonPropertyName("tip_layer_count")]
+    [JsonConverter(typeof(WholeNumberConverter))]
+    public int? TipLayerCount { get; set; }
+
+    /// <summary>
     /// <para>Outside length of the base footprint, along the direction in which column numbers increase (X).
     /// 127.76 mm on standard-footprint labware.</para>
     /// <para>Measured: Horizontally between the left and right outside edges of the base, at the resting
@@ -1276,18 +1563,19 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public double? WidthMm { get; set; }
 
     /// <summary>
-    /// <para>Height of the box up to the deck, the perforated surface the tips hang in.</para>
+    /// <para>Height up to the top of the perforated deck that supports the tips. In a multilayer stack use
+    /// the uppermost seated deck.</para>
     /// <para>Measured: Vertically from the resting plane up to the top of the deck. No lid.</para>
     /// <para>Not the overall height, which also includes the part of the tips above the deck.</para>
     /// </summary>
-    [JsonPropertyName("box_height_mm")]
-    public double? BoxHeightMm { get; set; }
+    [JsonPropertyName("tip_deck_height_mm")]
+    public double? TipDeckHeightMm { get; set; }
 
     /// <summary>
-    /// <para>Overall height of the box without its lid and with a full set of tips. Box Height + Tip
+    /// <para>Overall height of the box without its lid and with a full set of tips. Tip Deck Height + Tip
     /// Protrusion = Height.</para>
     /// <para>Measured: Vertically from the resting plane up to the top of the seated tips. No lid.</para>
-    /// <para>Not the height of the box without tips, which is Box Height.</para>
+    /// <para>Not the height of the box without tips, which is Tip Deck Height.</para>
     /// </summary>
     [JsonPropertyName("height_mm")]
     public double? HeightMm { get; set; }
@@ -1311,13 +1599,23 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
 
     /// <summary>
     /// <para>Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the
-    /// tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Height.</para>
+    /// tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Pitch.</para>
     /// <para>Measured: Vertically from the resting plane of one box to the resting plane of an identical box
     /// stacked directly on it. No lids.</para>
     /// <para>Not the overall height of one box, and not the height of a whole stack.</para>
     /// </summary>
-    [JsonPropertyName("stack_height_mm")]
-    public double? StackHeightMm { get; set; }
+    [JsonPropertyName("stack_pitch_mm")]
+    public double? StackPitchMm { get; set; }
+
+    /// <summary>
+    /// <para>Height between adjacent tip decks within one stack of tips. Leave unset for a single
+    /// layer.</para>
+    /// <para>Measured: Vertically from the top of one deck to the top of the next deck above it, with both
+    /// layers fully seated as supplied.</para>
+    /// <para>Not the pitch between two complete boxes stacked on each other.</para>
+    /// </summary>
+    [JsonPropertyName("layer_pitch_mm")]
+    public double? LayerPitchMm { get; set; }
 
     /// <summary>
     /// Number of rows of tip positions. Rows are lettered from the back (A, B, C, ...) and run left to right.
@@ -1442,6 +1740,18 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     [JsonPropertyName("has_lid")]
     public bool? HasLid { get; set; }
 
+    private List<string> _compatibleLidIds = new List<string>();
+    /// <summary>
+    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
+    /// compatible lid may be sold separately.
+    /// </summary>
+    [JsonPropertyName("compatible_lid_ids")]
+    public List<string> CompatibleLidIds
+    {
+        get => _compatibleLidIds;
+        set => _compatibleLidIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_lid_ids must not be or contain null") : value;
+    }
+
     /// <summary>
     /// Whether the tips in the box have filters.
     /// </summary>
@@ -1451,8 +1761,8 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// <summary>
     /// Whether the box of tips is sold sterile.
     /// </summary>
-    [JsonPropertyName("is_pre_sterile")]
-    public bool? IsPreSterile { get; set; }
+    [JsonPropertyName("sterile")]
+    public bool? Sterile { get; set; }
 
     /// <summary>
     /// Whether the box and its tips can be sterilized in an autoclave.
@@ -1461,12 +1771,24 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public bool? IsAutoclavable { get; set; }
 
     /// <summary>
-    /// <para>Whether the base of the box has the standard 127.76 x 85.48 mm footprint, so it fits a standard
-    /// nest.</para>
+    /// <para>Whether the box base has the standard ANSI/SLAS 1 footprint with nominal dimensions of 127.76 x
+    /// 85.48 mm. This field covers the footprint only.</para>
     /// <para>Standard: ANSI/SLAS 1-2004.</para>
     /// </summary>
-    [JsonPropertyName("is_ansi_slas")]
-    public bool? IsAnsiSlas { get; set; }
+    [JsonPropertyName("has_ansi_slas_footprint")]
+    public bool? HasAnsiSlasFootprint { get; set; }
+
+    private List<string> _compatibleTipIds = new List<string>();
+    /// <summary>
+    /// Names of the pipette tip definitions verified to fit this box. Use the name field of each definition.
+    /// An empty list means compatibility is unknown.
+    /// </summary>
+    [JsonPropertyName("compatible_tip_ids")]
+    public List<string> CompatibleTipIds
+    {
+        get => _compatibleTipIds;
+        set => _compatibleTipIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_tip_ids must not be or contain null") : value;
+    }
 
     private List<string> _pipettingChannelCompat = new List<string>();
     /// <summary>
@@ -1501,6 +1823,29 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("default_grip_offset_mm")]
     public double? DefaultGripOffsetMm { get; set; }
+
+    /// <summary>
+    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
+
+    /// <summary>
+    /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    /// original revision text.
+    /// </summary>
+    [JsonPropertyName("definition_revision")]
+    public string? DefinitionRevision { get; set; }
+
+    /// <summary>
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text, including
+    /// any leading zeros.
+    /// </summary>
+    [JsonPropertyName("source_revision")]
+    public string? SourceRevision { get; set; }
 
     /// <summary>
     /// <para>Whether the manufacturer itself has confirmed the values in this definition. False means the
@@ -1563,6 +1908,15 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     }
 
     /// <summary>
+    /// <para>Tip size stated by the manufacturer on the package or in the catalog. The actual capacity may be
+    /// larger.</para>
+    /// <para>Measured: Use the labeled size of one tip in microliters. Leave unset if only a capacity or
+    /// working range is given.</para>
+    /// </summary>
+    [JsonPropertyName("nominal_volume_ul")]
+    public double? NominalVolumeUl { get; set; }
+
+    /// <summary>
     /// <para>Total volume the tip holds when filled completely. A filter tip is full when liquid reaches the
     /// filter.</para>
     /// <para>Measured: From the open end of the tip up to the filter, or up to the end of the pipette when
@@ -1596,6 +1950,23 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("length_mm")]
     public double? LengthMm { get; set; }
+
+    /// <summary>
+    /// <para>Distance the fully mounted tip projects below the reference plane of the head identified by
+    /// Mounted Length Head ID.</para>
+    /// <para>Measured: Along the tip axis from the specified head datum down to the open end of a fully
+    /// seated tip. Leave unset if the head or datum is unknown.</para>
+    /// <para>Not the overall length of the loose tip.</para>
+    /// </summary>
+    [JsonPropertyName("mounted_length_mm")]
+    public double? MountedLengthMm { get; set; }
+
+    /// <summary>
+    /// Identifier of the pipetting head whose mounting datum applies to Mounted Length. Other compatible
+    /// heads may have different mounting depths.
+    /// </summary>
+    [JsonPropertyName("mounted_length_head_id")]
+    public string? MountedLengthHeadId { get; set; }
 
     /// <summary>
     /// <para>Outside diameter of the tip at its wide end, where it fits on the pipette.</para>
@@ -1731,6 +2102,29 @@ public sealed class PipetteTipDefinition : LabwareDefinition
         get => _color;
         set => _color = value is null ? throw new JsonException("color must not be null") : value;
     }
+
+    /// <summary>
+    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
+    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
+
+    /// <summary>
+    /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    /// original revision text.
+    /// </summary>
+    [JsonPropertyName("definition_revision")]
+    public string? DefinitionRevision { get; set; }
+
+    /// <summary>
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text, including
+    /// any leading zeros.
+    /// </summary>
+    [JsonPropertyName("source_revision")]
+    public string? SourceRevision { get; set; }
 
     /// <summary>
     /// <para>Whether the manufacturer itself has confirmed the values in this definition. False means the

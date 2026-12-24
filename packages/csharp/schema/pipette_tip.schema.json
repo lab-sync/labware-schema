@@ -16,7 +16,9 @@
   "x-detect-fields": [
     "shaft_outer_diameter_mm",
     "tip_outer_diameter_mm",
-    "volume_ul"
+    "volume_ul",
+    "mounted_length_head_id",
+    "nominal_volume_ul"
   ],
   "x-default-columns": [
     "manufacturer",
@@ -43,6 +45,18 @@
     },
     "part_number": {
       "$ref": "common.schema.json#/$defs/part_number"
+    },
+    "nominal_volume_ul": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Tip size stated by the manufacturer on the package or in the catalog. The actual capacity may be larger.",
+      "x-measurement": "Use the labeled size of one tip in microliters. Leave unset if only a capacity or working range is given.",
+      "x-label": "Nominal Volume (uL)",
+      "x-group": "Volume",
+      "x-unit": "uL"
     },
     "volume_ul": {
       "type": [
@@ -100,6 +114,31 @@
       "x-group": "Geometry",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "mounted_length_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Distance the fully mounted tip projects below the reference plane of the head identified by Mounted Length Head ID.",
+      "x-measurement": "Along the tip axis from the specified head datum down to the open end of a fully seated tip. Leave unset if the head or datum is unknown.",
+      "x-from": "pipette_head_datum",
+      "x-to": "tip_narrow_end",
+      "x-not": "Not the overall length of the loose tip.",
+      "x-label": "Mounted Length (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm"
+    },
+    "mounted_length_head_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Identifier of the pipetting head whose mounting datum applies to Mounted Length. Other compatible heads may have different mounting depths.",
+      "x-label": "Mounted Length Head ID",
+      "x-group": "Geometry"
     },
     "shaft_outer_diameter_mm": {
       "type": [
@@ -271,6 +310,15 @@
       "description": "Color of the tip body as sold, such as clear or black. Black usually means a conductive tip.",
       "x-label": "Color",
       "x-group": "Materials"
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
+    },
+    "definition_revision": {
+      "$ref": "common.schema.json#/$defs/definition_revision"
+    },
+    "source_revision": {
+      "$ref": "common.schema.json#/$defs/source_revision"
     },
     "manufacturer_certified": {
       "$ref": "common.schema.json#/$defs/manufacturer_certified"

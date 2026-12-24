@@ -14,7 +14,7 @@ KINDS = {
     "list": "list of text",
     "url": "web address",
 }
-UNITS = {"mm": "millimeters", "um": "micrometers", "uL": "microliters", "C": "degrees Celsius"}
+UNITS = {"mm": "millimeters", "um": "micrometers", "uL": "microliters", "C": "degrees Celsius", "g": "grams"}
 
 
 def _missing(f: Field) -> str:
@@ -125,7 +125,7 @@ def _index(model: Model) -> str:
     ]
     out += [
         "",
-        "- [Known values](vocabularies.md): well shapes, skirt types, cap types and so on.",
+        "- [Known values](vocabularies.md): well opening shapes, skirt types, cap types and so on.",
         "- [Reference points](reference-points.md): the planes and edges that measurements run between.",
         "",
         "## Rules that apply everywhere",
@@ -133,7 +133,7 @@ def _index(model: Model) -> str:
         '- **`null` means the manufacturer did not publish the value.** It is not zero, and not "no".',
         "- **0 means there is none**, such as a skirt height of 0 on a plate with no skirt.",
         "- **Measurements are of the item empty, without a lid or cap,** unless the field says otherwise.",
-        "- **Volumes are full to the brim** unless the field is a working or dead volume.",
+        "- **Volumes are full to the brim** unless the field specifies a nominal, working or dead volume.",
         "- **Heights start at the resting plane**, the surface the item stands on.",
         "- **X runs along the columns' numbering (length), Y along the rows' lettering (width).**",
     ]

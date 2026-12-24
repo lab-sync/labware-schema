@@ -38,5 +38,5 @@ def leading_digit(name: str) -> str:
 
 
 def singular(vocabulary: str) -> str:
-    """``well_shapes`` -> ``well_shape``."""
+    """``well_opening_shapes`` -> ``well_opening_shape``."""
     return vocabulary.removesuffix("s")

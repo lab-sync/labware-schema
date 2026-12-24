@@ -58,13 +58,14 @@
 <polygon points="660,385 663,377 657,377" fill="#1d4ed8"/>
 <text x="667" y="369" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Skirt Height</text>
 </g>
-<g data-field="box_height_mm">
+<g data-field="tip_deck_height_mm">
 <path d="M629 215 L763 215" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M643 385 L763 385" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M758 215 L758 385" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="758,215 755,223 761,223" fill="#1d4ed8"/>
 <polygon points="758,385 761,377 755,377" fill="#1d4ed8"/>
-<text x="765" y="304" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Box Height</text>
+<text x="765" y="296.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Tip Deck</text>
+<text x="765" y="311.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
 </g>
 <g data-field="height_mm">
 <path d="M596 165 L843 165" stroke="#93c5fd" stroke-width="1" fill="none"/>

@@ -30,12 +30,12 @@ pub enum DefaultValue {
 pub struct LabwareField {
     /// Name in a record, such as `height_mm`.
     pub key: &'static str,
-    /// Name shown to people, such as `Height (mm)`. Never changes: some apps store values under it.
+    /// Name shown to people, such as `Height (mm)`. Store values by field key.
     pub label: &'static str,
     /// Heading the field is shown under.
     pub group: &'static str,
     pub kind: FieldKind,
-    /// `mm`, `um`, `uL`, `C` or empty.
+    /// `mm`, `um`, `uL`, `C`, `g` or empty.
     pub unit: &'static str,
     /// Whether null is allowed. It means the manufacturer did not publish the value.
     pub nullable: bool,

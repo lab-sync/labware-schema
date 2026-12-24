@@ -15,21 +15,21 @@
 <path d="M246 64 L264 64 L262 86 L248 86Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M276 64 L294 64 L292 86 L278 86Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M306 64 L324 64 L322 86 L308 86Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<g data-field="stack_height_mm">
+<g data-field="stack_pitch_mm">
 <path d="M373 242 L415 242" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M373 320 L415 320" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M410 242 L410 320" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="410,242 407,250 413,250" fill="#1d4ed8"/>
 <polygon points="410,320 413,312 407,312" fill="#1d4ed8"/>
-<text x="417" y="285" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Height</text>
+<text x="417" y="285" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Pitch</text>
 </g>
-<g data-field="stack_height_mm">
+<g data-field="stack_pitch_mm">
 <path d="M373 164 L415 164" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M373 242 L415 242" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M410 164 L410 242" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="410,164 407,172 413,172" fill="#1d4ed8"/>
 <polygon points="410,242 413,234 407,234" fill="#1d4ed8"/>
-<text x="417" y="207" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Height</text>
+<text x="417" y="207" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Stack Pitch</text>
 </g>
 <g data-field="height_mm">
 <path d="M227 64 L160 64" stroke="#93c5fd" stroke-width="1" fill="none"/>

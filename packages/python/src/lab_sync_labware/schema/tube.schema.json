@@ -126,6 +126,21 @@
       "x-unit": "mm",
       "x-inferable": true
     },
+    "inner_depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Interior depth of the tube, including any tapered or rounded bottom.",
+      "x-measurement": "Along the tube axis from the rim down to the deepest point inside the empty tube with its cap removed.",
+      "x-from": "tube_rim",
+      "x-to": "tube_inside_bottom",
+      "x-not": "Not the outside height, which includes the bottom material and any supporting skirt.",
+      "x-label": "Inner Depth (mm)",
+      "x-group": "Geometry",
+      "x-unit": "mm"
+    },
     "skirt_height_mm": {
       "type": [
         "number",
@@ -221,18 +236,18 @@
       "x-label": "Cap Type",
       "x-group": "Cap & Thread"
     },
-    "cap_height_mm": {
+    "cap_projection_above_rim_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "How much height the closed cap adds to the tube. Height + Cap Height = Height With Cap.",
+      "description": "Projection of the fully closed cap above the tube rim. Add this distance to the uncapped height to obtain the height with cap.",
       "x-measurement": "Along the tube's axis from the rim of the tube to the highest point of the closed cap.",
       "x-from": "tube_rim",
       "x-to": "cap_top",
       "x-not": "Not the full height of the cap by itself, part of which sits over or inside the tube.",
-      "x-label": "Cap Height (mm)",
+      "x-label": "Cap Projection Above Rim (mm)",
       "x-group": "Cap & Thread",
       "x-unit": "mm",
       "x-inferable": true
@@ -365,6 +380,15 @@
       "x-label": "PCR Inhibitor Free",
       "x-group": "Storage",
       "x-inferable": true
+    },
+    "empty_mass_g": {
+      "$ref": "common.schema.json#/$defs/empty_mass_g"
+    },
+    "definition_revision": {
+      "$ref": "common.schema.json#/$defs/definition_revision"
+    },
+    "source_revision": {
+      "$ref": "common.schema.json#/$defs/source_revision"
     },
     "manufacturer_certified": {
       "$ref": "common.schema.json#/$defs/manufacturer_certified"
