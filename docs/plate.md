@@ -186,7 +186,7 @@ Mass of one empty item in grams. Exclude packaging, contents, caps and separate 
 
 `skirt_height_mm` · number in millimeters · `null` when not published.
 
-Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt.
+Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt at its base, which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.
 
 **Measured:** Vertically from the resting plane to the top edge of the skirt where the outside wall steps inward. Measure away from any raised center projection.
 
@@ -262,7 +262,7 @@ How much of a skirt surrounds the base of the plate. This decides how the plate 
 
 `semi_skirt_drop_mm` · number in millimeters · `null` when not published.
 
-How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. Applies only when Skirt Type is semi-skirted.
+How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. 0 on a skirted or unskirted plate.
 
 **Measured:** Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.
 

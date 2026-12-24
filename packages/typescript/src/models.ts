@@ -234,7 +234,8 @@ export interface PlateDefinition extends LabwareDefinition {
   empty_mass_g: number | null;
   /**
    * Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom
-   * outside flange. 0 on a plate with no skirt.
+   * outside flange. 0 on a plate with no skirt at its base, which includes a semi-skirted plate; record a
+   * semi-skirt in Semi-Skirt Drop.
    *
    * Measured: Vertically from the resting plane to the top edge of the skirt where the outside wall steps
    * inward. Measure away from any raised center projection.
@@ -294,8 +295,8 @@ export interface PlateDefinition extends LabwareDefinition {
   skirt_type: SkirtType;
   /**
    * How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and
-   * ends above the resting plane, leaving the lower part of the wells exposed. Applies only when Skirt Type
-   * is semi-skirted.
+   * ends above the resting plane, leaving the lower part of the wells exposed. 0 on a skirted or unskirted
+   * plate.
    *
    * Measured: Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate.
    * Away from any notch or cutout in the skirt.

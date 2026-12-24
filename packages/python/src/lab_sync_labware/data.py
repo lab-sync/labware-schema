@@ -124,7 +124,7 @@ _PLATE_FIELDS = (
         nullable=True,
         default=None,
         inferable=True,
-        description="Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt.",
+        description="Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt at its base, which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.",
         measurement="Vertically from the resting plane to the top edge of the skirt where the outside wall steps inward. Measure away from any raised center projection.",
         measured_from="resting_plane",
         measured_to="skirt_top",
@@ -214,7 +214,7 @@ _PLATE_FIELDS = (
         nullable=True,
         default=None,
         inferable=True,
-        description="How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. Applies only when Skirt Type is semi-skirted.",
+        description="How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. 0 on a skirted or unskirted plate.",
         measurement="Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.",
         measured_from="top_deck",
         measured_to="semi_skirt_bottom",
@@ -3488,7 +3488,7 @@ VOCABULARIES: dict[str, tuple[VocabularyValue, ...]] = {
         ),
         VocabularyValue(
             value="semi-skirted",
-            description="A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers.",
+            description="A skirt that hangs from the top deck and ends above the resting plane, on all or some sides, so that the plate fits certain thermal cyclers.",
         ),
         VocabularyValue(
             value="unskirted",

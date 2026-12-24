@@ -158,7 +158,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt.",
+            description: "Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt at its base, which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.",
             measurement: "Vertically from the resting plane to the top edge of the skirt where the outside wall steps inward. Measure away from any raised center projection.",
             measuredFrom: "resting_plane",
             measuredTo: "skirt_top",
@@ -260,7 +260,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. Applies only when Skirt Type is semi-skirted.",
+            description: "How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. 0 on a skirted or unskirted plate.",
             measurement: "Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.",
             measuredFrom: "top_deck",
             measuredTo: "semi_skirt_bottom",
@@ -4744,7 +4744,8 @@ public static class SkirtTypes
     /// </summary>
     public const string Skirted = "skirted";
     /// <summary>
-    /// A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers.
+    /// A skirt that hangs from the top deck and ends above the resting plane, on all or some sides, so that
+    /// the plate fits certain thermal cyclers.
     /// </summary>
     public const string SemiSkirted = "semi-skirted";
     /// <summary>
@@ -4756,7 +4757,7 @@ public static class SkirtTypes
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("skirted", "A full-height skirt on all four sides. The standard shape for robotic handling.", ""),
-        new VocabularyValue("semi-skirted", "A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers.", ""),
+        new VocabularyValue("semi-skirted", "A skirt that hangs from the top deck and ends above the resting plane, on all or some sides, so that the plate fits certain thermal cyclers.", ""),
         new VocabularyValue("unskirted", "No skirt. The plate rests on its wells or in a holder.", ""),
     };
 }
