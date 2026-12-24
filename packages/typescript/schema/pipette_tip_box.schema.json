@@ -85,7 +85,7 @@
       "x-measurement": "Horizontally between the left and right outside edges of the base, at the resting plane. No lid.",
       "x-from": "footprint_left",
       "x-to": "footprint_right",
-      "x-not": "Not the length of the narrower body above the skirt.",
+      "x-not": "Not the length of the narrower body above the flange.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)",
       "x-label": "Length (mm)",
       "x-group": "Dimensions",
@@ -103,7 +103,7 @@
       "x-measurement": "Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.",
       "x-from": "footprint_back",
       "x-to": "footprint_front",
-      "x-not": "Not the width of the narrower body above the skirt.",
+      "x-not": "Not the width of the narrower body above the flange.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)",
       "x-label": "Width (mm)",
       "x-group": "Dimensions",
@@ -162,18 +162,18 @@
       "x-unit": "mm",
       "x-inferable": true
     },
-    "skirt_height_mm": {
+    "flange_height_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Height of the skirt, the wider rim around the base of the box.",
-      "x-measurement": "Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps inward.",
+      "description": "Height of the flange, the wider rim around the base of the box.",
+      "x-measurement": "Vertically from the resting plane up to the top edge of the flange, where the outside wall steps inward.",
       "x-from": "resting_plane",
-      "x-to": "skirt_top",
+      "x-to": "flange_top",
       "x-standard": "ANSI/SLAS 3-2004 (flange height)",
-      "x-label": "Skirt Height (mm)",
+      "x-label": "Flange Height (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
@@ -243,7 +243,7 @@
       "x-measurement": "Horizontally along X from the left outside edge of the footprint to the center of tip position A1.",
       "x-from": "footprint_left",
       "x-to": "a1_center",
-      "x-not": "Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.",
+      "x-not": "Not measured from the edge of the narrower body above the flange, and not from the center of the labware.",
       "x-standard": "ANSI/SLAS 4-2004 (well column position)",
       "x-label": "A1 Center X (mm)",
       "x-group": "Grid",

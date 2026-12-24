@@ -10,85 +10,91 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 <a id="drawing-1"></a>
 
-**Drawing 1. Plate from the front: heights and lengths along X**
+**Drawing 1. The parts of a plate: flange, skirt, top deck and wells**
 
-![Plate from the front: heights and lengths along X](drawings/plate-front.svg)
+![The parts of a plate: flange, skirt, top deck and wells](drawings/plate-parts.svg)
 
 <a id="drawing-2"></a>
 
-**Drawing 2. Plate from the side: widths along Y**
+**Drawing 2. Plate from the front: heights and lengths along X**
 
-![Plate from the side: widths along Y](drawings/plate-side.svg)
+![Plate from the front: heights and lengths along X](drawings/plate-front.svg)
 
 <a id="drawing-3"></a>
 
-**Drawing 3. Front view of the centered skirt projection on a long side**
+**Drawing 3. Plate from the side: widths along Y**
 
-![Front view of the centered skirt projection on a long side](drawings/plate-skirt-projection.svg)
+![Plate from the side: widths along Y](drawings/plate-side.svg)
 
 <a id="drawing-4"></a>
 
-**Drawing 4. Plate from above: footprint and well positions**
+**Drawing 4. Front view of the centered flange projection on a long side**
 
-![Plate from above: footprint and well positions](drawings/plate-top.svg)
+![Front view of the centered flange projection on a long side](drawings/plate-flange-projection.svg)
 
 <a id="drawing-5"></a>
 
-**Drawing 5. One well, cut through the middle and from above**
+**Drawing 5. Plate from above: footprint and well positions**
 
-![One well, cut through the middle and from above](drawings/plate-well.svg)
+![Plate from above: footprint and well positions](drawings/plate-top.svg)
 
 <a id="drawing-6"></a>
 
-**Drawing 6. Well Length and Well Width for each well opening shape**
+**Drawing 6. One well, cut through the middle and from above**
 
-![Well Length and Well Width for each well opening shape](drawings/plate-well-shapes.svg)
+![One well, cut through the middle and from above](drawings/plate-well.svg)
 
 <a id="drawing-7"></a>
 
-**Drawing 7. Inside floor elevations across a flat-bottom plate**
+**Drawing 7. Well Length and Well Width for each well opening shape**
 
-![Inside floor elevations across a flat-bottom plate](drawings/plate-elevation.svg)
+![Well Length and Well Width for each well opening shape](drawings/plate-well-shapes.svg)
 
 <a id="drawing-8"></a>
 
-**Drawing 8. Well bottom fillet in section and opening corner from above**
+**Drawing 8. Inside floor elevations across a flat-bottom plate**
 
-![Well bottom fillet in section and opening corner from above](drawings/plate-radii.svg)
+![Inside floor elevations across a flat-bottom plate](drawings/plate-elevation.svg)
 
 <a id="drawing-9"></a>
 
-**Drawing 9. One reservoir cavity with a patterned floor, from above**
+**Drawing 9. Well bottom fillet in section and opening corner from above**
 
-![One reservoir cavity with a patterned floor, from above](drawings/plate-floor.svg)
+![Well bottom fillet in section and opening corner from above](drawings/plate-radii.svg)
 
 <a id="drawing-10"></a>
 
-**Drawing 10. Raised rims, cut through the edge of the plate**
+**Drawing 10. One reservoir cavity with a patterned floor, from above**
 
-![Raised rims, cut through the edge of the plate](drawings/plate-chimneys.svg)
+![One reservoir cavity with a patterned floor, from above](drawings/plate-floor.svg)
 
 <a id="drawing-11"></a>
 
-**Drawing 11. A semi-skirted plate, cut through its edge**
+**Drawing 11. Raised rims, cut through the edge of the plate**
 
-![A semi-skirted plate, cut through its edge](drawings/plate-semi-skirt.svg)
+![Raised rims, cut through the edge of the plate](drawings/plate-chimneys.svg)
 
 <a id="drawing-12"></a>
 
-**Drawing 12. Corner notches, from above and from the front**
+**Drawing 12. A semi-skirted plate, cut through its edge**
 
-![Corner notches, from above and from the front](drawings/plate-notches.svg)
+![A semi-skirted plate, cut through its edge](drawings/plate-semi-skirt.svg)
 
 <a id="drawing-13"></a>
 
-**Drawing 13. Lids: height, gripping and lifting**
+**Drawing 13. Corner notches, from above and from the front**
 
-![Lids: height, gripping and lifting](drawings/plate-lids.svg)
+![Corner notches, from above and from the front](drawings/plate-notches.svg)
 
 <a id="drawing-14"></a>
 
-**Drawing 14. Plates in a stack**
+**Drawing 14. Lids: height, gripping and lifting**
+
+![Lids: height, gripping and lifting](drawings/plate-lids.svg)
+
+<a id="drawing-15"></a>
+
+**Drawing 15. Plates in a stack**
 
 ![Plates in a stack](drawings/plate-stack.svg)
 
@@ -140,11 +146,11 @@ Outside length of the base footprint, along the direction in which column number
 
 **Measured:** Horizontally between the left and right outside edges of the base, at the resting plane. No lid.
 
-**Careful:** Not the length of the narrower body above the skirt.
+**Careful:** Not the length of the narrower skirt above the flange.
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
 
-**Drawings:** [1](#drawing-1), [4](#drawing-4)
+**Drawings:** [1](#drawing-1), [2](#drawing-2), [5](#drawing-5)
 
 ### Width (mm)
 
@@ -154,11 +160,11 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 **Measured:** Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.
 
-**Careful:** Not the width of the narrower body above the skirt.
+**Careful:** Not the width of the narrower skirt above the flange.
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
 
-**Drawings:** [2](#drawing-2), [4](#drawing-4)
+**Drawings:** [3](#drawing-3), [5](#drawing-5)
 
 ### Height (mm)
 
@@ -172,7 +178,7 @@ Overall height of the plate without a lid. Includes well chimneys and a perimete
 
 **Standard:** ANSI/SLAS 2-2004, section 4.1.1.2 (overall plate height).
 
-**Drawings:** [1](#drawing-1), [10](#drawing-10), [11](#drawing-11), [14](#drawing-14)
+**Drawings:** [1](#drawing-1), [2](#drawing-2), [11](#drawing-11), [12](#drawing-12), [15](#drawing-15)
 
 ### Empty Mass (g)
 
@@ -182,45 +188,45 @@ Mass of one empty item in grams. Exclude packaging, contents, caps and separate 
 
 **Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
-### Skirt Height (mm)
+### Flange Height (mm)
 
-`skirt_height_mm` · number in millimeters · `null` when not published.
+`flange_height_mm` · number in millimeters · `null` when not published.
 
-Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt at its base, which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.
+Height of the flange, the wider rim around the base of the plate. ANSI/SLAS calls it the bottom outside flange; it is often loosely called the skirt. 0 on a plate with no flange, which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.
 
-**Measured:** Vertically from the resting plane to the top edge of the skirt where the outside wall steps inward. Measure away from any raised center projection.
+**Measured:** Vertically from the resting plane to the top edge of the flange where the outside wall steps inward. Measure away from any raised center projection.
 
-**Careful:** Not the external clearance under the wells.
+**Careful:** Not the external clearance under the wells, and not the skirt, the wall that hangs from the top deck, which Skirt Type and Semi-Skirt Drop describe.
 
 **Standard:** ANSI/SLAS 3-2004 (flange height).
 
-**Drawings:** [1](#drawing-1), [3](#drawing-3)
+**Drawings:** [1](#drawing-1), [2](#drawing-2), [4](#drawing-4)
 
-### Skirt Center Projection Length (mm)
+### Flange Center Projection Length (mm)
 
-`skirt_center_projection_length_mm` · number in millimeters · `null` when not published.
+`flange_center_projection_length_mm` · number in millimeters · `null` when not published.
 
-Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the skirt has no center projection.
+Span of the raised rectangular section centered on a long side of the flange. Use 0 when the flange has no center projection.
 
-**Measured:** Along X between the left and right edges of the projection where it rises from the ordinary skirt. Measure one projection even when both long sides have one.
+**Measured:** Along X between the left and right edges of the projection where it rises from the ordinary flange. Measure one projection even when both long sides have one.
 
 **Standard:** ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1.
 
-**Drawings:** [3](#drawing-3)
+**Drawings:** [1](#drawing-1), [4](#drawing-4)
 
-### Skirt Center Projection Height (mm)
+### Flange Center Projection Height (mm)
 
-`skirt_center_projection_height_mm` · number in millimeters · `null` when not published.
+`flange_center_projection_height_mm` · number in millimeters · `null` when not published.
 
-Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center projection.
+Height of the flange at the raised center of a long side. Use 0 when the flange has no center projection.
 
-**Measured:** Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Skirt Height to get the rise above the surrounding skirt.
+**Measured:** Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Flange Height to get the rise above the surrounding flange.
 
-**Careful:** Not the additional rise above the surrounding skirt.
+**Careful:** Not the additional rise above the surrounding flange.
 
 **Standard:** ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1.
 
-**Drawings:** [3](#drawing-3)
+**Drawings:** [1](#drawing-1), [4](#drawing-4)
 
 ### Lidded Height (mm)
 
@@ -232,7 +238,7 @@ Overall height of the plate with the lid named in reference_lid_name fully seate
 
 **Careful:** Not the height of the lid by itself or the pitch between successive lidded plates.
 
-**Drawings:** [13](#drawing-13), [14](#drawing-14)
+**Drawings:** [14](#drawing-14), [15](#drawing-15)
 
 ### Well Bottom Clearance (mm)
 
@@ -246,13 +252,13 @@ Gap under the wells: how far the outside of the well bottoms sits above the surf
 
 **Standard:** ANSI/SLAS 2-2004, section 4.1.3 (external clearance to the plate bottom).
 
-**Drawings:** [5](#drawing-5)
+**Drawings:** [6](#drawing-6)
 
 ### Skirt Type
 
 `skirt_type` · text · `skirted` when left out.
 
-How much of a skirt surrounds the base of the plate. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.
+How far the skirt, the outer wall that hangs from the edge of the top deck, reaches down around the wells. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.
 
 **Known values** (others are allowed): [see definitions](vocabularies.md#skirt_types)
 
@@ -266,57 +272,57 @@ How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the
 
 **Measured:** Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.
 
-**Careful:** Not Skirt Height, which is measured up from the resting plane on a skirted plate.
+**Careful:** Not Flange Height, which is measured up from the resting plane to the top of the rim at the base of a plate.
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [1](#drawing-1), [12](#drawing-12)
 
-### Top of Skirt Length (mm)
+### Top of Flange Length (mm)
 
-`top_of_skirt_length_mm` · number in millimeters · `null` when not published.
+`top_of_flange_length_mm` · number in millimeters · `null` when not published.
 
-Outside length of the skirt at its top edge. Slightly less than Length because molded walls lean inward.
+Outside length of the flange at its top edge. Slightly less than Length because molded walls lean inward.
 
-**Measured:** Horizontally along X between the left and right outside faces of the skirt, at the height of the top of the skirt.
+**Measured:** Horizontally along X between the left and right outside faces of the flange, at the height of the top of the flange.
 
-**Careful:** Not the length of the body at its base, just above the skirt.
+**Careful:** Not the length of the skirt just above the flange, which is Skirt Above Flange Length.
 
-**Drawings:** [1](#drawing-1)
+**Drawings:** [1](#drawing-1), [2](#drawing-2)
 
-### Top of Skirt Width (mm)
+### Top of Flange Width (mm)
 
-`top_of_skirt_width_mm` · number in millimeters · `null` when not published.
+`top_of_flange_width_mm` · number in millimeters · `null` when not published.
 
-Outside width of the skirt at its top edge. Slightly less than Width because molded walls lean inward.
+Outside width of the flange at its top edge. Slightly less than Width because molded walls lean inward.
 
-**Measured:** Horizontally along Y between the back and front outside faces of the skirt, at the height of the top of the skirt.
+**Measured:** Horizontally along Y between the back and front outside faces of the flange, at the height of the top of the flange.
 
-**Careful:** Not the width of the body just above the skirt, which is Body Base Width.
+**Careful:** Not the width of the skirt just above the flange, which is Skirt Above Flange Width.
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
-### Body Base Length (mm)
+### Skirt Above Flange Length (mm)
 
-`body_base_length_mm` · number in millimeters · `null` when not published.
+`skirt_above_flange_length_mm` · number in millimeters · `null` when not published.
 
-Outside length of the plate body where it rises from the skirt, after the wall has stepped inward.
+Outside length of the skirt, the plate's outer wall, where it rises from the flange after stepping inward.
 
-**Measured:** Horizontally along X between the left and right outside faces of the body, just above the top of the skirt.
+**Measured:** Horizontally along X between the left and right outside faces of the skirt, just above the top of the flange.
 
-**Careful:** Not the length of the skirt itself, which is Top of Skirt Length.
+**Careful:** Not the length of the flange itself, which is Top of Flange Length.
 
-**Drawings:** [1](#drawing-1)
+**Drawings:** [1](#drawing-1), [2](#drawing-2)
 
-### Body Base Width (mm)
+### Skirt Above Flange Width (mm)
 
-`body_base_width_mm` · number in millimeters · `null` when not published.
+`skirt_above_flange_width_mm` · number in millimeters · `null` when not published.
 
-Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.
+Outside width of the skirt, the plate's outer wall, where it rises from the flange after stepping inward.
 
-**Measured:** Horizontally along Y between the back and front outside faces of the body, just above the top of the skirt.
+**Measured:** Horizontally along Y between the back and front outside faces of the skirt, just above the top of the flange.
 
-**Careful:** Not the width of the skirt itself, which is Top of Skirt Width.
+**Careful:** Not the width of the flange itself, which is Top of Flange Width.
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Top of Plate Length (mm)
 
@@ -326,7 +332,7 @@ Outside length of the plate body at its top face. This is the part a lid, or the
 
 **Measured:** Horizontally along X between the left and right outside faces of the body, at its top edge. No lid.
 
-**Drawings:** [1](#drawing-1)
+**Drawings:** [1](#drawing-1), [2](#drawing-2)
 
 ### Top of Plate Width (mm)
 
@@ -336,7 +342,7 @@ Outside width of the plate body at its top face. This is the part a lid, or the 
 
 **Measured:** Horizontally along Y between the back and front outside faces of the body, at its top edge. No lid.
 
-**Drawings:** [2](#drawing-2)
+**Drawings:** [3](#drawing-3)
 
 ### Deck Thickness (mm)
 
@@ -348,7 +354,7 @@ Thickness of the top deck, the flat sheet between the wells that the wells hang 
 
 **Careful:** Not Well Bottom Thickness, which is measured through the floor of a well.
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [1](#drawing-1), [12](#drawing-12)
 
 ## Grid
 
@@ -372,11 +378,11 @@ How far the center of well A1 is from the left edge of the footprint. A1 is at t
 
 **Measured:** Horizontally along X from the left outside edge of the footprint to the center of well A1.
 
-**Careful:** Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.
+**Careful:** Not measured from the edge of the narrower skirt above the flange, and not from the center of the labware.
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [4](#drawing-4)
+**Drawings:** [5](#drawing-5)
 
 ### A1 Center Y (mm)
 
@@ -390,7 +396,7 @@ How far the center of well A1 is from the back edge of the footprint, the edge n
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [4](#drawing-4)
+**Drawings:** [5](#drawing-5)
 
 ### Row Pitch (mm)
 
@@ -404,7 +410,7 @@ Spacing between adjacent rows of wells or cavities, such as A and B. Use Floor R
 
 **Standard:** ANSI/SLAS 4-2004 (well row position).
 
-**Drawings:** [4](#drawing-4)
+**Drawings:** [5](#drawing-5)
 
 ### Column Pitch (mm)
 
@@ -418,7 +424,7 @@ Spacing between adjacent columns of wells or cavities, such as 1 and 2. Use Floo
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
-**Drawings:** [4](#drawing-4)
+**Drawings:** [5](#drawing-5)
 
 ## Well
 
@@ -468,7 +474,7 @@ Inside size of the well opening along X. The diameter of a circular well; the co
 
 **Careful:** Not the size at the bottom of the well, which is smaller when the walls taper.
 
-**Drawings:** [5](#drawing-5), [6](#drawing-6)
+**Drawings:** [6](#drawing-6), [7](#drawing-7)
 
 ### Well Width (mm)
 
@@ -480,7 +486,7 @@ Inside size of the well opening along Y. The same as Well Length on circular, sq
 
 **Careful:** Not the size at the bottom of the well, which is smaller when the walls taper.
 
-**Drawings:** [5](#drawing-5), [6](#drawing-6)
+**Drawings:** [6](#drawing-6), [7](#drawing-7)
 
 ### Well Opening Corner Radius (mm)
 
@@ -492,7 +498,7 @@ Inside radius of a rounded corner on a square, rectangular or diamond-shaped ope
 
 **Careful:** Not the radius where the wall meets the floor.
 
-**Drawings:** [8](#drawing-8)
+**Drawings:** [9](#drawing-9)
 
 ### Well Depth (mm)
 
@@ -506,7 +512,7 @@ Full inside depth of the well, down to its deepest point.
 
 **Standard:** ANSI/SLAS 6-2012, section 3.9 (well depth).
 
-**Drawings:** [5](#drawing-5), [10](#drawing-10)
+**Drawings:** [6](#drawing-6), [11](#drawing-11)
 
 ### Well Bottom Shape
 
@@ -530,7 +536,7 @@ Inside size of the well along X at the level where the shaped bottom begins. On 
 
 **Standard:** ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells).
 
-**Drawings:** [5](#drawing-5)
+**Drawings:** [6](#drawing-6)
 
 ### Well Bottom Edge Width (mm)
 
@@ -544,7 +550,7 @@ Inside size of the well along Y at the level where the shaped bottom begins. On 
 
 **Standard:** ANSI/SLAS 6-2012, section 3.11 (well bottom width, flat wells).
 
-**Drawings:** [5](#drawing-5)
+**Drawings:** [6](#drawing-6)
 
 ### Well Bottom Transition Depth (mm)
 
@@ -556,7 +562,7 @@ Depth at which the straight part of the well ends and the shaped bottom begins. 
 
 **Careful:** Not the height of the shaped bottom itself (that is Well Depth minus this value), and not the gap under the plate.
 
-**Drawings:** [5](#drawing-5)
+**Drawings:** [6](#drawing-6)
 
 ### Well Bottom Fillet Radius (mm)
 
@@ -568,7 +574,7 @@ Inside radius of the curved transition from the side wall to a flat floor, as on
 
 **Careful:** Not the radius of a fully rounded U-bottom or the corner radius seen from above.
 
-**Drawings:** [8](#drawing-8)
+**Drawings:** [9](#drawing-9)
 
 ### Well Bottom Thickness (um)
 
@@ -582,7 +588,7 @@ Thickness of the material forming the bottom of the well. Given in micrometers, 
 
 **Standard:** ANSI/SLAS 6-2012, section 3.10 (bottom thickness).
 
-**Drawings:** [5](#drawing-5)
+**Drawings:** [6](#drawing-6)
 
 ### Well Wall Thickness (mm)
 
@@ -594,7 +600,7 @@ Thickness of the side wall of a well. Matters where each well has a wall of its 
 
 **Careful:** Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom Thickness, which is measured through the floor.
 
-**Drawings:** [11](#drawing-11)
+**Drawings:** [1](#drawing-1), [12](#drawing-12)
 
 ### Well Bottom Elevation (mm)
 
@@ -608,7 +614,7 @@ Nominal height of the inside floor of a flat-bottom well above the resting plane
 
 **Standard:** ANSI/SLAS 6-2012, section 3.6 (well bottom elevation).
 
-**Drawings:** [7](#drawing-7)
+**Drawings:** [8](#drawing-8)
 
 ### Well Bottom Elevation Variation (mm)
 
@@ -622,7 +628,7 @@ Maximum permitted difference in well bottom elevation across one flat-bottom pla
 
 **Standard:** ANSI/SLAS 6-2012, section 3.7 (well bottom elevation variation).
 
-**Drawings:** [7](#drawing-7)
+**Drawings:** [8](#drawing-8)
 
 ## Reservoir Floor
 
@@ -658,7 +664,7 @@ Distance along X from the left inside edge of the cavity opening to the center o
 
 **Careful:** Not a distance from the outside of the plate.
 
-**Drawings:** [9](#drawing-9)
+**Drawings:** [10](#drawing-10)
 
 ### Floor First Center Y (mm)
 
@@ -670,7 +676,7 @@ Distance along Y from the back inside edge of the cavity opening to the center o
 
 **Careful:** Not a distance from the outside of the plate.
 
-**Drawings:** [9](#drawing-9)
+**Drawings:** [10](#drawing-10)
 
 ### Floor Row Pitch (mm)
 
@@ -682,7 +688,7 @@ Spacing along Y between adjacent rows of floor features in a single reservoir ca
 
 **Careful:** Not the spacing between rows of separate cavities.
 
-**Drawings:** [9](#drawing-9)
+**Drawings:** [10](#drawing-10)
 
 ### Floor Column Pitch (mm)
 
@@ -694,7 +700,7 @@ Spacing along X between adjacent columns of floor features in a single reservoir
 
 **Careful:** Not the spacing between columns of separate cavities.
 
-**Drawings:** [9](#drawing-9)
+**Drawings:** [10](#drawing-10)
 
 ## Materials
 
@@ -754,7 +760,7 @@ Vertical pitch between identical plates stacked without lids. A stack of n plate
 
 **Careful:** Not the overall height of one plate, and not the height of a whole stack.
 
-**Drawings:** [14](#drawing-14)
+**Drawings:** [15](#drawing-15)
 
 ### Lidded Stack Pitch (mm)
 
@@ -766,7 +772,7 @@ Vertical pitch between identical plates, each covered by the lid named in refere
 
 **Careful:** Not the overall height of one lidded plate, which is Lidded Height.
 
-**Drawings:** [14](#drawing-14)
+**Drawings:** [15](#drawing-15)
 
 ### Lid Lift Height (mm)
 
@@ -778,7 +784,7 @@ Vertical distance needed to lift the lid named in reference_lid_name clear of th
 
 **Careful:** Not the thickness or height of the lid.
 
-**Drawings:** [13](#drawing-13)
+**Drawings:** [14](#drawing-14)
 
 ### Default Grip Offset (mm)
 
@@ -790,7 +796,7 @@ Height at which a robot should grip the item: how far the vertical center of the
 
 **Careful:** Not measured to the bottom edge of the gripper pads, and not a sideways shift.
 
-**Drawings:** [1](#drawing-1)
+**Drawings:** [2](#drawing-2)
 
 ### Default Lid Grip Offset (mm)
 
@@ -802,7 +808,7 @@ Height of the gripper pad centers above the plate's resting plane while gripping
 
 **Careful:** Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the lid.
 
-**Drawings:** [13](#drawing-13)
+**Drawings:** [14](#drawing-14)
 
 ## Corner Notches
 
@@ -814,7 +820,7 @@ Whether the back left corner of the body, the one next to well A1, is cut off at
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [12](#drawing-12)
+**Drawings:** [13](#drawing-13)
 
 ### NE Corner Notch
 
@@ -824,7 +830,7 @@ Whether the back right corner of the body, next to the last column of row A, is 
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [12](#drawing-12)
+**Drawings:** [13](#drawing-13)
 
 ### SW Corner Notch
 
@@ -834,7 +840,7 @@ Whether the front left corner of the body, next to column 1 of the last row, is 
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [12](#drawing-12)
+**Drawings:** [13](#drawing-13)
 
 ### SE Corner Notch
 
@@ -844,19 +850,19 @@ Whether the front right corner of the body, next to the last well, is cut off at
 
 **Standard:** ANSI/SLAS 3-2004 (chamfers).
 
-**Drawings:** [12](#drawing-12)
+**Drawings:** [13](#drawing-13)
 
 ### Notch Depth (mm)
 
 `notch_depth_mm` · number in millimeters · `null` when not published.
 
-How far down the corner notches reach. A notch that stops at the skirt has a depth of Height minus Skirt Height.
+How far down the corner notches reach. A notch that stops at the flange has a depth of Height minus Flange Height.
 
 **Measured:** Vertically from the highest point of the plate down to the lower end of the notch.
 
 **Careful:** Not how far the notch cuts in from the corner when seen from above.
 
-**Drawings:** [12](#drawing-12)
+**Drawings:** [13](#drawing-13)
 
 ## Well Chimneys & Perimeter Wall
 
@@ -870,7 +876,7 @@ Height of the raised collar around each well. The well opening is at the top of 
 
 **Careful:** Not the height of the perimeter wall around the whole plate.
 
-**Drawings:** [10](#drawing-10)
+**Drawings:** [11](#drawing-11)
 
 ### Well Chimney Thickness (mm)
 
@@ -880,7 +886,7 @@ Wall thickness of the raised collar around each well.
 
 **Measured:** Horizontally from the inside face of the collar to its outside face.
 
-**Drawings:** [10](#drawing-10)
+**Drawings:** [11](#drawing-11)
 
 ### Perimeter Wall Height (mm)
 
@@ -892,7 +898,7 @@ Height of the raised wall around the outer edge of the plate's top. The top deck
 
 **Careful:** Not the collar around each well, which is Well Chimney Height.
 
-**Drawings:** [10](#drawing-10)
+**Drawings:** [11](#drawing-11)
 
 ### Perimeter Wall Thickness (mm)
 
@@ -902,7 +908,7 @@ Thickness of the raised wall around the outer edge of the plate's top.
 
 **Measured:** Horizontally from the inside face of the wall to its outside face.
 
-**Drawings:** [10](#drawing-10)
+**Drawings:** [11](#drawing-11)
 
 ## Treatment & Sterility
 

@@ -49,7 +49,7 @@ pub struct PlateDefinition {
     /// Measured: Horizontally between the left and right outside edges of the base, at the resting
     /// plane. No lid.
     ///
-    /// Not the length of the narrower body above the skirt.
+    /// Not the length of the narrower skirt above the flange.
     ///
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
     #[serde(default)]
@@ -60,7 +60,7 @@ pub struct PlateDefinition {
     /// Measured: Horizontally between the back (row A side) and front outside edges of the base, at
     /// the resting plane. No lid.
     ///
-    /// Not the width of the narrower body above the skirt.
+    /// Not the width of the narrower skirt above the flange.
     ///
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
     #[serde(default)]
@@ -83,38 +83,39 @@ pub struct PlateDefinition {
     /// pack weight or loaded assembly mass is available.
     #[serde(default)]
     pub empty_mass_g: Option<f64>,
-    /// Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt
-    /// the bottom outside flange. 0 on a plate with no skirt at its base, which includes a
-    /// semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.
+    /// Height of the flange, the wider rim around the base of the plate. ANSI/SLAS calls it the
+    /// bottom outside flange; it is often loosely called the skirt. 0 on a plate with no flange,
+    /// which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.
     ///
-    /// Measured: Vertically from the resting plane to the top edge of the skirt where the outside
+    /// Measured: Vertically from the resting plane to the top edge of the flange where the outside
     /// wall steps inward. Measure away from any raised center projection.
     ///
-    /// Not the external clearance under the wells.
+    /// Not the external clearance under the wells, and not the skirt, the wall that hangs from the
+    /// top deck, which Skirt Type and Semi-Skirt Drop describe.
     ///
     /// Standard: ANSI/SLAS 3-2004 (flange height).
     #[serde(default)]
-    pub skirt_height_mm: Option<f64>,
-    /// Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the
-    /// skirt has no center projection.
+    pub flange_height_mm: Option<f64>,
+    /// Span of the raised rectangular section centered on a long side of the flange. Use 0 when the
+    /// flange has no center projection.
     ///
     /// Measured: Along X between the left and right edges of the projection where it rises from the
-    /// ordinary skirt. Measure one projection even when both long sides have one.
+    /// ordinary flange. Measure one projection even when both long sides have one.
     ///
     /// Standard: ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1.
     #[serde(default)]
-    pub skirt_center_projection_length_mm: Option<f64>,
-    /// Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center
-    /// projection.
+    pub flange_center_projection_length_mm: Option<f64>,
+    /// Height of the flange at the raised center of a long side. Use 0 when the flange has no
+    /// center projection.
     ///
     /// Measured: Vertically from the resting plane to the top edge of the center projection. If the
-    /// projection is present, subtract Skirt Height to get the rise above the surrounding skirt.
+    /// projection is present, subtract Flange Height to get the rise above the surrounding flange.
     ///
-    /// Not the additional rise above the surrounding skirt.
+    /// Not the additional rise above the surrounding flange.
     ///
     /// Standard: ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1.
     #[serde(default)]
-    pub skirt_center_projection_height_mm: Option<f64>,
+    pub flange_center_projection_height_mm: Option<f64>,
     /// Overall height of the plate with the lid named in reference_lid_name fully seated.
     ///
     /// Measured: Vertically from the resting plane up to the highest point of the lid, with the lid
@@ -135,9 +136,9 @@ pub struct PlateDefinition {
     /// Standard: ANSI/SLAS 2-2004, section 4.1.3 (external clearance to the plate bottom).
     #[serde(default)]
     pub well_bottom_clearance_mm: Option<f64>,
-    /// How much of a skirt surrounds the base of the plate. This decides how the plate sits in a
-    /// nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are
-    /// normally skirted.
+    /// How far the skirt, the outer wall that hangs from the edge of the top deck, reaches down
+    /// around the wells. This decides how the plate sits in a nest and whether a robot can grip it.
+    /// Mostly relevant to PCR plates; other plates are normally skirted.
     #[serde(default = "default_plate_skirt_type")]
     pub skirt_type: String,
     /// How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the
@@ -147,45 +148,46 @@ pub struct PlateDefinition {
     /// Measured: Vertically from the top deck down to the lower edge of the skirt, on a long side
     /// of the plate. Away from any notch or cutout in the skirt.
     ///
-    /// Not Skirt Height, which is measured up from the resting plane on a skirted plate.
+    /// Not Flange Height, which is measured up from the resting plane to the top of the rim at the
+    /// base of a plate.
     #[serde(default)]
     pub semi_skirt_drop_mm: Option<f64>,
-    /// Outside length of the skirt at its top edge. Slightly less than Length because molded walls
+    /// Outside length of the flange at its top edge. Slightly less than Length because molded walls
     /// lean inward.
     ///
-    /// Measured: Horizontally along X between the left and right outside faces of the skirt, at the
-    /// height of the top of the skirt.
+    /// Measured: Horizontally along X between the left and right outside faces of the flange, at
+    /// the height of the top of the flange.
     ///
-    /// Not the length of the body at its base, just above the skirt.
+    /// Not the length of the skirt just above the flange, which is Skirt Above Flange Length.
     #[serde(default)]
-    pub top_of_skirt_length_mm: Option<f64>,
-    /// Outside width of the skirt at its top edge. Slightly less than Width because molded walls
+    pub top_of_flange_length_mm: Option<f64>,
+    /// Outside width of the flange at its top edge. Slightly less than Width because molded walls
     /// lean inward.
     ///
-    /// Measured: Horizontally along Y between the back and front outside faces of the skirt, at the
-    /// height of the top of the skirt.
+    /// Measured: Horizontally along Y between the back and front outside faces of the flange, at
+    /// the height of the top of the flange.
     ///
-    /// Not the width of the body just above the skirt, which is Body Base Width.
+    /// Not the width of the skirt just above the flange, which is Skirt Above Flange Width.
     #[serde(default)]
-    pub top_of_skirt_width_mm: Option<f64>,
-    /// Outside length of the plate body where it rises from the skirt, after the wall has stepped
-    /// inward.
+    pub top_of_flange_width_mm: Option<f64>,
+    /// Outside length of the skirt, the plate's outer wall, where it rises from the flange after
+    /// stepping inward.
     ///
-    /// Measured: Horizontally along X between the left and right outside faces of the body, just
-    /// above the top of the skirt.
+    /// Measured: Horizontally along X between the left and right outside faces of the skirt, just
+    /// above the top of the flange.
     ///
-    /// Not the length of the skirt itself, which is Top of Skirt Length.
+    /// Not the length of the flange itself, which is Top of Flange Length.
     #[serde(default)]
-    pub body_base_length_mm: Option<f64>,
-    /// Outside width of the plate body where it rises from the skirt, after the wall has stepped
-    /// inward.
+    pub skirt_above_flange_length_mm: Option<f64>,
+    /// Outside width of the skirt, the plate's outer wall, where it rises from the flange after
+    /// stepping inward.
     ///
-    /// Measured: Horizontally along Y between the back and front outside faces of the body, just
-    /// above the top of the skirt.
+    /// Measured: Horizontally along Y between the back and front outside faces of the skirt, just
+    /// above the top of the flange.
     ///
-    /// Not the width of the skirt itself, which is Top of Skirt Width.
+    /// Not the width of the flange itself, which is Top of Flange Width.
     #[serde(default)]
-    pub body_base_width_mm: Option<f64>,
+    pub skirt_above_flange_width_mm: Option<f64>,
     /// Outside length of the plate body at its top face. This is the part a lid, or the plate
     /// stacked above, fits around.
     ///
@@ -223,8 +225,8 @@ pub struct PlateDefinition {
     /// Measured: Horizontally along X from the left outside edge of the footprint to the center of
     /// well A1.
     ///
-    /// Not measured from the edge of the narrower body above the skirt, and not from the center of
-    /// the labware.
+    /// Not measured from the edge of the narrower skirt above the flange, and not from the center
+    /// of the labware.
     ///
     /// Standard: ANSI/SLAS 4-2004 (well column position).
     #[serde(default)]
@@ -552,8 +554,8 @@ pub struct PlateDefinition {
     /// Standard: ANSI/SLAS 3-2004 (chamfers).
     #[serde(default)]
     pub se_corner_notch: Option<bool>,
-    /// How far down the corner notches reach. A notch that stops at the skirt has a depth of Height
-    /// minus Skirt Height.
+    /// How far down the corner notches reach. A notch that stops at the flange has a depth of
+    /// Height minus Flange Height.
     ///
     /// Measured: Vertically from the highest point of the plate down to the lower end of the notch.
     ///
@@ -637,17 +639,17 @@ impl PlateDefinition {
             width_mm: None,
             height_mm: None,
             empty_mass_g: None,
-            skirt_height_mm: None,
-            skirt_center_projection_length_mm: None,
-            skirt_center_projection_height_mm: None,
+            flange_height_mm: None,
+            flange_center_projection_length_mm: None,
+            flange_center_projection_height_mm: None,
             lidded_height_mm: None,
             well_bottom_clearance_mm: None,
             skirt_type: "skirted".to_owned(),
             semi_skirt_drop_mm: None,
-            top_of_skirt_length_mm: None,
-            top_of_skirt_width_mm: None,
-            body_base_length_mm: None,
-            body_base_width_mm: None,
+            top_of_flange_length_mm: None,
+            top_of_flange_width_mm: None,
+            skirt_above_flange_length_mm: None,
+            skirt_above_flange_width_mm: None,
             top_of_plate_length_mm: None,
             top_of_plate_width_mm: None,
             deck_thickness_mm: None,
@@ -1005,7 +1007,7 @@ pub struct TubeRackDefinition {
     /// Measured: Horizontally between the left and right outside edges of the base, at the resting
     /// plane. No lid.
     ///
-    /// Not the length of the narrower body above the skirt.
+    /// Not the length of the narrower body above the flange.
     ///
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
     #[serde(default)]
@@ -1016,7 +1018,7 @@ pub struct TubeRackDefinition {
     /// Measured: Horizontally between the back (row A side) and front outside edges of the base, at
     /// the resting plane. No lid.
     ///
-    /// Not the width of the narrower body above the skirt.
+    /// Not the width of the narrower body above the flange.
     ///
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
     #[serde(default)]
@@ -1036,14 +1038,14 @@ pub struct TubeRackDefinition {
     /// pack weight or loaded assembly mass is available.
     #[serde(default)]
     pub empty_mass_g: Option<f64>,
-    /// Height of the skirt, the wider rim around the base of the rack.
+    /// Height of the flange, the wider rim around the base of the rack.
     ///
-    /// Measured: Vertically from the resting plane up to the top edge of the skirt, where the
+    /// Measured: Vertically from the resting plane up to the top edge of the flange, where the
     /// outside wall steps inward.
     ///
     /// Standard: ANSI/SLAS 3-2004 (flange height).
     #[serde(default)]
-    pub skirt_height_mm: Option<f64>,
+    pub flange_height_mm: Option<f64>,
     /// Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height +
     /// (n - 1) x Stack Pitch.
     ///
@@ -1075,7 +1077,7 @@ pub struct TubeRackDefinition {
     /// Measured: Horizontally along X from the left outside edge of the footprint to the center of
     /// tube position A1.
     ///
-    /// Not measured from the edge of the narrower body above the skirt, and not from the center of
+    /// Not measured from the edge of the narrower body above the flange, and not from the center of
     /// the labware.
     ///
     /// Standard: ANSI/SLAS 4-2004 (well column position).
@@ -1267,7 +1269,7 @@ impl TubeRackDefinition {
             width_mm: None,
             height_mm: None,
             empty_mass_g: None,
-            skirt_height_mm: None,
+            flange_height_mm: None,
             stack_pitch_mm: None,
             lidded_height_mm: None,
             rows: None,
@@ -1358,7 +1360,7 @@ pub struct PipetteTipBoxDefinition {
     /// Measured: Horizontally between the left and right outside edges of the base, at the resting
     /// plane. No lid.
     ///
-    /// Not the length of the narrower body above the skirt.
+    /// Not the length of the narrower body above the flange.
     ///
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
     #[serde(default)]
@@ -1369,7 +1371,7 @@ pub struct PipetteTipBoxDefinition {
     /// Measured: Horizontally between the back (row A side) and front outside edges of the base, at
     /// the resting plane. No lid.
     ///
-    /// Not the width of the narrower body above the skirt.
+    /// Not the width of the narrower body above the flange.
     ///
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
     #[serde(default)]
@@ -1404,14 +1406,14 @@ pub struct PipetteTipBoxDefinition {
     /// Not the height of the lid by itself.
     #[serde(default)]
     pub lidded_height_mm: Option<f64>,
-    /// Height of the skirt, the wider rim around the base of the box.
+    /// Height of the flange, the wider rim around the base of the box.
     ///
-    /// Measured: Vertically from the resting plane up to the top edge of the skirt, where the
+    /// Measured: Vertically from the resting plane up to the top edge of the flange, where the
     /// outside wall steps inward.
     ///
     /// Standard: ANSI/SLAS 3-2004 (flange height).
     #[serde(default)]
-    pub skirt_height_mm: Option<f64>,
+    pub flange_height_mm: Option<f64>,
     /// Height each extra box adds to a stack of boxes without lids. Smaller than Height, because
     /// the tips reach up into the box above. A stack of n boxes is Height + (n - 1) x Stack Pitch.
     ///
@@ -1443,7 +1445,7 @@ pub struct PipetteTipBoxDefinition {
     /// Measured: Horizontally along X from the left outside edge of the footprint to the center of
     /// tip position A1.
     ///
-    /// Not measured from the edge of the narrower body above the skirt, and not from the center of
+    /// Not measured from the edge of the narrower body above the flange, and not from the center of
     /// the labware.
     ///
     /// Standard: ANSI/SLAS 4-2004 (well column position).
@@ -1607,7 +1609,7 @@ impl PipetteTipBoxDefinition {
             height_mm: None,
             empty_mass_g: None,
             lidded_height_mm: None,
-            skirt_height_mm: None,
+            flange_height_mm: None,
             stack_pitch_mm: None,
             layer_pitch_mm: None,
             rows: None,

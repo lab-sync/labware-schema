@@ -60,7 +60,7 @@
       "x-measurement": "Horizontally between the left and right outside edges of the base, at the resting plane. No lid.",
       "x-from": "footprint_left",
       "x-to": "footprint_right",
-      "x-not": "Not the length of the narrower body above the skirt.",
+      "x-not": "Not the length of the narrower skirt above the flange.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)",
       "x-label": "Length (mm)",
       "x-group": "Dimensions",
@@ -78,7 +78,7 @@
       "x-measurement": "Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.",
       "x-from": "footprint_back",
       "x-to": "footprint_front",
-      "x-not": "Not the width of the narrower body above the skirt.",
+      "x-not": "Not the width of the narrower skirt above the flange.",
       "x-standard": "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)",
       "x-label": "Width (mm)",
       "x-group": "Dimensions",
@@ -106,52 +106,52 @@
     "empty_mass_g": {
       "$ref": "common.schema.json#/$defs/empty_mass_g"
     },
-    "skirt_height_mm": {
+    "flange_height_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt at its base, which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.",
-      "x-measurement": "Vertically from the resting plane to the top edge of the skirt where the outside wall steps inward. Measure away from any raised center projection.",
+      "description": "Height of the flange, the wider rim around the base of the plate. ANSI/SLAS calls it the bottom outside flange; it is often loosely called the skirt. 0 on a plate with no flange, which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.",
+      "x-measurement": "Vertically from the resting plane to the top edge of the flange where the outside wall steps inward. Measure away from any raised center projection.",
       "x-from": "resting_plane",
-      "x-to": "skirt_top",
-      "x-not": "Not the external clearance under the wells.",
+      "x-to": "flange_top",
+      "x-not": "Not the external clearance under the wells, and not the skirt, the wall that hangs from the top deck, which Skirt Type and Semi-Skirt Drop describe.",
       "x-standard": "ANSI/SLAS 3-2004 (flange height)",
-      "x-label": "Skirt Height (mm)",
+      "x-label": "Flange Height (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
-    "skirt_center_projection_length_mm": {
+    "flange_center_projection_length_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the skirt has no center projection.",
-      "x-measurement": "Along X between the left and right edges of the projection where it rises from the ordinary skirt. Measure one projection even when both long sides have one.",
-      "x-from": "skirt_center_projection_left",
-      "x-to": "skirt_center_projection_right",
+      "description": "Span of the raised rectangular section centered on a long side of the flange. Use 0 when the flange has no center projection.",
+      "x-measurement": "Along X between the left and right edges of the projection where it rises from the ordinary flange. Measure one projection even when both long sides have one.",
+      "x-from": "flange_center_projection_left",
+      "x-to": "flange_center_projection_right",
       "x-standard": "ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1",
-      "x-label": "Skirt Center Projection Length (mm)",
+      "x-label": "Flange Center Projection Length (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
-    "skirt_center_projection_height_mm": {
+    "flange_center_projection_height_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center projection.",
-      "x-measurement": "Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Skirt Height to get the rise above the surrounding skirt.",
+      "description": "Height of the flange at the raised center of a long side. Use 0 when the flange has no center projection.",
+      "x-measurement": "Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Flange Height to get the rise above the surrounding flange.",
       "x-from": "resting_plane",
-      "x-to": "skirt_center_projection_top",
-      "x-not": "Not the additional rise above the surrounding skirt.",
+      "x-to": "flange_center_projection_top",
+      "x-not": "Not the additional rise above the surrounding flange.",
       "x-standard": "ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1",
-      "x-label": "Skirt Center Projection Height (mm)",
+      "x-label": "Flange Center Projection Height (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
@@ -192,7 +192,7 @@
     "skirt_type": {
       "type": "string",
       "default": "skirted",
-      "description": "How much of a skirt surrounds the base of the plate. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.",
+      "description": "How far the skirt, the outer wall that hangs from the edge of the top deck, reaches down around the wells. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.",
       "x-vocabulary": "skirt_types",
       "x-label": "Skirt Type",
       "x-group": "Dimensions",
@@ -208,72 +208,72 @@
       "x-measurement": "Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.",
       "x-from": "top_deck",
       "x-to": "semi_skirt_bottom",
-      "x-not": "Not Skirt Height, which is measured up from the resting plane on a skirted plate.",
+      "x-not": "Not Flange Height, which is measured up from the resting plane to the top of the rim at the base of a plate.",
       "x-label": "Semi-Skirt Drop (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
-    "top_of_skirt_length_mm": {
+    "top_of_flange_length_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Outside length of the skirt at its top edge. Slightly less than Length because molded walls lean inward.",
-      "x-measurement": "Horizontally along X between the left and right outside faces of the skirt, at the height of the top of the skirt.",
-      "x-from": "skirt_top_left",
-      "x-to": "skirt_top_right",
-      "x-not": "Not the length of the body at its base, just above the skirt.",
-      "x-label": "Top of Skirt Length (mm)",
+      "description": "Outside length of the flange at its top edge. Slightly less than Length because molded walls lean inward.",
+      "x-measurement": "Horizontally along X between the left and right outside faces of the flange, at the height of the top of the flange.",
+      "x-from": "flange_top_left",
+      "x-to": "flange_top_right",
+      "x-not": "Not the length of the skirt just above the flange, which is Skirt Above Flange Length.",
+      "x-label": "Top of Flange Length (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
-    "top_of_skirt_width_mm": {
+    "top_of_flange_width_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Outside width of the skirt at its top edge. Slightly less than Width because molded walls lean inward.",
-      "x-measurement": "Horizontally along Y between the back and front outside faces of the skirt, at the height of the top of the skirt.",
-      "x-from": "skirt_top_back",
-      "x-to": "skirt_top_front",
-      "x-not": "Not the width of the body just above the skirt, which is Body Base Width.",
-      "x-label": "Top of Skirt Width (mm)",
+      "description": "Outside width of the flange at its top edge. Slightly less than Width because molded walls lean inward.",
+      "x-measurement": "Horizontally along Y between the back and front outside faces of the flange, at the height of the top of the flange.",
+      "x-from": "flange_top_back",
+      "x-to": "flange_top_front",
+      "x-not": "Not the width of the skirt just above the flange, which is Skirt Above Flange Width.",
+      "x-label": "Top of Flange Width (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
-    "body_base_length_mm": {
+    "skirt_above_flange_length_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Outside length of the plate body where it rises from the skirt, after the wall has stepped inward.",
-      "x-measurement": "Horizontally along X between the left and right outside faces of the body, just above the top of the skirt.",
-      "x-from": "body_base_left",
-      "x-to": "body_base_right",
-      "x-not": "Not the length of the skirt itself, which is Top of Skirt Length.",
-      "x-label": "Body Base Length (mm)",
+      "description": "Outside length of the skirt, the plate's outer wall, where it rises from the flange after stepping inward.",
+      "x-measurement": "Horizontally along X between the left and right outside faces of the skirt, just above the top of the flange.",
+      "x-from": "skirt_above_flange_left",
+      "x-to": "skirt_above_flange_right",
+      "x-not": "Not the length of the flange itself, which is Top of Flange Length.",
+      "x-label": "Skirt Above Flange Length (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
     },
-    "body_base_width_mm": {
+    "skirt_above_flange_width_mm": {
       "type": [
         "number",
         "null"
       ],
       "default": null,
-      "description": "Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.",
-      "x-measurement": "Horizontally along Y between the back and front outside faces of the body, just above the top of the skirt.",
-      "x-from": "body_base_back",
-      "x-to": "body_base_front",
-      "x-not": "Not the width of the skirt itself, which is Top of Skirt Width.",
-      "x-label": "Body Base Width (mm)",
+      "description": "Outside width of the skirt, the plate's outer wall, where it rises from the flange after stepping inward.",
+      "x-measurement": "Horizontally along Y between the back and front outside faces of the skirt, just above the top of the flange.",
+      "x-from": "skirt_above_flange_back",
+      "x-to": "skirt_above_flange_front",
+      "x-not": "Not the width of the flange itself, which is Top of Flange Width.",
+      "x-label": "Skirt Above Flange Width (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",
       "x-inferable": true
@@ -358,7 +358,7 @@
       "x-measurement": "Horizontally along X from the left outside edge of the footprint to the center of well A1.",
       "x-from": "footprint_left",
       "x-to": "a1_center",
-      "x-not": "Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.",
+      "x-not": "Not measured from the edge of the narrower skirt above the flange, and not from the center of the labware.",
       "x-standard": "ANSI/SLAS 4-2004 (well column position)",
       "x-label": "A1 Center X (mm)",
       "x-group": "Grid",
@@ -934,7 +934,7 @@
         "null"
       ],
       "default": null,
-      "description": "How far down the corner notches reach. A notch that stops at the skirt has a depth of Height minus Skirt Height.",
+      "description": "How far down the corner notches reach. A notch that stops at the flange has a depth of Height minus Flange Height.",
       "x-measurement": "Vertically from the highest point of the plate down to the lower end of the notch.",
       "x-from": "item_top",
       "x-to": "notch_bottom",

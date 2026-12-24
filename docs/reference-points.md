@@ -6,7 +6,7 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 
 | Name | Meaning | Used by |
 |---|---|---|
-| `resting_plane` | The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here. | Default Grip Offset, Default Lid Grip Offset, Height, Lidded Height, Lidded Stack Pitch, Seated Cap Top Z, Seated Rim Z, Skirt Center Projection Height, Skirt Height, Stack Pitch, Tip Deck Height, Well Bottom Clearance, Well Bottom Elevation |
+| `resting_plane` | The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here. | Default Grip Offset, Default Lid Grip Offset, Flange Center Projection Height, Flange Height, Height, Lidded Height, Lidded Stack Pitch, Seated Cap Top Z, Seated Rim Z, Stack Pitch, Tip Deck Height, Well Bottom Clearance, Well Bottom Elevation |
 | `item_top` | Highest point of the item itself. Include well chimneys and the perimeter wall on plates, and seated tips in a tip box. Exclude tubes from racks and separate covers from the items they cover. For a lid measured alone, include its stacking rim. | Height, Notch Depth, Tip Protrusion, Tube Protrusion |
 | `lid_top` | Highest point of the lid when it is fully seated. | Lidded Height |
 | `lid_outer_left` | Leftmost outside surface of the lid, toward column 1. | Length |
@@ -21,10 +21,10 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `lid_inner_roof` | Underside of the lid roof at the center of its opening. | Inner Depth |
 | `lid_seated` | Position of the lid when it rests on the plate. | Lid Lift Height |
 | `lid_raised` | Position of the lid when a robot may start moving it sideways. | Lid Lift Height |
-| `skirt_top` | Top edge of the skirt where the outside wall steps inward to the body, away from any center projection. | Skirt Height |
-| `skirt_center_projection_left` | Edge of the raised section on a long side of the skirt nearest column 1, at the ordinary skirt height. | Skirt Center Projection Length |
-| `skirt_center_projection_right` | Edge of the raised section on a long side of the skirt nearest the last column, at the ordinary skirt height. | Skirt Center Projection Length |
-| `skirt_center_projection_top` | Top edge of the raised section centered on a long side of the skirt. | Skirt Center Projection Height |
+| `flange_top` | Top edge of the flange where the outside wall steps inward to the body, away from any center projection. | Flange Height |
+| `flange_center_projection_left` | Edge of the raised section on a long side of the flange nearest column 1, at the ordinary flange height. | Flange Center Projection Length |
+| `flange_center_projection_right` | Edge of the raised section on a long side of the flange nearest the last column, at the ordinary flange height. | Flange Center Projection Length |
+| `flange_center_projection_top` | Top edge of the raised section centered on a long side of the flange. | Flange Center Projection Height |
 | `semi_skirt_bottom` | Lower edge of a semi-skirt, the skirt that hangs from the edge of the top deck and ends above the resting plane. | Semi-Skirt Drop |
 | `top_deck` | Flat top surface of the plate between the wells. Well chimneys and the perimeter wall can rise above it. | Deck Thickness, Perimeter Wall Height, Semi-Skirt Drop, Well Chimney Height |
 | `top_deck_underside` | Lower surface of the top deck between the wells, facing the resting plane. | Deck Thickness |
@@ -67,14 +67,14 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `footprint_right` | Outside edge of the base footprint on the right (last column side). | Length |
 | `footprint_back` | Outside edge of the base footprint on the back (row A side). | A1 Center Y, Width |
 | `footprint_front` | Outside edge of the base footprint on the front (last row side). | Width |
-| `skirt_top_left` | Outside face of the skirt at its top edge, on the left (column 1 side). | Top of Skirt Length |
-| `skirt_top_right` | Outside face of the skirt at its top edge, on the right (last column side). | Top of Skirt Length |
-| `skirt_top_back` | Outside face of the skirt at its top edge, on the back (row A side). | Top of Skirt Width |
-| `skirt_top_front` | Outside face of the skirt at its top edge, on the front (last row side). | Top of Skirt Width |
-| `body_base_left` | Outside face of the body just above the skirt, on the left (column 1 side). | Body Base Length |
-| `body_base_right` | Outside face of the body just above the skirt, on the right (last column side). | Body Base Length |
-| `body_base_back` | Outside face of the body just above the skirt, on the back (row A side). | Body Base Width |
-| `body_base_front` | Outside face of the body just above the skirt, on the front (last row side). | Body Base Width |
+| `flange_top_left` | Outside face of the flange at its top edge, on the left (column 1 side). | Top of Flange Length |
+| `flange_top_right` | Outside face of the flange at its top edge, on the right (last column side). | Top of Flange Length |
+| `flange_top_back` | Outside face of the flange at its top edge, on the back (row A side). | Top of Flange Width |
+| `flange_top_front` | Outside face of the flange at its top edge, on the front (last row side). | Top of Flange Width |
+| `skirt_above_flange_left` | Outside face of the skirt just above the flange, on the left (column 1 side). | Skirt Above Flange Length |
+| `skirt_above_flange_right` | Outside face of the skirt just above the flange, on the right (last column side). | Skirt Above Flange Length |
+| `skirt_above_flange_back` | Outside face of the skirt just above the flange, on the back (row A side). | Skirt Above Flange Width |
+| `skirt_above_flange_front` | Outside face of the skirt just above the flange, on the front (last row side). | Skirt Above Flange Width |
 | `body_top_left` | Outside face of the body at its top edge, on the left (column 1 side). | Top of Plate Length |
 | `body_top_right` | Outside face of the body at its top edge, on the right (last column side). | Top of Plate Length |
 | `body_top_back` | Outside face of the body at its top edge, on the back (row A side). | Top of Plate Width |

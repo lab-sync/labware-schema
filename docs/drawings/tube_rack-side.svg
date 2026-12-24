@@ -51,13 +51,13 @@
 <text x="662" y="140" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Tube</text>
 <text x="662" y="155" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Protrusion</text>
 </g>
-<g data-field="skirt_height_mm">
+<g data-field="flange_height_mm">
 <path d="M633 295 L660 295" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M633 335 L660 335" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M655 295 L655 335" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="655,295 652,303 658,303" fill="#1d4ed8"/>
 <polygon points="655,335 658,327 652,327" fill="#1d4ed8"/>
-<text x="662" y="319" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Skirt Height</text>
+<text x="662" y="319" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Flange Height</text>
 </g>
 <g data-field="height_mm">
 <path d="M619 165 L760 165" stroke="#93c5fd" stroke-width="1" fill="none"/>

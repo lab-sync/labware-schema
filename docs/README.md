@@ -19,7 +19,7 @@ What every field means and how it is measured, with drawings.
 ## Rules that apply everywhere
 
 - **`null` means the manufacturer did not publish the value.** It is not zero, and not "no".
-- **0 means there is none**, such as a skirt height of 0 on a plate with no skirt.
+- **0 means there is none**, such as a flange height of 0 on a plate with no flange.
 - **Measure each item on its own** unless the field specifies an assembly. Measure loose lids open side down.
 - **Volumes are full to the brim** unless the field specifies a nominal, working or dead volume.
 - **Heights start at the resting plane**, the surface the item stands on.

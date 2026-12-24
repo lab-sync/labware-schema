@@ -1,34 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 295" width="900" height="295" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
-<title>Front view of the centered skirt projection on a long side</title>
+<title>Front view of the centered flange projection on a long side</title>
 <rect width="900" height="295" fill="#ffffff"/>
 <path d="M40 250 L870 250" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
 <text x="870" y="265" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
 <path d="M170 250 L176 220 L192 220 L200 82 L680 82 L688 220 L704 220 L710 250Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M170 250 L176 220 L374 220 L374 166 L506 166 L506 220 L704 220 L710 250Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M440 68 L440 262" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 3 2 3"/>
-<g data-field="skirt_center_projection_length_mm">
+<g data-field="flange_center_projection_length_mm">
 <path d="M374 163 L374 42" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M506 163 L506 42" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M374 47 L506 47" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="374,47 382,44 382,50" fill="#1d4ed8"/>
 <polygon points="506,47 498,50 498,44" fill="#1d4ed8"/>
-<text x="440" y="41" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Skirt Center Projection Length</text>
+<text x="440" y="41" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Flange Center Projection Length</text>
 </g>
-<g data-field="skirt_height_mm">
+<g data-field="flange_height_mm">
 <path d="M173 220 L128 220" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M167 250 L128 250" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M133 220 L133 250" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="133,220 130,228 136,228" fill="#1d4ed8"/>
 <polygon points="133,250 136,242 130,242" fill="#1d4ed8"/>
-<text x="126" y="239" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Skirt Height</text>
+<text x="126" y="239" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Flange Height</text>
 </g>
-<g data-field="skirt_center_projection_height_mm">
+<g data-field="flange_center_projection_height_mm">
 <path d="M509 166 L750 166" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M713 250 L750 250" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M745 166 L745 250" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="745,166 742,174 748,174" fill="#1d4ed8"/>
 <polygon points="745,250 748,242 742,242" fill="#1d4ed8"/>
-<text x="752" y="197" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Skirt Center</text>
+<text x="752" y="197" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Flange Center</text>
 <text x="752" y="212" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Projection</text>
 <text x="752" y="227" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Height</text>
 </g>

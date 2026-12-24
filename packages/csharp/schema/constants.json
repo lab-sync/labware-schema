@@ -33,17 +33,17 @@
     },
     "flange_height_short_mm": {
       "value": 2.41,
-      "description": "Short skirt (flange) height.",
+      "description": "Short flange height.",
       "source": "ANSI/SLAS 3-2004, section 4.1.1"
     },
     "flange_height_medium_mm": {
       "value": 6.1,
-      "description": "Medium skirt (flange) height.",
+      "description": "Medium flange height.",
       "source": "ANSI/SLAS 3-2004, section 4.2.1"
     },
     "flange_height_tall_mm": {
       "value": 7.62,
-      "description": "Tall skirt (flange) height.",
+      "description": "Tall flange height.",
       "source": "ANSI/SLAS 3-2004, section 4.3.1"
     }
   },
