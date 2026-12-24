@@ -44,6 +44,11 @@ measurement leaves `stack_pitch_mm` at `null`. Values stored under old display l
 | Tip box | `is_ansi_slas` | ANSI/SLAS | `has_ansi_slas_footprint` | Has ANSI/SLAS Footprint |
 | Tip box | `is_pre_sterile` | Pre-Sterile | `sterile` | Sterile |
 
+When updating a tube rack, set `reference_tube_name` to the tube definition's catalog `name` and include
+that exact value in `compatible_tube_names`. For a tip box, use the tip definition's catalog `name` in
+both `reference_tip_name` and `compatible_tip_names`. If the old value is a description or part number,
+leave the reference empty until you know the catalog name.
+
 For tube racks, use `hole_opening_length_mm` for a circular opening's diameter or a square opening's side.
 Rectangles also use `hole_opening_width_mm` for the Y span. Tip boxes keep `hole_diameter_mm`.
 Plates, racks and tip boxes use `lid_included` for supply and `compatible_lid_names` for fit.
