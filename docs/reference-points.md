@@ -25,7 +25,9 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `skirt_center_projection_left` | Edge of the raised section on a long side of the skirt nearest column 1, at the ordinary skirt height. | Skirt Center Projection Length |
 | `skirt_center_projection_right` | Edge of the raised section on a long side of the skirt nearest the last column, at the ordinary skirt height. | Skirt Center Projection Length |
 | `skirt_center_projection_top` | Top edge of the raised section centered on a long side of the skirt. | Skirt Center Projection Height |
-| `top_deck` | Flat top surface of the plate between the wells. Well chimneys and the perimeter wall can rise above it. | Perimeter Wall Height, Well Chimney Height |
+| `semi_skirt_bottom` | Lower edge of a semi-skirt, the skirt that hangs from the edge of the top deck and ends above the resting plane. | Semi-Skirt Drop |
+| `top_deck` | Flat top surface of the plate between the wells. Well chimneys and the perimeter wall can rise above it. | Deck Thickness, Perimeter Wall Height, Semi-Skirt Drop, Well Chimney Height |
+| `top_deck_underside` | Lower surface of the top deck between the wells, facing the resting plane. | Deck Thickness |
 | `grip_pad_center` | Vertical center of the gripper pads while gripping the item. | Default Grip Offset |
 | `lid_grip_pad_center` | Vertical center of the gripper pads while gripping the lid on the plate. | Default Lid Grip Offset |
 | `next_item_resting_plane` | Resting plane of the next identical item in the stack. Stack the items on their own, including when stacking loose lids. | Stack Pitch |
@@ -43,6 +45,8 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `bottom_edge` | Level at which the straight wall of the well ends and the shaped bottom begins. | Well Bottom Transition Depth |
 | `well_inside_bottom` | Lowest point inside the well. | Well Bottom Elevation, Well Bottom Thickness, Well Depth |
 | `well_bottom_outside` | Lowest outside surface of the well bottoms, facing the resting plane. | Well Bottom Clearance, Well Bottom Thickness |
+| `well_wall_inside` | Inside face of the side wall of a well, just below the top deck. | Well Wall Thickness |
+| `well_wall_outside` | Outside face of the side wall of a well, just below the top deck. | Well Wall Thickness |
 | `notch_bottom` | Lower end of a corner notch. | Notch Depth |
 | `well_chimney_inside` | Inside face of the collar around a well. | Well Chimney Thickness |
 | `well_chimney_outside` | Outside face of the collar around a well. | Well Chimney Thickness |

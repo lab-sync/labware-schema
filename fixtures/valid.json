@@ -150,6 +150,18 @@
     }
   },
   {
+    "note": "A semi-skirted PCR plate. The skirt hangs from the deck, so its drop is recorded and Skirt Height is 0.",
+    "type": "plate",
+    "record": {
+      "name": "example_semi_skirted_pcr",
+      "skirt_type": "semi-skirted",
+      "skirt_height_mm": 0,
+      "semi_skirt_drop_mm": 9.5,
+      "deck_thickness_mm": 0.8,
+      "well_wall_thickness_mm": 0.25
+    }
+  },
+  {
     "note": "A value outside the known vocabulary is accepted.",
     "type": "plate",
     "record": {

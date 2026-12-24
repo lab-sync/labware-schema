@@ -84,7 +84,8 @@ pub struct PlateDefinition {
     #[serde(default)]
     pub empty_mass_g: Option<f64>,
     /// Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt
-    /// the bottom outside flange. 0 on a plate with no skirt.
+    /// the bottom outside flange. 0 on a plate with no skirt at its base, which includes a
+    /// semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.
     ///
     /// Measured: Vertically from the resting plane to the top edge of the skirt where the outside
     /// wall steps inward. Measure away from any raised center projection.
@@ -139,6 +140,16 @@ pub struct PlateDefinition {
     /// normally skirted.
     #[serde(default = "default_plate_skirt_type")]
     pub skirt_type: String,
+    /// How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the
+    /// deck and ends above the resting plane, leaving the lower part of the wells exposed. 0 on a
+    /// skirted or unskirted plate.
+    ///
+    /// Measured: Vertically from the top deck down to the lower edge of the skirt, on a long side
+    /// of the plate. Away from any notch or cutout in the skirt.
+    ///
+    /// Not Skirt Height, which is measured up from the resting plane on a skirted plate.
+    #[serde(default)]
+    pub semi_skirt_drop_mm: Option<f64>,
     /// Outside length of the skirt at its top edge. Slightly less than Length because molded walls
     /// lean inward.
     ///
@@ -189,6 +200,15 @@ pub struct PlateDefinition {
     /// top edge. No lid.
     #[serde(default)]
     pub top_of_plate_width_mm: Option<f64>,
+    /// Thickness of the top deck, the flat sheet between the wells that the wells hang from. Most
+    /// visible on a PCR plate, where the wells stand apart underneath as separate tubes.
+    ///
+    /// Measured: Vertically through the deck between two wells, from its top surface to its
+    /// underside. Away from any rib, chimney or perimeter wall.
+    ///
+    /// Not Well Bottom Thickness, which is measured through the floor of a well.
+    #[serde(default)]
+    pub deck_thickness_mm: Option<f64>,
     /// Number of rows of wells. Rows are lettered from the back (A, B, C, ...) and run left to
     /// right.
     #[serde(default, deserialize_with = "whole_number")]
@@ -361,6 +381,16 @@ pub struct PlateDefinition {
     /// Standard: ANSI/SLAS 6-2012, section 3.10 (bottom thickness).
     #[serde(default)]
     pub well_bottom_thickness_um: Option<f64>,
+    /// Thickness of the side wall of a well. Matters where each well has a wall of its own under
+    /// the deck, as the tubes of a PCR plate do.
+    ///
+    /// Measured: Horizontally through the side wall of one well, from its inside face to its
+    /// outside face, just below the top deck. Away from any rib joining it to its neighbors.
+    ///
+    /// Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom
+    /// Thickness, which is measured through the floor.
+    #[serde(default)]
+    pub well_wall_thickness_mm: Option<f64>,
     /// Nominal height of the inside floor of a flat-bottom well above the resting plane.
     ///
     /// Measured: Vertically up from the resting plane to the inside floor at the well center. Use a
@@ -613,12 +643,14 @@ impl PlateDefinition {
             lidded_height_mm: None,
             well_bottom_clearance_mm: None,
             skirt_type: "skirted".to_owned(),
+            semi_skirt_drop_mm: None,
             top_of_skirt_length_mm: None,
             top_of_skirt_width_mm: None,
             body_base_length_mm: None,
             body_base_width_mm: None,
             top_of_plate_length_mm: None,
             top_of_plate_width_mm: None,
+            deck_thickness_mm: None,
             rows: None,
             columns: None,
             a1_center_x_mm: None,
@@ -639,6 +671,7 @@ impl PlateDefinition {
             well_bottom_transition_depth_mm: None,
             well_bottom_fillet_radius_mm: None,
             well_bottom_thickness_um: None,
+            well_wall_thickness_mm: None,
             well_bottom_elevation_mm: None,
             well_bottom_elevation_variation_mm: None,
             floor_feature_shape: None,
