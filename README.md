@@ -79,14 +79,48 @@ If one registry fails, run the failed job again. Those that already have the ver
 
 ### Setting up the registries, once
 
-No tokens are stored here. Create a GitHub environment named `release` with a required reviewer, then have each registry
-trust this repository, the workflow `release.yaml` and the environment `release`:
+Each registry trusts the GitHub Actions release workflow. The repository stores no registry tokens.
 
-| Registry | Where | First version |
-|---|---|---|
-| PyPI | Account → Publishing → add a pending publisher | Published by the workflow |
-| NuGet | Account → Trusted Publishing. Set the repository variable `NUGET_USER` to the account name | Published by the workflow. On a private repository the policy lapses if nothing is published within 7 days |
-| crates.io | Crate → Settings → Trusted Publishing | **By hand**, with `cargo publish` in `packages/rust` |
-| npm | Package → Settings → Trusted Publisher | Probably **by hand**, with `npm ci && npm publish` in `packages/typescript`: the setting belongs to an existing package |
+- Keep the repository public. On most GitHub plans a private repository cannot require deployment approval.
+- Create a GitHub environment named `release` with a required reviewer. Under deployment branches and tags,
+  add `v*` as a **tag** rule so that only version tags can deploy.
+- Set the repository variable `NUGET_USER` to the nuget.org username of the person who creates the policy.
+- Confirm that your npm organization owns the `@lab-sync` scope and that you can publish public packages in it.
 
-The npm scope `@lab-sync` must belong to your npm organization.
+#### First publication on crates.io and npm
+
+Skip each package that already exists. For a missing package, publish a one-time version `0.0.1` by hand
+so you can set up trusted publishing before the first release. Sign in to the relevant registry first.
+
+The generator reads `VERSION` for all packages. Run the following from the repository root to prepare a
+temporary copy of the checked-out commit. The version change stays in that copy and must never be committed.
+
+```sh
+tmp=$(mktemp -d) &&
+git archive HEAD | tar -x -C "$tmp" &&
+cd "$tmp" &&
+printf '0.0.1\n' > VERSION &&
+uv run --project generator --frozen python -m generator build
+```
+
+Run **only the command for each missing package** from the temporary directory.
+
+| Registry | Command |
+|---|---|
+| crates.io | `(cd packages/rust && cargo publish)` |
+| npm | `(cd packages/typescript && npm ci && npm publish --access public)` |
+
+#### Connect the release workflow
+
+Use owner `lab-sync`, repository `labware-schema`, workflow `release.yaml` and environment `release`.
+
+| Registry | Where to configure trusted publishing |
+|---|---|
+| PyPI | Account → Publishing → add a pending publisher before the first release |
+| NuGet | Account → Trusted Publishing, with `Lab-Sync` as the package owner |
+| crates.io | Crate → Settings → Trusted Publishing |
+| npm | Package → Settings → [Trusted publishing](https://docs.npmjs.com/trusted-publishers/). Select `npm publish` under allowed actions. |
+
+Configure npm last. The first successful publish through that connection must happen within two days.
+If a release already failed at npm, open the original **Release** run and choose **Re-run failed jobs**
+after setup. The workflow skips versions already published.
