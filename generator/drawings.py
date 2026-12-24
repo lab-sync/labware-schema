@@ -46,7 +46,7 @@ def _plate_side(labels: Labels, name: str, title: str, axis: str) -> Drawing:
     d.plane(base, 110, 850)
     _body(d, x, base, r - x, flange, top)
     d.h(f"top_of_plate_{axis}_mm", x + 30, r - 30, 130, top)
-    d.h(f"body_base_{axis}_mm", x + 22, r - 22, 95, flange)
+    d.h(f"skirt_above_flange_{axis}_mm", x + 22, r - 22, 95, flange)
     d.h(f"top_of_flange_{axis}_mm", x + 6, r - 6, 60, flange)
     d.h(f"{axis}_mm", x, r, 375, base, side="below")
     if axis == "length":

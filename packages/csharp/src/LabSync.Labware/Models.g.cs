@@ -104,7 +104,7 @@ public sealed class PlateDefinition : LabwareDefinition
     /// 127.76 mm on standard-footprint labware.</para>
     /// <para>Measured: Horizontally between the left and right outside edges of the base, at the resting
     /// plane. No lid.</para>
-    /// <para>Not the length of the narrower body above the flange.</para>
+    /// <para>Not the length of the narrower skirt above the flange.</para>
     /// <para>Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).</para>
     /// </summary>
     [JsonPropertyName("length_mm")]
@@ -115,7 +115,7 @@ public sealed class PlateDefinition : LabwareDefinition
     /// mm on standard-footprint labware.</para>
     /// <para>Measured: Horizontally between the back (row A side) and front outside edges of the base, at the
     /// resting plane. No lid.</para>
-    /// <para>Not the width of the narrower body above the flange.</para>
+    /// <para>Not the width of the narrower skirt above the flange.</para>
     /// <para>Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).</para>
     /// </summary>
     [JsonPropertyName("width_mm")]
@@ -226,7 +226,7 @@ public sealed class PlateDefinition : LabwareDefinition
     /// lean inward.</para>
     /// <para>Measured: Horizontally along X between the left and right outside faces of the flange, at the
     /// height of the top of the flange.</para>
-    /// <para>Not the length of the body at its base, just above the flange.</para>
+    /// <para>Not the length of the skirt just above the flange, which is Skirt Above Flange Length.</para>
     /// </summary>
     [JsonPropertyName("top_of_flange_length_mm")]
     public double? TopOfFlangeLengthMm { get; set; }
@@ -236,30 +236,30 @@ public sealed class PlateDefinition : LabwareDefinition
     /// inward.</para>
     /// <para>Measured: Horizontally along Y between the back and front outside faces of the flange, at the
     /// height of the top of the flange.</para>
-    /// <para>Not the width of the body just above the flange, which is Body Base Width.</para>
+    /// <para>Not the width of the skirt just above the flange, which is Skirt Above Flange Width.</para>
     /// </summary>
     [JsonPropertyName("top_of_flange_width_mm")]
     public double? TopOfFlangeWidthMm { get; set; }
 
     /// <summary>
-    /// <para>Outside length of the plate body where it rises from the flange, after the wall has stepped
-    /// inward.</para>
-    /// <para>Measured: Horizontally along X between the left and right outside faces of the body, just above
+    /// <para>Outside length of the skirt, the plate's outer wall, where it rises from the flange after
+    /// stepping inward.</para>
+    /// <para>Measured: Horizontally along X between the left and right outside faces of the skirt, just above
     /// the top of the flange.</para>
     /// <para>Not the length of the flange itself, which is Top of Flange Length.</para>
     /// </summary>
-    [JsonPropertyName("body_base_length_mm")]
-    public double? BodyBaseLengthMm { get; set; }
+    [JsonPropertyName("skirt_above_flange_length_mm")]
+    public double? SkirtAboveFlangeLengthMm { get; set; }
 
     /// <summary>
-    /// <para>Outside width of the plate body where it rises from the flange, after the wall has stepped
-    /// inward.</para>
-    /// <para>Measured: Horizontally along Y between the back and front outside faces of the body, just above
+    /// <para>Outside width of the skirt, the plate's outer wall, where it rises from the flange after
+    /// stepping inward.</para>
+    /// <para>Measured: Horizontally along Y between the back and front outside faces of the skirt, just above
     /// the top of the flange.</para>
     /// <para>Not the width of the flange itself, which is Top of Flange Width.</para>
     /// </summary>
-    [JsonPropertyName("body_base_width_mm")]
-    public double? BodyBaseWidthMm { get; set; }
+    [JsonPropertyName("skirt_above_flange_width_mm")]
+    public double? SkirtAboveFlangeWidthMm { get; set; }
 
     /// <summary>
     /// <para>Outside length of the plate body at its top face. This is the part a lid, or the plate stacked
@@ -308,8 +308,8 @@ public sealed class PlateDefinition : LabwareDefinition
     /// when viewed from above.</para>
     /// <para>Measured: Horizontally along X from the left outside edge of the footprint to the center of well
     /// A1.</para>
-    /// <para>Not measured from the edge of the narrower body above the flange, and not from the center of the
-    /// labware.</para>
+    /// <para>Not measured from the edge of the narrower skirt above the flange, and not from the center of
+    /// the labware.</para>
     /// <para>Standard: ANSI/SLAS 4-2004 (well column position).</para>
     /// </summary>
     [JsonPropertyName("a1_center_x_mm")]

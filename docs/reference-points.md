@@ -71,10 +71,10 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `flange_top_right` | Outside face of the flange at its top edge, on the right (last column side). | Top of Flange Length |
 | `flange_top_back` | Outside face of the flange at its top edge, on the back (row A side). | Top of Flange Width |
 | `flange_top_front` | Outside face of the flange at its top edge, on the front (last row side). | Top of Flange Width |
-| `body_base_left` | Outside face of the body just above the flange, on the left (column 1 side). | Body Base Length |
-| `body_base_right` | Outside face of the body just above the flange, on the right (last column side). | Body Base Length |
-| `body_base_back` | Outside face of the body just above the flange, on the back (row A side). | Body Base Width |
-| `body_base_front` | Outside face of the body just above the flange, on the front (last row side). | Body Base Width |
+| `skirt_above_flange_left` | Outside face of the skirt just above the flange, on the left (column 1 side). | Skirt Above Flange Length |
+| `skirt_above_flange_right` | Outside face of the skirt just above the flange, on the right (last column side). | Skirt Above Flange Length |
+| `skirt_above_flange_back` | Outside face of the skirt just above the flange, on the back (row A side). | Skirt Above Flange Width |
+| `skirt_above_flange_front` | Outside face of the skirt just above the flange, on the front (last row side). | Skirt Above Flange Width |
 | `body_top_left` | Outside face of the body at its top edge, on the left (column 1 side). | Top of Plate Length |
 | `body_top_right` | Outside face of the body at its top edge, on the right (last column side). | Top of Plate Length |
 | `body_top_back` | Outside face of the body at its top edge, on the back (row A side). | Top of Plate Width |

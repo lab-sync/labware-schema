@@ -140,7 +140,7 @@ Outside length of the base footprint, along the direction in which column number
 
 **Measured:** Horizontally between the left and right outside edges of the base, at the resting plane. No lid.
 
-**Careful:** Not the length of the narrower body above the flange.
+**Careful:** Not the length of the narrower skirt above the flange.
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
 
@@ -154,7 +154,7 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 **Measured:** Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.
 
-**Careful:** Not the width of the narrower body above the flange.
+**Careful:** Not the width of the narrower skirt above the flange.
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
 
@@ -278,7 +278,7 @@ Outside length of the flange at its top edge. Slightly less than Length because 
 
 **Measured:** Horizontally along X between the left and right outside faces of the flange, at the height of the top of the flange.
 
-**Careful:** Not the length of the body at its base, just above the flange.
+**Careful:** Not the length of the skirt just above the flange, which is Skirt Above Flange Length.
 
 **Drawings:** [1](#drawing-1)
 
@@ -290,29 +290,29 @@ Outside width of the flange at its top edge. Slightly less than Width because mo
 
 **Measured:** Horizontally along Y between the back and front outside faces of the flange, at the height of the top of the flange.
 
-**Careful:** Not the width of the body just above the flange, which is Body Base Width.
+**Careful:** Not the width of the skirt just above the flange, which is Skirt Above Flange Width.
 
 **Drawings:** [2](#drawing-2)
 
-### Body Base Length (mm)
+### Skirt Above Flange Length (mm)
 
-`body_base_length_mm` · number in millimeters · `null` when not published.
+`skirt_above_flange_length_mm` · number in millimeters · `null` when not published.
 
-Outside length of the plate body where it rises from the flange, after the wall has stepped inward.
+Outside length of the skirt, the plate's outer wall, where it rises from the flange after stepping inward.
 
-**Measured:** Horizontally along X between the left and right outside faces of the body, just above the top of the flange.
+**Measured:** Horizontally along X between the left and right outside faces of the skirt, just above the top of the flange.
 
 **Careful:** Not the length of the flange itself, which is Top of Flange Length.
 
 **Drawings:** [1](#drawing-1)
 
-### Body Base Width (mm)
+### Skirt Above Flange Width (mm)
 
-`body_base_width_mm` · number in millimeters · `null` when not published.
+`skirt_above_flange_width_mm` · number in millimeters · `null` when not published.
 
-Outside width of the plate body where it rises from the flange, after the wall has stepped inward.
+Outside width of the skirt, the plate's outer wall, where it rises from the flange after stepping inward.
 
-**Measured:** Horizontally along Y between the back and front outside faces of the body, just above the top of the flange.
+**Measured:** Horizontally along Y between the back and front outside faces of the skirt, just above the top of the flange.
 
 **Careful:** Not the width of the flange itself, which is Top of Flange Width.
 
@@ -372,7 +372,7 @@ How far the center of well A1 is from the left edge of the footprint. A1 is at t
 
 **Measured:** Horizontally along X from the left outside edge of the footprint to the center of well A1.
 
-**Careful:** Not measured from the edge of the narrower body above the flange, and not from the center of the labware.
+**Careful:** Not measured from the edge of the narrower skirt above the flange, and not from the center of the labware.
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 

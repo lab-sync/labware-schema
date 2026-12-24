@@ -159,7 +159,7 @@ def test_measurement_names_and_groups(model: Model) -> None:
         assert types[slug]["lid_included"] == types["plate"]["lid_included"]
         assert "has_lid" not in types[slug]
     for suffix in ("length", "width"):
-        assert types["plate"][f"body_base_{suffix}_mm"].measured_from.startswith("body_base_")
+        assert types["plate"][f"skirt_above_flange_{suffix}_mm"].measured_from.startswith("skirt_above_flange_")
     for suffix in ("height", "thickness"):
         assert types["plate"][f"perimeter_wall_{suffix}_mm"].measured_to.startswith("perimeter_wall_")
     rack = types["tube_rack"]

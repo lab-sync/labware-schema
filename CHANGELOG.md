@@ -6,8 +6,11 @@
   It was called the skirt, which is also the name of the outer wall that hangs from the top deck of a PCR plate.
 - "Skirt" now means only that outer wall on a plate (`skirt_type`, `semi_skirt_drop_mm`) and the ring a tube
   stands on (`skirt_height_mm` on tubes, unchanged).
-- Rename the reference points to match: `skirt_top` and its four sides become `flange_top`, and
-  `skirt_center_projection_left`, `_right` and `_top` become `flange_center_projection_left`, `_right` and `_top`.
+- Name the plate's outside size just above the flange after the part it measures: `body_base_length_mm` and
+  `body_base_width_mm` become `skirt_above_flange_length_mm` and `skirt_above_flange_width_mm`.
+- Rename the reference points to match: `skirt_top` and its four sides become `flange_top`,
+  `skirt_center_projection_left`, `_right` and `_top` become `flange_center_projection_left`, `_right` and `_top`,
+  and the four `body_base` points become `skirt_above_flange`.
 - Rename the drawing `plate-skirt-projection.svg` to `plate-flange-projection.svg`.
 
 ### Changed keys and labels
@@ -23,6 +26,8 @@ tip box leaves `flange_height_mm` at `null`.
 | Plate | `skirt_center_projection_height_mm` | Skirt Center Projection Height (mm) | `flange_center_projection_height_mm` | Flange Center Projection Height (mm) |
 | Plate | `top_of_skirt_length_mm` | Top of Skirt Length (mm) | `top_of_flange_length_mm` | Top of Flange Length (mm) |
 | Plate | `top_of_skirt_width_mm` | Top of Skirt Width (mm) | `top_of_flange_width_mm` | Top of Flange Width (mm) |
+| Plate | `body_base_length_mm` | Body Base Length (mm) | `skirt_above_flange_length_mm` | Skirt Above Flange Length (mm) |
+| Plate | `body_base_width_mm` | Body Base Width (mm) | `skirt_above_flange_width_mm` | Skirt Above Flange Width (mm) |
 
 ## 0.2.1
 

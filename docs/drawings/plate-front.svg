@@ -12,13 +12,13 @@
 <polygon points="590,130 582,133 582,127" fill="#1d4ed8"/>
 <text x="430" y="124" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Top of Plate Length</text>
 </g>
-<g data-field="body_base_length_mm">
+<g data-field="skirt_above_flange_length_mm">
 <path d="M262 282 L262 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M598 282 L598 90" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M262 95 L598 95" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="262,95 270,92 270,98" fill="#1d4ed8"/>
 <polygon points="598,95 590,98 590,92" fill="#1d4ed8"/>
-<text x="430" y="89" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Body Base Length</text>
+<text x="430" y="89" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Skirt Above Flange Length</text>
 </g>
 <g data-field="top_of_flange_length_mm">
 <path d="M246 282 L246 55" stroke="#93c5fd" stroke-width="1" fill="none"/>

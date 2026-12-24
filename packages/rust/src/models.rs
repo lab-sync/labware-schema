@@ -49,7 +49,7 @@ pub struct PlateDefinition {
     /// Measured: Horizontally between the left and right outside edges of the base, at the resting
     /// plane. No lid.
     ///
-    /// Not the length of the narrower body above the flange.
+    /// Not the length of the narrower skirt above the flange.
     ///
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
     #[serde(default)]
@@ -60,7 +60,7 @@ pub struct PlateDefinition {
     /// Measured: Horizontally between the back (row A side) and front outside edges of the base, at
     /// the resting plane. No lid.
     ///
-    /// Not the width of the narrower body above the flange.
+    /// Not the width of the narrower skirt above the flange.
     ///
     /// Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
     #[serde(default)]
@@ -158,7 +158,7 @@ pub struct PlateDefinition {
     /// Measured: Horizontally along X between the left and right outside faces of the flange, at
     /// the height of the top of the flange.
     ///
-    /// Not the length of the body at its base, just above the flange.
+    /// Not the length of the skirt just above the flange, which is Skirt Above Flange Length.
     #[serde(default)]
     pub top_of_flange_length_mm: Option<f64>,
     /// Outside width of the flange at its top edge. Slightly less than Width because molded walls
@@ -167,27 +167,27 @@ pub struct PlateDefinition {
     /// Measured: Horizontally along Y between the back and front outside faces of the flange, at
     /// the height of the top of the flange.
     ///
-    /// Not the width of the body just above the flange, which is Body Base Width.
+    /// Not the width of the skirt just above the flange, which is Skirt Above Flange Width.
     #[serde(default)]
     pub top_of_flange_width_mm: Option<f64>,
-    /// Outside length of the plate body where it rises from the flange, after the wall has stepped
-    /// inward.
+    /// Outside length of the skirt, the plate's outer wall, where it rises from the flange after
+    /// stepping inward.
     ///
-    /// Measured: Horizontally along X between the left and right outside faces of the body, just
+    /// Measured: Horizontally along X between the left and right outside faces of the skirt, just
     /// above the top of the flange.
     ///
     /// Not the length of the flange itself, which is Top of Flange Length.
     #[serde(default)]
-    pub body_base_length_mm: Option<f64>,
-    /// Outside width of the plate body where it rises from the flange, after the wall has stepped
-    /// inward.
+    pub skirt_above_flange_length_mm: Option<f64>,
+    /// Outside width of the skirt, the plate's outer wall, where it rises from the flange after
+    /// stepping inward.
     ///
-    /// Measured: Horizontally along Y between the back and front outside faces of the body, just
+    /// Measured: Horizontally along Y between the back and front outside faces of the skirt, just
     /// above the top of the flange.
     ///
     /// Not the width of the flange itself, which is Top of Flange Width.
     #[serde(default)]
-    pub body_base_width_mm: Option<f64>,
+    pub skirt_above_flange_width_mm: Option<f64>,
     /// Outside length of the plate body at its top face. This is the part a lid, or the plate
     /// stacked above, fits around.
     ///
@@ -225,8 +225,8 @@ pub struct PlateDefinition {
     /// Measured: Horizontally along X from the left outside edge of the footprint to the center of
     /// well A1.
     ///
-    /// Not measured from the edge of the narrower body above the flange, and not from the center of
-    /// the labware.
+    /// Not measured from the edge of the narrower skirt above the flange, and not from the center
+    /// of the labware.
     ///
     /// Standard: ANSI/SLAS 4-2004 (well column position).
     #[serde(default)]
@@ -648,8 +648,8 @@ impl PlateDefinition {
             semi_skirt_drop_mm: None,
             top_of_flange_length_mm: None,
             top_of_flange_width_mm: None,
-            body_base_length_mm: None,
-            body_base_width_mm: None,
+            skirt_above_flange_length_mm: None,
+            skirt_above_flange_width_mm: None,
             top_of_plate_length_mm: None,
             top_of_plate_width_mm: None,
             deck_thickness_mm: None,
