@@ -8,6 +8,9 @@ from .model import LabwareType
 from .svg import FILL, GREY, LIQUID, SHADE, Drawing
 
 Labels = Mapping[str, str]
+FLANGE, FLANGE_INK = "#fed7aa", "#c2410c"
+SKIRT, SKIRT_INK = "#bbf7d0", "#15803d"
+"""Fill and text colors that tell the flange and the skirt apart on the parts drawing."""
 
 
 def _grip_markers(d: Drawing, left: float, right: float, y: float) -> None:
@@ -37,6 +40,111 @@ def _body(d: Drawing, x: float, base: float, w: float, flange: float, top: float
         ],
         fill,
     )
+
+
+def _plate_parts(labels: Labels) -> Drawing:
+    """One sheet that names the parts the other drawings measure: the flange in orange, the skirt in green."""
+    d = Drawing("plate-parts", "The parts of a plate: flange, skirt, top deck and wells", 1010, 1290, labels)
+
+    def name(key: str) -> str:
+        return labels[key].split(" (")[0]
+
+    # A skirted plate in section: the skirt runs from the top deck down to the flange.
+    d.text(30, 40, "A. Skirted plate, cut along its length", "start", bold=True)
+    d.text(30, 60, f"The skirt reaches the flange, so {name('semi_skirt_drop_mm')} is 0.", "start", SKIRT_INK)
+    left, right, deck, flange, base, wall = 110, 790, 250, 470, 520, 12
+    d.plane(base, 40, 990)
+    wells = [left + 92 + i * 135 for i in range(4)]
+    outline: list[tuple[float, float]] = [(left + 34, deck)]
+    for x in wells:
+        outline += [(x, deck), (x + 6, 440), (x + 84, 440), (x + 90, deck)]
+    outline += [(right - 34, deck), (right - 44, deck + wall)]
+    for x in reversed(wells):
+        outline += [(x + 100, deck + wall), (x + 94, 450), (x - 4, 450), (x - 10, deck + wall)]
+    d.poly([*outline, (left + 44, deck + wall)])
+    for s, x in ((1, left), (-1, right)):
+        d.poly(
+            [(x + s * 24, flange), (x + s * 34, deck), (x + s * 44, deck + wall), (x + s * 34, flange + wall)], SKIRT
+        )
+        d.poly(
+            [
+                (x, base),
+                (x + s * 6, flange),
+                (x + s * 24, flange),
+                (x + s * 34, flange + wall),
+                (x + s * 15, flange + wall),
+                (x + s * 10, base),
+            ],
+            FLANGE,
+        )
+    d.h("top_of_flange_length_mm", left + 6, right - 6, 105, flange)
+    d.h("skirt_above_flange_length_mm", left + 24, right - 24, 150, flange)
+    d.h("top_of_plate_length_mm", left + 34, right - 34, 195, deck)
+    d.h("length_mm", left, right, 565, base, side="below")
+    d.v("flange_height_mm", flange, base, right + 35, right - 6, right)
+    d.v("height_mm", deck, base, right + 150, right - 34, right)
+    d.text(left + 16, 360, "skirt", "end", SKIRT_INK, bold=True)
+    d.text(right - 16, 360, "skirt", "start", SKIRT_INK, bold=True)
+    d.text(left - 12, 500, "flange", "end", FLANGE_INK, bold=True)
+    d.text((wells[0] + 90 + wells[1]) / 2, deck - 8, "top deck", color=GREY)
+    for x in wells[:2]:
+        d.text(x + 45, 350, "well", color=GREY)
+
+    # The same plate from the front: the flange can rise at the center of a long side.
+    d.text(
+        30,
+        655,
+        "B. The same plate from the front: the flange can rise at the center of a long side",
+        "start",
+        bold=True,
+    )
+    x, r, top, flange, raised, base = 250, 750, 725, 855, 801, 885
+    center = (x + r) / 2
+    d.plane(base, 40, 990)
+    d.poly([(x + 22, flange), (x + 30, top), (r - 30, top), (r - 22, flange)], SKIRT)
+    d.poly(
+        [
+            (x, base),
+            (x + 6, flange),
+            (center - 66, flange),
+            (center - 66, raised),
+            (center + 66, raised),
+            (center + 66, flange),
+            (r - 6, flange),
+            (r, base),
+        ],
+        FLANGE,
+    )
+    d.h("flange_center_projection_length_mm", center - 66, center + 66, 700, raised)
+    d.v("flange_height_mm", flange, base, x - 37, x + 6, x, side="left")
+    d.v("flange_center_projection_height_mm", raised, base, r + 35, center + 66, r)
+    d.text(x + 110, 790, "skirt", color=SKIRT_INK, bold=True)
+    d.text(x + 110, 875, "flange", color=FLANGE_INK, bold=True)
+
+    # A semi-skirted plate in section: the skirt hangs from the deck and there is no flange.
+    d.text(30, 965, "C. Semi-skirted PCR plate, cut through its edge", "start", bold=True)
+    deck, under, skirt, base = 1020, 1032, 1140, 1250
+    d.plane(base, 40, 990)
+    wells = [350, 580]
+    outline = [(260, deck)]
+    for x in wells:
+        outline += [(x, deck), (x + 8, 1120), (x + 40, 1240), (x + 70, 1240), (x + 102, 1120), (x + 110, deck)]
+    outline += [(780, deck), (780, under)]
+    for x in reversed(wells):
+        outline += [(x + 120, under), (x + 112, 1122), (x + 78, base), (x + 32, base), (x - 2, 1122), (x - 10, under)]
+    d.poly([*outline, (272, under)])
+    d.poly([(260, skirt), (260, deck), (272, under), (272, skirt)], SKIRT)
+    d.v("semi_skirt_drop_mm", deck, skirt, 220, 260, side="left")
+    d.v("deck_thickness_mm", deck, under, 810, 780)
+    # The right wall of the second well, a little below the deck.
+    d.h("well_wall_thickness_mm", 684, 695, 1090, side="right")
+    d.text(310, deck - 8, "top deck", color=GREY)
+    d.text(266, skirt + 18, "semi-skirt", color=SKIRT_INK, bold=True)
+    for x in wells:
+        d.text(x + 55, 1090, "well", color=GREY)
+    d.text(800, 1190, "No flange at the base:", "start", FLANGE_INK)
+    d.text(800, 1208, f"{name('flange_height_mm')} is 0.", "start", FLANGE_INK)
+    return d
 
 
 def _plate_side(labels: Labels, name: str, title: str, axis: str) -> Drawing:
@@ -631,6 +739,7 @@ def drawings(t: LabwareType) -> list[Drawing]:
     labels = {f.key: f.label for f in t.fields}
     if t.slug == "plate":
         return [
+            _plate_parts(labels),
             _plate_side(labels, "plate-front", "Plate from the front: heights and lengths along X", "length"),
             _plate_side(labels, "plate-side", "Plate from the side: widths along Y", "width"),
             _plate_flange_projection(labels),

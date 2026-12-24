@@ -21,7 +21,7 @@ geometry and naming code is left to the apps.
   the total is `height_mm + (n - 1) * stack_pitch_mm`.
 - The flange is the wider rim around the base of a plate, tube rack or tip box. The skirt is the outer wall
   that hangs from the edge of a plate's top deck. `flange_height_mm` measures the first and `skirt_type`
-  describes the second.
+  describes the second. The [parts drawing](docs/drawings/plate-parts.svg) shows both.
 - Measure `flange_height_mm` away from the [raised section](docs/drawings/plate-flange-projection.svg) at the center of a plate's long side.
   `flange_center_projection_length_mm` spans that section along X. Both heights start at the resting plane,
   so a `flange_center_projection_height_mm` of 6.10 on a 2.41 mm flange gives a 3.69 mm rise.

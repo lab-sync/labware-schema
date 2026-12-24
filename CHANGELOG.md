@@ -12,6 +12,8 @@
   `skirt_center_projection_left`, `_right` and `_top` become `flange_center_projection_left`, `_right` and `_top`,
   and the four `body_base` points become `skirt_above_flange`.
 - Rename the drawing `plate-skirt-projection.svg` to `plate-flange-projection.svg`.
+- Draw the [parts of a plate](docs/drawings/plate-parts.svg) on one sheet, with the flange and the skirt in color.
+  It is the first drawing on the plate page, so the other plate drawings move up by one number.
 - Add `deck_thickness_mm`, `well_wall_thickness_mm` and `semi_skirt_drop_mm` to plates. Together with
   `skirt_type` they describe a plate whose wells hang under a thin deck as separate tubes, such as a PCR
   plate. All three are optional and default to `null`.
