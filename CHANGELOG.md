@@ -12,6 +12,14 @@
   `skirt_center_projection_left`, `_right` and `_top` become `flange_center_projection_left`, `_right` and `_top`,
   and the four `body_base` points become `skirt_above_flange`.
 - Rename the drawing `plate-skirt-projection.svg` to `plate-flange-projection.svg`.
+- Add `deck_thickness_mm`, `well_wall_thickness_mm` and `semi_skirt_drop_mm` to plates. Together with
+  `skirt_type` they describe a plate whose wells hang under a thin deck as separate tubes, such as a PCR
+  plate. All three are optional and default to `null`.
+- `semi_skirt_drop_mm` is measured down from the top deck, since a semi-skirt ends above the resting plane.
+  It is 0 on a skirted or unskirted plate. `flange_height_mm` is 0 on a semi-skirted plate, which has no
+  flange at its base.
+- Describe `semi-skirted` in the skirt types as a skirt that hangs from the top deck.
+- Draw a [semi-skirted plate in section](docs/drawings/plate-semi-skirt.svg).
 
 ### Changed keys and labels
 
@@ -28,17 +36,6 @@ tip box leaves `flange_height_mm` at `null`.
 | Plate | `top_of_skirt_width_mm` | Top of Skirt Width (mm) | `top_of_flange_width_mm` | Top of Flange Width (mm) |
 | Plate | `body_base_length_mm` | Body Base Length (mm) | `skirt_above_flange_length_mm` | Skirt Above Flange Length (mm) |
 | Plate | `body_base_width_mm` | Body Base Width (mm) | `skirt_above_flange_width_mm` | Skirt Above Flange Width (mm) |
-
-## 0.2.1
-
-- Add `deck_thickness_mm`, `well_wall_thickness_mm` and `semi_skirt_drop_mm` to plates. Together with
-  `skirt_type` they describe a plate whose wells hang under a thin deck as separate tubes, such as a PCR
-  plate. All three are optional and default to `null`.
-- `semi_skirt_drop_mm` is measured down from the top deck, since a semi-skirt ends above the resting plane.
-  It is 0 on a skirted or unskirted plate. `skirt_height_mm` keeps its meaning, the height of a skirt at the
-  base of the plate above the resting plane, and is 0 on a semi-skirted plate.
-- Describe `semi-skirted` in the skirt types as a skirt that hangs from the top deck.
-- Draw a [semi-skirted plate in section](docs/drawings/plate-semi-skirt.svg).
 
 ## 0.2.0
 
