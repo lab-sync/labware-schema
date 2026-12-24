@@ -84,7 +84,8 @@ jobs:
           if npm view "@lab-sync/labware@$VERSION" version 2>/dev/null | grep -q .; then
             echo "Already published."
           else
-            npm publish dist/*.tgz --access public
+            # Without ./ npm takes the path for a GitHub repository.
+            npm publish ./dist/*.tgz --access public
           fi
 
   nuget:
