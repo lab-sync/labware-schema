@@ -2,6 +2,9 @@
 
 One schema for plates, lids, tubes, tube racks, pipette tips and tip boxes, published for four languages.
 
+[labware-db.com](https://labware-db.com) and Lab Sync's software both use this schema. It is intended as a general
+labware schema, so that instruments and software across the life sciences can describe labware consistently.
+
 **[Field reference](docs/README.md)**: what every field means and how it is measured, with drawings.
 
 | Language | Package | Install |
