@@ -80,7 +80,7 @@ Outside length of the base footprint, along the direction in which column number
 
 **Measured:** Horizontally between the left and right outside edges of the base, at the resting plane. No lid.
 
-**Careful:** Not the length of the narrower body above the skirt.
+**Careful:** Not the length of the narrower body above the flange.
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
 
@@ -94,7 +94,7 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 **Measured:** Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.
 
-**Careful:** Not the width of the narrower body above the skirt.
+**Careful:** Not the width of the narrower body above the flange.
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
 
@@ -120,13 +120,13 @@ Mass of one empty item in grams. Exclude packaging, contents, caps and separate 
 
 **Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
-### Skirt Height (mm)
+### Flange Height (mm)
 
-`skirt_height_mm` · number in millimeters · `null` when not published.
+`flange_height_mm` · number in millimeters · `null` when not published.
 
-Height of the skirt, the wider rim around the base of the rack.
+Height of the flange, the wider rim around the base of the rack.
 
-**Measured:** Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps inward.
+**Measured:** Vertically from the resting plane up to the top edge of the flange, where the outside wall steps inward.
 
 **Standard:** ANSI/SLAS 3-2004 (flange height).
 
@@ -178,7 +178,7 @@ How far the center of tube position A1 is from the left edge of the footprint. A
 
 **Measured:** Horizontally along X from the left outside edge of the footprint to the center of tube position A1.
 
-**Careful:** Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.
+**Careful:** Not measured from the edge of the narrower body above the flange, and not from the center of the labware.
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 

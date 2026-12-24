@@ -6,7 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>LabSync.Labware</PackageId>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <Authors>Lab Sync</Authors>
     <Description>Field definitions for plates, lids, tubes, tube racks, pipette tips and tip boxes.</Description>
     <RepositoryUrl>https://github.com/lab-sync/labware-schema</RepositoryUrl>

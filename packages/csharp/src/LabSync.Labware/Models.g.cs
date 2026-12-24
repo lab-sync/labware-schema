@@ -104,7 +104,7 @@ public sealed class PlateDefinition : LabwareDefinition
     /// 127.76 mm on standard-footprint labware.</para>
     /// <para>Measured: Horizontally between the left and right outside edges of the base, at the resting
     /// plane. No lid.</para>
-    /// <para>Not the length of the narrower body above the skirt.</para>
+    /// <para>Not the length of the narrower skirt above the flange.</para>
     /// <para>Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).</para>
     /// </summary>
     [JsonPropertyName("length_mm")]
@@ -115,7 +115,7 @@ public sealed class PlateDefinition : LabwareDefinition
     /// mm on standard-footprint labware.</para>
     /// <para>Measured: Horizontally between the back (row A side) and front outside edges of the base, at the
     /// resting plane. No lid.</para>
-    /// <para>Not the width of the narrower body above the skirt.</para>
+    /// <para>Not the width of the narrower skirt above the flange.</para>
     /// <para>Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).</para>
     /// </summary>
     [JsonPropertyName("width_mm")]
@@ -142,36 +142,38 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? EmptyMassG { get; set; }
 
     /// <summary>
-    /// <para>Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the
-    /// bottom outside flange. 0 on a plate with no skirt.</para>
-    /// <para>Measured: Vertically from the resting plane to the top edge of the skirt where the outside wall
+    /// <para>Height of the flange, the wider rim around the base of the plate. ANSI/SLAS calls it the bottom
+    /// outside flange; it is often loosely called the skirt. 0 on a plate with no flange, which includes a
+    /// semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.</para>
+    /// <para>Measured: Vertically from the resting plane to the top edge of the flange where the outside wall
     /// steps inward. Measure away from any raised center projection.</para>
-    /// <para>Not the external clearance under the wells.</para>
+    /// <para>Not the external clearance under the wells, and not the skirt, the wall that hangs from the top
+    /// deck, which Skirt Type and Semi-Skirt Drop describe.</para>
     /// <para>Standard: ANSI/SLAS 3-2004 (flange height).</para>
     /// </summary>
-    [JsonPropertyName("skirt_height_mm")]
-    public double? SkirtHeightMm { get; set; }
+    [JsonPropertyName("flange_height_mm")]
+    public double? FlangeHeightMm { get; set; }
 
     /// <summary>
-    /// <para>Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the
-    /// skirt has no center projection.</para>
+    /// <para>Span of the raised rectangular section centered on a long side of the flange. Use 0 when the
+    /// flange has no center projection.</para>
     /// <para>Measured: Along X between the left and right edges of the projection where it rises from the
-    /// ordinary skirt. Measure one projection even when both long sides have one.</para>
+    /// ordinary flange. Measure one projection even when both long sides have one.</para>
     /// <para>Standard: ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1.</para>
     /// </summary>
-    [JsonPropertyName("skirt_center_projection_length_mm")]
-    public double? SkirtCenterProjectionLengthMm { get; set; }
+    [JsonPropertyName("flange_center_projection_length_mm")]
+    public double? FlangeCenterProjectionLengthMm { get; set; }
 
     /// <summary>
-    /// <para>Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center
+    /// <para>Height of the flange at the raised center of a long side. Use 0 when the flange has no center
     /// projection.</para>
     /// <para>Measured: Vertically from the resting plane to the top edge of the center projection. If the
-    /// projection is present, subtract Skirt Height to get the rise above the surrounding skirt.</para>
-    /// <para>Not the additional rise above the surrounding skirt.</para>
+    /// projection is present, subtract Flange Height to get the rise above the surrounding flange.</para>
+    /// <para>Not the additional rise above the surrounding flange.</para>
     /// <para>Standard: ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1.</para>
     /// </summary>
-    [JsonPropertyName("skirt_center_projection_height_mm")]
-    public double? SkirtCenterProjectionHeightMm { get; set; }
+    [JsonPropertyName("flange_center_projection_height_mm")]
+    public double? FlangeCenterProjectionHeightMm { get; set; }
 
     /// <summary>
     /// <para>Overall height of the plate with the lid named in reference_lid_name fully seated.</para>
@@ -196,8 +198,9 @@ public sealed class PlateDefinition : LabwareDefinition
 
     private string _skirtType = "skirted";
     /// <summary>
-    /// How much of a skirt surrounds the base of the plate. This decides how the plate sits in a nest and
-    /// whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.
+    /// How far the skirt, the outer wall that hangs from the edge of the top deck, reaches down around the
+    /// wells. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to
+    /// PCR plates; other plates are normally skirted.
     /// </summary>
     [JsonPropertyName("skirt_type")]
     public string SkirtType
@@ -207,44 +210,56 @@ public sealed class PlateDefinition : LabwareDefinition
     }
 
     /// <summary>
-    /// <para>Outside length of the skirt at its top edge. Slightly less than Length because molded walls lean
-    /// inward.</para>
-    /// <para>Measured: Horizontally along X between the left and right outside faces of the skirt, at the
-    /// height of the top of the skirt.</para>
-    /// <para>Not the length of the body at its base, just above the skirt.</para>
+    /// <para>How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the
+    /// deck and ends above the resting plane, leaving the lower part of the wells exposed. 0 on a skirted or
+    /// unskirted plate.</para>
+    /// <para>Measured: Vertically from the top deck down to the lower edge of the skirt, on a long side of
+    /// the plate. Away from any notch or cutout in the skirt.</para>
+    /// <para>Not Flange Height, which is measured up from the resting plane to the top of the rim at the base
+    /// of a plate.</para>
     /// </summary>
-    [JsonPropertyName("top_of_skirt_length_mm")]
-    public double? TopOfSkirtLengthMm { get; set; }
+    [JsonPropertyName("semi_skirt_drop_mm")]
+    public double? SemiSkirtDropMm { get; set; }
 
     /// <summary>
-    /// <para>Outside width of the skirt at its top edge. Slightly less than Width because molded walls lean
-    /// inward.</para>
-    /// <para>Measured: Horizontally along Y between the back and front outside faces of the skirt, at the
-    /// height of the top of the skirt.</para>
-    /// <para>Not the width of the body just above the skirt, which is Body Base Width.</para>
+    /// <para>Outside length of the flange at its top edge. Slightly less than Length because molded walls
+    /// lean inward.</para>
+    /// <para>Measured: Horizontally along X between the left and right outside faces of the flange, at the
+    /// height of the top of the flange.</para>
+    /// <para>Not the length of the skirt just above the flange, which is Skirt Above Flange Length.</para>
     /// </summary>
-    [JsonPropertyName("top_of_skirt_width_mm")]
-    public double? TopOfSkirtWidthMm { get; set; }
+    [JsonPropertyName("top_of_flange_length_mm")]
+    public double? TopOfFlangeLengthMm { get; set; }
 
     /// <summary>
-    /// <para>Outside length of the plate body where it rises from the skirt, after the wall has stepped
+    /// <para>Outside width of the flange at its top edge. Slightly less than Width because molded walls lean
     /// inward.</para>
-    /// <para>Measured: Horizontally along X between the left and right outside faces of the body, just above
-    /// the top of the skirt.</para>
-    /// <para>Not the length of the skirt itself, which is Top of Skirt Length.</para>
+    /// <para>Measured: Horizontally along Y between the back and front outside faces of the flange, at the
+    /// height of the top of the flange.</para>
+    /// <para>Not the width of the skirt just above the flange, which is Skirt Above Flange Width.</para>
     /// </summary>
-    [JsonPropertyName("body_base_length_mm")]
-    public double? BodyBaseLengthMm { get; set; }
+    [JsonPropertyName("top_of_flange_width_mm")]
+    public double? TopOfFlangeWidthMm { get; set; }
 
     /// <summary>
-    /// <para>Outside width of the plate body where it rises from the skirt, after the wall has stepped
-    /// inward.</para>
-    /// <para>Measured: Horizontally along Y between the back and front outside faces of the body, just above
-    /// the top of the skirt.</para>
-    /// <para>Not the width of the skirt itself, which is Top of Skirt Width.</para>
+    /// <para>Outside length of the skirt, the plate's outer wall, where it rises from the flange after
+    /// stepping inward.</para>
+    /// <para>Measured: Horizontally along X between the left and right outside faces of the skirt, just above
+    /// the top of the flange.</para>
+    /// <para>Not the length of the flange itself, which is Top of Flange Length.</para>
     /// </summary>
-    [JsonPropertyName("body_base_width_mm")]
-    public double? BodyBaseWidthMm { get; set; }
+    [JsonPropertyName("skirt_above_flange_length_mm")]
+    public double? SkirtAboveFlangeLengthMm { get; set; }
+
+    /// <summary>
+    /// <para>Outside width of the skirt, the plate's outer wall, where it rises from the flange after
+    /// stepping inward.</para>
+    /// <para>Measured: Horizontally along Y between the back and front outside faces of the skirt, just above
+    /// the top of the flange.</para>
+    /// <para>Not the width of the flange itself, which is Top of Flange Width.</para>
+    /// </summary>
+    [JsonPropertyName("skirt_above_flange_width_mm")]
+    public double? SkirtAboveFlangeWidthMm { get; set; }
 
     /// <summary>
     /// <para>Outside length of the plate body at its top face. This is the part a lid, or the plate stacked
@@ -265,6 +280,16 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? TopOfPlateWidthMm { get; set; }
 
     /// <summary>
+    /// <para>Thickness of the top deck, the flat sheet between the wells that the wells hang from. Most
+    /// visible on a PCR plate, where the wells stand apart underneath as separate tubes.</para>
+    /// <para>Measured: Vertically through the deck between two wells, from its top surface to its underside.
+    /// Away from any rib, chimney or perimeter wall.</para>
+    /// <para>Not Well Bottom Thickness, which is measured through the floor of a well.</para>
+    /// </summary>
+    [JsonPropertyName("deck_thickness_mm")]
+    public double? DeckThicknessMm { get; set; }
+
+    /// <summary>
     /// Number of rows of wells. Rows are lettered from the back (A, B, C, ...) and run left to right.
     /// </summary>
     [JsonPropertyName("rows")]
@@ -283,8 +308,8 @@ public sealed class PlateDefinition : LabwareDefinition
     /// when viewed from above.</para>
     /// <para>Measured: Horizontally along X from the left outside edge of the footprint to the center of well
     /// A1.</para>
-    /// <para>Not measured from the edge of the narrower body above the skirt, and not from the center of the
-    /// labware.</para>
+    /// <para>Not measured from the edge of the narrower skirt above the flange, and not from the center of
+    /// the labware.</para>
     /// <para>Standard: ANSI/SLAS 4-2004 (well column position).</para>
     /// </summary>
     [JsonPropertyName("a1_center_x_mm")]
@@ -456,6 +481,17 @@ public sealed class PlateDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("well_bottom_thickness_um")]
     public double? WellBottomThicknessUm { get; set; }
+
+    /// <summary>
+    /// <para>Thickness of the side wall of a well. Matters where each well has a wall of its own under the
+    /// deck, as the tubes of a PCR plate do.</para>
+    /// <para>Measured: Horizontally through the side wall of one well, from its inside face to its outside
+    /// face, just below the top deck. Away from any rib joining it to its neighbors.</para>
+    /// <para>Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom Thickness,
+    /// which is measured through the floor.</para>
+    /// </summary>
+    [JsonPropertyName("well_wall_thickness_mm")]
+    public double? WellWallThicknessMm { get; set; }
 
     /// <summary>
     /// <para>Nominal height of the inside floor of a flat-bottom well above the resting plane.</para>
@@ -698,8 +734,8 @@ public sealed class PlateDefinition : LabwareDefinition
     public bool? SeCornerNotch { get; set; }
 
     /// <summary>
-    /// <para>How far down the corner notches reach. A notch that stops at the skirt has a depth of Height
-    /// minus Skirt Height.</para>
+    /// <para>How far down the corner notches reach. A notch that stops at the flange has a depth of Height
+    /// minus Flange Height.</para>
     /// <para>Measured: Vertically from the highest point of the plate down to the lower end of the
     /// notch.</para>
     /// <para>Not how far the notch cuts in from the corner when seen from above.</para>
@@ -1172,7 +1208,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     /// 127.76 mm on standard-footprint labware.</para>
     /// <para>Measured: Horizontally between the left and right outside edges of the base, at the resting
     /// plane. No lid.</para>
-    /// <para>Not the length of the narrower body above the skirt.</para>
+    /// <para>Not the length of the narrower body above the flange.</para>
     /// <para>Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).</para>
     /// </summary>
     [JsonPropertyName("length_mm")]
@@ -1183,7 +1219,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     /// mm on standard-footprint labware.</para>
     /// <para>Measured: Horizontally between the back (row A side) and front outside edges of the base, at the
     /// resting plane. No lid.</para>
-    /// <para>Not the width of the narrower body above the skirt.</para>
+    /// <para>Not the width of the narrower body above the flange.</para>
     /// <para>Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).</para>
     /// </summary>
     [JsonPropertyName("width_mm")]
@@ -1208,13 +1244,13 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? EmptyMassG { get; set; }
 
     /// <summary>
-    /// <para>Height of the skirt, the wider rim around the base of the rack.</para>
-    /// <para>Measured: Vertically from the resting plane up to the top edge of the skirt, where the outside
+    /// <para>Height of the flange, the wider rim around the base of the rack.</para>
+    /// <para>Measured: Vertically from the resting plane up to the top edge of the flange, where the outside
     /// wall steps inward.</para>
     /// <para>Standard: ANSI/SLAS 3-2004 (flange height).</para>
     /// </summary>
-    [JsonPropertyName("skirt_height_mm")]
-    public double? SkirtHeightMm { get; set; }
+    [JsonPropertyName("flange_height_mm")]
+    public double? FlangeHeightMm { get; set; }
 
     /// <summary>
     /// <para>Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n
@@ -1256,7 +1292,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     /// left when viewed from above.</para>
     /// <para>Measured: Horizontally along X from the left outside edge of the footprint to the center of tube
     /// position A1.</para>
-    /// <para>Not measured from the edge of the narrower body above the skirt, and not from the center of the
+    /// <para>Not measured from the edge of the narrower body above the flange, and not from the center of the
     /// labware.</para>
     /// <para>Standard: ANSI/SLAS 4-2004 (well column position).</para>
     /// </summary>
@@ -1609,7 +1645,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// 127.76 mm on standard-footprint labware.</para>
     /// <para>Measured: Horizontally between the left and right outside edges of the base, at the resting
     /// plane. No lid.</para>
-    /// <para>Not the length of the narrower body above the skirt.</para>
+    /// <para>Not the length of the narrower body above the flange.</para>
     /// <para>Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).</para>
     /// </summary>
     [JsonPropertyName("length_mm")]
@@ -1620,7 +1656,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// mm on standard-footprint labware.</para>
     /// <para>Measured: Horizontally between the back (row A side) and front outside edges of the base, at the
     /// resting plane. No lid.</para>
-    /// <para>Not the width of the narrower body above the skirt.</para>
+    /// <para>Not the width of the narrower body above the flange.</para>
     /// <para>Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).</para>
     /// </summary>
     [JsonPropertyName("width_mm")]
@@ -1662,13 +1698,13 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public double? LiddedHeightMm { get; set; }
 
     /// <summary>
-    /// <para>Height of the skirt, the wider rim around the base of the box.</para>
-    /// <para>Measured: Vertically from the resting plane up to the top edge of the skirt, where the outside
+    /// <para>Height of the flange, the wider rim around the base of the box.</para>
+    /// <para>Measured: Vertically from the resting plane up to the top edge of the flange, where the outside
     /// wall steps inward.</para>
     /// <para>Standard: ANSI/SLAS 3-2004 (flange height).</para>
     /// </summary>
-    [JsonPropertyName("skirt_height_mm")]
-    public double? SkirtHeightMm { get; set; }
+    [JsonPropertyName("flange_height_mm")]
+    public double? FlangeHeightMm { get; set; }
 
     /// <summary>
     /// <para>Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the
@@ -1710,7 +1746,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     /// left when viewed from above.</para>
     /// <para>Measured: Horizontally along X from the left outside edge of the footprint to the center of tip
     /// position A1.</para>
-    /// <para>Not measured from the edge of the narrower body above the skirt, and not from the center of the
+    /// <para>Not measured from the edge of the narrower body above the flange, and not from the center of the
     /// labware.</para>
     /// <para>Standard: ANSI/SLAS 4-2004 (well column position).</para>
     /// </summary>

@@ -2,7 +2,7 @@
   "description": "Known values of the categorical fields. Advisory: a record holding another value is still valid.",
   "vocabularies": {
     "skirt_types": {
-      "description": "How much of a skirt surrounds the base of a plate.",
+      "description": "How far the skirt, the outer wall that hangs from the edge of a plate's top deck, reaches down.",
       "values": [
         {
           "value": "skirted",
@@ -10,7 +10,7 @@
         },
         {
           "value": "semi-skirted",
-          "description": "A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers."
+          "description": "A skirt that hangs from the top deck and ends above the resting plane, on all or some sides, so that the plate fits certain thermal cyclers."
         },
         {
           "value": "unskirted",

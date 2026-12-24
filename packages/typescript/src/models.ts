@@ -1,7 +1,7 @@
 // Generated from schema/ by `python -m generator build`. Do not edit.
 
 /**
- * How much of a skirt surrounds the base of a plate.
+ * How far the skirt, the outer wall that hangs from the edge of a plate's top deck, reaches down.
  *
  * Any other text is allowed too; these are the known values.
  */
@@ -195,7 +195,7 @@ export interface PlateDefinition extends LabwareDefinition {
    * Measured: Horizontally between the left and right outside edges of the base, at the resting plane. No
    * lid.
    *
-   * Not the length of the narrower body above the skirt.
+   * Not the length of the narrower skirt above the flange.
    *
    * Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
    */
@@ -207,7 +207,7 @@ export interface PlateDefinition extends LabwareDefinition {
    * Measured: Horizontally between the back (row A side) and front outside edges of the base, at the resting
    * plane. No lid.
    *
-   * Not the width of the narrower body above the skirt.
+   * Not the width of the narrower skirt above the flange.
    *
    * Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
    */
@@ -233,38 +233,40 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   empty_mass_g: number | null;
   /**
-   * Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom
-   * outside flange. 0 on a plate with no skirt.
+   * Height of the flange, the wider rim around the base of the plate. ANSI/SLAS calls it the bottom outside
+   * flange; it is often loosely called the skirt. 0 on a plate with no flange, which includes a semi-skirted
+   * plate; record a semi-skirt in Semi-Skirt Drop.
    *
-   * Measured: Vertically from the resting plane to the top edge of the skirt where the outside wall steps
+   * Measured: Vertically from the resting plane to the top edge of the flange where the outside wall steps
    * inward. Measure away from any raised center projection.
    *
-   * Not the external clearance under the wells.
+   * Not the external clearance under the wells, and not the skirt, the wall that hangs from the top deck,
+   * which Skirt Type and Semi-Skirt Drop describe.
    *
    * Standard: ANSI/SLAS 3-2004 (flange height).
    */
-  skirt_height_mm: number | null;
+  flange_height_mm: number | null;
   /**
-   * Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the skirt has no
-   * center projection.
+   * Span of the raised rectangular section centered on a long side of the flange. Use 0 when the flange has
+   * no center projection.
    *
    * Measured: Along X between the left and right edges of the projection where it rises from the ordinary
-   * skirt. Measure one projection even when both long sides have one.
+   * flange. Measure one projection even when both long sides have one.
    *
    * Standard: ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1.
    */
-  skirt_center_projection_length_mm: number | null;
+  flange_center_projection_length_mm: number | null;
   /**
-   * Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center projection.
+   * Height of the flange at the raised center of a long side. Use 0 when the flange has no center projection.
    *
    * Measured: Vertically from the resting plane to the top edge of the center projection. If the projection
-   * is present, subtract Skirt Height to get the rise above the surrounding skirt.
+   * is present, subtract Flange Height to get the rise above the surrounding flange.
    *
-   * Not the additional rise above the surrounding skirt.
+   * Not the additional rise above the surrounding flange.
    *
    * Standard: ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1.
    */
-  skirt_center_projection_height_mm: number | null;
+  flange_center_projection_height_mm: number | null;
   /**
    * Overall height of the plate with the lid named in reference_lid_name fully seated.
    *
@@ -288,46 +290,60 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   well_bottom_clearance_mm: number | null;
   /**
-   * How much of a skirt surrounds the base of the plate. This decides how the plate sits in a nest and
-   * whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.
+   * How far the skirt, the outer wall that hangs from the edge of the top deck, reaches down around the
+   * wells. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR
+   * plates; other plates are normally skirted.
    */
   skirt_type: SkirtType;
   /**
-   * Outside length of the skirt at its top edge. Slightly less than Length because molded walls lean inward.
+   * How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and
+   * ends above the resting plane, leaving the lower part of the wells exposed. 0 on a skirted or unskirted
+   * plate.
    *
-   * Measured: Horizontally along X between the left and right outside faces of the skirt, at the height of
-   * the top of the skirt.
+   * Measured: Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate.
+   * Away from any notch or cutout in the skirt.
    *
-   * Not the length of the body at its base, just above the skirt.
+   * Not Flange Height, which is measured up from the resting plane to the top of the rim at the base of a
+   * plate.
    */
-  top_of_skirt_length_mm: number | null;
+  semi_skirt_drop_mm: number | null;
   /**
-   * Outside width of the skirt at its top edge. Slightly less than Width because molded walls lean inward.
+   * Outside length of the flange at its top edge. Slightly less than Length because molded walls lean inward.
    *
-   * Measured: Horizontally along Y between the back and front outside faces of the skirt, at the height of
-   * the top of the skirt.
+   * Measured: Horizontally along X between the left and right outside faces of the flange, at the height of
+   * the top of the flange.
    *
-   * Not the width of the body just above the skirt, which is Body Base Width.
+   * Not the length of the skirt just above the flange, which is Skirt Above Flange Length.
    */
-  top_of_skirt_width_mm: number | null;
+  top_of_flange_length_mm: number | null;
   /**
-   * Outside length of the plate body where it rises from the skirt, after the wall has stepped inward.
+   * Outside width of the flange at its top edge. Slightly less than Width because molded walls lean inward.
    *
-   * Measured: Horizontally along X between the left and right outside faces of the body, just above the top
-   * of the skirt.
+   * Measured: Horizontally along Y between the back and front outside faces of the flange, at the height of
+   * the top of the flange.
    *
-   * Not the length of the skirt itself, which is Top of Skirt Length.
+   * Not the width of the skirt just above the flange, which is Skirt Above Flange Width.
    */
-  body_base_length_mm: number | null;
+  top_of_flange_width_mm: number | null;
   /**
-   * Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.
+   * Outside length of the skirt, the plate's outer wall, where it rises from the flange after stepping
+   * inward.
    *
-   * Measured: Horizontally along Y between the back and front outside faces of the body, just above the top
-   * of the skirt.
+   * Measured: Horizontally along X between the left and right outside faces of the skirt, just above the top
+   * of the flange.
    *
-   * Not the width of the skirt itself, which is Top of Skirt Width.
+   * Not the length of the flange itself, which is Top of Flange Length.
    */
-  body_base_width_mm: number | null;
+  skirt_above_flange_length_mm: number | null;
+  /**
+   * Outside width of the skirt, the plate's outer wall, where it rises from the flange after stepping inward.
+   *
+   * Measured: Horizontally along Y between the back and front outside faces of the skirt, just above the top
+   * of the flange.
+   *
+   * Not the width of the flange itself, which is Top of Flange Width.
+   */
+  skirt_above_flange_width_mm: number | null;
   /**
    * Outside length of the plate body at its top face. This is the part a lid, or the plate stacked above,
    * fits around.
@@ -345,6 +361,16 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   top_of_plate_width_mm: number | null;
   /**
+   * Thickness of the top deck, the flat sheet between the wells that the wells hang from. Most visible on a
+   * PCR plate, where the wells stand apart underneath as separate tubes.
+   *
+   * Measured: Vertically through the deck between two wells, from its top surface to its underside. Away from
+   * any rib, chimney or perimeter wall.
+   *
+   * Not Well Bottom Thickness, which is measured through the floor of a well.
+   */
+  deck_thickness_mm: number | null;
+  /**
    * Number of rows of wells. Rows are lettered from the back (A, B, C, ...) and run left to right.
    */
   rows: number | null;
@@ -358,7 +384,8 @@ export interface PlateDefinition extends LabwareDefinition {
    *
    * Measured: Horizontally along X from the left outside edge of the footprint to the center of well A1.
    *
-   * Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.
+   * Not measured from the edge of the narrower skirt above the flange, and not from the center of the
+   * labware.
    *
    * Standard: ANSI/SLAS 4-2004 (well column position).
    */
@@ -523,6 +550,17 @@ export interface PlateDefinition extends LabwareDefinition {
    * Standard: ANSI/SLAS 6-2012, section 3.10 (bottom thickness).
    */
   well_bottom_thickness_um: number | null;
+  /**
+   * Thickness of the side wall of a well. Matters where each well has a wall of its own under the deck, as
+   * the tubes of a PCR plate do.
+   *
+   * Measured: Horizontally through the side wall of one well, from its inside face to its outside face, just
+   * below the top deck. Away from any rib joining it to its neighbors.
+   *
+   * Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom Thickness, which is
+   * measured through the floor.
+   */
+  well_wall_thickness_mm: number | null;
   /**
    * Nominal height of the inside floor of a flat-bottom well above the resting plane.
    *
@@ -704,8 +742,8 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   se_corner_notch: boolean | null;
   /**
-   * How far down the corner notches reach. A notch that stops at the skirt has a depth of Height minus Skirt
-   * Height.
+   * How far down the corner notches reach. A notch that stops at the flange has a depth of Height minus
+   * Flange Height.
    *
    * Measured: Vertically from the highest point of the plate down to the lower end of the notch.
    *
@@ -1026,7 +1064,7 @@ export interface TubeRackDefinition extends LabwareDefinition {
    * Measured: Horizontally between the left and right outside edges of the base, at the resting plane. No
    * lid.
    *
-   * Not the length of the narrower body above the skirt.
+   * Not the length of the narrower body above the flange.
    *
    * Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
    */
@@ -1038,7 +1076,7 @@ export interface TubeRackDefinition extends LabwareDefinition {
    * Measured: Horizontally between the back (row A side) and front outside edges of the base, at the resting
    * plane. No lid.
    *
-   * Not the width of the narrower body above the skirt.
+   * Not the width of the narrower body above the flange.
    *
    * Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
    */
@@ -1060,14 +1098,14 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   empty_mass_g: number | null;
   /**
-   * Height of the skirt, the wider rim around the base of the rack.
+   * Height of the flange, the wider rim around the base of the rack.
    *
-   * Measured: Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps
-   * inward.
+   * Measured: Vertically from the resting plane up to the top edge of the flange, where the outside wall
+   * steps inward.
    *
    * Standard: ANSI/SLAS 3-2004 (flange height).
    */
-  skirt_height_mm: number | null;
+  flange_height_mm: number | null;
   /**
    * Height each extra rack adds to a stack of racks without lids. A stack of n racks is Height + (n - 1) x
    * Stack Pitch.
@@ -1103,7 +1141,7 @@ export interface TubeRackDefinition extends LabwareDefinition {
    * Measured: Horizontally along X from the left outside edge of the footprint to the center of tube position
    * A1.
    *
-   * Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.
+   * Not measured from the edge of the narrower body above the flange, and not from the center of the labware.
    *
    * Standard: ANSI/SLAS 4-2004 (well column position).
    */
@@ -1336,7 +1374,7 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    * Measured: Horizontally between the left and right outside edges of the base, at the resting plane. No
    * lid.
    *
-   * Not the length of the narrower body above the skirt.
+   * Not the length of the narrower body above the flange.
    *
    * Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
    */
@@ -1348,7 +1386,7 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    * Measured: Horizontally between the back (row A side) and front outside edges of the base, at the resting
    * plane. No lid.
    *
-   * Not the width of the narrower body above the skirt.
+   * Not the width of the narrower body above the flange.
    *
    * Standard: ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
    */
@@ -1388,14 +1426,14 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   lidded_height_mm: number | null;
   /**
-   * Height of the skirt, the wider rim around the base of the box.
+   * Height of the flange, the wider rim around the base of the box.
    *
-   * Measured: Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps
-   * inward.
+   * Measured: Vertically from the resting plane up to the top edge of the flange, where the outside wall
+   * steps inward.
    *
    * Standard: ANSI/SLAS 3-2004 (flange height).
    */
-  skirt_height_mm: number | null;
+  flange_height_mm: number | null;
   /**
    * Height each extra box adds to a stack of boxes without lids. Smaller than Height, because the tips reach
    * up into the box above. A stack of n boxes is Height + (n - 1) x Stack Pitch.
@@ -1431,7 +1469,7 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    * Measured: Horizontally along X from the left outside edge of the footprint to the center of tip position
    * A1.
    *
-   * Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.
+   * Not measured from the edge of the narrower body above the flange, and not from the center of the labware.
    *
    * Standard: ANSI/SLAS 4-2004 (well column position).
    */

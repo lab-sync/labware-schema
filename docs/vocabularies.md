@@ -6,12 +6,12 @@ These are the values the categorical fields normally hold. A record with another
 
 ## skirt_types
 
-How much of a skirt surrounds the base of a plate. Used by [Plate: Skirt Type](plate.md).
+How far the skirt, the outer wall that hangs from the edge of a plate's top deck, reaches down. Used by [Plate: Skirt Type](plate.md).
 
 | Value | Meaning |
 |---|---|
 | `skirted` | A full-height skirt on all four sides. The standard shape for robotic handling. |
-| `semi-skirted` | A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers. |
+| `semi-skirted` | A skirt that hangs from the top deck and ends above the resting plane, on all or some sides, so that the plate fits certain thermal cyclers. |
 | `unskirted` | No skirt. The plate rests on its wells or in a holder. |
 
 ## well_opening_shapes

@@ -122,19 +122,19 @@
     }
   },
   {
-    "reason": "The skirt projection length must be a number in millimeters or null.",
+    "reason": "The flange projection length must be a number in millimeters or null.",
     "type": "plate",
     "record": {
       "name": "x",
-      "skirt_center_projection_length_mm": "24 mm"
+      "flange_center_projection_length_mm": "24 mm"
     }
   },
   {
-    "reason": "A presence flag cannot specify the skirt projection height.",
+    "reason": "A presence flag cannot specify the flange projection height.",
     "type": "plate",
     "record": {
       "name": "x",
-      "skirt_center_projection_height_mm": true
+      "flange_center_projection_height_mm": true
     }
   },
   {

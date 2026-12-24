@@ -94,7 +94,7 @@ public static class LabwareTypes
             measurement: "Horizontally between the left and right outside edges of the base, at the resting plane. No lid.",
             measuredFrom: "footprint_left",
             measuredTo: "footprint_right",
-            notToConfuse: "Not the length of the narrower body above the skirt.",
+            notToConfuse: "Not the length of the narrower skirt above the flange.",
             standard: "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)"),
         new LabwareField(
             key: "width_mm",
@@ -111,7 +111,7 @@ public static class LabwareTypes
             measurement: "Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.",
             measuredFrom: "footprint_back",
             measuredTo: "footprint_front",
-            notToConfuse: "Not the width of the narrower body above the skirt.",
+            notToConfuse: "Not the width of the narrower skirt above the flange.",
             standard: "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)"),
         new LabwareField(
             key: "height_mm",
@@ -148,8 +148,8 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "skirt_height_mm",
-            label: "Skirt Height (mm)",
+            key: "flange_height_mm",
+            label: "Flange Height (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -158,15 +158,15 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt.",
-            measurement: "Vertically from the resting plane to the top edge of the skirt where the outside wall steps inward. Measure away from any raised center projection.",
+            description: "Height of the flange, the wider rim around the base of the plate. ANSI/SLAS calls it the bottom outside flange; it is often loosely called the skirt. 0 on a plate with no flange, which includes a semi-skirted plate; record a semi-skirt in Semi-Skirt Drop.",
+            measurement: "Vertically from the resting plane to the top edge of the flange where the outside wall steps inward. Measure away from any raised center projection.",
             measuredFrom: "resting_plane",
-            measuredTo: "skirt_top",
-            notToConfuse: "Not the external clearance under the wells.",
+            measuredTo: "flange_top",
+            notToConfuse: "Not the external clearance under the wells, and not the skirt, the wall that hangs from the top deck, which Skirt Type and Semi-Skirt Drop describe.",
             standard: "ANSI/SLAS 3-2004 (flange height)"),
         new LabwareField(
-            key: "skirt_center_projection_length_mm",
-            label: "Skirt Center Projection Length (mm)",
+            key: "flange_center_projection_length_mm",
+            label: "Flange Center Projection Length (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -175,15 +175,15 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the skirt has no center projection.",
-            measurement: "Along X between the left and right edges of the projection where it rises from the ordinary skirt. Measure one projection even when both long sides have one.",
-            measuredFrom: "skirt_center_projection_left",
-            measuredTo: "skirt_center_projection_right",
+            description: "Span of the raised rectangular section centered on a long side of the flange. Use 0 when the flange has no center projection.",
+            measurement: "Along X between the left and right edges of the projection where it rises from the ordinary flange. Measure one projection even when both long sides have one.",
+            measuredFrom: "flange_center_projection_left",
+            measuredTo: "flange_center_projection_right",
             notToConfuse: "",
             standard: "ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1"),
         new LabwareField(
-            key: "skirt_center_projection_height_mm",
-            label: "Skirt Center Projection Height (mm)",
+            key: "flange_center_projection_height_mm",
+            label: "Flange Center Projection Height (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -192,11 +192,11 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center projection.",
-            measurement: "Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Skirt Height to get the rise above the surrounding skirt.",
+            description: "Height of the flange at the raised center of a long side. Use 0 when the flange has no center projection.",
+            measurement: "Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Flange Height to get the rise above the surrounding flange.",
             measuredFrom: "resting_plane",
-            measuredTo: "skirt_center_projection_top",
-            notToConfuse: "Not the additional rise above the surrounding skirt.",
+            measuredTo: "flange_center_projection_top",
+            notToConfuse: "Not the additional rise above the surrounding flange.",
             standard: "ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1"),
         new LabwareField(
             key: "lidded_height_mm",
@@ -243,15 +243,15 @@ public static class LabwareTypes
             suggested: "skirted",
             inferable: false,
             vocabulary: "skirt_types",
-            description: "How much of a skirt surrounds the base of the plate. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.",
+            description: "How far the skirt, the outer wall that hangs from the edge of the top deck, reaches down around the wells. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "top_of_skirt_length_mm",
-            label: "Top of Skirt Length (mm)",
+            key: "semi_skirt_drop_mm",
+            label: "Semi-Skirt Drop (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -260,15 +260,15 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Outside length of the skirt at its top edge. Slightly less than Length because molded walls lean inward.",
-            measurement: "Horizontally along X between the left and right outside faces of the skirt, at the height of the top of the skirt.",
-            measuredFrom: "skirt_top_left",
-            measuredTo: "skirt_top_right",
-            notToConfuse: "Not the length of the body at its base, just above the skirt.",
+            description: "How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the edge of the deck and ends above the resting plane, leaving the lower part of the wells exposed. 0 on a skirted or unskirted plate.",
+            measurement: "Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.",
+            measuredFrom: "top_deck",
+            measuredTo: "semi_skirt_bottom",
+            notToConfuse: "Not Flange Height, which is measured up from the resting plane to the top of the rim at the base of a plate.",
             standard: ""),
         new LabwareField(
-            key: "top_of_skirt_width_mm",
-            label: "Top of Skirt Width (mm)",
+            key: "top_of_flange_length_mm",
+            label: "Top of Flange Length (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -277,15 +277,15 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Outside width of the skirt at its top edge. Slightly less than Width because molded walls lean inward.",
-            measurement: "Horizontally along Y between the back and front outside faces of the skirt, at the height of the top of the skirt.",
-            measuredFrom: "skirt_top_back",
-            measuredTo: "skirt_top_front",
-            notToConfuse: "Not the width of the body just above the skirt, which is Body Base Width.",
+            description: "Outside length of the flange at its top edge. Slightly less than Length because molded walls lean inward.",
+            measurement: "Horizontally along X between the left and right outside faces of the flange, at the height of the top of the flange.",
+            measuredFrom: "flange_top_left",
+            measuredTo: "flange_top_right",
+            notToConfuse: "Not the length of the skirt just above the flange, which is Skirt Above Flange Length.",
             standard: ""),
         new LabwareField(
-            key: "body_base_length_mm",
-            label: "Body Base Length (mm)",
+            key: "top_of_flange_width_mm",
+            label: "Top of Flange Width (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -294,15 +294,15 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Outside length of the plate body where it rises from the skirt, after the wall has stepped inward.",
-            measurement: "Horizontally along X between the left and right outside faces of the body, just above the top of the skirt.",
-            measuredFrom: "body_base_left",
-            measuredTo: "body_base_right",
-            notToConfuse: "Not the length of the skirt itself, which is Top of Skirt Length.",
+            description: "Outside width of the flange at its top edge. Slightly less than Width because molded walls lean inward.",
+            measurement: "Horizontally along Y between the back and front outside faces of the flange, at the height of the top of the flange.",
+            measuredFrom: "flange_top_back",
+            measuredTo: "flange_top_front",
+            notToConfuse: "Not the width of the skirt just above the flange, which is Skirt Above Flange Width.",
             standard: ""),
         new LabwareField(
-            key: "body_base_width_mm",
-            label: "Body Base Width (mm)",
+            key: "skirt_above_flange_length_mm",
+            label: "Skirt Above Flange Length (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -311,11 +311,28 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.",
-            measurement: "Horizontally along Y between the back and front outside faces of the body, just above the top of the skirt.",
-            measuredFrom: "body_base_back",
-            measuredTo: "body_base_front",
-            notToConfuse: "Not the width of the skirt itself, which is Top of Skirt Width.",
+            description: "Outside length of the skirt, the plate's outer wall, where it rises from the flange after stepping inward.",
+            measurement: "Horizontally along X between the left and right outside faces of the skirt, just above the top of the flange.",
+            measuredFrom: "skirt_above_flange_left",
+            measuredTo: "skirt_above_flange_right",
+            notToConfuse: "Not the length of the flange itself, which is Top of Flange Length.",
+            standard: ""),
+        new LabwareField(
+            key: "skirt_above_flange_width_mm",
+            label: "Skirt Above Flange Width (mm)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Outside width of the skirt, the plate's outer wall, where it rises from the flange after stepping inward.",
+            measurement: "Horizontally along Y between the back and front outside faces of the skirt, just above the top of the flange.",
+            measuredFrom: "skirt_above_flange_back",
+            measuredTo: "skirt_above_flange_front",
+            notToConfuse: "Not the width of the flange itself, which is Top of Flange Width.",
             standard: ""),
         new LabwareField(
             key: "top_of_plate_length_mm",
@@ -350,6 +367,23 @@ public static class LabwareTypes
             measuredFrom: "body_top_back",
             measuredTo: "body_top_front",
             notToConfuse: "",
+            standard: ""),
+        new LabwareField(
+            key: "deck_thickness_mm",
+            label: "Deck Thickness (mm)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Thickness of the top deck, the flat sheet between the wells that the wells hang from. Most visible on a PCR plate, where the wells stand apart underneath as separate tubes.",
+            measurement: "Vertically through the deck between two wells, from its top surface to its underside. Away from any rib, chimney or perimeter wall.",
+            measuredFrom: "top_deck",
+            measuredTo: "top_deck_underside",
+            notToConfuse: "Not Well Bottom Thickness, which is measured through the floor of a well.",
             standard: ""),
         new LabwareField(
             key: "rows",
@@ -400,7 +434,7 @@ public static class LabwareTypes
             measurement: "Horizontally along X from the left outside edge of the footprint to the center of well A1.",
             measuredFrom: "footprint_left",
             measuredTo: "a1_center",
-            notToConfuse: "Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.",
+            notToConfuse: "Not measured from the edge of the narrower skirt above the flange, and not from the center of the labware.",
             standard: "ANSI/SLAS 4-2004 (well column position)"),
         new LabwareField(
             key: "a1_center_y_mm",
@@ -691,6 +725,23 @@ public static class LabwareTypes
             measuredTo: "well_bottom_outside",
             notToConfuse: "Not the clearance between the resting plane and the outside of the well bottom.",
             standard: "ANSI/SLAS 6-2012, section 3.10 (bottom thickness)"),
+        new LabwareField(
+            key: "well_wall_thickness_mm",
+            label: "Well Wall Thickness (mm)",
+            group: "Well",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Thickness of the side wall of a well. Matters where each well has a wall of its own under the deck, as the tubes of a PCR plate do.",
+            measurement: "Horizontally through the side wall of one well, from its inside face to its outside face, just below the top deck. Away from any rib joining it to its neighbors.",
+            measuredFrom: "well_wall_inside",
+            measuredTo: "well_wall_outside",
+            notToConfuse: "Not Well Chimney Thickness, which is the collar above the deck, and not Well Bottom Thickness, which is measured through the floor.",
+            standard: ""),
         new LabwareField(
             key: "well_bottom_elevation_mm",
             label: "Well Bottom Elevation (mm)",
@@ -1127,7 +1178,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "How far down the corner notches reach. A notch that stops at the skirt has a depth of Height minus Skirt Height.",
+            description: "How far down the corner notches reach. A notch that stops at the flange has a depth of Height minus Flange Height.",
             measurement: "Vertically from the highest point of the plate down to the lower end of the notch.",
             measuredFrom: "item_top",
             measuredTo: "notch_bottom",
@@ -2062,7 +2113,7 @@ public static class LabwareTypes
             measurement: "Horizontally between the left and right outside edges of the base, at the resting plane. No lid.",
             measuredFrom: "footprint_left",
             measuredTo: "footprint_right",
-            notToConfuse: "Not the length of the narrower body above the skirt.",
+            notToConfuse: "Not the length of the narrower body above the flange.",
             standard: "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)"),
         new LabwareField(
             key: "width_mm",
@@ -2079,7 +2130,7 @@ public static class LabwareTypes
             measurement: "Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.",
             measuredFrom: "footprint_back",
             measuredTo: "footprint_front",
-            notToConfuse: "Not the width of the narrower body above the skirt.",
+            notToConfuse: "Not the width of the narrower body above the flange.",
             standard: "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)"),
         new LabwareField(
             key: "height_mm",
@@ -2116,8 +2167,8 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "skirt_height_mm",
-            label: "Skirt Height (mm)",
+            key: "flange_height_mm",
+            label: "Flange Height (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -2126,10 +2177,10 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Height of the skirt, the wider rim around the base of the rack.",
-            measurement: "Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps inward.",
+            description: "Height of the flange, the wider rim around the base of the rack.",
+            measurement: "Vertically from the resting plane up to the top edge of the flange, where the outside wall steps inward.",
             measuredFrom: "resting_plane",
-            measuredTo: "skirt_top",
+            measuredTo: "flange_top",
             notToConfuse: "",
             standard: "ANSI/SLAS 3-2004 (flange height)"),
         new LabwareField(
@@ -2215,7 +2266,7 @@ public static class LabwareTypes
             measurement: "Horizontally along X from the left outside edge of the footprint to the center of tube position A1.",
             measuredFrom: "footprint_left",
             measuredTo: "a1_center",
-            notToConfuse: "Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.",
+            notToConfuse: "Not measured from the edge of the narrower body above the flange, and not from the center of the labware.",
             standard: "ANSI/SLAS 4-2004 (well column position)"),
         new LabwareField(
             key: "a1_center_y_mm",
@@ -2859,7 +2910,7 @@ public static class LabwareTypes
             measurement: "Horizontally between the left and right outside edges of the base, at the resting plane. No lid.",
             measuredFrom: "footprint_left",
             measuredTo: "footprint_right",
-            notToConfuse: "Not the length of the narrower body above the skirt.",
+            notToConfuse: "Not the length of the narrower body above the flange.",
             standard: "ANSI/SLAS 1-2004, section 4.1.1 (footprint length)"),
         new LabwareField(
             key: "width_mm",
@@ -2876,7 +2927,7 @@ public static class LabwareTypes
             measurement: "Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.",
             measuredFrom: "footprint_back",
             measuredTo: "footprint_front",
-            notToConfuse: "Not the width of the narrower body above the skirt.",
+            notToConfuse: "Not the width of the narrower body above the flange.",
             standard: "ANSI/SLAS 1-2004, section 4.1.1 (footprint width)"),
         new LabwareField(
             key: "tip_deck_height_mm",
@@ -2947,8 +2998,8 @@ public static class LabwareTypes
             notToConfuse: "Not the height of the lid by itself.",
             standard: ""),
         new LabwareField(
-            key: "skirt_height_mm",
-            label: "Skirt Height (mm)",
+            key: "flange_height_mm",
+            label: "Flange Height (mm)",
             group: "Dimensions",
             kind: "number",
             unit: "mm",
@@ -2957,10 +3008,10 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Height of the skirt, the wider rim around the base of the box.",
-            measurement: "Vertically from the resting plane up to the top edge of the skirt, where the outside wall steps inward.",
+            description: "Height of the flange, the wider rim around the base of the box.",
+            measurement: "Vertically from the resting plane up to the top edge of the flange, where the outside wall steps inward.",
             measuredFrom: "resting_plane",
-            measuredTo: "skirt_top",
+            measuredTo: "flange_top",
             notToConfuse: "",
             standard: "ANSI/SLAS 3-2004 (flange height)"),
         new LabwareField(
@@ -3046,7 +3097,7 @@ public static class LabwareTypes
             measurement: "Horizontally along X from the left outside edge of the footprint to the center of tip position A1.",
             measuredFrom: "footprint_left",
             measuredTo: "a1_center",
-            notToConfuse: "Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.",
+            notToConfuse: "Not measured from the edge of the narrower body above the flange, and not from the center of the labware.",
             standard: "ANSI/SLAS 4-2004 (well column position)"),
         new LabwareField(
             key: "a1_center_y_mm",
@@ -4580,11 +4631,13 @@ public static class ReferencePoints
         ["lid_inner_roof"] = "Underside of the lid roof at the center of its opening.",
         ["lid_seated"] = "Position of the lid when it rests on the plate.",
         ["lid_raised"] = "Position of the lid when a robot may start moving it sideways.",
-        ["skirt_top"] = "Top edge of the skirt where the outside wall steps inward to the body, away from any center projection.",
-        ["skirt_center_projection_left"] = "Edge of the raised section on a long side of the skirt nearest column 1, at the ordinary skirt height.",
-        ["skirt_center_projection_right"] = "Edge of the raised section on a long side of the skirt nearest the last column, at the ordinary skirt height.",
-        ["skirt_center_projection_top"] = "Top edge of the raised section centered on a long side of the skirt.",
+        ["flange_top"] = "Top edge of the flange where the outside wall steps inward to the body, away from any center projection.",
+        ["flange_center_projection_left"] = "Edge of the raised section on a long side of the flange nearest column 1, at the ordinary flange height.",
+        ["flange_center_projection_right"] = "Edge of the raised section on a long side of the flange nearest the last column, at the ordinary flange height.",
+        ["flange_center_projection_top"] = "Top edge of the raised section centered on a long side of the flange.",
+        ["semi_skirt_bottom"] = "Lower edge of a semi-skirt, the skirt that hangs from the edge of the top deck and ends above the resting plane.",
         ["top_deck"] = "Flat top surface of the plate between the wells. Well chimneys and the perimeter wall can rise above it.",
+        ["top_deck_underside"] = "Lower surface of the top deck between the wells, facing the resting plane.",
         ["grip_pad_center"] = "Vertical center of the gripper pads while gripping the item.",
         ["lid_grip_pad_center"] = "Vertical center of the gripper pads while gripping the lid on the plate.",
         ["next_item_resting_plane"] = "Resting plane of the next identical item in the stack. Stack the items on their own, including when stacking loose lids.",
@@ -4602,6 +4655,8 @@ public static class ReferencePoints
         ["bottom_edge"] = "Level at which the straight wall of the well ends and the shaped bottom begins.",
         ["well_inside_bottom"] = "Lowest point inside the well.",
         ["well_bottom_outside"] = "Lowest outside surface of the well bottoms, facing the resting plane.",
+        ["well_wall_inside"] = "Inside face of the side wall of a well, just below the top deck.",
+        ["well_wall_outside"] = "Outside face of the side wall of a well, just below the top deck.",
         ["notch_bottom"] = "Lower end of a corner notch.",
         ["well_chimney_inside"] = "Inside face of the collar around a well.",
         ["well_chimney_outside"] = "Outside face of the collar around a well.",
@@ -4622,14 +4677,14 @@ public static class ReferencePoints
         ["footprint_right"] = "Outside edge of the base footprint on the right (last column side).",
         ["footprint_back"] = "Outside edge of the base footprint on the back (row A side).",
         ["footprint_front"] = "Outside edge of the base footprint on the front (last row side).",
-        ["skirt_top_left"] = "Outside face of the skirt at its top edge, on the left (column 1 side).",
-        ["skirt_top_right"] = "Outside face of the skirt at its top edge, on the right (last column side).",
-        ["skirt_top_back"] = "Outside face of the skirt at its top edge, on the back (row A side).",
-        ["skirt_top_front"] = "Outside face of the skirt at its top edge, on the front (last row side).",
-        ["body_base_left"] = "Outside face of the body just above the skirt, on the left (column 1 side).",
-        ["body_base_right"] = "Outside face of the body just above the skirt, on the right (last column side).",
-        ["body_base_back"] = "Outside face of the body just above the skirt, on the back (row A side).",
-        ["body_base_front"] = "Outside face of the body just above the skirt, on the front (last row side).",
+        ["flange_top_left"] = "Outside face of the flange at its top edge, on the left (column 1 side).",
+        ["flange_top_right"] = "Outside face of the flange at its top edge, on the right (last column side).",
+        ["flange_top_back"] = "Outside face of the flange at its top edge, on the back (row A side).",
+        ["flange_top_front"] = "Outside face of the flange at its top edge, on the front (last row side).",
+        ["skirt_above_flange_left"] = "Outside face of the skirt just above the flange, on the left (column 1 side).",
+        ["skirt_above_flange_right"] = "Outside face of the skirt just above the flange, on the right (last column side).",
+        ["skirt_above_flange_back"] = "Outside face of the skirt just above the flange, on the back (row A side).",
+        ["skirt_above_flange_front"] = "Outside face of the skirt just above the flange, on the front (last row side).",
         ["body_top_left"] = "Outside face of the body at its top edge, on the left (column 1 side).",
         ["body_top_right"] = "Outside face of the body at its top edge, on the right (last column side).",
         ["body_top_back"] = "Outside face of the body at its top edge, on the back (row A side).",
@@ -4679,7 +4734,8 @@ public static class ReferencePoints
 }
 
 /// <summary>
-/// <para>How much of a skirt surrounds the base of a plate.</para>
+/// <para>How far the skirt, the outer wall that hangs from the edge of a plate's top deck, reaches
+/// down.</para>
 /// <para>Other values are allowed; these are the known ones.</para>
 /// </summary>
 public static class SkirtTypes
@@ -4689,7 +4745,8 @@ public static class SkirtTypes
     /// </summary>
     public const string Skirted = "skirted";
     /// <summary>
-    /// A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers.
+    /// A skirt that hangs from the top deck and ends above the resting plane, on all or some sides, so that
+    /// the plate fits certain thermal cyclers.
     /// </summary>
     public const string SemiSkirted = "semi-skirted";
     /// <summary>
@@ -4701,7 +4758,7 @@ public static class SkirtTypes
     public static IReadOnlyList<VocabularyValue> All { get; } = new VocabularyValue[]
     {
         new VocabularyValue("skirted", "A full-height skirt on all four sides. The standard shape for robotic handling.", ""),
-        new VocabularyValue("semi-skirted", "A skirt that is shorter, or cut away on some sides, so that the plate fits certain thermal cyclers.", ""),
+        new VocabularyValue("semi-skirted", "A skirt that hangs from the top deck and ends above the resting plane, on all or some sides, so that the plate fits certain thermal cyclers.", ""),
         new VocabularyValue("unskirted", "No skirt. The plate rests on its wells or in a holder.", ""),
     };
 }
@@ -5111,7 +5168,7 @@ public static class HoleShapes
 public static class LabwareConstants
 {
     /// <summary>Version of the schema this package was generated from.</summary>
-    public const string SchemaVersion = "0.2.0";
+    public const string SchemaVersion = "0.3.0";
 
     /// <summary>
     /// Nominal outside length (X) of the standard footprint. ANSI/SLAS 1-2004, section 4.1.1.
@@ -5146,17 +5203,17 @@ public static class LabwareConstants
     public const double StandardPlateHeightMm = 14.35;
 
     /// <summary>
-    /// Short skirt (flange) height. ANSI/SLAS 3-2004, section 4.1.1.
+    /// Short flange height. ANSI/SLAS 3-2004, section 4.1.1.
     /// </summary>
     public const double FlangeHeightShortMm = 2.41;
 
     /// <summary>
-    /// Medium skirt (flange) height. ANSI/SLAS 3-2004, section 4.2.1.
+    /// Medium flange height. ANSI/SLAS 3-2004, section 4.2.1.
     /// </summary>
     public const double FlangeHeightMediumMm = 6.1;
 
     /// <summary>
-    /// Tall skirt (flange) height. ANSI/SLAS 3-2004, section 4.3.1.
+    /// Tall flange height. ANSI/SLAS 3-2004, section 4.3.1.
     /// </summary>
     public const double FlangeHeightTallMm = 7.62;
 

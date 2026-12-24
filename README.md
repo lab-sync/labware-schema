@@ -23,10 +23,18 @@ geometry and naming code is left to the apps.
 
 - Use `stack_pitch_mm` for the height added by each subsequent item. For a stack of identical unlidded plates,
   the total is `height_mm + (n - 1) * stack_pitch_mm`.
-- Measure `skirt_height_mm` away from the [raised section](docs/drawings/plate-skirt-projection.svg) at the center of a plate's long side.
-  `skirt_center_projection_length_mm` spans that section along X. Both heights start at the resting plane,
-  so a `skirt_center_projection_height_mm` of 6.10 on a 2.41 mm skirt gives a 3.69 mm rise.
+- The flange is the wider rim around the base of a plate, tube rack or tip box. The skirt is the outer wall
+  that hangs from the edge of a plate's top deck. `flange_height_mm` measures the first and `skirt_type`
+  describes the second. The [parts drawing](docs/drawings/plate-parts.svg) shows both.
+- Measure `flange_height_mm` away from the [raised section](docs/drawings/plate-flange-projection.svg) at the center of a plate's long side.
+  `flange_center_projection_length_mm` spans that section along X. Both heights start at the resting plane,
+  so a `flange_center_projection_height_mm` of 6.10 on a 2.41 mm flange gives a 3.69 mm rise.
   Set both projection dimensions to 0 if absent and leave each unknown dimension null.
+- On a plate whose wells stand apart underneath, such as a PCR plate, record the sheet they hang from in
+  `deck_thickness_mm` and the side wall of one well in `well_wall_thickness_mm`. `skirt_type` says whether a
+  skirt surrounds them. A [semi-skirt](docs/drawings/plate-semi-skirt.svg) hangs from the deck and ends above
+  the resting plane: record how far it reaches down in `semi_skirt_drop_mm` and set `flange_height_mm` to 0.
+  On a skirted or unskirted plate, set `semi_skirt_drop_mm` to 0.
 - A well's opening and bottom have independent shapes. For a C-bottom, set `well_bottom_shape` to `"c"` and
   record the inside fillet radius when known. The corner radius of a rectangular opening is measured from above.
 - On a tube rack, record the diameter of a circular opening or the side of a square opening once in
@@ -158,7 +166,7 @@ Every new distance must also appear in a drawing (`generator/drawings.py`). The 
 - **Known values are not a closed list.** A record with another value is valid.
 - **Unknown fields are kept,** so older software can read newer records.
 
-The [0.2.0 changelog](CHANGELOG.md) lists the changed keys, labels and measurement conventions.
+The [changelog](CHANGELOG.md) lists the changed keys, labels and measurement conventions of each version.
 An old key survives as an extra field and leaves its replacement at the default value.
 
 ## Versioning
