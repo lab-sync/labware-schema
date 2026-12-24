@@ -2,6 +2,12 @@
 
 Serde structs for plates, lids, tubes, tube racks, pipette tips and tip boxes. Your editor shows each field’s meaning and how to measure it.
 
+[labware-db.com](https://labware-db.com) and Lab Sync's software both use the
+[labware schema](https://github.com/lab-sync/labware-schema) behind this crate. It is intended as a general, open and
+comprehensive labware schema, so that instruments and software across the life sciences can describe labware
+consistently. We welcome community contributions: see the
+[contribution guide](https://github.com/lab-sync/labware-schema/blob/main/CONTRIBUTING.md).
+
 ```rust
 use lab_sync_labware::{labware_type, LidDefinition, PlateDefinition};
 
