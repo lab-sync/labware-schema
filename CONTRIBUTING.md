@@ -59,6 +59,10 @@ definition needs and the [rules](README.md#rules) every field follows. In short:
    [versioning table](README.md#versioning), run the build again and describe the change under that version in
    `CHANGELOG.md`.
 
+A new labware type needs more than a schema file. The generator reads only the types listed in `TYPE_ORDER` in
+`generator/model.py`, and the C# and Rust tests map each type to its class by hand: `Definitions` in
+`LabwareTests.cs` and `through_struct` in `tests/labware.rs`. Work out the rest in the issue.
+
 Write definitions in your own words. Cite a standard by its section in `x-standard` and do not copy its text.
 
 ## Changing a package
