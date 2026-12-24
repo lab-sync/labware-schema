@@ -21,18 +21,18 @@ def _grip_markers(d: Drawing, left: float, right: float, y: float) -> None:
         d.line(tip + 34 * outward, y, tail, y, GREY, "8 3 2 3")
 
 
-def _body(d: Drawing, x: float, base: float, w: float, skirt: float, top: float, fill: str = FILL) -> None:
-    """Outline of a skirted item from the front: ``x`` and ``w`` at the base, ``skirt`` and ``top`` as levels."""
+def _body(d: Drawing, x: float, base: float, w: float, flange: float, top: float, fill: str = FILL) -> None:
+    """Outline of a flanged item from the front: ``x`` and ``w`` at the base, ``flange`` and ``top`` as levels."""
     r = x + w
     d.poly(
         [
             (x, base),
-            (x + 6, skirt),
-            (x + 22, skirt),
+            (x + 6, flange),
+            (x + 22, flange),
             (x + 30, top),
             (r - 30, top),
-            (r - 22, skirt),
-            (r - 6, skirt),
+            (r - 22, flange),
+            (r - 6, flange),
             (r, base),
         ],
         fill,
@@ -42,48 +42,48 @@ def _body(d: Drawing, x: float, base: float, w: float, skirt: float, top: float,
 def _plate_side(labels: Labels, name: str, title: str, axis: str) -> Drawing:
     d = Drawing(name, title, 860, 420, labels)
     x, r = (240, 620) if axis == "length" else (290, 570)
-    base, skirt, top = 335, 285, 165
+    base, flange, top = 335, 285, 165
     d.plane(base, 110, 850)
-    _body(d, x, base, r - x, skirt, top)
+    _body(d, x, base, r - x, flange, top)
     d.h(f"top_of_plate_{axis}_mm", x + 30, r - 30, 130, top)
-    d.h(f"body_base_{axis}_mm", x + 22, r - 22, 95, skirt)
-    d.h(f"top_of_skirt_{axis}_mm", x + 6, r - 6, 60, skirt)
+    d.h(f"body_base_{axis}_mm", x + 22, r - 22, 95, flange)
+    d.h(f"top_of_flange_{axis}_mm", x + 6, r - 6, 60, flange)
     d.h(f"{axis}_mm", x, r, 375, base, side="below")
     if axis == "length":
         _grip_markers(d, x + 26, r - 26, 225)
         d.v("default_grip_offset_mm", 225, base, 185, x - 5, x, side="left")
-        d.v("skirt_height_mm", skirt, base, 655, r - 6, r)
+        d.v("flange_height_mm", flange, base, 655, r - 6, r)
         d.v("height_mm", top, base, 740, r - 30, r)
     return d
 
 
-def _plate_skirt_projection(labels: Labels) -> Drawing:
+def _plate_flange_projection(labels: Labels) -> Drawing:
     d = Drawing(
-        "plate-skirt-projection", "Front view of the centered skirt projection on a long side", 900, 295, labels
+        "plate-flange-projection", "Front view of the centered flange projection on a long side", 900, 295, labels
     )
-    x, r, base, skirt, raised = 170, 710, 250, 220, 166
+    x, r, base, flange, raised = 170, 710, 250, 220, 166
     center = (x + r) / 2
     left, right = center - 66, center + 66
     d.plane(base, 40, 870)
-    _body(d, x, base, r - x, skirt, 82)
+    _body(d, x, base, r - x, flange, 82)
     # The raised center is continuous with the flange on either side.
     d.poly(
         [
             (x, base),
-            (x + 6, skirt),
-            (left, skirt),
+            (x + 6, flange),
+            (left, flange),
             (left, raised),
             (right, raised),
-            (right, skirt),
-            (r - 6, skirt),
+            (right, flange),
+            (r - 6, flange),
             (r, base),
         ],
         SHADE,
     )
     d.line(center, 68, center, base + 12, GREY, "10 3 2 3")
-    d.h("skirt_center_projection_length_mm", left, right, 47, raised)
-    d.v("skirt_height_mm", skirt, base, 133, x + 6, x, side="left")
-    d.v("skirt_center_projection_height_mm", raised, base, 745, right, r)
+    d.h("flange_center_projection_length_mm", left, right, 47, raised)
+    d.v("flange_height_mm", flange, base, 133, x + 6, x, side="left")
+    d.v("flange_center_projection_height_mm", raised, base, 745, right, r)
     return d
 
 
@@ -130,13 +130,13 @@ def _plate_notches(labels: Labels) -> Drawing:
     d.text(a + 32, b + 36, "A1", bold=True)
     _notch_labels(d, x, y, w, h, n, inset=9)
     d.text(x + w / 2, 300, "From above", color=GREY)
-    fx, fr, base, skirt, top = 590, 750, 235, 200, 90
+    fx, fr, base, flange, top = 590, 750, 235, 200, 90
     d.plane(base, 560, 800, "")
-    d.poly([(fx, base), (fx + 5, skirt), (fr - 5, skirt), (fr, base)])
-    d.poly([(fx + 14, skirt), (fx + 14, top), (fr - 14, top), (fr - 14, skirt)])
-    d.poly([(fx + 14, skirt), (fx + 14, top), (fx + 32, top), (fx + 32, skirt)], SHADE)
-    d.poly([(fr - 14, skirt), (fr - 14, top), (fr - 32, top), (fr - 32, skirt)], SHADE)
-    d.v("notch_depth_mm", top, skirt, 772, fr - 14, fr - 5)
+    d.poly([(fx, base), (fx + 5, flange), (fr - 5, flange), (fr, base)])
+    d.poly([(fx + 14, flange), (fx + 14, top), (fr - 14, top), (fr - 14, flange)])
+    d.poly([(fx + 14, flange), (fx + 14, top), (fx + 32, top), (fx + 32, flange)], SHADE)
+    d.poly([(fr - 14, flange), (fr - 14, top), (fr - 32, top), (fr - 32, flange)], SHADE)
+    d.v("notch_depth_mm", top, flange, 772, fr - 14, fr - 5)
     d.text((fx + fr) / 2, 300, "From the front, notches shaded", color=GREY)
     return d
 
@@ -312,10 +312,10 @@ def _lid(d: Drawing, x: float, w: float, top: float, bottom: float, dash: bool =
 
 def _plate_lids(labels: Labels) -> Drawing:
     d = Drawing("plate-lids", "Lids: height, gripping and lifting", 860, 340, labels)
-    base, skirt, top = 285, 250, 170
+    base, flange, top = 285, 250, 170
     d.plane(base, 60, 810)
     for x in (190, 560):
-        _body(d, x, base, 170, skirt, top)
+        _body(d, x, base, 170, flange, top)
     _lid(d, 213, 124, top - 8, top + 24)
     _grip_markers(d, 213, 337, 178)
     d.v("lidded_height_mm", top - 8, base, 400, 337, 360)
@@ -497,10 +497,19 @@ def _tube(labels: Labels) -> Drawing:
 
 def _rack_side(labels: Labels) -> Drawing:
     d = Drawing("tube_rack-side", "Rack from the front, with the right half cut open", 930, 420, labels)
-    x, r, base, skirt, top = 250, 630, 335, 295, 165
+    x, r, base, flange, top = 250, 630, 335, 295, 165
     d.plane(base, 110, 900)
     d.poly(
-        [(x, base), (x, skirt), (x + 14, skirt), (x + 14, top), (r - 14, top), (r - 14, skirt), (r, skirt), (r, base)]
+        [
+            (x, base),
+            (x, flange),
+            (x + 14, flange),
+            (x + 14, top),
+            (r - 14, top),
+            (r - 14, flange),
+            (r, flange),
+            (r, base),
+        ]
     )
     for c in (485, 555):
         d.rect(c, top, 40, 115, LIQUID)
@@ -516,7 +525,7 @@ def _rack_side(labels: Labels) -> Drawing:
     d.text(440, 65, "For a round hole, the opening length along X is its diameter.", color=GREY)
     d.v("hole_depth_mm", top, 280, 475, 485, side="left")
     d.v("tube_protrusion_mm", 122, top, 655, 593, r - 14)
-    d.v("skirt_height_mm", skirt, base, 655, r)
+    d.v("flange_height_mm", flange, base, 655, r)
     d.v("height_mm", top, base, 755, r - 14, r)
     d.v("lidded_height_mm", 100, base, 820, r - 6, r)
     d.h("length_mm", x, r, 375, base, side="below")
@@ -591,11 +600,11 @@ def _box_layers(labels: Labels) -> Drawing:
 
 def _box_side(labels: Labels) -> Drawing:
     d = Drawing("pipette_tip_box-side", "Tip box from the front, with the right half cut open", 1010, 460, labels)
-    x, r, base, skirt, top, tips = 260, 640, 385, 345, 215, 165
+    x, r, base, flange, top, tips = 260, 640, 385, 345, 215, 165
     d.plane(base, 110, 985)
-    d.poly([(x, base), (x, skirt), (x + 14, skirt), (x + 14, top), (450, top), (450, base)])
+    d.poly([(x, base), (x, flange), (x + 14, flange), (x + 14, top), (450, top), (450, base)])
     d.poly([(450, base), (450, 372), (r - 12, 372), (r - 12, 352), (r - 28, 345), (r - 28, top + 12), (450, top + 12), (450, top),
-            (r - 14, top), (r - 14, skirt), (r, skirt), (r, base)])  # fmt: skip
+            (r - 14, top), (r - 14, flange), (r, flange), (r, base)])  # fmt: skip
     for c in (300, 340, 380, 420):
         d.poly([(c - 13, tips), (c + 13, tips), (c + 10, top), (c - 10, top)], LIQUID)
     for c in (490, 580):
@@ -609,7 +618,7 @@ def _box_side(labels: Labels) -> Drawing:
     d.v("tip_protrusion_mm", tips, top, 235, 287, x + 14, side="left")
     d.h("hole_diameter_mm", 476, 504, 190, top)
     d.v("hole_depth_mm", top, 372, 490, None, None)
-    d.v("skirt_height_mm", skirt, base, 660, r)
+    d.v("flange_height_mm", flange, base, 660, r)
     d.v("tip_deck_height_mm", top, base, 758, r - 14, r)
     d.v("height_mm", tips, base, 838, 593, r)
     d.v("lidded_height_mm", 110, base, 900, r - 6, r)
@@ -624,7 +633,7 @@ def drawings(t: LabwareType) -> list[Drawing]:
         return [
             _plate_side(labels, "plate-front", "Plate from the front: heights and lengths along X", "length"),
             _plate_side(labels, "plate-side", "Plate from the side: widths along Y", "width"),
-            _plate_skirt_projection(labels),
+            _plate_flange_projection(labels),
             _grid_top(labels, "plate-top", "Plate from above: footprint and well positions"),
             _plate_well(labels),
             _plate_shapes(labels),

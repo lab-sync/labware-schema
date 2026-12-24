@@ -20,13 +20,13 @@
 <polygon points="598,95 590,98 590,92" fill="#1d4ed8"/>
 <text x="430" y="89" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Body Base Length</text>
 </g>
-<g data-field="top_of_skirt_length_mm">
+<g data-field="top_of_flange_length_mm">
 <path d="M246 282 L246 55" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M614 282 L614 55" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M246 60 L614 60" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="246,60 254,57 254,63" fill="#1d4ed8"/>
 <polygon points="614,60 606,63 606,57" fill="#1d4ed8"/>
-<text x="430" y="54" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Top of Skirt Length</text>
+<text x="430" y="54" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Top of Flange Length</text>
 </g>
 <g data-field="length_mm">
 <path d="M240 338 L240 380" stroke="#93c5fd" stroke-width="1" fill="none"/>
@@ -49,13 +49,13 @@
 <text x="178" y="276.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Default Grip</text>
 <text x="178" y="291.5" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Offset</text>
 </g>
-<g data-field="skirt_height_mm">
+<g data-field="flange_height_mm">
 <path d="M617 285 L660 285" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M623 335 L660 335" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M655 285 L655 335" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="655,285 652,293 658,293" fill="#1d4ed8"/>
 <polygon points="655,335 658,327 652,327" fill="#1d4ed8"/>
-<text x="662" y="314" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Skirt Height</text>
+<text x="662" y="314" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Flange Height</text>
 </g>
 <g data-field="height_mm">
 <path d="M593 165 L745 165" stroke="#93c5fd" stroke-width="1" fill="none"/>

@@ -53,9 +53,9 @@
       "length_mm": 127.76,
       "width_mm": 85.48,
       "height_mm": 14.35,
-      "skirt_height_mm": 2.41,
-      "skirt_center_projection_length_mm": 24,
-      "skirt_center_projection_height_mm": 6.1,
+      "flange_height_mm": 2.41,
+      "flange_center_projection_length_mm": 24,
+      "flange_center_projection_height_mm": 6.1,
       "lidded_height_mm": 16.5,
       "rows": 8,
       "columns": 12,
@@ -140,13 +140,13 @@
     }
   },
   {
-    "note": "The skirt has a uniform height with no center projection.",
+    "note": "The flange has a uniform height with no center projection.",
     "type": "plate",
     "record": {
-      "name": "uniform_skirt",
-      "skirt_height_mm": 2.41,
-      "skirt_center_projection_length_mm": 0,
-      "skirt_center_projection_height_mm": 0
+      "name": "uniform_flange",
+      "flange_height_mm": 2.41,
+      "flange_center_projection_length_mm": 0,
+      "flange_center_projection_height_mm": 0
     }
   },
   {
@@ -156,6 +156,14 @@
       "name": "example_new_bottom",
       "well_bottom_shape": "wavy",
       "skirt_type": "half-height"
+    }
+  },
+  {
+    "note": "A key renamed in a later version is kept as an extra field and is not converted.",
+    "type": "plate",
+    "record": {
+      "name": "old_skirt_key",
+      "skirt_height_mm": 2.41
     }
   },
   {

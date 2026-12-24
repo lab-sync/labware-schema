@@ -6,7 +6,7 @@ These are the values the categorical fields normally hold. A record with another
 
 ## skirt_types
 
-How much of a skirt surrounds the base of a plate. Used by [Plate: Skirt Type](plate.md).
+How far the skirt, the outer wall that hangs from the edge of a plate's top deck, reaches down. Used by [Plate: Skirt Type](plate.md).
 
 | Value | Meaning |
 |---|---|

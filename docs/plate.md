@@ -22,9 +22,9 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 <a id="drawing-3"></a>
 
-**Drawing 3. Front view of the centered skirt projection on a long side**
+**Drawing 3. Front view of the centered flange projection on a long side**
 
-![Front view of the centered skirt projection on a long side](drawings/plate-skirt-projection.svg)
+![Front view of the centered flange projection on a long side](drawings/plate-flange-projection.svg)
 
 <a id="drawing-4"></a>
 
@@ -140,7 +140,7 @@ Outside length of the base footprint, along the direction in which column number
 
 **Measured:** Horizontally between the left and right outside edges of the base, at the resting plane. No lid.
 
-**Careful:** Not the length of the narrower body above the skirt.
+**Careful:** Not the length of the narrower body above the flange.
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint length).
 
@@ -154,7 +154,7 @@ Outside width of the base footprint, along the direction in which row letters ad
 
 **Measured:** Horizontally between the back (row A side) and front outside edges of the base, at the resting plane. No lid.
 
-**Careful:** Not the width of the narrower body above the skirt.
+**Careful:** Not the width of the narrower body above the flange.
 
 **Standard:** ANSI/SLAS 1-2004, section 4.1.1 (footprint width).
 
@@ -182,41 +182,41 @@ Mass of one empty item in grams. Exclude packaging, contents, caps and separate 
 
 **Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 
-### Skirt Height (mm)
+### Flange Height (mm)
 
-`skirt_height_mm` · number in millimeters · `null` when not published.
+`flange_height_mm` · number in millimeters · `null` when not published.
 
-Height of the skirt, the wider rim around the base of the plate. ANSI/SLAS calls the skirt the bottom outside flange. 0 on a plate with no skirt.
+Height of the flange, the wider rim around the base of the plate. ANSI/SLAS calls it the bottom outside flange; it is often loosely called the skirt. 0 on a plate with no flange, as on a semi-skirted or unskirted plate.
 
-**Measured:** Vertically from the resting plane to the top edge of the skirt where the outside wall steps inward. Measure away from any raised center projection.
+**Measured:** Vertically from the resting plane to the top edge of the flange where the outside wall steps inward. Measure away from any raised center projection.
 
-**Careful:** Not the external clearance under the wells.
+**Careful:** Not the external clearance under the wells, and not the skirt, the wall that hangs from the top deck, which Skirt Type and Semi-Skirt Drop describe.
 
 **Standard:** ANSI/SLAS 3-2004 (flange height).
 
 **Drawings:** [1](#drawing-1), [3](#drawing-3)
 
-### Skirt Center Projection Length (mm)
+### Flange Center Projection Length (mm)
 
-`skirt_center_projection_length_mm` · number in millimeters · `null` when not published.
+`flange_center_projection_length_mm` · number in millimeters · `null` when not published.
 
-Span of the raised rectangular section centered on a long side of the skirt. Use 0 when the skirt has no center projection.
+Span of the raised rectangular section centered on a long side of the flange. Use 0 when the flange has no center projection.
 
-**Measured:** Along X between the left and right edges of the projection where it rises from the ordinary skirt. Measure one projection even when both long sides have one.
+**Measured:** Along X between the left and right edges of the projection where it rises from the ordinary flange. Measure one projection even when both long sides have one.
 
 **Standard:** ANSI/SLAS 3-2004, section 4.4.2.2 and Figure 1.
 
 **Drawings:** [3](#drawing-3)
 
-### Skirt Center Projection Height (mm)
+### Flange Center Projection Height (mm)
 
-`skirt_center_projection_height_mm` · number in millimeters · `null` when not published.
+`flange_center_projection_height_mm` · number in millimeters · `null` when not published.
 
-Height of the skirt at the raised center of a long side. Use 0 when the skirt has no center projection.
+Height of the flange at the raised center of a long side. Use 0 when the flange has no center projection.
 
-**Measured:** Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Skirt Height to get the rise above the surrounding skirt.
+**Measured:** Vertically from the resting plane to the top edge of the center projection. If the projection is present, subtract Flange Height to get the rise above the surrounding flange.
 
-**Careful:** Not the additional rise above the surrounding skirt.
+**Careful:** Not the additional rise above the surrounding flange.
 
 **Standard:** ANSI/SLAS 3-2004, section 4.4.2.3 and Figure 1.
 
@@ -252,7 +252,7 @@ Gap under the wells: how far the outside of the well bottoms sits above the surf
 
 `skirt_type` · text · `skirted` when left out.
 
-How much of a skirt surrounds the base of the plate. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.
+How far the skirt, the outer wall that hangs from the edge of the top deck, reaches down around the wells. This decides how the plate sits in a nest and whether a robot can grip it. Mostly relevant to PCR plates; other plates are normally skirted.
 
 **Known values** (others are allowed): [see definitions](vocabularies.md#skirt_types)
 
@@ -266,31 +266,31 @@ How far a semi-skirt reaches down from the top deck. A semi-skirt hangs from the
 
 **Measured:** Vertically from the top deck down to the lower edge of the skirt, on a long side of the plate. Away from any notch or cutout in the skirt.
 
-**Careful:** Not Skirt Height, which is measured up from the resting plane on a skirted plate.
+**Careful:** Not Flange Height, which is measured up from the resting plane to the top of the rim at the base of a plate.
 
 **Drawings:** [11](#drawing-11)
 
-### Top of Skirt Length (mm)
+### Top of Flange Length (mm)
 
-`top_of_skirt_length_mm` · number in millimeters · `null` when not published.
+`top_of_flange_length_mm` · number in millimeters · `null` when not published.
 
-Outside length of the skirt at its top edge. Slightly less than Length because molded walls lean inward.
+Outside length of the flange at its top edge. Slightly less than Length because molded walls lean inward.
 
-**Measured:** Horizontally along X between the left and right outside faces of the skirt, at the height of the top of the skirt.
+**Measured:** Horizontally along X between the left and right outside faces of the flange, at the height of the top of the flange.
 
-**Careful:** Not the length of the body at its base, just above the skirt.
+**Careful:** Not the length of the body at its base, just above the flange.
 
 **Drawings:** [1](#drawing-1)
 
-### Top of Skirt Width (mm)
+### Top of Flange Width (mm)
 
-`top_of_skirt_width_mm` · number in millimeters · `null` when not published.
+`top_of_flange_width_mm` · number in millimeters · `null` when not published.
 
-Outside width of the skirt at its top edge. Slightly less than Width because molded walls lean inward.
+Outside width of the flange at its top edge. Slightly less than Width because molded walls lean inward.
 
-**Measured:** Horizontally along Y between the back and front outside faces of the skirt, at the height of the top of the skirt.
+**Measured:** Horizontally along Y between the back and front outside faces of the flange, at the height of the top of the flange.
 
-**Careful:** Not the width of the body just above the skirt, which is Body Base Width.
+**Careful:** Not the width of the body just above the flange, which is Body Base Width.
 
 **Drawings:** [2](#drawing-2)
 
@@ -298,11 +298,11 @@ Outside width of the skirt at its top edge. Slightly less than Width because mol
 
 `body_base_length_mm` · number in millimeters · `null` when not published.
 
-Outside length of the plate body where it rises from the skirt, after the wall has stepped inward.
+Outside length of the plate body where it rises from the flange, after the wall has stepped inward.
 
-**Measured:** Horizontally along X between the left and right outside faces of the body, just above the top of the skirt.
+**Measured:** Horizontally along X between the left and right outside faces of the body, just above the top of the flange.
 
-**Careful:** Not the length of the skirt itself, which is Top of Skirt Length.
+**Careful:** Not the length of the flange itself, which is Top of Flange Length.
 
 **Drawings:** [1](#drawing-1)
 
@@ -310,11 +310,11 @@ Outside length of the plate body where it rises from the skirt, after the wall h
 
 `body_base_width_mm` · number in millimeters · `null` when not published.
 
-Outside width of the plate body where it rises from the skirt, after the wall has stepped inward.
+Outside width of the plate body where it rises from the flange, after the wall has stepped inward.
 
-**Measured:** Horizontally along Y between the back and front outside faces of the body, just above the top of the skirt.
+**Measured:** Horizontally along Y between the back and front outside faces of the body, just above the top of the flange.
 
-**Careful:** Not the width of the skirt itself, which is Top of Skirt Width.
+**Careful:** Not the width of the flange itself, which is Top of Flange Width.
 
 **Drawings:** [2](#drawing-2)
 
@@ -372,7 +372,7 @@ How far the center of well A1 is from the left edge of the footprint. A1 is at t
 
 **Measured:** Horizontally along X from the left outside edge of the footprint to the center of well A1.
 
-**Careful:** Not measured from the edge of the narrower body above the skirt, and not from the center of the labware.
+**Careful:** Not measured from the edge of the narrower body above the flange, and not from the center of the labware.
 
 **Standard:** ANSI/SLAS 4-2004 (well column position).
 
@@ -850,7 +850,7 @@ Whether the front right corner of the body, next to the last well, is cut off at
 
 `notch_depth_mm` · number in millimeters · `null` when not published.
 
-How far down the corner notches reach. A notch that stops at the skirt has a depth of Height minus Skirt Height.
+How far down the corner notches reach. A notch that stops at the flange has a depth of Height minus Flange Height.
 
 **Measured:** Vertically from the highest point of the plate down to the lower end of the notch.
 

@@ -76,6 +76,7 @@ def test_example_keys_are_declared(model: Model) -> None:
         extras = {
             "example_future": {"well_bottom_angle_deg", "nested_future"},
             "unrelated_reference": {"reference_lid_name"},
+            "old_skirt_key": {"skirt_height_mm"},
         }.get(record["name"], set())
         assert record.keys() - keys[case["type"]] == extras
 
@@ -167,16 +168,16 @@ def test_measurement_names_and_groups(model: Model) -> None:
     assert "hole_diameter_mm" in types["pipette_tip_box"]
 
 
-def test_skirt_center_projection(model: Model) -> None:
+def test_flange_center_projection(model: Model) -> None:
     plate = next(t for t in model.types if t.slug == "plate")
     fields = {f.key: f for f in plate.fields}
-    length = fields["skirt_center_projection_length_mm"]
-    height = fields["skirt_center_projection_height_mm"]
+    length = fields["flange_center_projection_length_mm"]
+    height = fields["flange_center_projection_height_mm"]
     assert length.default is None and height.default is None
-    assert length.measured_from == "skirt_center_projection_left"
-    assert length.measured_to == "skirt_center_projection_right"
-    assert height.measured_from == fields["skirt_height_mm"].measured_from == "resting_plane"
-    assert height.measured_to == "skirt_center_projection_top"
+    assert length.measured_from == "flange_center_projection_left"
+    assert length.measured_to == "flange_center_projection_right"
+    assert height.measured_from == fields["flange_height_mm"].measured_from == "resting_plane"
+    assert height.measured_to == "flange_center_projection_top"
 
 
 def test_standalone_lid_and_seated_lid(model: Model) -> None:

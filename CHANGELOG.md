@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.0
+
+- Call the wider rim around the base of a plate, tube rack or tip box the flange, as ANSI/SLAS 3-2004 does.
+  It was called the skirt, which is also the name of the outer wall that hangs from the top deck of a PCR plate.
+- "Skirt" now means only that outer wall on a plate (`skirt_type`, `semi_skirt_drop_mm`) and the ring a tube
+  stands on (`skirt_height_mm` on tubes, unchanged).
+- Rename the reference points to match: `skirt_top` and its four sides become `flange_top`, and
+  `skirt_center_projection_left`, `_right` and `_top` become `flange_center_projection_left`, `_right` and `_top`.
+- Rename the drawing `plate-skirt-projection.svg` to `plate-flange-projection.svg`.
+
+### Changed keys and labels
+
+The measurements are the same; only the keys and labels changed. The packages preserve unknown keys as
+extra data and do not convert them, so a record that still has `skirt_height_mm` on a plate, tube rack or
+tip box leaves `flange_height_mm` at `null`.
+
+| Applies to | 0.2.0 key | 0.2.0 label | 0.3.0 key | 0.3.0 label |
+|---|---|---|---|---|
+| Plate, Tube rack, Tip box | `skirt_height_mm` | Skirt Height (mm) | `flange_height_mm` | Flange Height (mm) |
+| Plate | `skirt_center_projection_length_mm` | Skirt Center Projection Length (mm) | `flange_center_projection_length_mm` | Flange Center Projection Length (mm) |
+| Plate | `skirt_center_projection_height_mm` | Skirt Center Projection Height (mm) | `flange_center_projection_height_mm` | Flange Center Projection Height (mm) |
+| Plate | `top_of_skirt_length_mm` | Top of Skirt Length (mm) | `top_of_flange_length_mm` | Top of Flange Length (mm) |
+| Plate | `top_of_skirt_width_mm` | Top of Skirt Width (mm) | `top_of_flange_width_mm` | Top of Flange Width (mm) |
+
 ## 0.2.1
 
 - Add `deck_thickness_mm`, `well_wall_thickness_mm` and `semi_skirt_drop_mm` to plates. Together with

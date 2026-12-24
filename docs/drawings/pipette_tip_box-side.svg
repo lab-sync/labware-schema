@@ -50,13 +50,13 @@
 <polygon points="490,372 493,364 487,364" fill="#1d4ed8"/>
 <text x="497" y="297.5" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Hole Depth</text>
 </g>
-<g data-field="skirt_height_mm">
+<g data-field="flange_height_mm">
 <path d="M643 345 L665 345" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M643 385 L665 385" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M660 345 L660 385" stroke="#1d4ed8" stroke-width="1" fill="none"/>
 <polygon points="660,345 657,353 663,353" fill="#1d4ed8"/>
 <polygon points="660,385 663,377 657,377" fill="#1d4ed8"/>
-<text x="667" y="369" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Skirt Height</text>
+<text x="667" y="369" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Flange Height</text>
 </g>
 <g data-field="tip_deck_height_mm">
 <path d="M629 215 L763 215" stroke="#93c5fd" stroke-width="1" fill="none"/>
