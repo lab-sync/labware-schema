@@ -59,11 +59,26 @@ def test_type_lookup() -> None:
 
 
 def test_standalone_lid() -> None:
-    lid = labware.LidDefinition(name="example_lid", lid_type="loose", vented=False)
+    lid = labware.LidDefinition(name="example_lid", lid_type="loose", vented=False, default_grip_offset_mm=3.5)
     assert labware.DEFINITION_BY_TYPE["lid"] is labware.LidDefinition
-    assert labware.labware_type("plate_lid").slug == "lid"
+    for alias in ("plate_lid", "tube_rack_lid", "pipette_tip_box_lid", "rack-lid", "tip-box-lid"):
+        assert labware.labware_type(alias).slug == "lid"
     assert lid.vented is False
     assert lid.inner_depth_mm is None
+    assert lid.default_grip_offset_mm == 3.5
+
+
+def test_reference_lid_can_follow_another_compatible_lid() -> None:
+    plate = labware.PlateDefinition(
+        name="example_plate",
+        compatible_lid_names=["low_lid", "high_lid"],
+        reference_lid_name="high_lid",
+        lidded_height_mm=16.5,
+        default_lid_grip_offset_mm=12.0,
+    )
+    restored = labware.PlateDefinition.model_validate_json(plate.model_dump_json())
+    assert restored.reference_lid_name == restored.compatible_lid_names[1] == "high_lid"
+    assert restored.default_lid_grip_offset_mm == 12.0
 
 
 def test_missing_inferable() -> None:

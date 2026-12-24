@@ -124,7 +124,7 @@ class PlateDefinition(LabwareDefinition):
     """
 
     lidded_height_mm: Number | None = None
-    """Overall height of the plate with its lid fully seated.
+    """Overall height of the plate with the lid named in reference_lid_name fully seated.
 
     Measured: Vertically from the resting plane up to the highest point of the lid, with the lid resting on
     the plate.
@@ -470,9 +470,14 @@ class PlateDefinition(LabwareDefinition):
     this item ships without one.
     """
 
-    compatible_lid_ids: list[str] = Field(default_factory=list)
-    """Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is
-    unknown. A compatible lid may be sold separately.
+    compatible_lid_names: list[str] = Field(default_factory=list)
+    """Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List
+    order has no significance.
+    """
+
+    reference_lid_name: str = ""
+    """Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+    Leave it empty if the lid is unknown. Never infer the reference from list order.
     """
 
     stack_pitch_mm: Number | None = None
@@ -486,8 +491,8 @@ class PlateDefinition(LabwareDefinition):
     """
 
     lidded_stack_pitch_mm: Number | None = None
-    """Vertical pitch between identical plates stacked with lids on every plate. A stack of n lidded plates has
-    the height of one lidded plate plus (n - 1) times this pitch.
+    """Vertical pitch between identical plates, each covered by the lid named in reference_lid_name. A stack of n
+    lidded plates has the height of one lidded plate plus (n - 1) times this pitch.
 
     Measured: Vertically from the resting plane of one lidded plate to the resting plane of an identical
     lidded plate stacked directly on it.
@@ -496,8 +501,8 @@ class PlateDefinition(LabwareDefinition):
     """
 
     lid_lift_height_mm: Number | None = None
-    """How far a robot should raise the lid straight up when removing it, so that it clears the plate before
-    moving sideways.
+    """Vertical distance needed to lift the lid named in reference_lid_name clear of the plate before moving
+    sideways. Leave unset for a lid that stays attached.
 
     Measured: Vertically from the lid's seated position to its position when sideways movement may begin.
 
@@ -515,13 +520,13 @@ class PlateDefinition(LabwareDefinition):
     """
 
     default_lid_grip_offset_mm: Number | None = None
-    """Height at which a robot should grip the lid while it is on the plate: how far the vertical center of the
-    gripper pads sits above the surface the plate rests on.
+    """Height of the gripper pad centers above the plate's resting plane while gripping the seated lid named in
+    reference_lid_name.
 
     Measured: Vertically from the plate's resting plane up to the vertical center of the gripper pads, with
     the lid seated on the plate.
 
-    Not measured from the top of the plate or from the bottom of the lid.
+    Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the lid.
     """
 
     nw_corner_notch: YesNo | None = None
@@ -899,7 +904,7 @@ class TubeRackDefinition(LabwareDefinition):
     """
 
     lidded_height_mm: Number | None = None
-    """Overall height of the rack with its lid fully seated.
+    """Overall height of the rack with the lid named in reference_lid_name fully seated.
 
     Measured: Vertically from the resting plane up to the highest point of the lid, with the lid closed on the
     rack.
@@ -1019,7 +1024,7 @@ class TubeRackDefinition(LabwareDefinition):
     heights or protrusion, specify the exact tube used here.
     """
 
-    compatible_tube_ids: list[str] = Field(default_factory=list)
+    compatible_tube_names: list[str] = Field(default_factory=list)
     """Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty
     list means compatibility is unknown.
     """
@@ -1043,9 +1048,20 @@ class TubeRackDefinition(LabwareDefinition):
     this item ships without one.
     """
 
-    compatible_lid_ids: list[str] = Field(default_factory=list)
-    """Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is
-    unknown. A compatible lid may be sold separately.
+    compatible_lid_names: list[str] = Field(default_factory=list)
+    """Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List
+    order has no significance.
+    """
+
+    reference_lid_name: str = ""
+    """Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+    Leave it empty if the lid is unknown. Never infer the reference from list order.
+    """
+
+    has_lidlock: YesNo | None = None
+    """Whether a lock engages on this rack with the lid named in reference_lid_name. Record true for a confirmed
+    lock, false for a confirmed nonlocking fit and null if unknown. Use this field for the pair even if the
+    lid design is classified as locking.
     """
 
     prevents_tube_rotation: YesNo | None = None
@@ -1057,9 +1073,6 @@ class TubeRackDefinition(LabwareDefinition):
     """Whether the rack holds tubes in place so that they do not lift or fall out when the rack is moved or
     turned over.
     """
-
-    has_lidlock: YesNo | None = None
-    """Whether the lid locks onto the rack instead of only resting on it."""
 
     has_rack_2d_barcode: YesNo | None = None
     """Whether the rack itself, not its tubes, carries a 2D code such as Data Matrix."""
@@ -1176,7 +1189,7 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     """
 
     lidded_height_mm: Number | None = None
-    """Overall height of the box with its lid closed.
+    """Overall height of the tip box with the lid named in reference_lid_name fully seated.
 
     Measured: Vertically from the resting plane up to the highest point of the closed lid.
 
@@ -1304,9 +1317,14 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     this item ships without one.
     """
 
-    compatible_lid_ids: list[str] = Field(default_factory=list)
-    """Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is
-    unknown. A compatible lid may be sold separately.
+    compatible_lid_names: list[str] = Field(default_factory=list)
+    """Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List
+    order has no significance.
+    """
+
+    reference_lid_name: str = ""
+    """Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+    Leave it empty if the lid is unknown. Never infer the reference from list order.
     """
 
     is_filtered: YesNo | None = None
@@ -1325,7 +1343,7 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     Standard: ANSI/SLAS 1-2004.
     """
 
-    compatible_tip_ids: list[str] = Field(default_factory=list)
+    compatible_tip_names: list[str] = Field(default_factory=list)
     """Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An
     empty list means compatibility is unknown.
     """
@@ -1551,8 +1569,9 @@ class PipetteTipDefinition(LabwareDefinition):
 
 
 class LidDefinition(LabwareDefinition):
-    """A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers
-    lists the lid's name in compatible_lid_ids.
+    """A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are
+    outside this type. Measure a detached lid open side down. For a permanently attached lid, leave
+    measurements that require a loose lid unset.
     """
 
     manufacturer: str = ""
@@ -1567,12 +1586,14 @@ class LidDefinition(LabwareDefinition):
     """
 
     labware_format: str = ""
-    """Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids on each item
+    """Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_names on each item
     to record known fits.
     """
 
     lid_type: str | None = None
-    """How the cover attaches to the item beneath it. Record ventilation separately."""
+    """Primary attachment design of the lid. Use hinged if it pivots, even when it also locks. For a tube rack,
+    record whether the reference lid actually locks on that rack in has_lidlock.
+    """
 
     length_mm: Number | None = None
     """Maximum outside span of the lid along X, parallel to the long side of the item it covers.
@@ -1634,6 +1655,16 @@ class LidDefinition(LabwareDefinition):
     it, both open side down.
 
     Not the pitch of a stack of covered plates.
+    """
+
+    default_grip_offset_mm: Number | None = None
+    """Height of the gripper pad centers when picking up the lid on its own. Leave unset if the lid cannot be
+    handled separately.
+
+    Measured: Rest the detached lid open side down. Measure vertically from its resting plane to the center of
+    the gripper pads on the side walls.
+
+    Not the grip height of a seated lid. That measurement is default_lid_grip_offset_mm on the plate.
     """
 
     nw_corner_notch: YesNo | None = None

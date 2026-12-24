@@ -152,7 +152,7 @@ Mass of one empty item in grams. Exclude packaging, contents, caps and separate 
 
 `lidded_height_mm` · number in millimeters · `null` when not published.
 
-Overall height of the box with its lid closed.
+Overall height of the tip box with the lid named in reference_lid_name fully seated.
 
 **Measured:** Vertically from the resting plane up to the highest point of the closed lid.
 
@@ -332,11 +332,17 @@ Color of the box body as sold, such as clear or blue. Excludes the lid and the t
 
 Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.
 
-### Compatible Lid IDs
+### Compatible Lid Names
 
-`compatible_lid_ids` · list of text · Empty list when left out.
+`compatible_lid_names` · list of text · Empty list when left out.
 
-Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.
+Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.
+
+### Reference Lid Name
+
+`reference_lid_name` · text · Empty text when left out.
+
+Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.
 
 ## Features
 
@@ -368,9 +374,9 @@ Whether the box base has the standard ANSI/SLAS 1 footprint with nominal dimensi
 
 ## Compatibility
 
-### Compatible Tip IDs
+### Compatible Tip Names
 
-`compatible_tip_ids` · list of text · Empty list when left out.
+`compatible_tip_names` · list of text · Empty list when left out.
 
 Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An empty list means compatibility is unknown.
 

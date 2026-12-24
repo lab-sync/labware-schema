@@ -94,11 +94,28 @@ public class LabwareTests
     public void StandaloneLid()
     {
         var lid = JsonSerializer.Deserialize<LidDefinition>(
-            """{"name": "example_lid", "lid_type": "loose", "vented": false}""")!;
-        Assert.AreSame(LabwareTypes.Lid, LabwareTypes.All.Single(t => t.Aliases.Contains("plate_lid")));
+            """{"name": "example_lid", "lid_type": "loose", "vented": false, "default_grip_offset_mm": 3.5}""")!;
+        foreach (var alias in new[] { "plate_lid", "rack_lid", "tip_box_lid" })
+        {
+            Assert.AreSame(LabwareTypes.Lid, LabwareTypes.All.Single(t => t.Aliases.Contains(alias)));
+        }
         Assert.AreEqual("loose", lid.LidType);
         Assert.IsTrue(lid.Vented is false);
         Assert.IsNull(lid.InnerDepthMm);
+        Assert.AreEqual(3.5, lid.DefaultGripOffsetMm);
+    }
+
+    [TestMethod]
+    public void TipBoxCatalogNames()
+    {
+        var box = JsonSerializer.Deserialize<PipetteTipBoxDefinition>("""
+            {
+              "name": "box", "compatible_tip_names": ["tip"],
+              "compatible_lid_names": ["low_lid", "high_lid"], "reference_lid_name": "high_lid"
+            }
+            """)!;
+        Assert.AreEqual("tip", box.CompatibleTipNames.Single());
+        Assert.AreEqual(box.CompatibleLidNames[1], box.ReferenceLidName);
     }
 
     [TestMethod]

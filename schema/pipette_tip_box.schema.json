@@ -17,7 +17,7 @@
     "compatible_tip_name",
     "tip_protrusion_mm",
     "container_format",
-    "compatible_tip_ids"
+    "compatible_tip_names"
   ],
   "x-default-columns": [
     "manufacturer",
@@ -152,7 +152,7 @@
         "null"
       ],
       "default": null,
-      "description": "Overall height of the box with its lid closed.",
+      "description": "Overall height of the tip box with the lid named in reference_lid_name fully seated.",
       "x-measurement": "Vertically from the resting plane up to the highest point of the closed lid.",
       "x-from": "resting_plane",
       "x-to": "lid_top",
@@ -375,8 +375,11 @@
     "lid_included": {
       "$ref": "common.schema.json#/$defs/lid_included"
     },
-    "compatible_lid_ids": {
-      "$ref": "common.schema.json#/$defs/compatible_lid_ids"
+    "compatible_lid_names": {
+      "$ref": "common.schema.json#/$defs/compatible_lid_names"
+    },
+    "reference_lid_name": {
+      "$ref": "common.schema.json#/$defs/reference_lid_name"
     },
     "is_filtered": {
       "type": [
@@ -423,14 +426,14 @@
       "x-group": "Features",
       "x-inferable": true
     },
-    "compatible_tip_ids": {
+    "compatible_tip_names": {
       "type": "array",
       "items": {
         "type": "string"
       },
       "default": [],
       "description": "Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An empty list means compatibility is unknown.",
-      "x-label": "Compatible Tip IDs",
+      "x-label": "Compatible Tip Names",
       "x-group": "Compatibility"
     },
     "pipetting_channel_compat": {

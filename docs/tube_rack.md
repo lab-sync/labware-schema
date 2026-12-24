@@ -148,7 +148,7 @@ Height each extra rack adds to a stack of racks without lids. A stack of n racks
 
 `lidded_height_mm` · number in millimeters · `null` when not published.
 
-Overall height of the rack with its lid fully seated.
+Overall height of the rack with the lid named in reference_lid_name fully seated.
 
 **Measured:** Vertically from the resting plane up to the highest point of the lid, with the lid closed on the rack.
 
@@ -312,9 +312,9 @@ A tube the rack accepts, identified by its catalog name or manufacturer descript
 
 ## Compatibility
 
-### Compatible Tube IDs
+### Compatible Tube Names
 
-`compatible_tube_ids` · list of text · Empty list when left out.
+`compatible_tube_names` · list of text · Empty list when left out.
 
 Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty list means compatibility is unknown.
 
@@ -362,12 +362,6 @@ Whether the rack keeps tubes from turning during screw cap removal or replacemen
 
 Whether the rack holds tubes in place so that they do not lift or fall out when the rack is moved or turned over.
 
-### Lid Lock
-
-`has_lidlock` · yes/no · `null` when not published.
-
-Whether the lid locks onto the rack instead of only resting on it.
-
 ### Rack 2D Barcode
 
 `has_rack_2d_barcode` · yes/no · `null` when not published.
@@ -388,11 +382,23 @@ Whether the rack itself, not its tubes, carries a linear barcode.
 
 Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.
 
-### Compatible Lid IDs
+### Compatible Lid Names
 
-`compatible_lid_ids` · list of text · Empty list when left out.
+`compatible_lid_names` · list of text · Empty list when left out.
 
-Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.
+Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.
+
+### Reference Lid Name
+
+`reference_lid_name` · text · Empty text when left out.
+
+Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.
+
+### Lid Lock
+
+`has_lidlock` · yes/no · `null` when not published.
+
+Whether a lock engages on this rack with the lid named in reference_lid_name. Record true for a confirmed lock, false for a confirmed nonlocking fit and null if unknown. Use this field for the pair even if the lid design is classified as locking.
 
 ## Handling
 

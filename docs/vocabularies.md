@@ -122,14 +122,14 @@ Shape of each repeating feature in the floor of one reservoir cavity. Used by [P
 
 ## lid_types
 
-How the lid fits onto a plate, rack or tip box. Used by [Lid: Lid Type](lid.md).
+Primary attachment design of the lid. A tube rack records locking for a specific lid separately in has_lidlock. Used by [Lid: Lid Type](lid.md).
 
 | Value | Meaning |
 |---|---|
 | `loose` | Rests on the item and lifts straight off. |
 | `snap_on` | Flexible edges or tabs snap over a mating feature. |
-| `locking` | A latch or other lock holds the lid in place until released. |
-| `hinged` | Pivots about a hinge and stays attached when open. |
+| `locking` | Removable lid designed to engage a latch or lock on a mating item. Fit alone does not confirm that the lock engages. |
+| `hinged` | Pivots about a hinge and stays attached when open, with or without a latch. |
 
 ## hole_shapes
 

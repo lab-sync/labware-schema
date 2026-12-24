@@ -220,7 +220,7 @@ Height of the skirt at the raised center of a long side. Use 0 when the skirt ha
 
 `lidded_height_mm` · number in millimeters · `null` when not published.
 
-Overall height of the plate with its lid fully seated.
+Overall height of the plate with the lid named in reference_lid_name fully seated.
 
 **Measured:** Vertically from the resting plane up to the highest point of the lid, with the lid resting on the plate.
 
@@ -688,11 +688,17 @@ Color of the well bottoms. "clear" on a black or white plate means it can be rea
 
 Whether the manufacturer supplies a lid with this item. A compatible lid may be sold separately even when this item ships without one.
 
-### Compatible Lid IDs
+### Compatible Lid Names
 
-`compatible_lid_ids` · list of text · Empty list when left out.
+`compatible_lid_names` · list of text · Empty list when left out.
 
-Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.
+Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.
+
+### Reference Lid Name
+
+`reference_lid_name` · text · Empty text when left out.
+
+Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.
 
 ## Stacking & Handling
 
@@ -712,7 +718,7 @@ Vertical pitch between identical plates stacked without lids. A stack of n plate
 
 `lidded_stack_pitch_mm` · number in millimeters · `null` when not published.
 
-Vertical pitch between identical plates stacked with lids on every plate. A stack of n lidded plates has the height of one lidded plate plus (n - 1) times this pitch.
+Vertical pitch between identical plates, each covered by the lid named in reference_lid_name. A stack of n lidded plates has the height of one lidded plate plus (n - 1) times this pitch.
 
 **Measured:** Vertically from the resting plane of one lidded plate to the resting plane of an identical lidded plate stacked directly on it.
 
@@ -724,7 +730,7 @@ Vertical pitch between identical plates stacked with lids on every plate. A stac
 
 `lid_lift_height_mm` · number in millimeters · `null` when not published.
 
-How far a robot should raise the lid straight up when removing it, so that it clears the plate before moving sideways.
+Vertical distance needed to lift the lid named in reference_lid_name clear of the plate before moving sideways. Leave unset for a lid that stays attached.
 
 **Measured:** Vertically from the lid's seated position to its position when sideways movement may begin.
 
@@ -748,11 +754,11 @@ Height at which a robot should grip the item: how far the vertical center of the
 
 `default_lid_grip_offset_mm` · number in millimeters · `null` when not published.
 
-Height at which a robot should grip the lid while it is on the plate: how far the vertical center of the gripper pads sits above the surface the plate rests on.
+Height of the gripper pad centers above the plate's resting plane while gripping the seated lid named in reference_lid_name.
 
 **Measured:** Vertically from the plate's resting plane up to the vertical center of the gripper pads, with the lid seated on the plate.
 
-**Careful:** Not measured from the top of the plate or from the bottom of the lid.
+**Careful:** Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the lid.
 
 **Drawings:** [12](#drawing-12)
 

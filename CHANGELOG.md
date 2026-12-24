@@ -2,8 +2,12 @@
 
 ## 0.2.0
 
-- Add a standalone Lid type for plates, tube racks and tip boxes. Include drawings of the lid opening,
-  cavity depth, stacking pitch and corner notches. Each compatible item references the lid by name.
+- Add a Lid type for rigid plate, tube rack and tip box covers, including hinged covers. Support lid
+  aliases for all three types. Draw the opening, cavity depth, stacking pitch, corner notches and grip height.
+- Use `compatible_lid_names`, `compatible_tube_names` and `compatible_tip_names` for catalog name lists.
+  Set `reference_lid_name` for the assembled measurements on plates, racks and tip boxes.
+- Measure `default_grip_offset_mm` from the loose lid's own resting plane. Use the plate's
+  `default_lid_grip_offset_mm` for its seated reference lid. See [Lids](README.md#lids) for examples.
 - Separate well openings, bottom profiles and reservoir floor patterns. C-bottom wells have a flat center with a fillet.
 - Describe the centered projection on a plate's long skirt edge by its length and height above the resting plane.
 - Record working volume limits, well bottom elevations, radii, tube depth, rack openings, seated heights,
@@ -38,7 +42,9 @@ measurement leaves `stack_pitch_mm` at `null`. Values stored under old display l
 
 For tube racks, use `hole_opening_length_mm` for a circular opening's diameter or a square opening's side.
 Rectangles also use `hole_opening_width_mm` for the Y span. Tip boxes keep `hole_diameter_mm`.
-Plates, racks and tip boxes use `lid_included` for supply and `compatible_lid_ids` for fit.
+Plates, racks and tip boxes use `lid_included` for supply and `compatible_lid_names` for fit.
+The rack's `has_lidlock` describes whether the reference lid locks onto that rack. The lid's `lid_type`
+describes its attachment design.
 
 ### Measurement and vocabulary changes
 

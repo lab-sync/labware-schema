@@ -91,10 +91,25 @@ fn new_matches_reading_only_a_name() {
 
 #[test]
 fn standalone_lid() {
-    let lid: LidDefinition = serde_json::from_value(json!({"name": "example_lid", "vented": false})).unwrap();
-    assert_eq!(labware_type("plate_lid").unwrap().slug, "lid");
+    let lid: LidDefinition = serde_json::from_value(json!({
+        "name": "example_lid", "vented": false, "default_grip_offset_mm": 3.5
+    })).unwrap();
+    for alias in ["plate_lid", "tube-rack-lid", "pipette-tip-box-lid"] {
+        assert_eq!(labware_type(alias).unwrap().slug, "lid");
+    }
     assert_eq!(lid.vented, Some(false));
     assert_eq!(lid.inner_depth_mm, None);
+    assert_eq!(lid.default_grip_offset_mm, Some(3.5));
+}
+
+#[test]
+fn rack_catalog_names() {
+    let rack: TubeRackDefinition = serde_json::from_value(json!({
+        "name": "rack", "compatible_tube_names": ["tube"],
+        "compatible_lid_names": ["low_lid", "high_lid"], "reference_lid_name": "high_lid"
+    })).unwrap();
+    assert_eq!(rack.compatible_tube_names, ["tube"]);
+    assert_eq!(rack.reference_lid_name, rack.compatible_lid_names[1]);
 }
 
 #[test]

@@ -9,14 +9,18 @@ const plate: PlateDefinition = withDefaults("plate", { name: "example", height_m
 plate.well_depth_mm; // null: the manufacturer did not publish it
 
 const lid: LidDefinition = withDefaults("lid", { name: "example_lid", lid_type: "loose", height_mm: 8 });
-plate.compatible_lid_ids.push(lid.name);
+plate.compatible_lid_names.push(lid.name);
+plate.reference_lid_name = lid.name;
+plate.lidded_height_mm = 16.5;
 
 const field = labwareType("plate")?.fields.find((f) => f.key === "height_mm");
 field?.label; // "Height (mm)"
 field?.measurement; // "Vertically from the resting plane up to ..."
 ```
 
-The lid’s height describes the lid on its own. Use `lidded_height_mm` on the plate for the overall height with the lid seated.
+The plate's `reference_lid_name` identifies the lid used for assembled measurements, regardless of list order.
+Measure `default_grip_offset_mm` on the loose lid from its own resting plane. Measure the plate's
+`default_lid_grip_offset_mm` from the plate's resting plane with that lid seated.
 
 `withDefaults` fills in missing fields but checks nothing. To check a record, use the JSON Schema in
 `@lab-sync/labware/schema/plate.schema.json` (with `common.schema.json`) and a validator such as Ajv.

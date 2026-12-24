@@ -28,7 +28,7 @@ geometry and naming code is left to the apps.
 - On a tube rack, record the diameter of a circular opening or the side of a square opening once in
   `hole_opening_length_mm`. For a rectangle, record its X span there and its Y span in `hole_opening_width_mm`.
   Tip boxes use `hole_diameter_mm` for the holes in the tip deck.
-- Store compatible catalog names in `compatible_tube_ids`, `compatible_tip_ids` and `compatible_lid_ids`.
+- Store compatible catalog names in `compatible_tube_names`, `compatible_tip_names` and `compatible_lid_names`.
   Seated elevations apply to the tube specified by `compatible_tube_name`. A tip's mounted length applies to
   `mounted_length_head_id`. Leave these measurements unset when the combination is unknown.
 
@@ -52,14 +52,35 @@ Measure the first feature center from the back-left bounds of the cavity opening
 
 ### Lids
 
-Give each [lid](docs/lid.md) its own definition. A plate, tube rack or tip box lists the lid's `name` in
-`compatible_lid_ids`. Several products can share the same lid. An empty list means the fit is unknown.
-Set `lid_included` to indicate whether the item ships with a lid.
+Give each rigid [lid](docs/lid.md) its own definition. This includes hinged covers. Sealing mats and films
+fall outside the lid type. Type lookup accepts `plate_lid`, `tube_rack_lid` and `pipette_tip_box_lid`,
+the shorter `rack_lid` and `tip_box_lid`, and their hyphenated forms. Set `lid_included` on the covered
+item to indicate whether it ships with a lid.
 
-Measure a loose lid open side down. Its `height_mm` includes the rim that overlaps the item beneath it.
-In the examples, an 8 mm lid fits over a 14.35 mm plate and the assembled height is 16.5 mm.
-Record that measured height as `lidded_height_mm` on the plate. Use the lid's `stack_pitch_mm` for loose
-lids stacked together and the plate's `lidded_stack_pitch_mm` for stacks of covered plates.
+A plate, tube rack or tip box can fit several lids. List their catalog names in `compatible_lid_names`.
+Set `reference_lid_name` to the name from that list used for the assembled measurements. List order has
+no significance. Leave the reference empty if the lid is unknown. The packages do not look up catalog
+entries or choose a lid automatically.
+
+| Measurement | Where to record it | What to measure |
+|---|---|---|
+| Assembled height | `lidded_height_mm` on the plate, rack or box | From the item's resting plane to the top of the seated reference lid |
+| Covered stack pitch | `lidded_stack_pitch_mm` on the plate | Extra height per plate with the same reference lid on each plate |
+| [Seated grip](docs/drawings/plate-lids.svg) | `default_lid_grip_offset_mm` on the plate | From the plate's resting plane to the pad centers on the reference lid |
+| Lift clearance | `lid_lift_height_mm` on the plate | Vertical travel to clear the plate before moving the reference lid sideways |
+| [Loose grip](docs/drawings/lid-grip.svg) | `default_grip_offset_mm` on the lid | From the detached lid's own resting plane to the pad centers, open side down |
+| Loose stack pitch | `stack_pitch_mm` on the lid | Extra height per detached lid in a stack of identical lids |
+
+In the [examples](fixtures/valid.json), `example_96_round` fits two lids. The second one, `example_lid`,
+is the reference. It is 8 mm tall and overlaps the 14.35 mm plate, giving a measured assembly height
+of 16.5 mm. Its lower rim sits 8.5 mm above the plate's resting plane. The same grip point is 4 mm above
+the bench for the loose lid and 12.5 mm above the bench for the seated lid.
+
+Use `lid_type` for the attachment design. A cover that pivots is `hinged` even if it also latches.
+Leave standalone measurements such as grip height and stack pitch unset for a permanently attached cover.
+Use `locking` for a removable lid designed to engage a lock. For a specific rack and reference lid,
+`has_lidlock` takes precedence. Set it to `true` if the lock engages, `false` if the lid fits without
+locking, or `null` if unknown.
 
 Record each lid's corner notches independently. Look down at the seated lid with A1 at the back left (NW),
 even when the source drawing shows the underside. `notch_depth_mm` runs down from the top of the lid.

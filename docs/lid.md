@@ -2,7 +2,7 @@
 
 # Lids
 
-A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers lists the lid's name in compatible_lid_ids.
+A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are outside this type. Measure a detached lid open side down. For a permanently attached lid, leave measurements that require a loose lid unset.
 
 The drawings are schematic, not to scale. [Reference points](reference-points.md) defines every edge and plane.
 
@@ -25,6 +25,12 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 **Drawing 3. Lid corner notches in the orientation of the covered item**
 
 ![Lid corner notches in the orientation of the covered item](drawings/lid-notches.svg)
+
+<a id="drawing-4"></a>
+
+**Drawing 4. Grip height of a loose lid resting open side down**
+
+![Grip height of a loose lid resting open side down](drawings/lid-grip.svg)
 
 ## Identification
 
@@ -62,13 +68,13 @@ The manufacturer's catalog or order number (SKU) for exactly this item. Variants
 
 `labware_format` · text · Empty text when left out.
 
-Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids on each item to record known fits.
+Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_names on each item to record known fits.
 
 ### Lid Type
 
 `lid_type` · text · `null` when not published.
 
-How the cover attaches to the item beneath it. Record ventilation separately.
+Primary attachment design of the lid. Use hinged if it pivots, even when it also locks. For a tube rack, record whether the reference lid actually locks on that rack in has_lidlock.
 
 **Known values** (others are allowed): [see definitions](vocabularies.md#lid_types)
 
@@ -159,6 +165,20 @@ Height each additional identical lid adds to a stack of loose lids. Leave unset 
 **Careful:** Not the pitch of a stack of covered plates.
 
 **Drawings:** [2](#drawing-2)
+
+## Handling
+
+### Default Grip Offset (mm)
+
+`default_grip_offset_mm` · number in millimeters · `null` when not published.
+
+Height of the gripper pad centers when picking up the lid on its own. Leave unset if the lid cannot be handled separately.
+
+**Measured:** Rest the detached lid open side down. Measure vertically from its resting plane to the center of the gripper pads on the side walls.
+
+**Careful:** Not the grip height of a seated lid. That measurement is default_lid_grip_offset_mm on the plate.
+
+**Drawings:** [4](#drawing-4)
 
 ## Corner Notches
 

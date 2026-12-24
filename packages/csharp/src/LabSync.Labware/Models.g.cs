@@ -167,7 +167,7 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? SkirtCenterProjectionHeightMm { get; set; }
 
     /// <summary>
-    /// <para>Overall height of the plate with its lid fully seated.</para>
+    /// <para>Overall height of the plate with the lid named in reference_lid_name fully seated.</para>
     /// <para>Measured: Vertically from the resting plane up to the highest point of the lid, with the lid
     /// resting on the plate.</para>
     /// <para>Not the height of the lid by itself or the pitch between successive lidded plates.</para>
@@ -583,16 +583,28 @@ public sealed class PlateDefinition : LabwareDefinition
     [JsonPropertyName("lid_included")]
     public bool? LidIncluded { get; set; }
 
-    private List<string> _compatibleLidIds = new List<string>();
+    private List<string> _compatibleLidNames = new List<string>();
     /// <summary>
-    /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
-    /// compatibility is unknown. A compatible lid may be sold separately.
+    /// Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown.
+    /// List order has no significance.
     /// </summary>
-    [JsonPropertyName("compatible_lid_ids")]
-    public List<string> CompatibleLidIds
+    [JsonPropertyName("compatible_lid_names")]
+    public List<string> CompatibleLidNames
     {
-        get => _compatibleLidIds;
-        set => _compatibleLidIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_lid_ids must not be or contain null") : value;
+        get => _compatibleLidNames;
+        set => _compatibleLidNames = value is null || value.Contains(null!) ? throw new JsonException("compatible_lid_names must not be or contain null") : value;
+    }
+
+    private string _referenceLidName = "";
+    /// <summary>
+    /// Name of the lid used for all measurements of the covered item. Include this name in
+    /// compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.
+    /// </summary>
+    [JsonPropertyName("reference_lid_name")]
+    public string ReferenceLidName
+    {
+        get => _referenceLidName;
+        set => _referenceLidName = value is null ? throw new JsonException("reference_lid_name must not be null") : value;
     }
 
     /// <summary>
@@ -606,8 +618,8 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? StackPitchMm { get; set; }
 
     /// <summary>
-    /// <para>Vertical pitch between identical plates stacked with lids on every plate. A stack of n lidded
-    /// plates has the height of one lidded plate plus (n - 1) times this pitch.</para>
+    /// <para>Vertical pitch between identical plates, each covered by the lid named in reference_lid_name. A
+    /// stack of n lidded plates has the height of one lidded plate plus (n - 1) times this pitch.</para>
     /// <para>Measured: Vertically from the resting plane of one lidded plate to the resting plane of an
     /// identical lidded plate stacked directly on it.</para>
     /// <para>Not the overall height of one lidded plate, which is Lidded Height.</para>
@@ -616,8 +628,8 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? LiddedStackPitchMm { get; set; }
 
     /// <summary>
-    /// <para>How far a robot should raise the lid straight up when removing it, so that it clears the plate
-    /// before moving sideways.</para>
+    /// <para>Vertical distance needed to lift the lid named in reference_lid_name clear of the plate before
+    /// moving sideways. Leave unset for a lid that stays attached.</para>
     /// <para>Measured: Vertically from the lid's seated position to its position when sideways movement may
     /// begin.</para>
     /// <para>Not the thickness or height of the lid.</para>
@@ -636,11 +648,12 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? DefaultGripOffsetMm { get; set; }
 
     /// <summary>
-    /// <para>Height at which a robot should grip the lid while it is on the plate: how far the vertical
-    /// center of the gripper pads sits above the surface the plate rests on.</para>
+    /// <para>Height of the gripper pad centers above the plate's resting plane while gripping the seated lid
+    /// named in reference_lid_name.</para>
     /// <para>Measured: Vertically from the plate's resting plane up to the vertical center of the gripper
     /// pads, with the lid seated on the plate.</para>
-    /// <para>Not measured from the top of the plate or from the bottom of the lid.</para>
+    /// <para>Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the
+    /// lid.</para>
     /// </summary>
     [JsonPropertyName("default_lid_grip_offset_mm")]
     public double? DefaultLidGripOffsetMm { get; set; }
@@ -1200,7 +1213,7 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? StackPitchMm { get; set; }
 
     /// <summary>
-    /// <para>Overall height of the rack with its lid fully seated.</para>
+    /// <para>Overall height of the rack with the lid named in reference_lid_name fully seated.</para>
     /// <para>Measured: Vertically from the resting plane up to the highest point of the lid, with the lid
     /// closed on the rack.</para>
     /// <para>Not the height of the lid by itself.</para>
@@ -1342,16 +1355,16 @@ public sealed class TubeRackDefinition : LabwareDefinition
         set => _compatibleTubeName = value is null ? throw new JsonException("compatible_tube_name must not be null") : value;
     }
 
-    private List<string> _compatibleTubeIds = new List<string>();
+    private List<string> _compatibleTubeNames = new List<string>();
     /// <summary>
     /// Names of the tube definitions verified to fit this rack. Use the name field of each definition. An
     /// empty list means compatibility is unknown.
     /// </summary>
-    [JsonPropertyName("compatible_tube_ids")]
-    public List<string> CompatibleTubeIds
+    [JsonPropertyName("compatible_tube_names")]
+    public List<string> CompatibleTubeNames
     {
-        get => _compatibleTubeIds;
-        set => _compatibleTubeIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_tube_ids must not be or contain null") : value;
+        get => _compatibleTubeNames;
+        set => _compatibleTubeNames = value is null || value.Contains(null!) ? throw new JsonException("compatible_tube_names must not be or contain null") : value;
     }
 
     private string _rackMaterial = "";
@@ -1401,17 +1414,37 @@ public sealed class TubeRackDefinition : LabwareDefinition
     [JsonPropertyName("lid_included")]
     public bool? LidIncluded { get; set; }
 
-    private List<string> _compatibleLidIds = new List<string>();
+    private List<string> _compatibleLidNames = new List<string>();
     /// <summary>
-    /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
-    /// compatibility is unknown. A compatible lid may be sold separately.
+    /// Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown.
+    /// List order has no significance.
     /// </summary>
-    [JsonPropertyName("compatible_lid_ids")]
-    public List<string> CompatibleLidIds
+    [JsonPropertyName("compatible_lid_names")]
+    public List<string> CompatibleLidNames
     {
-        get => _compatibleLidIds;
-        set => _compatibleLidIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_lid_ids must not be or contain null") : value;
+        get => _compatibleLidNames;
+        set => _compatibleLidNames = value is null || value.Contains(null!) ? throw new JsonException("compatible_lid_names must not be or contain null") : value;
     }
+
+    private string _referenceLidName = "";
+    /// <summary>
+    /// Name of the lid used for all measurements of the covered item. Include this name in
+    /// compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.
+    /// </summary>
+    [JsonPropertyName("reference_lid_name")]
+    public string ReferenceLidName
+    {
+        get => _referenceLidName;
+        set => _referenceLidName = value is null ? throw new JsonException("reference_lid_name must not be null") : value;
+    }
+
+    /// <summary>
+    /// Whether a lock engages on this rack with the lid named in reference_lid_name. Record true for a
+    /// confirmed lock, false for a confirmed nonlocking fit and null if unknown. Use this field for the pair
+    /// even if the lid design is classified as locking.
+    /// </summary>
+    [JsonPropertyName("has_lidlock")]
+    public bool? HasLidlock { get; set; }
 
     /// <summary>
     /// Whether the rack keeps tubes from turning during screw cap removal or replacement, for example with a
@@ -1426,12 +1459,6 @@ public sealed class TubeRackDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("has_tubelock")]
     public bool? HasTubelock { get; set; }
-
-    /// <summary>
-    /// Whether the lid locks onto the rack instead of only resting on it.
-    /// </summary>
-    [JsonPropertyName("has_lidlock")]
-    public bool? HasLidlock { get; set; }
 
     /// <summary>
     /// Whether the rack itself, not its tubes, carries a 2D code such as Data Matrix.
@@ -1604,7 +1631,7 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public double? EmptyMassG { get; set; }
 
     /// <summary>
-    /// <para>Overall height of the box with its lid closed.</para>
+    /// <para>Overall height of the tip box with the lid named in reference_lid_name fully seated.</para>
     /// <para>Measured: Vertically from the resting plane up to the highest point of the closed lid.</para>
     /// <para>Not the height of the lid by itself.</para>
     /// </summary>
@@ -1764,16 +1791,28 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     [JsonPropertyName("lid_included")]
     public bool? LidIncluded { get; set; }
 
-    private List<string> _compatibleLidIds = new List<string>();
+    private List<string> _compatibleLidNames = new List<string>();
     /// <summary>
-    /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
-    /// compatibility is unknown. A compatible lid may be sold separately.
+    /// Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown.
+    /// List order has no significance.
     /// </summary>
-    [JsonPropertyName("compatible_lid_ids")]
-    public List<string> CompatibleLidIds
+    [JsonPropertyName("compatible_lid_names")]
+    public List<string> CompatibleLidNames
     {
-        get => _compatibleLidIds;
-        set => _compatibleLidIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_lid_ids must not be or contain null") : value;
+        get => _compatibleLidNames;
+        set => _compatibleLidNames = value is null || value.Contains(null!) ? throw new JsonException("compatible_lid_names must not be or contain null") : value;
+    }
+
+    private string _referenceLidName = "";
+    /// <summary>
+    /// Name of the lid used for all measurements of the covered item. Include this name in
+    /// compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.
+    /// </summary>
+    [JsonPropertyName("reference_lid_name")]
+    public string ReferenceLidName
+    {
+        get => _referenceLidName;
+        set => _referenceLidName = value is null ? throw new JsonException("reference_lid_name must not be null") : value;
     }
 
     /// <summary>
@@ -1802,16 +1841,16 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     [JsonPropertyName("has_ansi_slas_footprint")]
     public bool? HasAnsiSlasFootprint { get; set; }
 
-    private List<string> _compatibleTipIds = new List<string>();
+    private List<string> _compatibleTipNames = new List<string>();
     /// <summary>
     /// Names of the pipette tip definitions verified to fit this box. Use the name field of each definition.
     /// An empty list means compatibility is unknown.
     /// </summary>
-    [JsonPropertyName("compatible_tip_ids")]
-    public List<string> CompatibleTipIds
+    [JsonPropertyName("compatible_tip_names")]
+    public List<string> CompatibleTipNames
     {
-        get => _compatibleTipIds;
-        set => _compatibleTipIds = value is null || value.Contains(null!) ? throw new JsonException("compatible_tip_ids must not be or contain null") : value;
+        get => _compatibleTipNames;
+        set => _compatibleTipNames = value is null || value.Contains(null!) ? throw new JsonException("compatible_tip_names must not be or contain null") : value;
     }
 
     private List<string> _pipettingChannelCompat = new List<string>();
@@ -2163,8 +2202,9 @@ public sealed class PipetteTipDefinition : LabwareDefinition
 }
 
 /// <summary>
-/// A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers
-/// lists the lid's name in compatible_lid_ids.
+/// A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are
+/// outside this type. Measure a detached lid open side down. For a permanently attached lid, leave
+/// measurements that require a loose lid unset.
 /// </summary>
 public sealed class LidDefinition : LabwareDefinition
 {
@@ -2204,7 +2244,7 @@ public sealed class LidDefinition : LabwareDefinition
 
     private string _labwareFormat = "";
     /// <summary>
-    /// Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids on each
+    /// Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_names on each
     /// item to record known fits.
     /// </summary>
     [JsonPropertyName("labware_format")]
@@ -2215,7 +2255,8 @@ public sealed class LidDefinition : LabwareDefinition
     }
 
     /// <summary>
-    /// How the cover attaches to the item beneath it. Record ventilation separately.
+    /// Primary attachment design of the lid. Use hinged if it pivots, even when it also locks. For a tube
+    /// rack, record whether the reference lid actually locks on that rack in has_lidlock.
     /// </summary>
     [JsonPropertyName("lid_type")]
     public string? LidType { get; set; }
@@ -2289,6 +2330,17 @@ public sealed class LidDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("stack_pitch_mm")]
     public double? StackPitchMm { get; set; }
+
+    /// <summary>
+    /// <para>Height of the gripper pad centers when picking up the lid on its own. Leave unset if the lid
+    /// cannot be handled separately.</para>
+    /// <para>Measured: Rest the detached lid open side down. Measure vertically from its resting plane to the
+    /// center of the gripper pads on the side walls.</para>
+    /// <para>Not the grip height of a seated lid. That measurement is default_lid_grip_offset_mm on the
+    /// plate.</para>
+    /// </summary>
+    [JsonPropertyName("default_grip_offset_mm")]
+    public double? DefaultGripOffsetMm { get; set; }
 
     /// <summary>
     /// Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this corner is

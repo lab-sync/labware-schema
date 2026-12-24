@@ -2,14 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "lid.schema.json",
   "title": "Lid",
-  "description": "A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers lists the lid's name in compatible_lid_ids.",
+  "description": "A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are outside this type. Measure a detached lid open side down. For a permanently attached lid, leave measurements that require a loose lid unset.",
   "type": "object",
   "x-type": "lid",
   "x-title-plural": "Lids",
   "x-aliases": [
     "lids",
     "plate_lid",
-    "plate-lid"
+    "plate-lid",
+    "rack_lid",
+    "rack-lid",
+    "tube_rack_lid",
+    "tube-rack-lid",
+    "tip_box_lid",
+    "tip-box-lid",
+    "pipette_tip_box_lid",
+    "pipette-tip-box-lid"
   ],
   "x-detect-fields": [
     "lid_type",
@@ -47,7 +55,7 @@
     "labware_format": {
       "type": "string",
       "default": "",
-      "description": "Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids on each item to record known fits.",
+      "description": "Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_names on each item to record known fits.",
       "x-label": "Format",
       "x-group": "Identification"
     },
@@ -57,7 +65,7 @@
         "null"
       ],
       "default": null,
-      "description": "How the cover attaches to the item beneath it. Record ventilation separately.",
+      "description": "Primary attachment design of the lid. Use hinged if it pivots, even when it also locks. For a tube rack, record whether the reference lid actually locks on that rack in has_lidlock.",
       "x-vocabulary": "lid_types",
       "x-label": "Lid Type",
       "x-group": "Identification"
@@ -171,6 +179,21 @@
       "x-group": "Stacking",
       "x-unit": "mm",
       "x-inferable": true
+    },
+    "default_grip_offset_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the gripper pad centers when picking up the lid on its own. Leave unset if the lid cannot be handled separately.",
+      "x-measurement": "Rest the detached lid open side down. Measure vertically from its resting plane to the center of the gripper pads on the side walls.",
+      "x-from": "resting_plane",
+      "x-to": "grip_pad_center",
+      "x-not": "Not the grip height of a seated lid. That measurement is default_lid_grip_offset_mm on the plate.",
+      "x-label": "Default Grip Offset (mm)",
+      "x-group": "Handling",
+      "x-unit": "mm"
     },
     "nw_corner_notch": {
       "type": [

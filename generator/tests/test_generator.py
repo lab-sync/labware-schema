@@ -149,16 +149,39 @@ def test_standalone_lid_and_seated_lid(model: Model) -> None:
     assert fields["height_mm"].measured_to == "item_top"
     assert fields["inner_depth_mm"].measured_from == "lid_opening"
     assert fields["inner_depth_mm"].measured_to == "lid_inner_roof"
+    grip = fields["default_grip_offset_mm"]
+    assert (grip.measured_from, grip.measured_to) == ("resting_plane", "grip_pad_center")
+    assert grip.default is None and grip.nullable
+    plate = {f.key: f for f in types["plate"].fields}
+    assert plate["default_lid_grip_offset_mm"].measured_to == "lid_grip_pad_center"
     for slug in ("plate", "tube_rack", "pipette_tip_box"):
         host = {f.key: f for f in types[slug].fields}
-        assert host["compatible_lid_ids"].kind == "list"
+        assert host["compatible_lid_names"].kind == "list"
+        assert host["reference_lid_name"] == plate["reference_lid_name"]
+        assert host["reference_lid_name"].default == ""
         assert host["lidded_height_mm"].measured_to == "lid_top"
         assert not set(lid.detect_fields).intersection(host)
 
+
+def test_reference_lids_in_examples() -> None:
     examples = json.loads((ROOT / "fixtures" / "valid.json").read_text())
-    lids = {case["record"]["name"] for case in examples if case["type"] == "lid"}
-    references = {name for case in examples for name in case["record"].get("compatible_lid_ids", [])}
-    assert references and references <= lids
+    lids = {case["record"]["name"]: case["record"] for case in examples if case["type"] == "lid"}
+    covered = set()
+    for case in examples:
+        record = case["record"]
+        names = record.get("compatible_lid_names", [])
+        assert set(names) <= lids.keys()
+        if "lidded_height_mm" in record:
+            assert record["reference_lid_name"] in names
+            covered.add(case["type"])
+    assert covered == {"plate", "tube_rack", "pipette_tip_box"}
+
+    plate = next(case["record"] for case in examples if case["record"]["name"] == "example_96_round")
+    lid = lids[plate["reference_lid_name"]]
+    assert plate["reference_lid_name"] != plate["compatible_lid_names"][0]
+    # In this example the pads contact the same point on the lid in both positions.
+    seated_rim = plate["lidded_height_mm"] - lid["height_mm"]
+    assert plate["default_lid_grip_offset_mm"] == pytest.approx(seated_rim + lid["default_grip_offset_mm"])
 
 
 @pytest.mark.parametrize("slug", ["plate", "lid"])

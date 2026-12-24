@@ -209,7 +209,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Overall height of the plate with its lid fully seated.",
+            description: "Overall height of the plate with the lid named in reference_lid_name fully seated.",
             measurement: "Vertically from the resting plane up to the highest point of the lid, with the lid resting on the plate.",
             measuredFrom: "resting_plane",
             measuredTo: "lid_top",
@@ -930,8 +930,8 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "compatible_lid_ids",
-            label: "Compatible Lid IDs",
+            key: "compatible_lid_names",
+            label: "Compatible Lid Names",
             group: "Lids",
             kind: "list",
             unit: "",
@@ -940,7 +940,24 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "",
-            description: "Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.",
+            description: "Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.",
+            measurement: "",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
+            key: "reference_lid_name",
+            label: "Reference Lid Name",
+            group: "Lids",
+            kind: "string",
+            unit: "",
+            nullable: false,
+            defaultValue: "",
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -974,7 +991,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Vertical pitch between identical plates stacked with lids on every plate. A stack of n lidded plates has the height of one lidded plate plus (n - 1) times this pitch.",
+            description: "Vertical pitch between identical plates, each covered by the lid named in reference_lid_name. A stack of n lidded plates has the height of one lidded plate plus (n - 1) times this pitch.",
             measurement: "Vertically from the resting plane of one lidded plate to the resting plane of an identical lidded plate stacked directly on it.",
             measuredFrom: "resting_plane",
             measuredTo: "next_lidded_item_resting_plane",
@@ -991,7 +1008,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "",
-            description: "How far a robot should raise the lid straight up when removing it, so that it clears the plate before moving sideways.",
+            description: "Vertical distance needed to lift the lid named in reference_lid_name clear of the plate before moving sideways. Leave unset for a lid that stays attached.",
             measurement: "Vertically from the lid's seated position to its position when sideways movement may begin.",
             measuredFrom: "lid_seated",
             measuredTo: "lid_raised",
@@ -1025,11 +1042,11 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "",
-            description: "Height at which a robot should grip the lid while it is on the plate: how far the vertical center of the gripper pads sits above the surface the plate rests on.",
+            description: "Height of the gripper pad centers above the plate's resting plane while gripping the seated lid named in reference_lid_name.",
             measurement: "Vertically from the plate's resting plane up to the vertical center of the gripper pads, with the lid seated on the plate.",
             measuredFrom: "resting_plane",
             measuredTo: "lid_grip_pad_center",
-            notToConfuse: "Not measured from the top of the plate or from the bottom of the lid.",
+            notToConfuse: "Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the lid.",
             standard: ""),
         new LabwareField(
             key: "nw_corner_notch",
@@ -2143,7 +2160,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Overall height of the rack with its lid fully seated.",
+            description: "Overall height of the rack with the lid named in reference_lid_name fully seated.",
             measurement: "Vertically from the resting plane up to the highest point of the lid, with the lid closed on the rack.",
             measuredFrom: "resting_plane",
             measuredTo: "lid_top",
@@ -2388,8 +2405,8 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "compatible_tube_ids",
-            label: "Compatible Tube IDs",
+            key: "compatible_tube_names",
+            label: "Compatible Tube Names",
             group: "Compatibility",
             kind: "list",
             unit: "",
@@ -2490,8 +2507,8 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "compatible_lid_ids",
-            label: "Compatible Lid IDs",
+            key: "compatible_lid_names",
+            label: "Compatible Lid Names",
             group: "Lids",
             kind: "list",
             unit: "",
@@ -2500,7 +2517,41 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "",
-            description: "Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.",
+            description: "Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.",
+            measurement: "",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
+            key: "reference_lid_name",
+            label: "Reference Lid Name",
+            group: "Lids",
+            kind: "string",
+            unit: "",
+            nullable: false,
+            defaultValue: "",
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.",
+            measurement: "",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
+            key: "has_lidlock",
+            label: "Lid Lock",
+            group: "Lids",
+            kind: "boolean",
+            unit: "",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Whether a lock engages on this rack with the lid named in reference_lid_name. Record true for a confirmed lock, false for a confirmed nonlocking fit and null if unknown. Use this field for the pair even if the lid design is classified as locking.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -2535,23 +2586,6 @@ public static class LabwareTypes
             inferable: true,
             vocabulary: "",
             description: "Whether the rack holds tubes in place so that they do not lift or fall out when the rack is moved or turned over.",
-            measurement: "",
-            measuredFrom: "",
-            measuredTo: "",
-            notToConfuse: "",
-            standard: ""),
-        new LabwareField(
-            key: "has_lidlock",
-            label: "Lid Lock",
-            group: "Features",
-            kind: "boolean",
-            unit: "",
-            nullable: true,
-            defaultValue: null,
-            suggested: "",
-            inferable: true,
-            vocabulary: "",
-            description: "Whether the lid locks onto the rack instead of only resting on it.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -2702,7 +2736,7 @@ public static class LabwareTypes
         "tube_rack", "Tube Rack", "Tube Racks",
         "A rack that holds tubes in a grid. Describes the empty rack; the tubes have their own definitions.",
         new string[] { "tube-rack", "tube-racks", "tube_racks" },
-        new string[] { "compatible_tube_name", "rack_style", "compatible_tube_ids" },
+        new string[] { "compatible_tube_name", "rack_style", "compatible_tube_names" },
         new string[] { "manufacturer", "labware_format", "rows", "columns", "rack_style", "compatible_tube_name" },
         TubeRackFields);
 
@@ -2906,7 +2940,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Overall height of the box with its lid closed.",
+            description: "Overall height of the tip box with the lid named in reference_lid_name fully seated.",
             measurement: "Vertically from the resting plane up to the highest point of the closed lid.",
             measuredFrom: "resting_plane",
             measuredTo: "lid_top",
@@ -3185,8 +3219,8 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
-            key: "compatible_lid_ids",
-            label: "Compatible Lid IDs",
+            key: "compatible_lid_names",
+            label: "Compatible Lid Names",
             group: "Lids",
             kind: "list",
             unit: "",
@@ -3195,7 +3229,24 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "",
-            description: "Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.",
+            description: "Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.",
+            measurement: "",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
+            key: "reference_lid_name",
+            label: "Reference Lid Name",
+            group: "Lids",
+            kind: "string",
+            unit: "",
+            nullable: false,
+            defaultValue: "",
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -3270,8 +3321,8 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: "ANSI/SLAS 1-2004"),
         new LabwareField(
-            key: "compatible_tip_ids",
-            label: "Compatible Tip IDs",
+            key: "compatible_tip_names",
+            label: "Compatible Tip Names",
             group: "Compatibility",
             kind: "list",
             unit: "",
@@ -3431,7 +3482,7 @@ public static class LabwareTypes
         "pipette_tip_box", "Tip Box", "Tip Boxes",
         "A box or stack of pipette tips. Describes the box with its tips; the tip has its own definition.",
         new string[] { "tip_box", "tip-box", "pipette-tip-box", "pipette-tip-boxes", "pipette_tip_boxes" },
-        new string[] { "compatible_tip_name", "tip_protrusion_mm", "container_format", "compatible_tip_ids" },
+        new string[] { "compatible_tip_name", "tip_protrusion_mm", "container_format", "compatible_tip_names" },
         new string[] { "manufacturer", "labware_format", "container_format", "rows", "columns", "height_mm" },
         PipetteTipBoxFields);
 
@@ -4041,7 +4092,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "",
-            description: "Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids on each item to record known fits.",
+            description: "Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_names on each item to record known fits.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -4058,7 +4109,7 @@ public static class LabwareTypes
             suggested: "",
             inferable: false,
             vocabulary: "lid_types",
-            description: "How the cover attaches to the item beneath it. Record ventilation separately.",
+            description: "Primary attachment design of the lid. Use hinged if it pivots, even when it also locks. For a tube rack, record whether the reference lid actually locks on that rack in has_lidlock.",
             measurement: "",
             measuredFrom: "",
             measuredTo: "",
@@ -4199,6 +4250,23 @@ public static class LabwareTypes
             measuredFrom: "resting_plane",
             measuredTo: "next_item_resting_plane",
             notToConfuse: "Not the pitch of a stack of covered plates.",
+            standard: ""),
+        new LabwareField(
+            key: "default_grip_offset_mm",
+            label: "Default Grip Offset (mm)",
+            group: "Handling",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Height of the gripper pad centers when picking up the lid on its own. Leave unset if the lid cannot be handled separately.",
+            measurement: "Rest the detached lid open side down. Measure vertically from its resting plane to the center of the gripper pads on the side walls.",
+            measuredFrom: "resting_plane",
+            measuredTo: "grip_pad_center",
+            notToConfuse: "Not the grip height of a seated lid. That measurement is default_lid_grip_offset_mm on the plate.",
             standard: ""),
         new LabwareField(
             key: "nw_corner_notch",
@@ -4475,13 +4543,14 @@ public static class LabwareTypes
     };
 
     /// <summary>
-    /// A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it
-    /// covers lists the lid's name in compatible_lid_ids.
+    /// A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are
+    /// outside this type. Measure a detached lid open side down. For a permanently attached lid, leave
+    /// measurements that require a loose lid unset.
     /// </summary>
     public static LabwareType Lid { get; } = new LabwareType(
         "lid", "Lid", "Lids",
-        "A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers lists the lid's name in compatible_lid_ids.",
-        new string[] { "lids", "plate_lid", "plate-lid" },
+        "A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are outside this type. Measure a detached lid open side down. For a permanently attached lid, leave measurements that require a loose lid unset.",
+        new string[] { "lids", "plate_lid", "plate-lid", "rack_lid", "rack-lid", "tube_rack_lid", "tube-rack-lid", "tip_box_lid", "tip-box-lid", "pipette_tip_box_lid", "pipette-tip-box-lid" },
         new string[] { "lid_type", "inner_length_mm", "inner_width_mm", "has_condensation_rings" },
         new string[] { "manufacturer", "part_number", "lid_type", "length_mm", "width_mm", "height_mm" },
         LidFields);
@@ -4976,7 +5045,8 @@ public static class FloorFeatureShapes
 }
 
 /// <summary>
-/// <para>How the lid fits onto a plate, rack or tip box.</para>
+/// <para>Primary attachment design of the lid. A tube rack records locking for a specific lid separately in
+/// has_lidlock.</para>
 /// <para>Other values are allowed; these are the known ones.</para>
 /// </summary>
 public static class LidTypes
@@ -4990,11 +5060,12 @@ public static class LidTypes
     /// </summary>
     public const string SnapOn = "snap_on";
     /// <summary>
-    /// A latch or other lock holds the lid in place until released.
+    /// Removable lid designed to engage a latch or lock on a mating item. Fit alone does not confirm that the
+    /// lock engages.
     /// </summary>
     public const string Locking = "locking";
     /// <summary>
-    /// Pivots about a hinge and stays attached when open.
+    /// Pivots about a hinge and stays attached when open, with or without a latch.
     /// </summary>
     public const string Hinged = "hinged";
 
@@ -5003,8 +5074,8 @@ public static class LidTypes
     {
         new VocabularyValue("loose", "Rests on the item and lifts straight off.", ""),
         new VocabularyValue("snap_on", "Flexible edges or tabs snap over a mating feature.", ""),
-        new VocabularyValue("locking", "A latch or other lock holds the lid in place until released.", ""),
-        new VocabularyValue("hinged", "Pivots about a hinge and stays attached when open.", ""),
+        new VocabularyValue("locking", "Removable lid designed to engage a latch or lock on a mating item. Fit alone does not confirm that the lock engages.", ""),
+        new VocabularyValue("hinged", "Pivots about a hinge and stays attached when open, with or without a latch.", ""),
     };
 }
 

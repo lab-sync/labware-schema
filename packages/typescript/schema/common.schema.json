@@ -91,14 +91,21 @@
       "x-label": "Lid Included",
       "x-group": "Lids"
     },
-    "compatible_lid_ids": {
+    "compatible_lid_names": {
       "type": "array",
       "items": {
         "type": "string"
       },
       "default": [],
-      "description": "Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.",
-      "x-label": "Compatible Lid IDs",
+      "description": "Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown. List order has no significance.",
+      "x-label": "Compatible Lid Names",
+      "x-group": "Lids"
+    },
+    "reference_lid_name": {
+      "type": "string",
+      "default": "",
+      "description": "Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names. Leave it empty if the lid is unknown. Never infer the reference from list order.",
+      "x-label": "Reference Lid Name",
       "x-group": "Lids"
     },
     "definition_revision": {

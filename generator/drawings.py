@@ -393,6 +393,18 @@ def _lid_stack(labels: Labels) -> Drawing:
     return d
 
 
+def _lid_grip(labels: Labels) -> Drawing:
+    d = Drawing("lid-grip", "Grip height of a loose lid resting open side down", 760, 190, labels)
+    left, right, top, grip, base = 208, 636, 42, 94, 146
+    d.plane(base, 55, 722, "Lid resting plane")
+    _lid(d, left, right - left, top, base)
+    _grip_markers(d, left, right, grip)
+    d.line(left + 8, grip, right - 8, grip, GREY, "8 3 2 3")
+    d.text((left + right) / 2, grip - 8, "Center of gripper pads", color=GREY)
+    d.v("default_grip_offset_mm", grip, base, 135, left - 34, left, side="left")
+    return d
+
+
 def _stack(labels: Labels, name: str, title: str, *, lidded: bool = False, tips: bool = False) -> Drawing:
     d = Drawing(name, title, 900 if lidded else 560, 380, labels)
     base, h, add = 320, 100, 78
@@ -600,7 +612,7 @@ def drawings(t: LabwareType) -> list[Drawing]:
             _stack(labels, "plate-stack", "Plates in a stack", lidded=True),
         ]
     if t.slug == "lid":
-        return [_lid_opening(labels), _lid_stack(labels), _lid_notches(labels)]
+        return [_lid_opening(labels), _lid_stack(labels), _lid_notches(labels), _lid_grip(labels)]
     if t.slug == "tube":
         return [_tube(labels)]
     if t.slug == "tube_rack":

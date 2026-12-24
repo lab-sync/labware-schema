@@ -162,7 +162,7 @@
         "null"
       ],
       "default": null,
-      "description": "Overall height of the plate with its lid fully seated.",
+      "description": "Overall height of the plate with the lid named in reference_lid_name fully seated.",
       "x-measurement": "Vertically from the resting plane up to the highest point of the lid, with the lid resting on the plate.",
       "x-from": "resting_plane",
       "x-to": "lid_top",
@@ -749,8 +749,11 @@
     "lid_included": {
       "$ref": "common.schema.json#/$defs/lid_included"
     },
-    "compatible_lid_ids": {
-      "$ref": "common.schema.json#/$defs/compatible_lid_ids"
+    "compatible_lid_names": {
+      "$ref": "common.schema.json#/$defs/compatible_lid_names"
+    },
+    "reference_lid_name": {
+      "$ref": "common.schema.json#/$defs/reference_lid_name"
     },
     "stack_pitch_mm": {
       "type": [
@@ -774,7 +777,7 @@
         "null"
       ],
       "default": null,
-      "description": "Vertical pitch between identical plates stacked with lids on every plate. A stack of n lidded plates has the height of one lidded plate plus (n - 1) times this pitch.",
+      "description": "Vertical pitch between identical plates, each covered by the lid named in reference_lid_name. A stack of n lidded plates has the height of one lidded plate plus (n - 1) times this pitch.",
       "x-measurement": "Vertically from the resting plane of one lidded plate to the resting plane of an identical lidded plate stacked directly on it.",
       "x-from": "resting_plane",
       "x-to": "next_lidded_item_resting_plane",
@@ -790,7 +793,7 @@
         "null"
       ],
       "default": null,
-      "description": "How far a robot should raise the lid straight up when removing it, so that it clears the plate before moving sideways.",
+      "description": "Vertical distance needed to lift the lid named in reference_lid_name clear of the plate before moving sideways. Leave unset for a lid that stays attached.",
       "x-measurement": "Vertically from the lid's seated position to its position when sideways movement may begin.",
       "x-from": "lid_seated",
       "x-to": "lid_raised",
@@ -820,11 +823,11 @@
         "null"
       ],
       "default": null,
-      "description": "Height at which a robot should grip the lid while it is on the plate: how far the vertical center of the gripper pads sits above the surface the plate rests on.",
+      "description": "Height of the gripper pad centers above the plate's resting plane while gripping the seated lid named in reference_lid_name.",
       "x-measurement": "Vertically from the plate's resting plane up to the vertical center of the gripper pads, with the lid seated on the plate.",
       "x-from": "resting_plane",
       "x-to": "lid_grip_pad_center",
-      "x-not": "Not measured from the top of the plate or from the bottom of the lid.",
+      "x-not": "Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the lid.",
       "x-label": "Default Lid Grip Offset (mm)",
       "x-group": "Stacking & Handling",
       "x-unit": "mm"

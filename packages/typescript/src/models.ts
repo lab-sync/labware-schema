@@ -127,7 +127,8 @@ export type FloorFeatureShape =
   | (string & {});
 
 /**
- * How the lid fits onto a plate, rack or tip box.
+ * Primary attachment design of the lid. A tube rack records locking for a specific lid separately in
+ * has_lidlock.
  *
  * Any other text is allowed too; these are the known values.
  */
@@ -265,7 +266,7 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   skirt_center_projection_height_mm: number | null;
   /**
-   * Overall height of the plate with its lid fully seated.
+   * Overall height of the plate with the lid named in reference_lid_name fully seated.
    *
    * Measured: Vertically from the resting plane up to the highest point of the lid, with the lid resting on
    * the plate.
@@ -620,10 +621,15 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   lid_included: boolean | null;
   /**
-   * Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility
-   * is unknown. A compatible lid may be sold separately.
+   * Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown.
+   * List order has no significance.
    */
-  compatible_lid_ids: string[];
+  compatible_lid_names: string[];
+  /**
+   * Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+   * Leave it empty if the lid is unknown. Never infer the reference from list order.
+   */
+  reference_lid_name: string;
   /**
    * Vertical pitch between identical plates stacked without lids. A stack of n plates has the height of one
    * plate plus (n - 1) times this pitch.
@@ -635,8 +641,8 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   stack_pitch_mm: number | null;
   /**
-   * Vertical pitch between identical plates stacked with lids on every plate. A stack of n lidded plates has
-   * the height of one lidded plate plus (n - 1) times this pitch.
+   * Vertical pitch between identical plates, each covered by the lid named in reference_lid_name. A stack of
+   * n lidded plates has the height of one lidded plate plus (n - 1) times this pitch.
    *
    * Measured: Vertically from the resting plane of one lidded plate to the resting plane of an identical
    * lidded plate stacked directly on it.
@@ -645,8 +651,8 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   lidded_stack_pitch_mm: number | null;
   /**
-   * How far a robot should raise the lid straight up when removing it, so that it clears the plate before
-   * moving sideways.
+   * Vertical distance needed to lift the lid named in reference_lid_name clear of the plate before moving
+   * sideways. Leave unset for a lid that stays attached.
    *
    * Measured: Vertically from the lid's seated position to its position when sideways movement may begin.
    *
@@ -664,13 +670,13 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   default_grip_offset_mm: number | null;
   /**
-   * Height at which a robot should grip the lid while it is on the plate: how far the vertical center of the
-   * gripper pads sits above the surface the plate rests on.
+   * Height of the gripper pad centers above the plate's resting plane while gripping the seated lid named in
+   * reference_lid_name.
    *
    * Measured: Vertically from the plate's resting plane up to the vertical center of the gripper pads, with
    * the lid seated on the plate.
    *
-   * Not measured from the top of the plate or from the bottom of the lid.
+   * Not the grip height of the loose lid. That measurement is default_grip_offset_mm on the lid.
    */
   default_lid_grip_offset_mm: number | null;
   /**
@@ -1073,7 +1079,7 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   stack_pitch_mm: number | null;
   /**
-   * Overall height of the rack with its lid fully seated.
+   * Overall height of the rack with the lid named in reference_lid_name fully seated.
    *
    * Measured: Vertically from the resting plane up to the highest point of the lid, with the lid closed on
    * the rack.
@@ -1199,7 +1205,7 @@ export interface TubeRackDefinition extends LabwareDefinition {
    * Names of the tube definitions verified to fit this rack. Use the name field of each definition. An empty
    * list means compatibility is unknown.
    */
-  compatible_tube_ids: string[];
+  compatible_tube_names: string[];
   /**
    * Material of the rack body, such as polypropylene or polycarbonate.
    */
@@ -1223,10 +1229,21 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   lid_included: boolean | null;
   /**
-   * Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility
-   * is unknown. A compatible lid may be sold separately.
+   * Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown.
+   * List order has no significance.
    */
-  compatible_lid_ids: string[];
+  compatible_lid_names: string[];
+  /**
+   * Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+   * Leave it empty if the lid is unknown. Never infer the reference from list order.
+   */
+  reference_lid_name: string;
+  /**
+   * Whether a lock engages on this rack with the lid named in reference_lid_name. Record true for a confirmed
+   * lock, false for a confirmed nonlocking fit and null if unknown. Use this field for the pair even if the
+   * lid design is classified as locking.
+   */
+  has_lidlock: boolean | null;
   /**
    * Whether the rack keeps tubes from turning during screw cap removal or replacement, for example with a
    * TwistLock feature.
@@ -1237,10 +1254,6 @@ export interface TubeRackDefinition extends LabwareDefinition {
    * turned over.
    */
   has_tubelock: boolean | null;
-  /**
-   * Whether the lid locks onto the rack instead of only resting on it.
-   */
-  has_lidlock: boolean | null;
   /**
    * Whether the rack itself, not its tubes, carries a 2D code such as Data Matrix.
    */
@@ -1367,7 +1380,7 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   empty_mass_g: number | null;
   /**
-   * Overall height of the box with its lid closed.
+   * Overall height of the tip box with the lid named in reference_lid_name fully seated.
    *
    * Measured: Vertically from the resting plane up to the highest point of the closed lid.
    *
@@ -1500,10 +1513,15 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   lid_included: boolean | null;
   /**
-   * Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility
-   * is unknown. A compatible lid may be sold separately.
+   * Names of the lid definitions verified to fit this item. An empty list means compatibility is unknown.
+   * List order has no significance.
    */
-  compatible_lid_ids: string[];
+  compatible_lid_names: string[];
+  /**
+   * Name of the lid used for all measurements of the covered item. Include this name in compatible_lid_names.
+   * Leave it empty if the lid is unknown. Never infer the reference from list order.
+   */
+  reference_lid_name: string;
   /**
    * Whether the tips in the box have filters.
    */
@@ -1527,7 +1545,7 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    * Names of the pipette tip definitions verified to fit this box. Use the name field of each definition. An
    * empty list means compatibility is unknown.
    */
-  compatible_tip_ids: string[];
+  compatible_tip_names: string[];
   /**
    * Pipetting heads or channels the tips fit, such as 1000_uL_channel or 96_multiprobe_head. An empty list
    * means no information, not that nothing fits.
@@ -1764,8 +1782,9 @@ export interface PipetteTipDefinition extends LabwareDefinition {
 }
 
 /**
- * A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers
- * lists the lid's name in compatible_lid_ids.
+ * A rigid cover for a plate, tube rack or tip box, including hinged covers. Sealing mats and films are
+ * outside this type. Measure a detached lid open side down. For a permanently attached lid, leave
+ * measurements that require a loose lid unset.
  */
 export interface LidDefinition extends LabwareDefinition {
   /**
@@ -1782,12 +1801,13 @@ export interface LidDefinition extends LabwareDefinition {
    */
   part_number: string;
   /**
-   * Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids on each item
-   * to record known fits.
+   * Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_names on each
+   * item to record known fits.
    */
   labware_format: string;
   /**
-   * How the cover attaches to the item beneath it. Record ventilation separately.
+   * Primary attachment design of the lid. Use hinged if it pivots, even when it also locks. For a tube rack,
+   * record whether the reference lid actually locks on that rack in has_lidlock.
    */
   lid_type: LidType | null;
   /**
@@ -1853,6 +1873,16 @@ export interface LidDefinition extends LabwareDefinition {
    * Not the pitch of a stack of covered plates.
    */
   stack_pitch_mm: number | null;
+  /**
+   * Height of the gripper pad centers when picking up the lid on its own. Leave unset if the lid cannot be
+   * handled separately.
+   *
+   * Measured: Rest the detached lid open side down. Measure vertically from its resting plane to the center
+   * of the gripper pads on the side walls.
+   *
+   * Not the grip height of a seated lid. That measurement is default_lid_grip_offset_mm on the plate.
+   */
+  default_grip_offset_mm: number | null;
   /**
    * Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this corner is
    * over A1.

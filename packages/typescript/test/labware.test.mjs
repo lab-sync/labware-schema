@@ -53,9 +53,19 @@ test("each result has its own lists", () => {
 
 test("type lookup", () => {
   assert.equal(labwareType("plate").fields.find((f) => f.key === "height_mm").label, "Height (mm)");
-  assert.equal(labwareType("plate_lid").slug, "lid");
+  for (const alias of ["plate_lid", "tube_rack_lid", "pipette_tip_box_lid", "rack-lid", "tip-box-lid"]) {
+    assert.equal(labwareType(alias).slug, "lid");
+  }
   assert.equal(labwareType("nonsense"), undefined);
   for (const t of LABWARE_TYPES) for (const alias of t.aliases) assert.equal(labwareType(alias), t);
+});
+
+test("compatible lids do not select a reference lid implicitly", () => {
+  for (const type of ["plate", "tube_rack", "pipette_tip_box"]) {
+    const item = withDefaults(type, { name: "item", compatible_lid_names: ["low_lid", "high_lid"] });
+    assert.equal(item.reference_lid_name, "");
+  }
+  assert.equal(withDefaults("lid", { name: "loose_lid" }).default_grip_offset_mm, null);
 });
 
 test("the package and schema versions agree", () => {

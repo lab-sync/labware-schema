@@ -178,11 +178,35 @@
     }
   },
   {
+    "reason": "The grip height of a detached lid must be a measurement.",
+    "type": "lid",
+    "record": {
+      "name": "bad_grip_height",
+      "default_grip_offset_mm": "4 mm"
+    }
+  },
+  {
+    "reason": "A reference lid must be one name.",
+    "type": "tube_rack",
+    "record": {
+      "name": "bad_reference_lid",
+      "reference_lid_name": ["example_rack_lid"]
+    }
+  },
+  {
+    "reason": "A compatible tube list must contain names.",
+    "type": "tube_rack",
+    "record": {
+      "name": "bad_tube_names",
+      "compatible_tube_names": [123]
+    }
+  },
+  {
     "reason": "Lid references must be strings.",
     "type": "plate",
     "record": {
       "name": "x",
-      "compatible_lid_ids": [
+      "compatible_lid_names": [
         false
       ]
     }
@@ -232,7 +256,7 @@
     "type": "pipette_tip_box",
     "record": {
       "name": "x",
-      "compatible_tip_ids": "tip"
+      "compatible_tip_names": "tip"
     }
   },
   {
