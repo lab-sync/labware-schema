@@ -2296,6 +2296,44 @@ public sealed class LidDefinition : LabwareDefinition
     [JsonPropertyName("stack_pitch_mm")]
     public double? StackPitchMm { get; set; }
 
+    /// <summary>
+    /// Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this corner is
+    /// over A1.
+    /// </summary>
+    [JsonPropertyName("nw_corner_notch")]
+    public bool? NwCornerNotch { get; set; }
+
+    /// <summary>
+    /// Whether the lid's back right corner is chamfered. Viewed from above with the lid seated, this corner
+    /// is over the last column of row A.
+    /// </summary>
+    [JsonPropertyName("ne_corner_notch")]
+    public bool? NeCornerNotch { get; set; }
+
+    /// <summary>
+    /// Whether the lid's front left corner is chamfered. Viewed from above with the lid seated, this corner
+    /// is over column 1 of the last row.
+    /// </summary>
+    [JsonPropertyName("sw_corner_notch")]
+    public bool? SwCornerNotch { get; set; }
+
+    /// <summary>
+    /// Whether the lid's front right corner is chamfered. Viewed from above with the lid seated, this corner
+    /// is over the last column of the last row.
+    /// </summary>
+    [JsonPropertyName("se_corner_notch")]
+    public bool? SeCornerNotch { get; set; }
+
+    /// <summary>
+    /// <para>How far down the lid's corner chamfers extend. A full-height chamfer reaches the resting plane
+    /// and has the same depth as the lid's height.</para>
+    /// <para>Measured: Measure vertically from the highest point of the lid to the lower end of the chamfer.
+    /// Use 0 for a lid with no corner notches. Leave unset if depths differ or are unknown.</para>
+    /// <para>Not the horizontal distance cut away from the corner.</para>
+    /// </summary>
+    [JsonPropertyName("notch_depth_mm")]
+    public double? NotchDepthMm { get; set; }
+
     private string _material = "";
     /// <summary>
     /// Primary material of the lid body, such as polystyrene or polypropylene.

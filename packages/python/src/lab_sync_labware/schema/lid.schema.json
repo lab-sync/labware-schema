@@ -172,6 +172,66 @@
       "x-unit": "mm",
       "x-inferable": true
     },
+    "nw_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this corner is over A1.",
+      "x-label": "NW Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "ne_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the lid's back right corner is chamfered. Viewed from above with the lid seated, this corner is over the last column of row A.",
+      "x-label": "NE Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "sw_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the lid's front left corner is chamfered. Viewed from above with the lid seated, this corner is over column 1 of the last row.",
+      "x-label": "SW Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "se_corner_notch": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the lid's front right corner is chamfered. Viewed from above with the lid seated, this corner is over the last column of the last row.",
+      "x-label": "SE Corner Notch",
+      "x-group": "Corner Notches",
+      "x-inferable": true
+    },
+    "notch_depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "How far down the lid's corner chamfers extend. A full-height chamfer reaches the resting plane and has the same depth as the lid's height.",
+      "x-measurement": "Measure vertically from the highest point of the lid to the lower end of the chamfer. Use 0 for a lid with no corner notches. Leave unset if depths differ or are unknown.",
+      "x-from": "item_top",
+      "x-to": "notch_bottom",
+      "x-not": "Not the horizontal distance cut away from the corner.",
+      "x-label": "Notch Depth (mm)",
+      "x-group": "Corner Notches",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
     "material": {
       "type": "string",
       "default": "",

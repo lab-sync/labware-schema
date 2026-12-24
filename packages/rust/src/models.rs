@@ -1865,6 +1865,32 @@ pub struct LidDefinition {
     /// Not the pitch of a stack of covered plates.
     #[serde(default)]
     pub stack_pitch_mm: Option<f64>,
+    /// Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this
+    /// corner is over A1.
+    #[serde(default)]
+    pub nw_corner_notch: Option<bool>,
+    /// Whether the lid's back right corner is chamfered. Viewed from above with the lid seated,
+    /// this corner is over the last column of row A.
+    #[serde(default)]
+    pub ne_corner_notch: Option<bool>,
+    /// Whether the lid's front left corner is chamfered. Viewed from above with the lid seated,
+    /// this corner is over column 1 of the last row.
+    #[serde(default)]
+    pub sw_corner_notch: Option<bool>,
+    /// Whether the lid's front right corner is chamfered. Viewed from above with the lid seated,
+    /// this corner is over the last column of the last row.
+    #[serde(default)]
+    pub se_corner_notch: Option<bool>,
+    /// How far down the lid's corner chamfers extend. A full-height chamfer reaches the resting
+    /// plane and has the same depth as the lid's height.
+    ///
+    /// Measured: Measure vertically from the highest point of the lid to the lower end of the
+    /// chamfer. Use 0 for a lid with no corner notches. Leave unset if depths differ or are
+    /// unknown.
+    ///
+    /// Not the horizontal distance cut away from the corner.
+    #[serde(default)]
+    pub notch_depth_mm: Option<f64>,
     /// Primary material of the lid body, such as polystyrene or polypropylene.
     #[serde(default)]
     pub material: String,
@@ -1929,6 +1955,11 @@ impl LidDefinition {
             inner_depth_mm: None,
             empty_mass_g: None,
             stack_pitch_mm: None,
+            nw_corner_notch: None,
+            ne_corner_notch: None,
+            sw_corner_notch: None,
+            se_corner_notch: None,
+            notch_depth_mm: None,
             material: String::new(),
             color: String::new(),
             vented: None,

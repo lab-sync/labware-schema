@@ -112,6 +112,15 @@ def _grid_top(labels: Labels, name: str, title: str) -> Drawing:
     return d
 
 
+def _notch_labels(d: Drawing, x: int, y: int, w: int, h: int, n: int, inset: int = 0) -> None:
+    """Point to the midpoint of each chamfer, allowing for a wider flange underneath."""
+    m = inset + n / 2
+    d.note("nw_corner_notch", x + m, y + m, x - 12, y - 14, "end")
+    d.note("sw_corner_notch", x + m, y + h - m, x - 12, y + h + 14, "end")
+    d.note("ne_corner_notch", x + w - m, y + m, x + w + 12, y - 14, "start")
+    d.note("se_corner_notch", x + w - m, y + h - m, x + w + 12, y + h + 14, "start")
+
+
 def _plate_notches(labels: Labels) -> Drawing:
     d = Drawing("plate-notches", "Corner notches, from above and from the front", 860, 330, labels)
     x, y, w, h, n = 150, 60, 260, 175, 22
@@ -120,11 +129,7 @@ def _plate_notches(labels: Labels) -> Drawing:
     d.poly([(a + n, b), (c - n, b), (c, b + n), (c, e - n), (c - n, e), (a + n, e), (a, e - n), (a, b + n)], LIQUID)
     d.circle(a + 32, b + 32, 11, FILL)
     d.text(a + 32, b + 36, "A1", bold=True)
-    m = n / 2
-    d.note("nw_corner_notch", a + m, b + m, x - 12, y - 14, "end")
-    d.note("sw_corner_notch", a + m, e - m, x - 12, y + h + 14, "end")
-    d.note("ne_corner_notch", c - m, b + m, x + w + 12, y - 14, "start")
-    d.note("se_corner_notch", c - m, e - m, x + w + 12, y + h + 14, "start")
+    _notch_labels(d, x, y, w, h, n, inset=9)
     d.text(x + w / 2, 300, "From above", color=GREY)
     fx, fr, base, skirt, top = 590, 750, 235, 200, 90
     d.plane(base, 560, 800, "")
@@ -309,6 +314,39 @@ def _lid_opening(labels: Labels) -> Drawing:
     d.h("inner_length_mm", x + wall, x + w - wall, y + h + 32, y + h - wall, side="below")
     d.v("inner_width_mm", y + wall, y + h - wall, x + w + 36, x + w - wall)
     d.text(x + w / 2, y + h / 2, "Lower opening", color=GREY)
+    return d
+
+
+def _lid_notches(labels: Labels) -> Drawing:
+    d = Drawing("lid-notches", "Lid corner notches in the orientation of the covered item", 980, 330, labels)
+    x, y, w, h, n = 150, 60, 260, 175, 22
+    r, bottom = x + w, y + h
+    d.poly(
+        [
+            (x + n, y),
+            (r - n, y),
+            (r, y + n),
+            (r, bottom - n),
+            (r - n, bottom),
+            (x + n, bottom),
+            (x, bottom - n),
+            (x, y + n),
+        ],
+        "#bfdbfe",
+    )
+    _notch_labels(d, x, y, w, h, n)
+    d.text(x + w / 2, 32, "Back (row A side)", color=GREY)
+    d.text(x + 26, y + 36, "A1 below", "start", GREY)
+    d.text(x + w / 2, 262, "Front", color=GREY)
+    d.text(x + w / 2, 300, "From above", color=GREY)
+
+    fx, top, base = 585, 108, 188
+    d.plane(base, fx - 32, fx + w + 55, "")
+    d.rect(fx, top, w, base - top, "#bfdbfe")
+    for side in (fx, fx + w - n):
+        d.rect(side, top, n, base - top, SHADE)
+    d.v("notch_depth_mm", top, base, fx + w + 30, fx + w)
+    d.text(fx + w / 2, 300, "From the front, full-height notches shaded", color=GREY)
     return d
 
 
@@ -562,7 +600,7 @@ def drawings(t: LabwareType) -> list[Drawing]:
             _stack(labels, "plate-stack", "Plates in a stack", lidded=True),
         ]
     if t.slug == "lid":
-        return [_lid_opening(labels), _lid_stack(labels)]
+        return [_lid_opening(labels), _lid_stack(labels), _lid_notches(labels)]
     if t.slug == "tube":
         return [_tube(labels)]
     if t.slug == "tube_rack":

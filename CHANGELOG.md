@@ -2,8 +2,8 @@
 
 ## 0.2.0
 
-- Add a standalone Lid type for plates, tube racks and tip boxes. Include two drawings of the lid opening,
-  cavity depth and stacking pitch. Each compatible item references the lid by name.
+- Add a standalone Lid type for plates, tube racks and tip boxes. Include drawings of the lid opening,
+  cavity depth, stacking pitch and corner notches. Each compatible item references the lid by name.
 - Rename 12 properties and their labels across plates, tubes, racks and tip boxes. The updated JSON keys and
   generated model properties apply directly to new definitions.
 - Separate well openings, bottom profiles and reservoir floor patterns. C-bottom wells have a flat center with a fillet.

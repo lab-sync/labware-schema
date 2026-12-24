@@ -154,6 +154,14 @@
     }
   },
   {
+    "reason": "A lid corner flag cannot be a text label.",
+    "type": "lid",
+    "record": {
+      "name": "bad_corner",
+      "nw_corner_notch": "NW"
+    }
+  },
+  {
     "reason": "The well opening shape must be text or null.",
     "type": "plate",
     "record": {

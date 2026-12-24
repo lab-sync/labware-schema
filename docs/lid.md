@@ -20,6 +20,12 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 ![A loose lid and a stack of identical nesting lids, cut through the middle](drawings/lid-stack.svg)
 
+<a id="drawing-3"></a>
+
+**Drawing 3. Lid corner notches in the orientation of the covered item**
+
+![Lid corner notches in the orientation of the covered item](drawings/lid-notches.svg)
+
 ## Identification
 
 ### Name
@@ -153,6 +159,52 @@ Height each additional identical lid adds to a stack of loose lids. Leave unset 
 **Careful:** Not the pitch of a stack of covered plates.
 
 **Drawings:** [2](#drawing-2)
+
+## Corner Notches
+
+### NW Corner Notch
+
+`nw_corner_notch` · yes/no · `null` when not published.
+
+Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this corner is over A1.
+
+**Drawings:** [3](#drawing-3)
+
+### NE Corner Notch
+
+`ne_corner_notch` · yes/no · `null` when not published.
+
+Whether the lid's back right corner is chamfered. Viewed from above with the lid seated, this corner is over the last column of row A.
+
+**Drawings:** [3](#drawing-3)
+
+### SW Corner Notch
+
+`sw_corner_notch` · yes/no · `null` when not published.
+
+Whether the lid's front left corner is chamfered. Viewed from above with the lid seated, this corner is over column 1 of the last row.
+
+**Drawings:** [3](#drawing-3)
+
+### SE Corner Notch
+
+`se_corner_notch` · yes/no · `null` when not published.
+
+Whether the lid's front right corner is chamfered. Viewed from above with the lid seated, this corner is over the last column of the last row.
+
+**Drawings:** [3](#drawing-3)
+
+### Notch Depth (mm)
+
+`notch_depth_mm` · number in millimeters · `null` when not published.
+
+How far down the lid's corner chamfers extend. A full-height chamfer reaches the resting plane and has the same depth as the lid's height.
+
+**Measured:** Measure vertically from the highest point of the lid to the lower end of the chamfer. Use 0 for a lid with no corner notches. Leave unset if depths differ or are unknown.
+
+**Careful:** Not the horizontal distance cut away from the corner.
+
+**Drawings:** [3](#drawing-3)
 
 ## Materials
 

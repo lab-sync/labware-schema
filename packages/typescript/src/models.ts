@@ -1866,6 +1866,36 @@ export interface LidDefinition extends LabwareDefinition {
    */
   stack_pitch_mm: number | null;
   /**
+   * Whether the lid's back left corner is chamfered. Viewed from above with the lid seated, this corner is
+   * over A1.
+   */
+  nw_corner_notch: boolean | null;
+  /**
+   * Whether the lid's back right corner is chamfered. Viewed from above with the lid seated, this corner is
+   * over the last column of row A.
+   */
+  ne_corner_notch: boolean | null;
+  /**
+   * Whether the lid's front left corner is chamfered. Viewed from above with the lid seated, this corner is
+   * over column 1 of the last row.
+   */
+  sw_corner_notch: boolean | null;
+  /**
+   * Whether the lid's front right corner is chamfered. Viewed from above with the lid seated, this corner is
+   * over the last column of the last row.
+   */
+  se_corner_notch: boolean | null;
+  /**
+   * How far down the lid's corner chamfers extend. A full-height chamfer reaches the resting plane and has
+   * the same depth as the lid's height.
+   *
+   * Measured: Measure vertically from the highest point of the lid to the lower end of the chamfer. Use 0 for
+   * a lid with no corner notches. Leave unset if depths differ or are unknown.
+   *
+   * Not the horizontal distance cut away from the corner.
+   */
+  notch_depth_mm: number | null;
+  /**
    * Primary material of the lid body, such as polystyrene or polypropylene.
    */
   material: string;

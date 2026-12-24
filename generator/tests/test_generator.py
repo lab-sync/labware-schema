@@ -122,6 +122,18 @@ def test_standalone_lid_and_seated_lid(model: Model) -> None:
     assert references and references <= lids
 
 
+@pytest.mark.parametrize("slug", ["plate", "lid"])
+def test_corner_notches(model: Model, slug: str) -> None:
+    item = next(t for t in model.types if t.slug == slug)
+    fields = {f.key: f for f in item.fields}
+    flags = {f"{corner}_corner_notch" for corner in ("nw", "ne", "sw", "se")}
+    for key in flags:
+        assert fields[key].kind == "boolean" and fields[key].nullable
+    depth = fields["notch_depth_mm"]
+    assert (depth.measured_from, depth.measured_to) == ("item_top", "notch_bottom")
+    assert any(flags | {depth.key} <= drawing.keys for drawing in drawings(item))
+
+
 def test_every_distance_is_drawn_and_no_label_collides(model: Model) -> None:
     for t in model.types:
         figures = drawings(t)

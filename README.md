@@ -45,6 +45,10 @@ In the examples, an 8 mm lid fits over a 14.35 mm plate and the assembled height
 Record that measured height as `lidded_height_mm` on the plate. Use the lid's `stack_pitch_mm` for loose
 lids stacked together and the plate's `lidded_stack_pitch_mm` for stacks of covered plates.
 
+Record each lid's corner notches independently. Look down at the seated lid with A1 at the back left (NW),
+even when the source drawing shows the underside. `notch_depth_mm` runs down from the top of the lid.
+The example plate has a notch at A1 and its lid has four uncut corners.
+
 ## Changing the schema
 
 Edit the files in `schema/`, never the generated ones. Then:

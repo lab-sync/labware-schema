@@ -11,7 +11,7 @@ What every field means and how it is measured, with drawings.
 | [Tube Racks](tube_rack.md) | A rack that holds tubes in a grid. Describes the empty rack; the tubes have their own definitions. | 46 |
 | [Tip Boxes](pipette_tip_box.md) | A box or stack of pipette tips. Describes the box with its tips; the tip has its own definition. | 44 |
 | [Tips](pipette_tip.md) | A single disposable pipette tip. | 33 |
-| [Lids](lid.md) | A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers lists the lid's name in compatible_lid_ids. | 26 |
+| [Lids](lid.md) | A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers lists the lid's name in compatible_lid_ids. | 31 |
 
 - [Known values](vocabularies.md): well opening shapes, skirt types, cap types and so on.
 - [Reference points](reference-points.md): the planes and edges that measurements run between.
