@@ -133,7 +133,7 @@ def tables(model: Model) -> str:
     """``Data.g.cs``."""
     out = [*HEADER, "using System.Collections.Generic;", "", "namespace LabSync.Labware;", ""]
     out += [
-        "/// <summary>The five labware types and their field tables.</summary>",
+        "/// <summary>Labware types and their field tables.</summary>",
         "public static class LabwareTypes",
         "{",
     ]

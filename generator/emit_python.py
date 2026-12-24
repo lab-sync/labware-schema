@@ -42,7 +42,7 @@ def _attribute(f: Field) -> list[str]:
 def models(model: Model) -> str:
     """``models.py``."""
     out = [
-        f'"""The five labware definitions as Pydantic models.\n\n{NOTICE}\n"""',
+        f'"""Labware definitions as Pydantic models.\n\n{NOTICE}\n"""',
         "",
         "from pydantic import BaseModel",
         "from pydantic import ConfigDict",

@@ -102,6 +102,26 @@ def test_skirt_center_projection(model: Model) -> None:
     assert height.measured_to == "skirt_center_projection_top"
 
 
+def test_standalone_lid_and_seated_lid(model: Model) -> None:
+    types = {t.slug: t for t in model.types}
+    lid = types["lid"]
+    fields = {f.key: f for f in lid.fields}
+    assert fields["height_mm"].measured_from == "resting_plane"
+    assert fields["height_mm"].measured_to == "item_top"
+    assert fields["inner_depth_mm"].measured_from == "lid_opening"
+    assert fields["inner_depth_mm"].measured_to == "lid_inner_roof"
+    for slug in ("plate", "tube_rack", "pipette_tip_box"):
+        host = {f.key: f for f in types[slug].fields}
+        assert host["compatible_lid_ids"].kind == "list"
+        assert host["lidded_height_mm"].measured_to == "lid_top"
+        assert not set(lid.detect_fields).intersection(host)
+
+    examples = json.loads((ROOT / "fixtures" / "valid.json").read_text())
+    lids = {case["record"]["name"] for case in examples if case["type"] == "lid"}
+    references = {name for case in examples for name in case["record"].get("compatible_lid_ids", [])}
+    assert references and references <= lids
+
+
 def test_every_distance_is_drawn_and_no_label_collides(model: Model) -> None:
     for t in model.types:
         figures = drawings(t)
@@ -135,6 +155,13 @@ def test_adding_is_minor_and_removing_is_major(model: Model, copy: Path) -> None
     smaller = load(copy, strict=False)
     assert ("major", "plate.notch_depth_mm was removed") in compat.changes(model, smaller)
     assert compat.changes(smaller, model) == [("minor", "plate.notch_depth_mm was added")]
+
+
+def test_release_before_lids(model: Model, copy: Path) -> None:
+    (copy / "lid.schema.json").unlink()
+    with pytest.raises(SchemaError, match="Missing schema for lid"):
+        load(copy)
+    assert ("minor", "lid was added") in compat.changes(load(copy, strict=False), model)
 
 
 def test_aliases_and_the_grid_description_count_as_changes(model: Model) -> None:

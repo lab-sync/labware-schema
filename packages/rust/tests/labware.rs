@@ -42,6 +42,7 @@ fn convert<T: DeserializeOwned + Serialize>(record: &Value) -> serde_json::Resul
 fn through_struct(slug: &str, record: &Value) -> serde_json::Result<Value> {
     match slug {
         "plate" => convert::<PlateDefinition>(record),
+        "lid" => convert::<LidDefinition>(record),
         "tube" => convert::<TubeDefinition>(record),
         "tube_rack" => convert::<TubeRackDefinition>(record),
         "pipette_tip" => convert::<PipetteTipDefinition>(record),
@@ -86,4 +87,20 @@ fn new_matches_reading_only_a_name() {
     assert_eq!(read, PlateDefinition::new("x"));
     let read: PipetteTipDefinition = serde_json::from_value(json!({"name": "x"})).unwrap();
     assert_eq!(read, PipetteTipDefinition::new("x"));
+}
+
+#[test]
+fn standalone_lid() {
+    let lid: LidDefinition = serde_json::from_value(json!({"name": "example_lid", "vented": false})).unwrap();
+    assert_eq!(labware_type("plate_lid").unwrap().slug, "lid");
+    assert_eq!(lid.vented, Some(false));
+    assert_eq!(lid.inner_depth_mm, None);
+}
+
+#[test]
+fn every_type_has_an_embedded_schema() {
+    for t in LABWARE_TYPES {
+        let filename = format!("{}.schema.json", t.slug);
+        assert!(SCHEMAS.iter().any(|(name, _)| *name == filename), "{filename}");
+    }
 }

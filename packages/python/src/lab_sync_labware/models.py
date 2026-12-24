@@ -1,4 +1,4 @@
-"""The five labware definitions as Pydantic models.
+"""Labware definitions as Pydantic models.
 
 Generated from schema/ by `python -m generator build`. Do not edit.
 """
@@ -83,8 +83,8 @@ class PlateDefinition(LabwareDefinition):
     """
 
     empty_mass_g: Number | None = None
-    """Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-    and the empty tip box without tips.
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
 
     Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
     loaded assembly mass is available.
@@ -471,8 +471,8 @@ class PlateDefinition(LabwareDefinition):
     """
 
     compatible_lid_ids: list[str] = Field(default_factory=list)
-    """Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
-    compatible lid may be sold separately.
+    """Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is
+    unknown. A compatible lid may be sold separately.
     """
 
     stack_pitch_mm: Number | None = None
@@ -790,8 +790,8 @@ class TubeDefinition(LabwareDefinition):
     """Whether the manufacturer certifies the tube free of substances that inhibit PCR."""
 
     empty_mass_g: Number | None = None
-    """Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-    and the empty tip box without tips.
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
 
     Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
     loaded assembly mass is available.
@@ -1041,8 +1041,8 @@ class TubeRackDefinition(LabwareDefinition):
     """Whether the rack comes with a lid."""
 
     compatible_lid_ids: list[str] = Field(default_factory=list)
-    """Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
-    compatible lid may be sold separately.
+    """Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is
+    unknown. A compatible lid may be sold separately.
     """
 
     prevents_tube_rotation: YesNo | None = None
@@ -1075,8 +1075,8 @@ class TubeRackDefinition(LabwareDefinition):
     """
 
     empty_mass_g: Number | None = None
-    """Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-    and the empty tip box without tips.
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
 
     Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
     loaded assembly mass is available.
@@ -1300,8 +1300,8 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     """Whether the box comes with a lid."""
 
     compatible_lid_ids: list[str] = Field(default_factory=list)
-    """Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
-    compatible lid may be sold separately.
+    """Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is
+    unknown. A compatible lid may be sold separately.
     """
 
     is_filtered: YesNo | None = None
@@ -1346,8 +1346,8 @@ class PipetteTipBoxDefinition(LabwareDefinition):
     """
 
     empty_mass_g: Number | None = None
-    """Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-    and the empty tip box without tips.
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
 
     Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
     loaded assembly mass is available.
@@ -1522,8 +1522,8 @@ class PipetteTipDefinition(LabwareDefinition):
     """Color of the tip body as sold, such as clear or black. Black usually means a conductive tip."""
 
     empty_mass_g: Number | None = None
-    """Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-    and the empty tip box without tips.
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
 
     Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
     loaded assembly mass is available.
@@ -1553,5 +1553,133 @@ class PipetteTipDefinition(LabwareDefinition):
     """Web address of a 3D model of the labware, such as a STEP or GLB file."""
 
 
-DEFINITION_BY_TYPE: dict[str, type[LabwareDefinition]] = {"plate": PlateDefinition, "tube": TubeDefinition, "tube_rack": TubeRackDefinition, "pipette_tip_box": PipetteTipBoxDefinition, "pipette_tip": PipetteTipDefinition}
+class LidDefinition(LabwareDefinition):
+    """A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers
+    lists the lid's name in compatible_lid_ids.
+    """
+
+    manufacturer: str = ""
+    """Company that makes the labware, not the distributor that sells it. Empty if unknown."""
+
+    product_name: str = ""
+    """The manufacturer's own name for the product, as printed on its catalog page or data sheet."""
+
+    part_number: str = ""
+    """The manufacturer's catalog or order number (SKU) for exactly this item. Variants with different geometry
+    get their own definition.
+    """
+
+    labware_format: str = ""
+    """Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids on each item
+    to record known fits.
+    """
+
+    lid_type: str | None = None
+    """How the cover attaches to the item beneath it. Record ventilation separately."""
+
+    length_mm: Number | None = None
+    """Maximum outside span of the lid along X, parallel to the long side of the item it covers.
+
+    Measured: Measure between the leftmost and rightmost surfaces, including any projecting tabs or hinge
+    parts.
+    """
+
+    width_mm: Number | None = None
+    """Maximum outside span of the lid along Y, parallel to the short side of the item it covers.
+
+    Measured: Measure between the backmost and frontmost surfaces, including any projecting tabs or hinge
+    parts.
+    """
+
+    height_mm: Number | None = None
+    """Overall height of the lid resting on its own, including any raised stacking rim.
+
+    Measured: Place the lid open side down and measure vertically from its resting plane to its highest point.
+
+    Not the height of the covered item or the height the lid adds when seated.
+    """
+
+    inner_length_mm: Number | None = None
+    """Clear span along X inside the lower opening that fits over the covered item.
+
+    Measured: Measure between the inside faces of the left and right walls at the lower rim, midway between
+    the front and back.
+    """
+
+    inner_width_mm: Number | None = None
+    """Clear span along Y inside the lower opening that fits over the covered item.
+
+    Measured: Measure between the inside faces of the back and front walls at the lower rim, midway between
+    the left and right ends.
+    """
+
+    inner_depth_mm: Number | None = None
+    """Depth of the cavity inside the lid at the center of its opening. Internal features elsewhere can reduce
+    local clearance.
+
+    Measured: Measure vertically from the plane of the lower opening to the inner face of the roof at the
+    center of the lid.
+    """
+
+    empty_mass_g: Number | None = None
+    """Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its
+    own, a rack without tubes and a tip box without tips.
+
+    Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+    loaded assembly mass is available.
+    """
+
+    stack_pitch_mm: Number | None = None
+    """Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids cannot be
+    stacked separately.
+
+    Measured: Measure vertically from the resting plane of one lid to that of the next lid stacked directly on
+    it, both open side down.
+
+    Not the pitch of a stack of covered plates.
+    """
+
+    material: str = ""
+    """Primary material of the lid body, such as polystyrene or polypropylene."""
+
+    color: str = ""
+    """Color of the lid body as sold, such as clear or black."""
+
+    vented: YesNo | None = None
+    """Whether the lid is designed to allow gas exchange through vents or intentional gaps when seated."""
+
+    has_condensation_rings: YesNo | None = None
+    """Whether the underside has individual rings aligned with the wells to guide condensation."""
+
+    sterile: YesNo | None = None
+    """Whether the manufacturer supplies the lid sterile."""
+
+    is_autoclavable: YesNo | None = None
+    """Whether the manufacturer specifies that the lid can be autoclaved."""
+
+    definition_revision: str | None = None
+    """Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    original revision text.
+    """
+
+    source_revision: str | None = None
+    """Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+    leading zeros.
+    """
+
+    manufacturer_certified: YesNo = False
+    """Whether the manufacturer itself has confirmed the values in this definition. False means the values were
+    transcribed or measured by someone else; it does not mean they are wrong.
+
+    Not a statement about the product's own quality certificates.
+    """
+
+    data_sheet_url: str | None = None
+    """Web address of the manufacturer's data sheet, drawing or product page that the values came from."""
+
+    model_url: str | None = None
+    """Web address of a 3D model of the labware, such as a STEP or GLB file."""
+
+
+DEFINITION_BY_TYPE: dict[str, type[LabwareDefinition]] = {"plate": PlateDefinition, "tube": TubeDefinition, "tube_rack": TubeRackDefinition, "pipette_tip_box": PipetteTipBoxDefinition, "pipette_tip": PipetteTipDefinition, "lid": LidDefinition}
 """The model for each labware type's slug."""

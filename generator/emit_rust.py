@@ -77,7 +77,7 @@ def _struct(t: LabwareType, record_fields: tuple[Field, ...]) -> list[str]:
 def models(model: Model) -> str:
     """``models.rs``."""
     out = [
-        "//! The five labware definitions.",
+        "//! Labware definitions.",
         "//!",
         f"//! {NOTICE}",
         "",

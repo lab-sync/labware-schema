@@ -299,6 +299,63 @@ def _plate_lids(labels: Labels) -> Drawing:
     return d
 
 
+def _lid_opening(labels: Labels) -> Drawing:
+    d = Drawing("lid-opening", "Loose lid from below, showing the clear opening and outside spans", 820, 420, labels)
+    x, y, w, h, wall = 166, 68, 458, 278, 16
+    d.rect(x, y, w, h, "#bfdbfe")
+    d.rect(x + wall, y + wall, w - 2 * wall, h - 2 * wall, LIQUID)
+    d.h("length_mm", x, x + w, 35, y)
+    d.v("width_mm", y, y + h, x - 36, x, side="left")
+    d.h("inner_length_mm", x + wall, x + w - wall, y + h + 32, y + h - wall, side="below")
+    d.v("inner_width_mm", y + wall, y + h - wall, x + w + 36, x + w - wall)
+    d.text(x + w / 2, y + h / 2, "Lower opening", color=GREY)
+    return d
+
+
+def _lid_stack(labels: Labels) -> Drawing:
+    d = Drawing(
+        "lid-stack", "A loose lid and a stack of identical nesting lids, cut through the middle", 940, 340, labels
+    )
+    single, stack = 140, 510
+    base, height, pitch, width, wall, inset = 275, 98, 72, 280, 10, 18
+    d.plane(base, 40, 910)
+    # The lower rim of each lid rests on the shoulder of the one below it.
+    for x, count in ((single, 1), (stack, 3)):
+        r = x + width
+        a, b = x + inset, r - inset
+        for i in range(count):
+            bottom = base - i * pitch
+            step, top = bottom - pitch, bottom - height
+            d.poly(
+                [
+                    (x, bottom),
+                    (x, step),
+                    (a, step),
+                    (a, top),
+                    (b, top),
+                    (b, step),
+                    (r, step),
+                    (r, bottom),
+                    (r - wall, bottom),
+                    (r - wall, step + wall),
+                    (b - wall, step + wall),
+                    (b - wall, top + wall),
+                    (a + wall, top + wall),
+                    (a + wall, step + wall),
+                    (x + wall, step + wall),
+                    (x + wall, bottom),
+                ],
+                "#bfdbfe",
+            )
+    d.v("height_mm", base - height, base, single - 35, single + inset, single, side="left")
+    d.v("inner_depth_mm", base - height + wall, base, single + width / 2)
+    for bottom in (base, base - pitch):
+        d.v("stack_pitch_mm", bottom - pitch, bottom, stack + width + 35, stack + width)
+    d.text(single + width / 2, 319, "Loose lid", color=GREY)
+    d.text(stack + width / 2, 319, "Three stacked lids", color=GREY)
+    return d
+
+
 def _stack(labels: Labels, name: str, title: str, *, lidded: bool = False, tips: bool = False) -> Drawing:
     d = Drawing(name, title, 900 if lidded else 560, 380, labels)
     base, h, add = 320, 100, 78
@@ -504,6 +561,8 @@ def drawings(t: LabwareType) -> list[Drawing]:
             _plate_lids(labels),
             _stack(labels, "plate-stack", "Plates in a stack", lidded=True),
         ]
+    if t.slug == "lid":
+        return [_lid_opening(labels), _lid_stack(labels)]
     if t.slug == "tube":
         return [_tube(labels)]
     if t.slug == "tube_rack":

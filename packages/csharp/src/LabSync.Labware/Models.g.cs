@@ -126,8 +126,8 @@ public sealed class PlateDefinition : LabwareDefinition
     public double? HeightMm { get; set; }
 
     /// <summary>
-    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
     /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
     /// weight or loaded assembly mass is available.</para>
     /// </summary>
@@ -585,8 +585,8 @@ public sealed class PlateDefinition : LabwareDefinition
 
     private List<string> _compatibleLidIds = new List<string>();
     /// <summary>
-    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
-    /// compatible lid may be sold separately.
+    /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
+    /// compatibility is unknown. A compatible lid may be sold separately.
     /// </summary>
     [JsonPropertyName("compatible_lid_ids")]
     public List<string> CompatibleLidIds
@@ -1046,8 +1046,8 @@ public sealed class TubeDefinition : LabwareDefinition
     public bool? PcrInhibitorFree { get; set; }
 
     /// <summary>
-    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
     /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
     /// weight or loaded assembly mass is available.</para>
     /// </summary>
@@ -1401,8 +1401,8 @@ public sealed class TubeRackDefinition : LabwareDefinition
 
     private List<string> _compatibleLidIds = new List<string>();
     /// <summary>
-    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
-    /// compatible lid may be sold separately.
+    /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
+    /// compatibility is unknown. A compatible lid may be sold separately.
     /// </summary>
     [JsonPropertyName("compatible_lid_ids")]
     public List<string> CompatibleLidIds
@@ -1454,8 +1454,8 @@ public sealed class TubeRackDefinition : LabwareDefinition
     public double? DefaultGripOffsetMm { get; set; }
 
     /// <summary>
-    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
     /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
     /// weight or loaded assembly mass is available.</para>
     /// </summary>
@@ -1763,8 +1763,8 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
 
     private List<string> _compatibleLidIds = new List<string>();
     /// <summary>
-    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
-    /// compatible lid may be sold separately.
+    /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
+    /// compatibility is unknown. A compatible lid may be sold separately.
     /// </summary>
     [JsonPropertyName("compatible_lid_ids")]
     public List<string> CompatibleLidIds
@@ -1846,8 +1846,8 @@ public sealed class PipetteTipBoxDefinition : LabwareDefinition
     public double? DefaultGripOffsetMm { get; set; }
 
     /// <summary>
-    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
     /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
     /// weight or loaded assembly mass is available.</para>
     /// </summary>
@@ -2125,13 +2125,222 @@ public sealed class PipetteTipDefinition : LabwareDefinition
     }
 
     /// <summary>
-    /// <para>Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.</para>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
     /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
     /// weight or loaded assembly mass is available.</para>
     /// </summary>
     [JsonPropertyName("empty_mass_g")]
     public double? EmptyMassG { get; set; }
+
+    /// <summary>
+    /// Revision assigned to this catalog definition independently of the schema package version. Preserve the
+    /// original revision text.
+    /// </summary>
+    [JsonPropertyName("definition_revision")]
+    public string? DefinitionRevision { get; set; }
+
+    /// <summary>
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text, including
+    /// any leading zeros.
+    /// </summary>
+    [JsonPropertyName("source_revision")]
+    public string? SourceRevision { get; set; }
+
+    /// <summary>
+    /// <para>Whether the manufacturer itself has confirmed the values in this definition. False means the
+    /// values were transcribed or measured by someone else; it does not mean they are wrong.</para>
+    /// <para>Not a statement about the product's own quality certificates.</para>
+    /// </summary>
+    [JsonPropertyName("manufacturer_certified")]
+    public bool ManufacturerCertified { get; set; }
+
+    /// <summary>
+    /// Web address of the manufacturer's data sheet, drawing or product page that the values came from.
+    /// </summary>
+    [JsonPropertyName("data_sheet_url")]
+    public string? DataSheetUrl { get; set; }
+
+    /// <summary>
+    /// Web address of a 3D model of the labware, such as a STEP or GLB file.
+    /// </summary>
+    [JsonPropertyName("model_url")]
+    public string? ModelUrl { get; set; }
+}
+
+/// <summary>
+/// A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers
+/// lists the lid's name in compatible_lid_ids.
+/// </summary>
+public sealed class LidDefinition : LabwareDefinition
+{
+    private string _manufacturer = "";
+    /// <summary>
+    /// Company that makes the labware, not the distributor that sells it. Empty if unknown.
+    /// </summary>
+    [JsonPropertyName("manufacturer")]
+    public string Manufacturer
+    {
+        get => _manufacturer;
+        set => _manufacturer = value is null ? throw new JsonException("manufacturer must not be null") : value;
+    }
+
+    private string _productName = "";
+    /// <summary>
+    /// The manufacturer's own name for the product, as printed on its catalog page or data sheet.
+    /// </summary>
+    [JsonPropertyName("product_name")]
+    public string ProductName
+    {
+        get => _productName;
+        set => _productName = value is null ? throw new JsonException("product_name must not be null") : value;
+    }
+
+    private string _partNumber = "";
+    /// <summary>
+    /// The manufacturer's catalog or order number (SKU) for exactly this item. Variants with different
+    /// geometry get their own definition.
+    /// </summary>
+    [JsonPropertyName("part_number")]
+    public string PartNumber
+    {
+        get => _partNumber;
+        set => _partNumber = value is null ? throw new JsonException("part_number must not be null") : value;
+    }
+
+    private string _labwareFormat = "";
+    /// <summary>
+    /// Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids on each
+    /// item to record known fits.
+    /// </summary>
+    [JsonPropertyName("labware_format")]
+    public string LabwareFormat
+    {
+        get => _labwareFormat;
+        set => _labwareFormat = value is null ? throw new JsonException("labware_format must not be null") : value;
+    }
+
+    /// <summary>
+    /// How the cover attaches to the item beneath it. Record ventilation separately.
+    /// </summary>
+    [JsonPropertyName("lid_type")]
+    public string? LidType { get; set; }
+
+    /// <summary>
+    /// <para>Maximum outside span of the lid along X, parallel to the long side of the item it covers.</para>
+    /// <para>Measured: Measure between the leftmost and rightmost surfaces, including any projecting tabs or
+    /// hinge parts.</para>
+    /// </summary>
+    [JsonPropertyName("length_mm")]
+    public double? LengthMm { get; set; }
+
+    /// <summary>
+    /// <para>Maximum outside span of the lid along Y, parallel to the short side of the item it
+    /// covers.</para>
+    /// <para>Measured: Measure between the backmost and frontmost surfaces, including any projecting tabs or
+    /// hinge parts.</para>
+    /// </summary>
+    [JsonPropertyName("width_mm")]
+    public double? WidthMm { get; set; }
+
+    /// <summary>
+    /// <para>Overall height of the lid resting on its own, including any raised stacking rim.</para>
+    /// <para>Measured: Place the lid open side down and measure vertically from its resting plane to its
+    /// highest point.</para>
+    /// <para>Not the height of the covered item or the height the lid adds when seated.</para>
+    /// </summary>
+    [JsonPropertyName("height_mm")]
+    public double? HeightMm { get; set; }
+
+    /// <summary>
+    /// <para>Clear span along X inside the lower opening that fits over the covered item.</para>
+    /// <para>Measured: Measure between the inside faces of the left and right walls at the lower rim, midway
+    /// between the front and back.</para>
+    /// </summary>
+    [JsonPropertyName("inner_length_mm")]
+    public double? InnerLengthMm { get; set; }
+
+    /// <summary>
+    /// <para>Clear span along Y inside the lower opening that fits over the covered item.</para>
+    /// <para>Measured: Measure between the inside faces of the back and front walls at the lower rim, midway
+    /// between the left and right ends.</para>
+    /// </summary>
+    [JsonPropertyName("inner_width_mm")]
+    public double? InnerWidthMm { get; set; }
+
+    /// <summary>
+    /// <para>Depth of the cavity inside the lid at the center of its opening. Internal features elsewhere can
+    /// reduce local clearance.</para>
+    /// <para>Measured: Measure vertically from the plane of the lower opening to the inner face of the roof
+    /// at the center of the lid.</para>
+    /// </summary>
+    [JsonPropertyName("inner_depth_mm")]
+    public double? InnerDepthMm { get; set; }
+
+    /// <summary>
+    /// <para>Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a
+    /// lid on its own, a rack without tubes and a tip box without tips.</para>
+    /// <para>Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack
+    /// weight or loaded assembly mass is available.</para>
+    /// </summary>
+    [JsonPropertyName("empty_mass_g")]
+    public double? EmptyMassG { get; set; }
+
+    /// <summary>
+    /// <para>Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids
+    /// cannot be stacked separately.</para>
+    /// <para>Measured: Measure vertically from the resting plane of one lid to that of the next lid stacked
+    /// directly on it, both open side down.</para>
+    /// <para>Not the pitch of a stack of covered plates.</para>
+    /// </summary>
+    [JsonPropertyName("stack_pitch_mm")]
+    public double? StackPitchMm { get; set; }
+
+    private string _material = "";
+    /// <summary>
+    /// Primary material of the lid body, such as polystyrene or polypropylene.
+    /// </summary>
+    [JsonPropertyName("material")]
+    public string Material
+    {
+        get => _material;
+        set => _material = value is null ? throw new JsonException("material must not be null") : value;
+    }
+
+    private string _color = "";
+    /// <summary>
+    /// Color of the lid body as sold, such as clear or black.
+    /// </summary>
+    [JsonPropertyName("color")]
+    public string Color
+    {
+        get => _color;
+        set => _color = value is null ? throw new JsonException("color must not be null") : value;
+    }
+
+    /// <summary>
+    /// Whether the lid is designed to allow gas exchange through vents or intentional gaps when seated.
+    /// </summary>
+    [JsonPropertyName("vented")]
+    public bool? Vented { get; set; }
+
+    /// <summary>
+    /// Whether the underside has individual rings aligned with the wells to guide condensation.
+    /// </summary>
+    [JsonPropertyName("has_condensation_rings")]
+    public bool? HasCondensationRings { get; set; }
+
+    /// <summary>
+    /// Whether the manufacturer supplies the lid sterile.
+    /// </summary>
+    [JsonPropertyName("sterile")]
+    public bool? Sterile { get; set; }
+
+    /// <summary>
+    /// Whether the manufacturer specifies that the lid can be autoclaved.
+    /// </summary>
+    [JsonPropertyName("is_autoclavable")]
+    public bool? IsAutoclavable { get; set; }
 
     /// <summary>
     /// Revision assigned to this catalog definition independently of the schema package version. Preserve the

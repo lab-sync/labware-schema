@@ -1,4 +1,4 @@
-//! The five labware definitions.
+//! Labware definitions.
 //!
 //! Generated from schema/ by `python -m generator build`. Do not edit.
 
@@ -75,8 +75,8 @@ pub struct PlateDefinition {
     /// Standard: ANSI/SLAS 2-2004, section 4.1.1.2 (overall plate height).
     #[serde(default)]
     pub height_mm: Option<f64>,
-    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
     ///
     /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
     /// pack weight or loaded assembly mass is available.
@@ -443,8 +443,8 @@ pub struct PlateDefinition {
     /// even when the plate is sold without one.
     #[serde(default)]
     pub lid_included: Option<bool>,
-    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is
-    /// unknown. A compatible lid may be sold separately.
+    /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
+    /// compatibility is unknown. A compatible lid may be sold separately.
     #[serde(default)]
     pub compatible_lid_ids: Vec<String>,
     /// Vertical pitch between identical plates stacked without lids. A stack of n plates has the
@@ -840,8 +840,8 @@ pub struct TubeDefinition {
     /// Whether the manufacturer certifies the tube free of substances that inhibit PCR.
     #[serde(default)]
     pub pcr_inhibitor_free: Option<bool>,
-    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
     ///
     /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
     /// pack weight or loaded assembly mass is available.
@@ -1136,8 +1136,8 @@ pub struct TubeRackDefinition {
     /// Whether the rack comes with a lid.
     #[serde(default)]
     pub has_lid: Option<bool>,
-    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is
-    /// unknown. A compatible lid may be sold separately.
+    /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
+    /// compatibility is unknown. A compatible lid may be sold separately.
     #[serde(default)]
     pub compatible_lid_ids: Vec<String>,
     /// Whether the rack keeps tubes from turning during screw cap removal or replacement, for
@@ -1166,8 +1166,8 @@ pub struct TubeRackDefinition {
     /// Not measured to the bottom edge of the gripper pads, and not a sideways shift.
     #[serde(default)]
     pub default_grip_offset_mm: Option<f64>,
-    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
     ///
     /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
     /// pack weight or loaded assembly mass is available.
@@ -1442,8 +1442,8 @@ pub struct PipetteTipBoxDefinition {
     /// Whether the box comes with a lid.
     #[serde(default)]
     pub has_lid: Option<bool>,
-    /// Names of compatible lid definitions in the catalog. An empty list means compatibility is
-    /// unknown. A compatible lid may be sold separately.
+    /// Each entry is the name of a compatible lid definition in the catalog. An empty list means
+    /// compatibility is unknown. A compatible lid may be sold separately.
     #[serde(default)]
     pub compatible_lid_ids: Vec<String>,
     /// Whether the tips in the box have filters.
@@ -1482,8 +1482,8 @@ pub struct PipetteTipBoxDefinition {
     /// Not measured to the bottom edge of the gripper pads, and not a sideways shift.
     #[serde(default)]
     pub default_grip_offset_mm: Option<f64>,
-    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
     ///
     /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
     /// pack weight or loaded assembly mass is available.
@@ -1706,8 +1706,8 @@ pub struct PipetteTipDefinition {
     /// Color of the tip body as sold, such as clear or black. Black usually means a conductive tip.
     #[serde(default)]
     pub color: String,
-    /// Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack
-    /// without tubes and the empty tip box without tips.
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
     ///
     /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
     /// pack weight or loaded assembly mass is available.
@@ -1771,6 +1771,170 @@ impl PipetteTipDefinition {
             material: String::new(),
             color: String::new(),
             empty_mass_g: None,
+            definition_revision: None,
+            source_revision: None,
+            manufacturer_certified: false,
+            data_sheet_url: None,
+            model_url: None,
+            extra: BTreeMap::new(),
+        }
+    }
+}
+
+/// A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item
+/// it covers lists the lid's name in compatible_lid_ids.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct LidDefinition {
+    /// Unique identifier of the definition, usually the manufacturer and part number in lowercase,
+    /// such as corning_3342. Other records refer to the labware by this name.
+    pub name: String,
+    /// Free text about the labware: what it is for, which part numbers it covers, and where its
+    /// numbers came from.
+    #[serde(default)]
+    pub description: String,
+    /// Company that makes the labware, not the distributor that sells it. Empty if unknown.
+    #[serde(default)]
+    pub manufacturer: String,
+    /// The manufacturer's own name for the product, as printed on its catalog page or data sheet.
+    #[serde(default)]
+    pub product_name: String,
+    /// The manufacturer's catalog or order number (SKU) for exactly this item. Variants with
+    /// different geometry get their own definition.
+    #[serde(default)]
+    pub part_number: String,
+    /// Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids
+    /// on each item to record known fits.
+    #[serde(default)]
+    pub labware_format: String,
+    /// How the cover attaches to the item beneath it. Record ventilation separately.
+    #[serde(default)]
+    pub lid_type: Option<String>,
+    /// Maximum outside span of the lid along X, parallel to the long side of the item it covers.
+    ///
+    /// Measured: Measure between the leftmost and rightmost surfaces, including any projecting tabs
+    /// or hinge parts.
+    #[serde(default)]
+    pub length_mm: Option<f64>,
+    /// Maximum outside span of the lid along Y, parallel to the short side of the item it covers.
+    ///
+    /// Measured: Measure between the backmost and frontmost surfaces, including any projecting tabs
+    /// or hinge parts.
+    #[serde(default)]
+    pub width_mm: Option<f64>,
+    /// Overall height of the lid resting on its own, including any raised stacking rim.
+    ///
+    /// Measured: Place the lid open side down and measure vertically from its resting plane to its
+    /// highest point.
+    ///
+    /// Not the height of the covered item or the height the lid adds when seated.
+    #[serde(default)]
+    pub height_mm: Option<f64>,
+    /// Clear span along X inside the lower opening that fits over the covered item.
+    ///
+    /// Measured: Measure between the inside faces of the left and right walls at the lower rim,
+    /// midway between the front and back.
+    #[serde(default)]
+    pub inner_length_mm: Option<f64>,
+    /// Clear span along Y inside the lower opening that fits over the covered item.
+    ///
+    /// Measured: Measure between the inside faces of the back and front walls at the lower rim,
+    /// midway between the left and right ends.
+    #[serde(default)]
+    pub inner_width_mm: Option<f64>,
+    /// Depth of the cavity inside the lid at the center of its opening. Internal features elsewhere
+    /// can reduce local clearance.
+    ///
+    /// Measured: Measure vertically from the plane of the lower opening to the inner face of the
+    /// roof at the center of the lid.
+    #[serde(default)]
+    pub inner_depth_mm: Option<f64>,
+    /// Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers.
+    /// Weigh a lid on its own, a rack without tubes and a tip box without tips.
+    ///
+    /// Measured: Use the published mass of the bare item. Leave unset if only a shipping weight,
+    /// pack weight or loaded assembly mass is available.
+    #[serde(default)]
+    pub empty_mass_g: Option<f64>,
+    /// Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids
+    /// cannot be stacked separately.
+    ///
+    /// Measured: Measure vertically from the resting plane of one lid to that of the next lid
+    /// stacked directly on it, both open side down.
+    ///
+    /// Not the pitch of a stack of covered plates.
+    #[serde(default)]
+    pub stack_pitch_mm: Option<f64>,
+    /// Primary material of the lid body, such as polystyrene or polypropylene.
+    #[serde(default)]
+    pub material: String,
+    /// Color of the lid body as sold, such as clear or black.
+    #[serde(default)]
+    pub color: String,
+    /// Whether the lid is designed to allow gas exchange through vents or intentional gaps when
+    /// seated.
+    #[serde(default)]
+    pub vented: Option<bool>,
+    /// Whether the underside has individual rings aligned with the wells to guide condensation.
+    #[serde(default)]
+    pub has_condensation_rings: Option<bool>,
+    /// Whether the manufacturer supplies the lid sterile.
+    #[serde(default)]
+    pub sterile: Option<bool>,
+    /// Whether the manufacturer specifies that the lid can be autoclaved.
+    #[serde(default)]
+    pub is_autoclavable: Option<bool>,
+    /// Revision assigned to this catalog definition independently of the schema package version.
+    /// Preserve the original revision text.
+    #[serde(default)]
+    pub definition_revision: Option<String>,
+    /// Revision or issue date printed on the source drawing or data sheet. Keep the original text,
+    /// including any leading zeros.
+    #[serde(default)]
+    pub source_revision: Option<String>,
+    /// Whether the manufacturer itself has confirmed the values in this definition. False means the
+    /// values were transcribed or measured by someone else; it does not mean they are wrong.
+    ///
+    /// Not a statement about the product's own quality certificates.
+    #[serde(default)]
+    pub manufacturer_certified: bool,
+    /// Web address of the manufacturer's data sheet, drawing or product page that the values came
+    /// from.
+    #[serde(default)]
+    pub data_sheet_url: Option<String>,
+    /// Web address of a 3D model of the labware, such as a STEP or GLB file.
+    #[serde(default)]
+    pub model_url: Option<String>,
+    /// Fields the schema does not know. They are kept, and written back out.
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+impl LidDefinition {
+    /// A definition with a name and nothing else known.
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            description: String::new(),
+            manufacturer: String::new(),
+            product_name: String::new(),
+            part_number: String::new(),
+            labware_format: String::new(),
+            lid_type: None,
+            length_mm: None,
+            width_mm: None,
+            height_mm: None,
+            inner_length_mm: None,
+            inner_width_mm: None,
+            inner_depth_mm: None,
+            empty_mass_g: None,
+            stack_pitch_mm: None,
+            material: String::new(),
+            color: String::new(),
+            vented: None,
+            has_condensation_rings: None,
+            sterile: None,
+            is_autoclavable: None,
             definition_revision: None,
             source_revision: None,
             manufacturer_certified: false,

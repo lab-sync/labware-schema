@@ -12,6 +12,7 @@ public class LabwareTests
     private static readonly Dictionary<string, Type> Definitions = new()
     {
         ["plate"] = typeof(PlateDefinition),
+        ["lid"] = typeof(LidDefinition),
         ["tube"] = typeof(TubeDefinition),
         ["tube_rack"] = typeof(TubeRackDefinition),
         ["pipette_tip"] = typeof(PipetteTipDefinition),
@@ -87,6 +88,17 @@ public class LabwareTests
                 RoundTrip(item!);
             }
         }
+    }
+
+    [TestMethod]
+    public void StandaloneLid()
+    {
+        var lid = JsonSerializer.Deserialize<LidDefinition>(
+            """{"name": "example_lid", "lid_type": "loose", "vented": false}""")!;
+        Assert.AreSame(LabwareTypes.Lid, LabwareTypes.All.Single(t => t.Aliases.Contains("plate_lid")));
+        Assert.AreEqual("loose", lid.LidType);
+        Assert.IsTrue(lid.Vented is false);
+        Assert.IsNull(lid.InnerDepthMm);
     }
 
     [TestMethod]

@@ -1,6 +1,6 @@
 # LabSync.Labware
 
-Definitions of plates, tubes, racks and pipette tips, for .NET 8 and .NET Framework 4.8. Every field is described in the package itself, so your editor shows what it means and how it is measured.
+This package describes plates, lids, tubes, tube racks, pipette tips and tip boxes in .NET 8 and .NET Framework 4.8. Your editor shows each field’s meaning and how to measure it.
 
 ```csharp
 using System.Linq;
@@ -11,10 +11,15 @@ var plate = JsonSerializer.Deserialize<PlateDefinition>("""{"name": "example", "
 double? height = plate.HeightMm;    // 14.35
 double? depth = plate.WellDepthMm;  // null: the manufacturer did not publish it
 
+var lid = new LidDefinition { Name = "example_lid", LidType = "loose", HeightMm = 8.0 };
+plate.CompatibleLidIds.Add(lid.Name);
+
 var field = LabwareTypes.Plate.Fields.First(f => f.Key == "height_mm");
 string label = field.Label;      // "Height (mm)"
 string how = field.Measurement;  // "Vertically from the resting plane up to ..."
 ```
+
+The lid’s height describes the lid on its own. Use `LiddedHeightMm` on the plate for the overall height with the lid seated.
 
 Use System.Text.Json; Newtonsoft.Json does not see the property names. Also included: classes of known values such as
 `WellOpeningShapes`, `ReferencePoints`, `LabwareConstants`, and `LabwareSchemas.Read("plate.schema.json")` for the

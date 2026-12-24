@@ -127,6 +127,17 @@ Shape of each repeating feature in the floor of one reservoir cavity. Used by [P
 | `row_trough` | A trough extending along X, parallel to a row of wells. Count parallel troughs along Y. |
 | `column_trough` | A trough extending along Y, parallel to a column of wells. Count parallel troughs along X. |
 
+## lid_types
+
+How the lid fits onto a plate, rack or tip box. Used by [Lid: Lid Type](lid.md).
+
+| Value | Meaning |
+|---|---|
+| `loose` | Rests on the item and lifts straight off. |
+| `snap_on` | Flexible edges or tabs snap over a mating feature. |
+| `locking` | A latch or other lock holds the lid in place until released. |
+| `hinged` | Pivots about a hinge and stays attached when open. |
+
 ## hole_shapes
 
 Inside outline of a tube position at the top of the rack, viewed from above. Used by [Tube Rack: Hole Shape](tube_rack.md).

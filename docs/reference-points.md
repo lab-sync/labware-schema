@@ -7,8 +7,18 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | Name | Meaning | Used by |
 |---|---|---|
 | `resting_plane` | The flat surface the item stands on. ANSI/SLAS calls it Datum A. The item's overall heights start here. | Default Grip Offset, Default Lid Grip Offset, Height, Lidded Height, Lidded Stack Pitch, Seated Cap Top Z, Seated Rim Z, Skirt Center Projection Height, Skirt Height, Stack Pitch, Tip Deck Height, Well Bottom Clearance, Well Bottom Elevation |
-| `item_top` | Highest point of the item without its lid. On a plate this includes chimneys; on a tip box it is the top of the seated tips; on a rack it excludes tubes. | Height, Notch Depth, Tip Protrusion, Tube Protrusion |
+| `item_top` | Highest point of the item itself. Include plate chimneys and seated tips in a tip box. Exclude tubes from racks and separate covers from the items they cover. For a lid measured alone, include its stacking rim. | Height, Notch Depth, Tip Protrusion, Tube Protrusion |
 | `lid_top` | Highest point of the lid when it is fully seated. | Lidded Height |
+| `lid_outer_left` | Leftmost outside surface of the lid, toward column 1. | Length |
+| `lid_outer_right` | Rightmost outside surface of the lid, toward the last column. | Length |
+| `lid_outer_back` | Rear outside surface of the lid at its maximum extent, toward row A. | Width |
+| `lid_outer_front` | Front outside surface of the lid at its maximum extent, toward the last row. | Width |
+| `lid_inner_left` | Inside face at the midpoint of the left edge of the lid opening. | Inner Length |
+| `lid_inner_right` | Inside face at the midpoint of the right edge of the lid opening. | Inner Length |
+| `lid_inner_back` | Inside face at the midpoint of the back edge of the lid opening. | Inner Width |
+| `lid_inner_front` | Inside face at the midpoint of the front edge of the lid opening. | Inner Width |
+| `lid_opening` | Plane across the lower rim of the lid, with its opening facing down. | Inner Depth |
+| `lid_inner_roof` | Underside of the lid roof at the center of its opening. | Inner Depth |
 | `lid_seated` | Position of the lid when it rests on the plate. | Lid Lift Height |
 | `lid_raised` | Position of the lid when a robot may start moving it sideways. | Lid Lift Height |
 | `skirt_top` | Top edge of the skirt where the outside wall steps inward to the body, away from any center projection. | Skirt Height |
@@ -18,7 +28,7 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `top_deck` | Flat top surface of the plate between the wells. The highest surface unless the plate has chimneys. | Perimeter Wall Height, Well Chimney Height |
 | `grip_pad_center` | Vertical center of the gripper pads while gripping the item. | Default Grip Offset |
 | `lid_grip_pad_center` | Vertical center of the gripper pads while gripping the lid on the plate. | Default Lid Grip Offset |
-| `next_item_resting_plane` | Resting plane of an identical item stacked directly on this one, without lids. | Stack Pitch |
+| `next_item_resting_plane` | Resting plane of the next identical item in the stack. Stack the items on their own, including when stacking loose lids. | Stack Pitch |
 | `next_lidded_item_resting_plane` | Resting plane of an identical item stacked directly on this one, with lids on both. | Lidded Stack Pitch |
 | `a1_center` | Center of position A1, at the back left when viewed from above. | A1 Center X, A1 Center Y |
 | `row_a_center` | Line through the centers of the positions in row A, or any row. | Row Pitch |

@@ -132,7 +132,7 @@ def _index(model: Model) -> str:
         "",
         '- **`null` means the manufacturer did not publish the value.** It is not zero, and not "no".',
         "- **0 means there is none**, such as a skirt height of 0 on a plate with no skirt.",
-        "- **Measurements are of the item empty, without a lid or cap,** unless the field says otherwise.",
+        "- **Measure each item on its own** unless the field specifies an assembly. Measure loose lids open side down.",
         "- **Volumes are full to the brim** unless the field specifies a nominal, working or dead volume.",
         "- **Heights start at the resting plane**, the surface the item stands on.",
         "- **X runs along the columns' numbering (length), Y along the rows' lettering (width).**",

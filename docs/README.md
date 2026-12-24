@@ -11,6 +11,7 @@ What every field means and how it is measured, with drawings.
 | [Tube Racks](tube_rack.md) | A rack that holds tubes in a grid. Describes the empty rack; the tubes have their own definitions. | 46 |
 | [Tip Boxes](pipette_tip_box.md) | A box or stack of pipette tips. Describes the box with its tips; the tip has its own definition. | 44 |
 | [Tips](pipette_tip.md) | A single disposable pipette tip. | 33 |
+| [Lids](lid.md) | A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers lists the lid's name in compatible_lid_ids. | 26 |
 
 - [Known values](vocabularies.md): well opening shapes, skirt types, cap types and so on.
 - [Reference points](reference-points.md): the planes and edges that measurements run between.
@@ -19,7 +20,7 @@ What every field means and how it is measured, with drawings.
 
 - **`null` means the manufacturer did not publish the value.** It is not zero, and not "no".
 - **0 means there is none**, such as a skirt height of 0 on a plate with no skirt.
-- **Measurements are of the item empty, without a lid or cap,** unless the field says otherwise.
+- **Measure each item on its own** unless the field specifies an assembly. Measure loose lids open side down.
 - **Volumes are full to the brim** unless the field specifies a nominal, working or dead volume.
 - **Heights start at the resting plane**, the surface the item stands on.
 - **X runs along the columns' numbering (length), Y along the rows' lettering (width).**

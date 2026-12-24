@@ -1,4 +1,4 @@
-"""Definitions of plates, tubes, racks and pipette tips, generated from one shared schema."""
+"""Definitions of plates, lids, tubes, tube racks, pipette tips and tip boxes from one shared schema."""
 
 import json
 from importlib.resources import files

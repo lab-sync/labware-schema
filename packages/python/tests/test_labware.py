@@ -58,6 +58,14 @@ def test_type_lookup() -> None:
             assert labware.labware_type(alias) is t
 
 
+def test_standalone_lid() -> None:
+    lid = labware.LidDefinition(name="example_lid", lid_type="loose", vented=False)
+    assert labware.DEFINITION_BY_TYPE["lid"] is labware.LidDefinition
+    assert labware.labware_type("plate_lid").slug == "lid"
+    assert lid.vented is False
+    assert lid.inner_depth_mm is None
+
+
 def test_missing_inferable() -> None:
     plate = labware.labware_type("plate")
     everything = plate.missing_inferable({})

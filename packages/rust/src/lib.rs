@@ -1,4 +1,4 @@
-//! Definitions of plates, tubes, racks and pipette tips, generated from one shared schema.
+//! Definitions of plates, lids, tubes, tube racks, pipette tips and tip boxes from one shared schema.
 //!
 //! ```
 //! use lab_sync_labware::{labware_type, PlateDefinition};
@@ -32,6 +32,7 @@ pub fn labware_type(slug: &str) -> Option<&'static LabwareType> {
 pub static SCHEMAS: &[(&str, &str)] = &[
     ("common.schema.json", include_str!("../schema/common.schema.json")),
     ("plate.schema.json", include_str!("../schema/plate.schema.json")),
+    ("lid.schema.json", include_str!("../schema/lid.schema.json")),
     ("tube.schema.json", include_str!("../schema/tube.schema.json")),
     ("tube_rack.schema.json", include_str!("../schema/tube_rack.schema.json")),
     ("pipette_tip.schema.json", include_str!("../schema/pipette_tip.schema.json")),

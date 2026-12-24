@@ -53,6 +53,7 @@ test("each result has its own lists", () => {
 
 test("type lookup", () => {
   assert.equal(labwareType("plate").fields.find((f) => f.key === "height_mm").label, "Height (mm)");
+  assert.equal(labwareType("plate_lid").slug, "lid");
   assert.equal(labwareType("nonsense"), undefined);
   for (const t of LABWARE_TYPES) for (const alias of t.aliases) assert.equal(labwareType(alias), t);
 });

@@ -134,6 +134,18 @@ export type FloorFeatureShape =
   | (string & {});
 
 /**
+ * How the lid fits onto a plate, rack or tip box.
+ *
+ * Any other text is allowed too; these are the known values.
+ */
+export type LidType =
+  | "loose"
+  | "snap_on"
+  | "locking"
+  | "hinged"
+  | (string & {});
+
+/**
  * Inside outline of a tube position at the top of the rack, viewed from above.
  *
  * Any other text is allowed too; these are the known values.
@@ -219,8 +231,8 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   height_mm: number | null;
   /**
-   * Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-   * and the empty tip box without tips.
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
    *
    * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
    * loaded assembly mass is available.
@@ -615,8 +627,8 @@ export interface PlateDefinition extends LabwareDefinition {
    */
   lid_included: boolean | null;
   /**
-   * Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
-   * compatible lid may be sold separately.
+   * Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility
+   * is unknown. A compatible lid may be sold separately.
    */
   compatible_lid_ids: string[];
   /**
@@ -952,8 +964,8 @@ export interface TubeDefinition extends LabwareDefinition {
    */
   pcr_inhibitor_free: boolean | null;
   /**
-   * Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-   * and the empty tip box without tips.
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
    *
    * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
    * loaded assembly mass is available.
@@ -1216,8 +1228,8 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   has_lid: boolean | null;
   /**
-   * Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
-   * compatible lid may be sold separately.
+   * Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility
+   * is unknown. A compatible lid may be sold separately.
    */
   compatible_lid_ids: string[];
   /**
@@ -1253,8 +1265,8 @@ export interface TubeRackDefinition extends LabwareDefinition {
    */
   default_grip_offset_mm: number | null;
   /**
-   * Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-   * and the empty tip box without tips.
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
    *
    * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
    * loaded assembly mass is available.
@@ -1492,8 +1504,8 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   has_lid: boolean | null;
   /**
-   * Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A
-   * compatible lid may be sold separately.
+   * Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility
+   * is unknown. A compatible lid may be sold separately.
    */
   compatible_lid_ids: string[];
   /**
@@ -1541,8 +1553,8 @@ export interface PipetteTipBoxDefinition extends LabwareDefinition {
    */
   default_grip_offset_mm: number | null;
   /**
-   * Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-   * and the empty tip box without tips.
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
    *
    * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
    * loaded assembly mass is available.
@@ -1729,13 +1741,154 @@ export interface PipetteTipDefinition extends LabwareDefinition {
    */
   color: string;
   /**
-   * Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes
-   * and the empty tip box without tips.
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
    *
    * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
    * loaded assembly mass is available.
    */
   empty_mass_g: number | null;
+  /**
+   * Revision assigned to this catalog definition independently of the schema package version. Preserve the
+   * original revision text.
+   */
+  definition_revision: string | null;
+  /**
+   * Revision or issue date printed on the source drawing or data sheet. Keep the original text, including any
+   * leading zeros.
+   */
+  source_revision: string | null;
+  /**
+   * Whether the manufacturer itself has confirmed the values in this definition. False means the values were
+   * transcribed or measured by someone else; it does not mean they are wrong.
+   *
+   * Not a statement about the product's own quality certificates.
+   */
+  manufacturer_certified: boolean;
+  /**
+   * Web address of the manufacturer's data sheet, drawing or product page that the values came from.
+   */
+  data_sheet_url: string | null;
+  /**
+   * Web address of a 3D model of the labware, such as a STEP or GLB file.
+   */
+  model_url: string | null;
+}
+
+/**
+ * A cover for a plate, tube rack or tip box. Measure the lid by itself, open side down. The item it covers
+ * lists the lid's name in compatible_lid_ids.
+ */
+export interface LidDefinition extends LabwareDefinition {
+  /**
+   * Company that makes the labware, not the distributor that sells it. Empty if unknown.
+   */
+  manufacturer: string;
+  /**
+   * The manufacturer's own name for the product, as printed on its catalog page or data sheet.
+   */
+  product_name: string;
+  /**
+   * The manufacturer's catalog or order number (SKU) for exactly this item. Variants with different geometry
+   * get their own definition.
+   */
+  part_number: string;
+  /**
+   * Short description of the intended format, such as 96 Well Plate Lid. Use compatible_lid_ids on each item
+   * to record known fits.
+   */
+  labware_format: string;
+  /**
+   * How the cover attaches to the item beneath it. Record ventilation separately.
+   */
+  lid_type: LidType | null;
+  /**
+   * Maximum outside span of the lid along X, parallel to the long side of the item it covers.
+   *
+   * Measured: Measure between the leftmost and rightmost surfaces, including any projecting tabs or hinge
+   * parts.
+   */
+  length_mm: number | null;
+  /**
+   * Maximum outside span of the lid along Y, parallel to the short side of the item it covers.
+   *
+   * Measured: Measure between the backmost and frontmost surfaces, including any projecting tabs or hinge
+   * parts.
+   */
+  width_mm: number | null;
+  /**
+   * Overall height of the lid resting on its own, including any raised stacking rim.
+   *
+   * Measured: Place the lid open side down and measure vertically from its resting plane to its highest
+   * point.
+   *
+   * Not the height of the covered item or the height the lid adds when seated.
+   */
+  height_mm: number | null;
+  /**
+   * Clear span along X inside the lower opening that fits over the covered item.
+   *
+   * Measured: Measure between the inside faces of the left and right walls at the lower rim, midway between
+   * the front and back.
+   */
+  inner_length_mm: number | null;
+  /**
+   * Clear span along Y inside the lower opening that fits over the covered item.
+   *
+   * Measured: Measure between the inside faces of the back and front walls at the lower rim, midway between
+   * the left and right ends.
+   */
+  inner_width_mm: number | null;
+  /**
+   * Depth of the cavity inside the lid at the center of its opening. Internal features elsewhere can reduce
+   * local clearance.
+   *
+   * Measured: Measure vertically from the plane of the lower opening to the inner face of the roof at the
+   * center of the lid.
+   */
+  inner_depth_mm: number | null;
+  /**
+   * Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on
+   * its own, a rack without tubes and a tip box without tips.
+   *
+   * Measured: Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or
+   * loaded assembly mass is available.
+   */
+  empty_mass_g: number | null;
+  /**
+   * Height each additional identical lid adds to a stack of loose lids. Leave unset if the lids cannot be
+   * stacked separately.
+   *
+   * Measured: Measure vertically from the resting plane of one lid to that of the next lid stacked directly
+   * on it, both open side down.
+   *
+   * Not the pitch of a stack of covered plates.
+   */
+  stack_pitch_mm: number | null;
+  /**
+   * Primary material of the lid body, such as polystyrene or polypropylene.
+   */
+  material: string;
+  /**
+   * Color of the lid body as sold, such as clear or black.
+   */
+  color: string;
+  /**
+   * Whether the lid is designed to allow gas exchange through vents or intentional gaps when seated.
+   */
+  vented: boolean | null;
+  /**
+   * Whether the underside has individual rings aligned with the wells to guide condensation.
+   */
+  has_condensation_rings: boolean | null;
+  /**
+   * Whether the manufacturer supplies the lid sterile.
+   */
+  sterile: boolean | null;
+  /**
+   * Whether the manufacturer specifies that the lid can be autoclaved.
+   */
+  is_autoclavable: boolean | null;
   /**
    * Revision assigned to this catalog definition independently of the schema package version. Preserve the
    * original revision text.
@@ -1772,6 +1925,7 @@ export interface DefinitionByType {
   tube_rack: TubeRackDefinition;
   pipette_tip_box: PipetteTipBoxDefinition;
   pipette_tip: PipetteTipDefinition;
+  lid: LidDefinition;
 }
 
 /**

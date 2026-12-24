@@ -1,6 +1,6 @@
 # Labware schema
 
-One definition of the data that describes plates, tubes, racks and pipette tips, published for four languages.
+One schema for plates, lids, tubes, tube racks, pipette tips and tip boxes, published for four languages.
 
 **[Field reference](docs/README.md)**: what every field means and how it is measured, with drawings.
 
@@ -33,6 +33,17 @@ geometry and naming code is left to the apps.
   `mounted_length_head_id`. Leave these measurements unset when the combination is unknown.
 
 See [the example records](fixtures/valid.json) for complete examples of these fields.
+
+### Lids
+
+Give each [lid](docs/lid.md) its own definition. A plate, tube rack or tip box lists the lid's `name` in
+`compatible_lid_ids`. Several products can share the same lid. An empty list means the fit is unknown.
+Whether the item ships with a lid is a separate property.
+
+Measure a loose lid open side down. Its `height_mm` includes the rim that overlaps the item beneath it.
+In the examples, an 8 mm lid fits over a 14.35 mm plate and the assembled height is 16.5 mm.
+Record that measured height as `lidded_height_mm` on the plate. Use the lid's `stack_pitch_mm` for loose
+lids stacked together and the plate's `lidded_stack_pitch_mm` for stacks of covered plates.
 
 ## Changing the schema
 

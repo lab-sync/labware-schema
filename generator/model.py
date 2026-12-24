@@ -12,7 +12,7 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_DIR = ROOT / "schema"
-TYPE_ORDER = ("plate", "tube", "tube_rack", "pipette_tip_box", "pipette_tip")
+TYPE_ORDER = ("plate", "tube", "tube_rack", "pipette_tip_box", "pipette_tip", "lid")
 """Most specific first: a raw record's type is detected by trying them in this order."""
 RECORD_KEYS = ("name", "description")
 """On every record, and kept out of the field tables: apps store them on the record itself."""
@@ -58,7 +58,7 @@ class Field:
 
 @dataclass(frozen=True)
 class LabwareType:
-    """One of the five labware types."""
+    """A labware type and its fields."""
 
     slug: str
     title: str
@@ -192,7 +192,13 @@ def load(directory: Path = SCHEMA_DIR, *, strict: bool = True) -> Model:
     problems: list[str] = []
     types = []
     for slug in TYPE_ORDER:
-        doc = _read(directory, f"{slug}.schema.json")
+        filename = f"{slug}.schema.json"
+        if not (directory / filename).is_file():
+            if strict:
+                raise SchemaError(f"Missing schema for {slug}: {filename}")
+            # A previous release may predate this labware type.
+            continue
+        doc = _read(directory, filename)
         jsonschema.Draft202012Validator.check_schema(doc)
         fields = []
         for key, prop in doc["properties"].items():

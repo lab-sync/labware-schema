@@ -396,7 +396,7 @@ Whether the rack itself, not its tubes, carries a linear barcode.
 
 `compatible_lid_ids` · list of text · Empty list when left out.
 
-Names of compatible lid definitions in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.
+Each entry is the name of a compatible lid definition in the catalog. An empty list means compatibility is unknown. A compatible lid may be sold separately.
 
 ## Handling
 
@@ -418,7 +418,7 @@ Height at which a robot should grip the item: how far the vertical center of the
 
 `empty_mass_g` · number in grams · `null` when not published.
 
-Mass of one empty item in grams, without packaging, liquid, lid or cap. Use the empty rack without tubes and the empty tip box without tips.
+Mass of one empty item in grams. Exclude packaging, contents, caps and separate covers. Weigh a lid on its own, a rack without tubes and a tip box without tips.
 
 **Measured:** Use the published mass of the bare item. Leave unset if only a shipping weight, pack weight or loaded assembly mass is available.
 

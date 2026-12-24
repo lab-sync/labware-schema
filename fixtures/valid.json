@@ -35,6 +35,13 @@
     }
   },
   {
+    "note": "Only a name. Everything else takes its default.",
+    "type": "lid",
+    "record": {
+      "name": "minimal"
+    }
+  },
+  {
     "note": "A 96-well plate with lid, partly known. Null means not published and must survive.",
     "type": "plate",
     "record": {
@@ -80,6 +87,31 @@
       ],
       "stack_pitch_mm": 13.6,
       "lidded_stack_pitch_mm": 15.8
+    }
+  },
+  {
+    "note": "The loose lid referenced by example_96_round. The rim overlaps the plate when seated.",
+    "type": "lid",
+    "record": {
+      "name": "example_lid",
+      "manufacturer": "Example",
+      "part_number": "EX-L96",
+      "labware_format": "96 Well Plate Lid",
+      "lid_type": "loose",
+      "length_mm": 127.4,
+      "width_mm": 85.2,
+      "height_mm": 8.0,
+      "inner_length_mm": 125.8,
+      "inner_width_mm": 83.6,
+      "inner_depth_mm": 6.9,
+      "empty_mass_g": 9.7,
+      "stack_pitch_mm": 6.8,
+      "material": "polystyrene",
+      "color": "clear",
+      "vented": true,
+      "has_condensation_rings": true,
+      "sterile": false,
+      "is_autoclavable": null
     }
   },
   {

@@ -138,6 +138,22 @@
     }
   },
   {
+    "reason": "The standalone lid's inner depth must be numeric.",
+    "type": "lid",
+    "record": {
+      "name": "bad_depth",
+      "inner_depth_mm": "6.9"
+    }
+  },
+  {
+    "reason": "Ventilation is a boolean or null.",
+    "type": "lid",
+    "record": {
+      "name": "bad_vented",
+      "vented": 1
+    }
+  },
+  {
     "reason": "The well opening shape must be text or null.",
     "type": "plate",
     "record": {
