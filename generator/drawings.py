@@ -10,12 +10,15 @@ from .svg import FILL, GREY, LIQUID, SHADE, Drawing
 Labels = Mapping[str, str]
 
 
-def _pads(d: Drawing, left: float, right: float, y: float) -> None:
-    """Gripper pads holding an item at height ``y``."""
-    for x in (left - 14, right):
-        d.rect(x, y - 13, 14, 26, SHADE)
-    d.line(left - 34, y, left - 14, y, GREY, "8 3 2 3")
-    d.line(right + 14, y, right + 34, y, GREY, "8 3 2 3")
+def _grip_markers(d: Drawing, left: float, right: float, y: float) -> None:
+    """Inward chevrons touch the two walls at the measured grip height."""
+    for tip, outward in ((left, -1), (right, 1)):
+        tail = tip + 14 * outward
+        d.poly(
+            [(tail, y - 13), (tip, y), (tail, y + 13), (tail, y + 8), (tip + 5 * outward, y), (tail, y - 8)],
+            SHADE,
+        )
+        d.line(tip + 34 * outward, y, tail, y, GREY, "8 3 2 3")
 
 
 def _body(d: Drawing, x: float, base: float, w: float, skirt: float, top: float, fill: str = FILL) -> None:
@@ -48,7 +51,7 @@ def _plate_side(labels: Labels, name: str, title: str, axis: str) -> Drawing:
     d.h(f"top_of_skirt_{axis}_mm", x + 6, r - 6, 60, skirt)
     d.h(f"{axis}_mm", x, r, 375, base, side="below")
     if axis == "length":
-        _pads(d, x + 26, r - 26, 225)
+        _grip_markers(d, x + 26, r - 26, 225)
         d.v("default_grip_offset_mm", 225, base, 185, x - 5, x, side="left")
         d.v("skirt_height_mm", skirt, base, 655, r - 6, r)
         d.v("height_mm", top, base, 740, r - 30, r)
@@ -285,7 +288,7 @@ def _plate_lids(labels: Labels) -> Drawing:
     for x in (190, 560):
         _body(d, x, base, 170, skirt, top)
     _lid(d, 213, 124, top - 8, top + 24)
-    _pads(d, 213, 337, 178)
+    _grip_markers(d, 213, 337, 178)
     d.v("lidded_height_mm", top - 8, base, 400, 337, 360)
     d.v("default_lid_grip_offset_mm", 178, base, 135, 180, 190, side="left")
     _lid(d, 583, 124, top - 8, top + 24, dash=True)
@@ -376,7 +379,7 @@ def _rack_side(labels: Labels) -> Drawing:
     d.line(445, top, 445, base, GREY, "10 3 2 3")
     d.poly([(x + 6, 185), (x + 6, 100), (r - 6, 100), (r - 6, 185)], "none", dash=True, closed=False)
     d.text(330, 118, "lid (dashed)", color=GREY)
-    _pads(d, x + 14, r - 14, 225)
+    _grip_markers(d, x + 14, r - 14, 225)
     d.v("default_grip_offset_mm", 225, base, 195, x - 16, x, side="left")
     d.h("hole_diameter_mm", 485, 525, 140, top)
     d.v("hole_depth_mm", top, 280, 475, 485, side="left")
@@ -469,7 +472,7 @@ def _box_side(labels: Labels) -> Drawing:
     d.line(450, top - 10, 450, base, GREY, "10 3 2 3")
     d.poly([(x + 6, 240), (x + 6, 110), (r - 6, 110), (r - 6, 240)], "none", dash=True, closed=False)
     d.text(330, 128, "lid (dashed)", color=GREY)
-    _pads(d, x + 14, r - 14, 285)
+    _grip_markers(d, x + 14, r - 14, 285)
     d.v("default_grip_offset_mm", 285, base, 195, x - 16, x, side="left")
     d.v("tip_protrusion_mm", tips, top, 235, 287, x + 14, side="left")
     d.h("hole_diameter_mm", 476, 504, 190, top)

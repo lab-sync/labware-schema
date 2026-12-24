@@ -6,10 +6,10 @@
 <path d="M190 285 L196 250 L212 250 L220 170 L330 170 L338 250 L354 250 L360 285Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M560 285 L566 250 L582 250 L590 170 L700 170 L708 250 L724 250 L730 285Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M213 194 L213 162 L337 162 L337 194 L332 194 L332 167 L218 167 L218 194Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M199 165 L213 165 L213 191 L199 191Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M337 165 L351 165 L351 191 L337 191Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M199 165 L213 178 L199 191 L199 186 L208 178 L199 170Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M179 178 L199 178" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
-<path d="M351 178 L371 178" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
+<path d="M351 165 L337 178 L351 191 L351 186 L342 178 L351 170Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M371 178 L351 178" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
 <g data-field="lidded_height_mm">
 <path d="M340 162 L405 162" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M363 285 L405 285" stroke="#93c5fd" stroke-width="1" fill="none"/>

@@ -36,10 +36,10 @@
 <polygon points="620,375 612,378 612,372" fill="#1d4ed8"/>
 <text x="430" y="391" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Length</text>
 </g>
-<path d="M252 212 L266 212 L266 238 L252 238Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M594 212 L608 212 L608 238 L594 238Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M252 212 L266 225 L252 238 L252 233 L261 225 L252 217Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M232 225 L252 225" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
-<path d="M608 225 L628 225" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
+<path d="M608 212 L594 225 L608 238 L608 233 L599 225 L608 217Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M628 225 L608 225" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
 <g data-field="default_grip_offset_mm">
 <path d="M232 225 L180 225" stroke="#93c5fd" stroke-width="1" fill="none"/>
 <path d="M237 335 L180 335" stroke="#93c5fd" stroke-width="1" fill="none"/>
