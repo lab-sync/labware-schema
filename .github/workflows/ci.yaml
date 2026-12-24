@@ -162,7 +162,7 @@ jobs:
         run: cargo +stable package --allow-dirty
 
   passed:
-    name: All checks passed
+    name: required-check # the name the branch rules for main ask for
     if: always()
     needs: [schema, python, typescript, csharp, rust]
     runs-on: ubuntu-24.04
