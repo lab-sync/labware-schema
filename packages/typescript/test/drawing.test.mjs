@@ -73,6 +73,20 @@ test("a semi-skirt that drops nothing is no skirt", () => {
   assert.ok(assumedFields("plate", plate, "front").includes("semi_skirt_drop_mm"));
 });
 
+test("layers of tips stack under the top deck", () => {
+  const box = { name: "x", container_format: "stacked_tips", tip_deck_height_mm: 60, height_mm: 70 };
+  const one = drawLabware("pipette_tip_box", { ...box, tip_layer_count: 1 }, "cross-section");
+  const three = drawLabware("pipette_tip_box", { ...box, tip_layer_count: 3, layer_pitch_mm: 18.5 }, "cross-section");
+  // A sheet of the same height: nothing is drawn above the height the record gives.
+  assert.equal(three.split(' height="')[1].split('"')[0], one.split(' height="')[1].split('"')[0]);
+  assert.ok(three.length > one.length);
+  assert.ok(three.includes('data-field="layer_pitch_mm"'));
+  // A layer that would sit under the floor is left out.
+  const deep = drawLabware("pipette_tip_box", { ...box, tip_layer_count: 12, layer_pitch_mm: 18.5 }, "cross-section");
+  const four = drawLabware("pipette_tip_box", { ...box, tip_layer_count: 4, layer_pitch_mm: 18.5 }, "cross-section");
+  assert.equal(deep, four);
+});
+
 test("a big grid shares its style", () => {
   const grid = { rows: 32, columns: 48, row_pitch_mm: 2.25, column_pitch_mm: 2.25, a1_center_x_mm: 11.005, a1_center_y_mm: 7.865 };
   const svg = drawLabware("plate", { name: "x", ...grid, well_opening_shape: "square", well_length_mm: 1.7 }, "top");

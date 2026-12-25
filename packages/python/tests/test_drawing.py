@@ -151,6 +151,20 @@ def test_a_semi_skirt_that_drops_nothing_is_no_skirt() -> None:
     assert "semi_skirt_drop_mm" in labware.assumed_fields("plate", plate, "front")
 
 
+def test_layers_of_tips_stack_under_the_top_deck() -> None:
+    box = {"name": "x", "container_format": "stacked_tips", "tip_deck_height_mm": 60, "height_mm": 70}
+    one = labware.draw_labware("pipette_tip_box", box | {"tip_layer_count": 1}, "cross-section")
+    three = labware.draw_labware("pipette_tip_box", box | {"tip_layer_count": 3, "layer_pitch_mm": 18.5}, "cross-section")
+    # A sheet of the same height: nothing is drawn above the height the record gives.
+    assert three.split(' height="')[1].split('"')[0] == one.split(' height="')[1].split('"')[0]
+    assert len(three) > len(one)
+    assert 'data-field="layer_pitch_mm"' in three
+    # A layer that would sit under the floor is left out.
+    deep = labware.draw_labware("pipette_tip_box", box | {"tip_layer_count": 12, "layer_pitch_mm": 18.5}, "cross-section")
+    four = labware.draw_labware("pipette_tip_box", box | {"tip_layer_count": 4, "layer_pitch_mm": 18.5}, "cross-section")
+    assert deep == four
+
+
 def test_a_big_grid_shares_its_style() -> None:
     record = {"name": "x", "rows": 32, "columns": 48, "row_pitch_mm": 2.25, "column_pitch_mm": 2.25}
     record |= {"a1_center_x_mm": 11.005, "a1_center_y_mm": 7.865, "well_opening_shape": "square", "well_length_mm": 1.7}

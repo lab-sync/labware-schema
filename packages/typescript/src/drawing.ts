@@ -2345,16 +2345,18 @@ function boxCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canva
   c.rect(
     (step + wall) * s, -(deck - wall) * s, (length - 2 * step - 2 * wall) * s, (deck - 2 * wall) * s, "cavity", 1.0
   );
+  // The deck and the height are the top layer's, so the other layers sit under it, lowest drawn first.
   let layer = layers - 1;
   while (layer >= 0) {
-    const up = layer * (pitch !== null ? pitch : 0.0);
-    for (const x of seated) {
+    const down = layer * (pitch !== null ? pitch : 0.0);
+    const low = Math.min(reach, deck - down - WALL);
+    for (const x of low > 0 ? seated : []) {
       const r = hole / 2 * s;
       if (layer > 0) {
-        c.poly([[x - r - 6, -(deck + up) * s], [x + r + 6, -(deck + up) * s]], "none", 1.2, false, false);
+        c.poly([[x - r - 6, -(deck - down) * s], [x + r + 6, -(deck - down) * s]], "none", 1.2, false, false);
       }
-      c.poly([[x - r - 1.5, -(height + up) * s], [x + r + 1.5, -(height + up) * s], [x + r, -(deck + up) * s],
-              [x + 1.2, -(deck + up - reach) * s], [x - 1.2, -(deck + up - reach) * s], [x - r, -(deck + up) * s]],
+      c.poly([[x - r - 1.5, -(height - down) * s], [x + r + 1.5, -(height - down) * s], [x + r, -(deck - down) * s],
+              [x + 1.2, -(deck - down - low) * s], [x - 1.2, -(deck - down - low) * s], [x - r, -(deck - down) * s]],
              "cavity", 0.8);
     }
     layer -= 1;
@@ -2375,8 +2377,8 @@ function boxCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canva
   c.h("a1_center_x_mm", 0, first, 0, -height * s, "top", "left");
   c.h("length_mm", 0, size, 0, 0, "bottom");
   c.v("tip_protrusion_mm", -height * s, -deck * s, first, 0, "left");
-  if (layers > 1 && pitch !== null) {
-    c.v("layer_pitch_mm", -(deck + pitch) * s, -deck * s, first, 0, "left");
+  if (layers > 1 && pitch !== null && pitch < deck) {
+    c.v("layer_pitch_mm", -deck * s, -(deck - pitch) * s, step * s, first - hole / 2 * s - 6, "left");
   }
   c.v("hole_depth_mm", -deck * s, -(deck - reach) * s, last, size, "right");
   if (flange > 0) {

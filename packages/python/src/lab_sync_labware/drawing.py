@@ -1949,15 +1949,17 @@ def _box_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     c.rect(
         (step + wall) * s, -(deck - wall) * s, (length - 2 * step - 2 * wall) * s, (deck - 2 * wall) * s, "cavity", 1.0
     )
+    # The deck and the height are the top layer's, so the other layers sit under it, lowest drawn first.
     layer = layers - 1
     while layer >= 0:
-        up = layer * (pitch if pitch is not None else 0.0)
-        for x in seated:
+        down = layer * (pitch if pitch is not None else 0.0)
+        low = min(reach, deck - down - _WALL)
+        for x in seated if low > 0 else []:
             r = hole / 2 * s
             if layer > 0:
-                c.poly([(x - r - 6, -(deck + up) * s), (x + r + 6, -(deck + up) * s)], "none", 1.2, False, False)
-            c.poly([(x - r - 1.5, -(height + up) * s), (x + r + 1.5, -(height + up) * s), (x + r, -(deck + up) * s),
-                    (x + 1.2, -(deck + up - reach) * s), (x - 1.2, -(deck + up - reach) * s), (x - r, -(deck + up) * s)],
+                c.poly([(x - r - 6, -(deck - down) * s), (x + r + 6, -(deck - down) * s)], "none", 1.2, False, False)
+            c.poly([(x - r - 1.5, -(height - down) * s), (x + r + 1.5, -(height - down) * s), (x + r, -(deck - down) * s),
+                    (x + 1.2, -(deck - down - low) * s), (x - 1.2, -(deck - down - low) * s), (x - r, -(deck - down) * s)],
                    "cavity", 0.8)  # fmt: skip
         layer -= 1
     if lidded is not None and lidded > height:
@@ -1974,8 +1976,8 @@ def _box_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     c.h("a1_center_x_mm", 0, first, 0, -height * s, "top", "left")
     c.h("length_mm", 0, size, 0, 0, "bottom")
     c.v("tip_protrusion_mm", -height * s, -deck * s, first, 0, "left")
-    if layers > 1 and pitch is not None:
-        c.v("layer_pitch_mm", -(deck + pitch) * s, -deck * s, first, 0, "left")
+    if layers > 1 and pitch is not None and pitch < deck:
+        c.v("layer_pitch_mm", -deck * s, -(deck - pitch) * s, step * s, first - hole / 2 * s - 6, "left")
     c.v("hole_depth_mm", -deck * s, -(deck - reach) * s, last, size, "right")
     if flange > 0:
         c.v("flange_height_mm", -flange * s, 0, size, size, "right")
