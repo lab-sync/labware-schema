@@ -47,3 +47,4 @@ export function withDefaults<T extends LabwareTypeSlug>(
   checkReferences(type, result);
   return result;
 }
+export * from "./drawing.js";

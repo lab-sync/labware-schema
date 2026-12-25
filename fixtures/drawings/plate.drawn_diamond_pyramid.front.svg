@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761.68 214.86" width="761.68" height="214.86" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="plate" data-view="front" data-assumed="notch_depth_mm well_bottom_edge_length_mm well_bottom_edge_width_mm well_wall_thickness_mm">
+<title>Plate drawn_diamond_pyramid: front</title>
+<rect width="761.68" height="214.86" fill="#ffffff"/>
+<g transform="translate(164.2 96.86)">
+<path d="M-60 0 L500 0" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<g fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round">
+<path d="M33.85 -48.22 L33.85 -31 L41.78 -17.56 L49.7 -31 L49.7 -48.22Z"/>
+<path d="M49.35 -48.22 L49.35 -31 L57.27 -17.56 L65.19 -31 L65.19 -48.22Z"/>
+<path d="M64.85 -48.22 L64.85 -31 L72.77 -17.56 L80.69 -31 L80.69 -48.22Z"/>
+<path d="M80.35 -48.22 L80.35 -31 L88.27 -17.56 L96.19 -31 L96.19 -48.22Z"/>
+<path d="M95.85 -48.22 L95.85 -31 L103.77 -17.56 L111.69 -31 L111.69 -48.22Z"/>
+<path d="M111.34 -48.22 L111.34 -31 L119.26 -17.56 L127.19 -31 L127.19 -48.22Z"/>
+<path d="M126.84 -48.22 L126.84 -31 L134.76 -17.56 L142.68 -31 L142.68 -48.22Z"/>
+<path d="M142.34 -48.22 L142.34 -31 L150.26 -17.56 L158.18 -31 L158.18 -48.22Z"/>
+<path d="M157.84 -48.22 L157.84 -31 L165.76 -17.56 L173.68 -31 L173.68 -48.22Z"/>
+<path d="M173.33 -48.22 L173.33 -31 L181.26 -17.56 L189.18 -31 L189.18 -48.22Z"/>
+<path d="M188.83 -48.22 L188.83 -31 L196.75 -17.56 L204.67 -31 L204.67 -48.22Z"/>
+<path d="M204.33 -48.22 L204.33 -31 L212.25 -17.56 L220.17 -31 L220.17 -48.22Z"/>
+<path d="M219.83 -48.22 L219.83 -31 L227.75 -17.56 L235.67 -31 L235.67 -48.22Z"/>
+<path d="M235.33 -48.22 L235.33 -31 L243.25 -17.56 L251.17 -31 L251.17 -48.22Z"/>
+<path d="M250.82 -48.22 L250.82 -31 L258.74 -17.56 L266.67 -31 L266.67 -48.22Z"/>
+<path d="M266.32 -48.22 L266.32 -31 L274.24 -17.56 L282.16 -31 L282.16 -48.22Z"/>
+<path d="M281.82 -48.22 L281.82 -31 L289.74 -17.56 L297.66 -31 L297.66 -48.22Z"/>
+<path d="M297.32 -48.22 L297.32 -31 L305.24 -17.56 L313.16 -31 L313.16 -48.22Z"/>
+<path d="M312.81 -48.22 L312.81 -31 L320.74 -17.56 L328.66 -31 L328.66 -48.22Z"/>
+<path d="M328.31 -48.22 L328.31 -31 L336.23 -17.56 L344.15 -31 L344.15 -48.22Z"/>
+<path d="M343.81 -48.22 L343.81 -31 L351.73 -17.56 L359.65 -31 L359.65 -48.22Z"/>
+<path d="M359.31 -48.22 L359.31 -31 L367.23 -17.56 L375.15 -31 L375.15 -48.22Z"/>
+<path d="M374.81 -48.22 L374.81 -31 L382.73 -17.56 L390.65 -31 L390.65 -48.22Z"/>
+<path d="M390.3 -48.22 L390.3 -31 L398.22 -17.56 L406.15 -31 L406.15 -48.22Z"/>
+<path d="M3.03 -27.55 L3.03 -51.66 L436.97 -51.66 L436.97 -27.55Z"/>
+</g>
+<path d="M436.97 -51.66 L423.19 -51.66 L423.19 -27.55 L436.97 -27.55Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<g data-field="semi_skirt_drop_mm"><path d="M0.03 -51.66 L-80 -51.66" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M0.03 -27.55 L-80 -27.55" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="height_mm"><path d="M439.97 -51.66 L520 -51.66" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 0 L520 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="top_of_plate_length_mm"><path d="M3.03 -54.66 L3.03 -71.66" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M436.97 -54.66 L436.97 -71.66" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="length_mm"><path d="M0 3 L0 47" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M440 3 L440 47" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<text x="500" y="14" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<g data-field="semi_skirt_drop_mm"><path d="M-76 -65.66 L-76 -13.55" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-76,-51.66 -73,-59.66 -79,-59.66" fill="#1d4ed8"/><polygon points="-76,-27.55 -79,-19.55 -73,-19.55" fill="#1d4ed8"/><text x="-83" y="-43.11" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Semi-Skirt</text><text x="-83" y="-28.11" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Drop 7</text></g>
+<g data-field="height_mm"><path d="M516 -51.66 L516 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="516,-51.66 513,-43.66 519,-43.66" fill="#1d4ed8"/><polygon points="516,0 519,-8 513,-8" fill="#1d4ed8"/><text x="523" y="-21.83" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Height 15</text></g>
+<g data-field="top_of_plate_length_mm"><path d="M3.03 -67.66 L436.97 -67.66" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="3.03,-67.66 11.03,-70.66 11.03,-64.66" fill="#1d4ed8"/><polygon points="436.97,-67.66 428.97,-64.66 428.97,-70.66" fill="#1d4ed8"/><text x="220" y="-72.66" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Top of Plate Length 126</text></g>
+<g data-field="length_mm"><path d="M0 43 L440 43" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="0,43 8,40 8,46" fill="#1d4ed8"/><polygon points="440,43 432,46 432,40" fill="#1d4ed8"/><text x="220" y="38" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Length 127.76</text></g>
+</g>
+<text x="14" y="167.86" fill="#6b7280">From the front. Dimensions in mm.</text>
+<text x="14" y="182.86" fill="#b45309">Not published, drawn with typical values: Notch Depth, Well Bottom Edge Length, Well Bottom Edge Width, Well</text>
+<text x="14" y="197.86" fill="#b45309">Wall Thickness.</text>
+</svg>

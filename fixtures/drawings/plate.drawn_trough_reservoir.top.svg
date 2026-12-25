@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 685.16 474.79" width="685.16" height="474.79" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="plate" data-view="top" data-assumed="skirt_above_flange_length_mm skirt_above_flange_width_mm top_of_flange_length_mm top_of_flange_width_mm top_of_plate_length_mm top_of_plate_width_mm">
+<title>Plate drawn_trough_reservoir: top</title>
+<rect width="685.16" height="474.79" fill="#ffffff"/>
+<g transform="translate(134.24 79.4)">
+<rect x="0" y="0" width="440" height="294.39" rx="10.95" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M4.3 4.3 L435.7 4.3 L435.7 290.08 L18.08 290.08 L4.3 276.31Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M5.17 5.17 L434.83 5.17 L434.83 289.22 L18.94 289.22 L5.17 275.45Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M18.94 289.22 L5.17 275.45" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" data-field="sw_corner_notch"/>
+<path d="M10.33 10.33 L429.67 10.33 L429.67 284.06 L10.33 284.06Z" fill="none" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<g fill="#ffffff" stroke="#1f2937" stroke-width="1" stroke-linejoin="round">
+<path d="M35.4 24.59 L63.64 24.59 L63.64 269.8 L35.4 269.8Z"/>
+<path d="M66.4 24.59 L94.64 24.59 L94.64 269.8 L66.4 269.8Z"/>
+<path d="M97.4 24.59 L125.64 24.59 L125.64 269.8 L97.4 269.8Z"/>
+<path d="M128.39 24.59 L156.63 24.59 L156.63 269.8 L128.39 269.8Z"/>
+<path d="M159.39 24.59 L187.63 24.59 L187.63 269.8 L159.39 269.8Z"/>
+<path d="M190.38 24.59 L218.62 24.59 L218.62 269.8 L190.38 269.8Z"/>
+<path d="M221.38 24.59 L249.62 24.59 L249.62 269.8 L221.38 269.8Z"/>
+<path d="M252.37 24.59 L280.61 24.59 L280.61 269.8 L252.37 269.8Z"/>
+<path d="M283.37 24.59 L311.61 24.59 L311.61 269.8 L283.37 269.8Z"/>
+<path d="M314.36 24.59 L342.6 24.59 L342.6 269.8 L314.36 269.8Z"/>
+<path d="M345.36 24.59 L373.6 24.59 L373.6 269.8 L345.36 269.8Z"/>
+<path d="M376.36 24.59 L404.6 24.59 L404.6 269.8 L376.36 269.8Z"/>
+</g>
+<g data-field="a1_center_y_mm"><path d="M-3 0 L-33.72 0" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M32.4 147.19 L-33.72 147.19" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="width_mm"><path d="M443 0 L460 0" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 294.39 L460 294.39" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="column_pitch_mm"><path d="M49.52 21.59 L49.52 -37.2" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M80.52 21.59 L80.52 -37.2" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="a1_center_x_mm"><path d="M0 -3 L0 -63.2" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M49.52 21.59 L49.52 -63.2" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="length_mm"><path d="M0 297.39 L0 324.39" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M440 297.39 L440 324.39" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<text x="49.52" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="80.52" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="111.52" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="142.51" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="173.51" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="204.5" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="235.5" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">7</text>
+<text x="266.49" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="297.49" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">9</text>
+<text x="328.48" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="359.48" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">11</text>
+<text x="390.48" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="-7" y="151.19" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A</text>
+<g data-field="a1_center_y_mm"><path d="M-29.72 0 L-29.72 147.19" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-29.72,0 -32.72,8 -26.72,8" fill="#1d4ed8"/><polygon points="-29.72,147.19 -26.72,139.19 -32.72,139.19" fill="#1d4ed8"/><text x="-36.72" y="70.1" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A1 Center Y</text><text x="-36.72" y="85.1" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">42.74</text></g>
+<g data-field="width_mm"><path d="M456 0 L456 294.39" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="456,0 453,8 459,8" fill="#1d4ed8"/><polygon points="456,294.39 459,286.39 453,286.39" fill="#1d4ed8"/><text x="463" y="151.19" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Width 85.48</text></g>
+<g data-field="column_pitch_mm"><path d="M49.52 -33.2 L80.52 -33.2" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="49.52,-33.2 57.52,-36.2 57.52,-30.2" fill="#1d4ed8"/><polygon points="80.52,-33.2 72.52,-30.2 72.52,-36.2" fill="#1d4ed8"/><text x="86.52" y="-29.2" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Column Pitch 9</text></g>
+<g data-field="a1_center_x_mm"><path d="M0 -59.2 L49.52 -59.2" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="0,-59.2 8,-62.2 8,-56.2" fill="#1d4ed8"/><polygon points="49.52,-59.2 41.52,-56.2 41.52,-62.2" fill="#1d4ed8"/><text x="-6" y="-55.2" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A1 Center X 14.38</text></g>
+<g data-field="length_mm"><path d="M0 320.39 L440 320.39" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="0,320.39 8,317.39 8,323.39" fill="#1d4ed8"/><polygon points="440,320.39 432,323.39 432,317.39" fill="#1d4ed8"/><text x="220" y="315.39" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Length 127.76</text></g>
+</g>
+<text x="14" y="427.79" fill="#6b7280">From above, row A at the back. Dimensions in mm.</text>
+<text x="14" y="442.79" fill="#b45309">Not published, drawn with typical values: Skirt Above Flange Length, Skirt Above Flange Width,</text>
+<text x="14" y="457.79" fill="#b45309">Top of Flange Length, Top of Flange Width, Top of Plate Length, Top of Plate Width.</text>
+</svg>

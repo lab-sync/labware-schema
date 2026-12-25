@@ -34,6 +34,24 @@ The plate's `reference_lid_name` identifies the lid used for assembled measureme
 Measure `default_grip_offset_mm` on the loose lid from its own resting plane. Measure the plate's
 `default_lid_grip_offset_mm` from the plate's resting plane with that lid seated.
 
+## Drawings
+
+`draw_labware` draws a record as SVG, to scale, with a dimension line for every size the record has.
+
+```python
+from lab_sync_labware import DRAWING_VIEWS, assumed_fields, draw_labware
+
+svg = draw_labware("plate", plate, "cross-section")              # a model or a plain dict
+DRAWING_VIEWS["plate"]  # ("top", "front", "side", "cross-section", "well-cross-section", "stacked")
+draw_labware("plate", plate, "front", theme="dark", assume={"flange_height_mm": 5.0})
+assumed_fields("plate", plate, "front")                          # the sizes it had to stand in for
+```
+
+A size the record leaves out is drawn with a typical value, given no dimension, named in a note under the
+drawing and listed in `data-assumed` on the `<svg>`. Each dimension is a group marked `data-field="<key>"`.
+The TypeScript package draws the same record to the same text. See
+[Drawing labware](https://github.com/lab-sync/labware-schema#drawing-labware).
+
 Also included: `VOCABULARIES` (known values and their meaning), `REFERENCE_POINTS`, constants such as
 `FOOTPRINT_LENGTH_MM`, `WELL_GRIDS`, and `load_schema("plate.schema.json")` for the JSON Schema.
 Fields the package does not know are kept.

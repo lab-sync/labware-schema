@@ -16,8 +16,10 @@ consistently. We welcome community contributions: see the [contribution guide](C
 | Rust 1.82+ | [`lab-sync-labware`](packages/rust) | `cargo add lab-sync-labware` |
 
 Each package holds the same things: a class per labware type, a table describing every field (label, unit, definition,
-measurement), the known values of the categorical fields, shared constants, and the schema files themselves. Drawing,
-geometry and naming code is left to the apps.
+measurement), the known values of the categorical fields, shared constants, and the schema files themselves.
+
+The Python and TypeScript packages also [draw any record as SVG](#drawing-labware), to scale and with its
+dimensions. Geometry (CAD) and naming code is left to the apps.
 
 ## Describing labware
 
@@ -123,6 +125,72 @@ Record each lid's corner notches independently. Look down at the seated lid with
 even when the source drawing shows the underside. `notch_depth_mm` runs down from the top of the lid.
 The example plate has a notch at A1 and its lid has four uncut corners.
 
+## Drawing labware
+
+The Python and TypeScript packages turn a record into dimensioned SVG drawings, to scale. Both give exactly the
+same text for the same record, so a server and a browser can draw the same picture.
+
+![A 96-well plate cut along its length, with its dimensions](fixtures/drawings/plate.example_96_round.cross-section.svg)
+
+```python
+from lab_sync_labware import DRAWING_VIEWS, draw_labware
+
+svg = draw_labware("plate", record, "cross-section")   # a model or a plain dict
+DRAWING_VIEWS["plate"]  # ("top", "front", "side", "cross-section", "well-cross-section", "stacked")
+```
+
+```ts
+import { DRAWING_VIEWS, drawLabware } from "@lab-sync/labware";
+
+const svg = drawLabware("plate", record, "cross-section");
+```
+
+| Labware type | Views |
+|---|---|
+| `plate` | `top`, `front`, `side`, `cross-section`, `well-cross-section`, `stacked` |
+| `lid` | `top`, `cross-section` |
+| `tube` | `cross-section` |
+| `tube_rack` | `top`, `cross-section` |
+| `pipette_tip` | `cross-section` |
+| `pipette_tip_box` | `top`, `cross-section` |
+
+Leave the view out to get the first one. Each call returns one whole SVG document with nothing to load: no
+scripts, no fonts, no links.
+
+**A drawing shows what the record says.** Every dimension line carries the field's label and the record's own
+value. A field the record leaves out gets no dimension line.
+
+**What is missing is said, not hidden.** Where the drawing needs a size the record does not have, a typical one
+stands in. A note under the drawing names those fields, and `assumed_fields("plate", record, view)`
+(`assumedFields` in TypeScript) lists them. An optional feature the record says nothing about, such as a corner
+notch, a chimney or a lid, is left out.
+
+| Option | Does |
+|---|---|
+| `theme` | `"light"` (the default), `"dark"`, or a mapping that replaces some colors of the light theme. `THEMES` holds both, by role: `background`, `ink`, `body`, `flange`, `shade`, `cavity`, `lid`, `accent`, `dim`, `ext`, `grey`, `note` |
+| `assume` | Your own stand-ins by field key, such as `{"flange_height_mm": 5.0}`, used where the record has no value. The field is still reported as assumed |
+
+In Python these are keyword arguments. In TypeScript they are the fourth argument:
+`drawLabware("plate", record, "front", { theme: "dark", assume: { flange_height_mm: 5 } })`.
+
+The SVG is marked up so that an app can work with it:
+
+| In the SVG | Holds |
+|---|---|
+| `data-labware`, `data-view` on `<svg>` | The labware type and the view |
+| `data-assumed` on `<svg>` | The keys of the fields a stand-in was drawn for, separated by spaces |
+| `data-field="height_mm"` on a `<g>` | One field's dimension line, arrows and label. Its extension lines are a second group with the same key. Style these to highlight a field, or find them to scroll it into view |
+| `data-field` on a shape | A feature that is a field of its own, such as `nw_corner_notch` |
+
+Colors are attributes, not a style sheet, so a drawing looks the same as a file, in an `<img>` and inline. A CSS
+rule on the page overrides them.
+
+The drawing code is one file per language with no dependencies: [`drawing.py`](packages/python/src/lab_sync_labware/drawing.py)
+and [`drawing.ts`](packages/typescript/src/drawing.ts). The C# and Rust packages do not draw.
+
+These are not the drawings in the [field reference](docs/README.md). Those explain what each field means on an
+ideal item and are made by `generator/drawings.py`. These show one record.
+
 ## Changing the schema
 
 Edit the files in `schema/`, never the generated ones. Then:
@@ -158,6 +226,7 @@ A field definition is ordinary JSON Schema plus these keywords:
 | `x-inferable` | optional | A drawing may stand in its own value when this one is missing |
 
 Every new distance must also appear in a drawing (`generator/drawings.py`). The tests fail otherwise.
+To have records show it too, add it to the [record drawings](CONTRIBUTING.md#changing-the-record-drawings).
 
 ### Rules
 

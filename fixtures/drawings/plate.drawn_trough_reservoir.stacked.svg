@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 522" width="668" height="522" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="plate" data-view="stacked" data-assumed="deck_thickness_mm notch_depth_mm skirt_above_flange_length_mm skirt_above_flange_width_mm stack_pitch_mm top_of_flange_length_mm top_of_flange_width_mm top_of_plate_length_mm top_of_plate_width_mm">
+<title>Plate drawn_trough_reservoir: stacked</title>
+<rect width="668" height="522" fill="#ffffff"/>
+<g transform="translate(168.4 434)">
+<path d="M-30 0 L444.68 0" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M4.06 -285.3 L4.87 -420 L409.81 -420 L410.62 -285.3Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 -277.19 L0.41 -285.3 L414.27 -285.3 L414.68 -277.19Z" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M4.87 -420 L17.85 -420 L17.85 -285.3 L4.06 -285.3Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M4.06 -146.71 L4.87 -281.41 L409.81 -281.41 L410.62 -146.71Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 -138.59 L0.41 -146.71 L414.27 -146.71 L414.68 -138.59Z" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M4.87 -281.41 L17.85 -281.41 L17.85 -146.71 L4.06 -146.71Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M4.06 -8.11 L4.87 -142.81 L409.81 -142.81 L410.62 -8.11Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 0 L0.41 -8.11 L414.27 -8.11 L414.68 0Z" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M4.87 -142.81 L17.85 -142.81 L17.85 -8.11 L4.06 -8.11Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<g data-field="height_mm"><path d="M1.87 -420 L-50 -420" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-3 -277.19 L-50 -277.19" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<text x="444.68" y="14" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<g data-field="height_mm"><path d="M-46 -420 L-46 -277.19" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-46,-420 -49,-412 -43,-412" fill="#1d4ed8"/><polygon points="-46,-277.19 -43,-285.19 -49,-285.19" fill="#1d4ed8"/><text x="-53" y="-344.59" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Height 44</text></g>
+</g>
+<text x="14" y="475" fill="#6b7280">Three plates, no lids. Dimensions in mm.</text>
+<text x="14" y="490" fill="#b45309">Not published, drawn with typical values: Deck Thickness, Notch Depth, Skirt Above Flange</text>
+<text x="14" y="505" fill="#b45309">Length, Skirt Above Flange Width, Stack Pitch, Top of Flange Length and 3 more.</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900.88 297.24" width="900.88" height="297.24" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="tube_rack" data-view="cross-section" data-assumed="a1_center_x_mm a1_center_y_mm column_pitch_mm flange_height_mm length_mm row_pitch_mm width_mm">
+<title>Tube rack example_rack: cross-section</title>
+<rect width="900.88" height="297.24" fill="#ffffff"/>
+<g transform="translate(209.08 224.24)">
+<path d="M-60 0 L500 0" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M0 0 L0 -8.3 L5.17 -8.3 L5.17 -96.43 L434.83 -96.43 L434.83 -8.3 L440 -8.3 L440 0Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<g fill="#ffffff" stroke="#1f2937" stroke-width="1" stroke-linejoin="round">
+<path d="M35.06 -96.43 L35.06 -19.29 L63.99 -19.29 L63.99 -96.43"/>
+<path d="M66.06 -96.43 L66.06 -19.29 L94.98 -19.29 L94.98 -96.43"/>
+<path d="M97.05 -96.43 L97.05 -19.29 L125.98 -19.29 L125.98 -96.43"/>
+<path d="M128.05 -96.43 L128.05 -19.29 L156.98 -19.29 L156.98 -96.43"/>
+<path d="M159.04 -96.43 L159.04 -19.29 L187.97 -19.29 L187.97 -96.43"/>
+<path d="M190.04 -96.43 L190.04 -19.29 L218.97 -19.29 L218.97 -96.43"/>
+<path d="M221.03 -96.43 L221.03 -19.29 L249.96 -19.29 L249.96 -96.43"/>
+<path d="M252.03 -96.43 L252.03 -19.29 L280.96 -19.29 L280.96 -96.43"/>
+<path d="M283.02 -96.43 L283.02 -19.29 L311.95 -19.29 L311.95 -96.43"/>
+<path d="M314.02 -96.43 L314.02 -19.29 L342.95 -19.29 L342.95 -96.43"/>
+<path d="M345.02 -96.43 L345.02 -19.29 L373.94 -19.29 L373.94 -96.43"/>
+<path d="M376.01 -96.43 L376.01 -19.29 L404.94 -19.29 L404.94 -96.43"/>
+</g>
+<path d="M36.09 -167.72 L36.09 -5.85 L49.52 -19.29 L62.96 -5.85 L62.96 -167.72Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M34.59 -178.74 L64.46 -178.74 L64.46 -162.72 L34.59 -162.72Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M3 -82.43 L3 -188.04 L437 -188.04 L437 -82.43" fill="none" stroke="#1f2937" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<g data-field="seated_cap_top_z_mm"><path d="M33.09 -178.74 L-98 -178.74" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-3 0 L-98 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="seated_rim_z_mm"><path d="M33.09 -167.72 L-80 -167.72" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-3 0 L-80 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="tube_protrusion_mm"><path d="M65.96 -178.74 L538 -178.74" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 -96.43 L538 -96.43" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="lidded_height_mm"><path d="M440 -188.04 L574 -188.04" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 0 L574 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="hole_depth_mm"><path d="M407.94 -96.43 L520 -96.43" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 -19.29 L520 -19.29" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="height_mm"><path d="M437.83 -96.43 L556 -96.43" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 0 L556 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="hole_opening_length_mm"><path d="M376.01 -99.43 L376.01 -208.04" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M404.94 -99.43 L404.94 -208.04" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<text x="500" y="14" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<g data-field="seated_cap_top_z_mm"><path d="M-94 -178.74 L-94 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-94,-178.74 -97,-170.74 -91,-170.74" fill="#1d4ed8"/><polygon points="-94,0 -91,-8 -97,-8" fill="#1d4ed8"/><text x="-101" y="-107.62" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Seated Cap Top</text><text x="-101" y="-92.62" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Z 51.9</text></g>
+<g data-field="seated_rim_z_mm"><path d="M-76 -167.72 L-76 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-76,-167.72 -79,-159.72 -73,-159.72" fill="#1d4ed8"/><polygon points="-76,0 -73,-8 -79,-8" fill="#1d4ed8"/><path d="M-76 -69.12 L-98 -69.12" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="-101" y="-72.62" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Seated Rim Z</text><text x="-101" y="-57.62" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">48.7</text></g>
+<g data-field="tube_protrusion_mm"><path d="M534 -178.74 L534 -96.43" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="534,-178.74 531,-170.74 537,-170.74" fill="#1d4ed8"/><polygon points="534,-96.43 537,-104.43 531,-104.43" fill="#1d4ed8"/><path d="M534 -137.59 L574 -137.59" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="577" y="-141.09" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Tube</text><text x="577" y="-126.09" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Protrusion 23.9</text></g>
+<g data-field="lidded_height_mm"><path d="M570 -188.04 L570 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="570,-188.04 567,-180.04 573,-180.04" fill="#1d4ed8"/><polygon points="570,0 573,-8 567,-8" fill="#1d4ed8"/><text x="577" y="-97.52" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Lidded Height</text><text x="577" y="-82.52" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">54.6</text></g>
+<g data-field="hole_depth_mm"><path d="M516 -96.43 L516 -19.29" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="516,-96.43 513,-88.43 519,-88.43" fill="#1d4ed8"/><polygon points="516,-19.29 519,-27.29 513,-27.29" fill="#1d4ed8"/><path d="M516 -63.04 L574 -63.04" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="577" y="-59.04" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Hole Depth 22.4</text></g>
+<g data-field="height_mm"><path d="M552 -96.43 L552 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="552,-96.43 549,-88.43 555,-88.43" fill="#1d4ed8"/><polygon points="552,0 555,-8 549,-8" fill="#1d4ed8"/><path d="M552 -43.04 L574 -43.04" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="577" y="-39.04" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Height 28</text></g>
+<g data-field="hole_opening_length_mm"><path d="M376.01 -204.04 L404.94 -204.04" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="376.01,-204.04 384.01,-207.04 384.01,-201.04" fill="#1d4ed8"/><polygon points="404.94,-204.04 396.94,-201.04 396.94,-207.04" fill="#1d4ed8"/><text x="410.94" y="-200.04" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Hole Opening Length 8.4</text></g>
+</g>
+<text x="14" y="265.24" fill="#6b7280">Cut along the length through row A, lid dashed. Dimensions in mm.</text>
+<text x="14" y="280.24" fill="#b45309">Not published, drawn with typical values: A1 Center X, A1 Center Y, Column Pitch, Flange Height, Length, Row Pitch and 1 more.</text>
+</svg>

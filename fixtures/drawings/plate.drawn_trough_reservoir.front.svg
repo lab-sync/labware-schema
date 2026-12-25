@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716.36 283.53" width="716.36" height="283.53" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="plate" data-view="front" data-assumed="deck_thickness_mm notch_depth_mm skirt_above_flange_length_mm skirt_above_flange_width_mm top_of_flange_length_mm top_of_flange_width_mm top_of_plate_length_mm top_of_plate_width_mm">
+<title>Plate drawn_trough_reservoir: front</title>
+<rect width="716.36" height="283.53" fill="#ffffff"/>
+<g transform="translate(74 165.53)">
+<path d="M-60 0 L500 0" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M4.3 -8.61 L5.17 -151.53 L434.83 -151.53 L435.7 -8.61Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 0 L0.43 -8.61 L439.57 -8.61 L440 0Z" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M5.17 -151.53 L18.94 -151.53 L18.94 -8.61 L4.3 -8.61Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<g data-field="height_mm"><path d="M437.83 -151.53 L538 -151.53" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 0 L538 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="flange_height_mm"><path d="M442.57 -8.61 L520 -8.61" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 0 L520 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="length_mm"><path d="M0 3 L0 47" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M440 3 L440 47" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<text x="500" y="14" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<g data-field="height_mm"><path d="M534 -151.53 L534 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="534,-151.53 531,-143.53 537,-143.53" fill="#1d4ed8"/><polygon points="534,0 537,-8 531,-8" fill="#1d4ed8"/><text x="541" y="-71.77" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Height 44</text></g>
+<g data-field="flange_height_mm"><path d="M516 -22.61 L516 14" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="516,-8.61 519,-16.61 513,-16.61" fill="#1d4ed8"/><polygon points="516,0 513,8 519,8" fill="#1d4ed8"/><path d="M516 -4.3 L538 -4.3" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="541" y="-7.8" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Flange Height</text><text x="541" y="7.2" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2.5</text></g>
+<g data-field="length_mm"><path d="M0 43 L440 43" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="0,43 8,40 8,46" fill="#1d4ed8"/><polygon points="440,43 432,46 432,40" fill="#1d4ed8"/><text x="220" y="38" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Length 127.76</text></g>
+</g>
+<text x="14" y="236.53" fill="#6b7280">From the front. Dimensions in mm.</text>
+<text x="14" y="251.53" fill="#b45309">Not published, drawn with typical values: Deck Thickness, Notch Depth, Skirt Above Flange Length,</text>
+<text x="14" y="266.53" fill="#b45309">Skirt Above Flange Width, Top of Flange Length, Top of Flange Width and 2 more.</text>
+</svg>
