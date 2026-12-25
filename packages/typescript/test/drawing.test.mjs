@@ -64,6 +64,15 @@ test("a size assumed to be nothing is ignored", () => {
   assert.equal(drawLabware("tube", { name: "x" }, "", { assume: { outer_diameter_mm: -1 } }), drawLabware("tube", { name: "x" }));
 });
 
+test("a semi-skirt that drops nothing is no skirt", () => {
+  const plate = { name: "x", skirt_type: "semi-skirted", height_mm: 15, deck_thickness_mm: 1 };
+  const none = drawLabware("plate", { ...plate, semi_skirt_drop_mm: 0 }, "front");
+  assert.equal(none, drawLabware("plate", { ...plate, skirt_type: "unskirted" }, "front"));
+  assert.ok(!assumedFields("plate", { ...plate, semi_skirt_drop_mm: 0 }, "front").includes("semi_skirt_drop_mm"));
+  assert.ok(drawLabware("plate", { ...plate, semi_skirt_drop_mm: 6 }, "front").includes('data-field="semi_skirt_drop_mm"'));
+  assert.ok(assumedFields("plate", plate, "front").includes("semi_skirt_drop_mm"));
+});
+
 test("a big grid shares its style", () => {
   const grid = { rows: 32, columns: 48, row_pitch_mm: 2.25, column_pitch_mm: 2.25, a1_center_x_mm: 11.005, a1_center_y_mm: 7.865 };
   const svg = drawLabware("plate", { name: "x", ...grid, well_opening_shape: "square", well_length_mm: 1.7 }, "top");

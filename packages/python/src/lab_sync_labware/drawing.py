@@ -944,12 +944,13 @@ class _Levels:
         self.well_top = min(self.height, self.deck + plan.chimney_height)
         self.flange = 0.0
         self.skirt_bottom = 0.0
+        self.drop = 0.0
         if plan.deck:
             self.deck_thickness = min(rec.num("deck_thickness_mm", 1.0), self.deck)
             self.skirt_bottom = self.deck - self.deck_thickness
             if plan.semi:
-                drop = min(rec.num("semi_skirt_drop_mm", self.deck * 0.5), self.deck)
-                self.skirt_bottom = min(self.skirt_bottom, self.deck - drop)
+                self.drop = min(rec.num0("semi_skirt_drop_mm", self.deck * 0.5), self.deck)
+                self.skirt_bottom = min(self.skirt_bottom, self.deck - self.drop)
         else:
             self.flange = min(rec.num0("flange_height_mm", 2.41), self.deck * 0.9)
             self.deck_thickness = min(rec.num("deck_thickness_mm", 1.2), self.deck - self.flange)
@@ -1344,7 +1345,7 @@ def _plate_side(rec: _Rec, pal: Mapping[str, str], along_x: bool) -> list[_Canva
     if along_x and lv.projection > 0:
         c.v("flange_center_projection_height_mm", -lv.projection * s, 0, size / 2 + lv.projection_length / 2 * s, size,
             "right")  # fmt: skip
-    if plan.semi:
+    if lv.drop > 0:
         c.v("semi_skirt_drop_mm", -lv.deck * s, -lv.skirt_bottom * s, ends[0], ends[0], "left")
     if plan.nw or plan.ne or plan.se or plan.sw:
         c.v("notch_depth_mm", top, -lv.notch_bottom * s, ends[0], ends[0], "left")
@@ -1486,7 +1487,7 @@ def _plate_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
         c.v("perimeter_wall_height_mm", -lv.height * s, -lv.deck * s, top, top, "left")
     if plan.chimney_thickness > 0:
         c.v("well_chimney_height_mm", -w.top * s, -lv.deck * s, first - half, top, "left")
-    if plan.semi:
+    if lv.drop > 0:
         c.v("semi_skirt_drop_mm", -lv.deck * s, -lv.skirt_bottom * s, top, top, "left")
     c.v("well_bottom_clearance_mm", -w.outside * s, 0, first, 0, "left")
     c.v("well_bottom_elevation_mm", -w.inside * s, 0, first, 0, "left")

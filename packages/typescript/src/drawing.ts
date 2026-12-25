@@ -1149,6 +1149,7 @@ class Levels {
   wellTop: number;
   flange: number;
   skirtBottom: number;
+  drop: number;
   deckThickness: number;
   under: number;
   projection: number;
@@ -1162,12 +1163,13 @@ class Levels {
     this.wellTop = Math.min(this.height, this.deck + plan.chimneyHeight);
     this.flange = 0.0;
     this.skirtBottom = 0.0;
+    this.drop = 0.0;
     if (plan.deck) {
       this.deckThickness = Math.min(rec.num("deck_thickness_mm", 1.0), this.deck);
       this.skirtBottom = this.deck - this.deckThickness;
       if (plan.semi) {
-        const drop = Math.min(rec.num("semi_skirt_drop_mm", this.deck * 0.5), this.deck);
-        this.skirtBottom = Math.min(this.skirtBottom, this.deck - drop);
+        this.drop = Math.min(rec.num0("semi_skirt_drop_mm", this.deck * 0.5), this.deck);
+        this.skirtBottom = Math.min(this.skirtBottom, this.deck - this.drop);
       }
     } else {
       this.flange = Math.min(rec.num0("flange_height_mm", 2.41), this.deck * 0.9);
@@ -1656,7 +1658,7 @@ function plateSide(rec: Rec, pal: Readonly<Record<string, string>>, alongX: bool
     c.v("flange_center_projection_height_mm", -lv.projection * s, 0, size / 2 + lv.projectionLength / 2 * s, size,
         "right");
   }
-  if (plan.semi) {
+  if (lv.drop > 0) {
     c.v("semi_skirt_drop_mm", -lv.deck * s, -lv.skirtBottom * s, ends[0], ends[0], "left");
   }
   if (plan.nw || plan.ne || plan.se || plan.sw) {
@@ -1828,7 +1830,7 @@ function plateCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Can
   if (plan.chimneyThickness > 0) {
     c.v("well_chimney_height_mm", -w.top * s, -lv.deck * s, first - half, top, "left");
   }
-  if (plan.semi) {
+  if (lv.drop > 0) {
     c.v("semi_skirt_drop_mm", -lv.deck * s, -lv.skirtBottom * s, top, top, "left");
   }
   c.v("well_bottom_clearance_mm", -w.outside * s, 0, first, 0, "left");

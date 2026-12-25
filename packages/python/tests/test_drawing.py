@@ -142,6 +142,15 @@ def test_a_size_assumed_to_be_nothing_is_ignored() -> None:
     )
 
 
+def test_a_semi_skirt_that_drops_nothing_is_no_skirt() -> None:
+    plate = {"name": "x", "skirt_type": "semi-skirted", "height_mm": 15, "deck_thickness_mm": 1}
+    none = labware.draw_labware("plate", plate | {"semi_skirt_drop_mm": 0}, "front")
+    assert none == labware.draw_labware("plate", plate | {"skirt_type": "unskirted"}, "front")
+    assert "semi_skirt_drop_mm" not in labware.assumed_fields("plate", plate | {"semi_skirt_drop_mm": 0}, "front")
+    assert 'data-field="semi_skirt_drop_mm"' in labware.draw_labware("plate", plate | {"semi_skirt_drop_mm": 6}, "front")
+    assert "semi_skirt_drop_mm" in labware.assumed_fields("plate", plate, "front")
+
+
 def test_a_big_grid_shares_its_style() -> None:
     record = {"name": "x", "rows": 32, "columns": 48, "row_pitch_mm": 2.25, "column_pitch_mm": 2.25}
     record |= {"a1_center_x_mm": 11.005, "a1_center_y_mm": 7.865, "well_opening_shape": "square", "well_length_mm": 1.7}
