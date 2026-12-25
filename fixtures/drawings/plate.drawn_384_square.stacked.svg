@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 773.44 405.65" width="773.44" height="405.65" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="plate" data-view="stacked" data-assumed="">
+<title>Plate drawn_384_square: stacked</title>
+<rect width="773.44" height="405.65" fill="#ffffff"/>
+<g transform="translate(140.92 151.76)">
+<path d="M-30 0 L470 0" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M4.75 -96.78 L6.13 -137.76 L433.87 -137.76 L435.25 -96.78Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 -88.17 L0.96 -96.78 L439.04 -96.78 L440 -88.17Z" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M6.13 -137.76 L19.91 -137.76 L19.91 -105.04 L5.03 -105.04Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M4.75 -52.69 L6.13 -93.68 L433.87 -93.68 L435.25 -52.69Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 -44.08 L0.96 -52.69 L439.04 -52.69 L440 -44.08Z" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M6.13 -93.68 L19.91 -93.68 L19.91 -60.96 L5.03 -60.96Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M4.75 -8.61 L6.13 -49.59 L433.87 -49.59 L435.25 -8.61Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 0 L0.96 -8.61 L439.04 -8.61 L440 0Z" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M6.13 -49.59 L19.91 -49.59 L19.91 -16.88 L5.03 -16.88Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<g data-field="height_mm"><path d="M3.13 -137.76 L-50 -137.76" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-3 -88.17 L-50 -88.17" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="stack_pitch_mm"><path d="M443 -88.17 L490 -88.17" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 -44.08 L490 -44.08" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="stack_pitch_mm"><path d="M443 -44.08 L508 -44.08" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 0 L508 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<text x="470" y="14" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<g data-field="height_mm"><path d="M-46 -137.76 L-46 -88.17" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-46,-137.76 -49,-129.76 -43,-129.76" fill="#1d4ed8"/><polygon points="-46,-88.17 -43,-96.17 -49,-96.17" fill="#1d4ed8"/><text x="-53" y="-108.96" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Height 14.4</text></g>
+<g data-field="stack_pitch_mm"><path d="M486 -88.17 L486 -44.08" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="486,-88.17 483,-80.17 489,-80.17" fill="#1d4ed8"/><polygon points="486,-44.08 489,-52.08 483,-52.08" fill="#1d4ed8"/><path d="M486 -66.12 L508 -66.12" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="511" y="-62.12" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Stack Pitch 12.8</text></g>
+<g data-field="stack_pitch_mm"><path d="M504 -44.08 L504 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="504,-44.08 501,-36.08 507,-36.08" fill="#1d4ed8"/><polygon points="504,0 507,-8 501,-8" fill="#1d4ed8"/><text x="511" y="-18.04" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Stack Pitch 12.8</text></g>
+<text x="245.8" y="35" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Three plates, no lids</text>
+</g>
+<g transform="translate(170.08 323.65)">
+<path d="M-30 0 L470 0" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M4.75 -61.3 L6.13 -102.29 L433.87 -102.29 L435.25 -61.3Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 -52.69 L0.96 -61.3 L439.04 -61.3 L440 -52.69Z" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M6.13 -102.29 L19.91 -102.29 L19.91 -69.57 L5.03 -69.57Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M1.31 -79.9 L1.31 -110.9 L438.69 -110.9 L438.69 -79.9 L435.25 -79.9 L435.25 -107.45 L4.75 -107.45 L4.75 -79.9Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M4.75 -8.61 L6.13 -49.59 L433.87 -49.59 L435.25 -8.61Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M0 0 L0.96 -8.61 L439.04 -8.61 L440 0Z" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M6.13 -49.59 L19.91 -49.59 L19.91 -16.88 L5.03 -16.88Z" fill="#9ca3af" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M1.31 -27.21 L1.31 -58.2 L438.69 -58.2 L438.69 -27.21 L435.25 -27.21 L435.25 -54.76 L4.75 -54.76 L4.75 -27.21Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<g data-field="lidded_height_mm"><path d="M-1.69 -110.9 L-50 -110.9" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-3 -52.69 L-50 -52.69" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="lidded_stack_pitch_mm"><path d="M443 -52.69 L490 -52.69" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 0 L490 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<text x="470" y="14" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<g data-field="lidded_height_mm"><path d="M-46 -110.9 L-46 -52.69" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-46,-110.9 -49,-102.9 -43,-102.9" fill="#1d4ed8"/><polygon points="-46,-52.69 -43,-60.69 -49,-60.69" fill="#1d4ed8"/><text x="-53" y="-85.29" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Lidded Height</text><text x="-53" y="-70.29" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">16.9</text></g>
+<g data-field="lidded_stack_pitch_mm"><path d="M486 -52.69 L486 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="486,-52.69 483,-44.69 489,-44.69" fill="#1d4ed8"/><polygon points="486,0 489,-8 483,-8" fill="#1d4ed8"/><text x="493" y="-29.85" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Lidded Stack</text><text x="493" y="-14.85" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Pitch 15.3</text></g>
+<text x="216.64" y="35" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Two plates with lids</text>
+</g>
+<text x="14" y="388.65" fill="#6b7280">Dimensions in mm.</text>
+</svg>

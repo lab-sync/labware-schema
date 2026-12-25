@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 781.27 454.2" width="781.27" height="454.2" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="pipette_tip_box" data-view="cross-section" data-assumed="a1_center_x_mm a1_center_y_mm column_pitch_mm flange_height_mm length_mm row_pitch_mm width_mm">
+<title>Pipette tip box example_box: cross-section</title>
+<rect width="781.27" height="454.2" fill="#ffffff"/>
+<g transform="translate(191.08 366.2)">
+<path d="M-60 0 L429.83 0" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M0 0 L0 -6.98 L4.34 -6.98 L4.34 -246.05 L32.36 -246.05 L32.36 -241.71 L50.89 -241.71 L50.89 -246.05 L58.42 -246.05 L58.42 -241.71 L76.94 -241.71 L76.94 -246.05 L84.47 -246.05 L84.47 -241.71 L102.99 -241.71 L102.99 -246.05 L110.52 -246.05 L110.52 -241.71 L129.05 -241.71 L129.05 -246.05 L136.57 -246.05 L136.57 -241.71 L155.1 -241.71 L155.1 -246.05 L162.63 -246.05 L162.63 -241.71 L181.15 -241.71 L181.15 -246.05 L188.68 -246.05 L188.68 -241.71 L207.21 -241.71 L207.21 -246.05 L214.73 -246.05 L214.73 -241.71 L233.26 -241.71 L233.26 -246.05 L240.78 -246.05 L240.78 -241.71 L259.31 -241.71 L259.31 -246.05 L266.84 -246.05 L266.84 -241.71 L285.36 -241.71 L285.36 -246.05 L292.89 -246.05 L292.89 -241.71 L311.42 -241.71 L311.42 -246.05 L318.94 -246.05 L318.94 -241.71 L337.47 -241.71 L337.47 -246.05 L365.49 -246.05 L365.49 -6.98 L369.83 -6.98 L369.83 0Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M8.68 -241.71 L361.15 -241.71 L361.15 -4.34 L8.68 -4.34Z" fill="#ffffff" stroke="#1f2937" stroke-width="1" stroke-linejoin="round"/>
+<g fill="#ffffff" stroke="#1f2937" stroke-width="0.8" stroke-linejoin="round">
+<path d="M30.86 -318.42 L52.39 -318.42 L50.89 -246.05 L42.83 -36.91 L40.43 -36.91 L32.36 -246.05Z"/>
+<path d="M56.92 -318.42 L78.44 -318.42 L76.94 -246.05 L68.88 -36.91 L66.48 -36.91 L58.42 -246.05Z"/>
+<path d="M82.97 -318.42 L104.49 -318.42 L102.99 -246.05 L94.93 -36.91 L92.53 -36.91 L84.47 -246.05Z"/>
+<path d="M109.02 -318.42 L130.55 -318.42 L129.05 -246.05 L120.98 -36.91 L118.58 -36.91 L110.52 -246.05Z"/>
+<path d="M135.07 -318.42 L156.6 -318.42 L155.1 -246.05 L147.04 -36.91 L144.64 -36.91 L136.57 -246.05Z"/>
+<path d="M161.13 -318.42 L182.65 -318.42 L181.15 -246.05 L173.09 -36.91 L170.69 -36.91 L162.63 -246.05Z"/>
+<path d="M187.18 -318.42 L208.71 -318.42 L207.21 -246.05 L199.14 -36.91 L196.74 -36.91 L188.68 -246.05Z"/>
+<path d="M213.23 -318.42 L234.76 -318.42 L233.26 -246.05 L225.19 -36.91 L222.79 -36.91 L214.73 -246.05Z"/>
+<path d="M239.28 -318.42 L260.81 -318.42 L259.31 -246.05 L251.25 -36.91 L248.85 -36.91 L240.78 -246.05Z"/>
+<path d="M265.34 -318.42 L286.86 -318.42 L285.36 -246.05 L277.3 -36.91 L274.9 -36.91 L266.84 -246.05Z"/>
+<path d="M291.39 -318.42 L312.92 -318.42 L311.42 -246.05 L303.35 -36.91 L300.95 -36.91 L292.89 -246.05Z"/>
+<path d="M317.44 -318.42 L338.97 -318.42 L337.47 -246.05 L329.41 -36.91 L327.01 -36.91 L318.94 -246.05Z"/>
+</g>
+<path d="M3 -232.05 L3 -330 L366.83 -330 L366.83 -232.05" fill="none" stroke="#1f2937" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<g data-field="tip_protrusion_mm"><path d="M38.63 -318.42 L-80 -318.42" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-3 -246.05 L-80 -246.05" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="lidded_height_mm"><path d="M369.83 -330 L485.83 -330" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M372.83 0 L485.83 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="height_mm"><path d="M340.47 -318.42 L467.83 -318.42" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M372.83 0 L467.83 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="tip_deck_height_mm"><path d="M368.49 -246.05 L449.83 -246.05" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M372.83 0 L449.83 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="hole_diameter_mm"><path d="M318.94 -321.42 L318.94 -350" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M337.47 -321.42 L337.47 -350" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<text x="429.83" y="14" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Resting plane</text>
+<g data-field="tip_protrusion_mm"><path d="M-76 -318.42 L-76 -246.05" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-76,-318.42 -79,-310.42 -73,-310.42" fill="#1d4ed8"/><polygon points="-76,-246.05 -73,-254.05 -79,-254.05" fill="#1d4ed8"/><text x="-83" y="-285.74" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Tip Protrusion</text><text x="-83" y="-270.74" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">25</text></g>
+<g data-field="lidded_height_mm"><path d="M481.83 -330 L481.83 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="481.83,-330 478.83,-322 484.83,-322" fill="#1d4ed8"/><polygon points="481.83,0 484.83,-8 478.83,-8" fill="#1d4ed8"/><text x="488.83" y="-180.08" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Lidded Height</text><text x="488.83" y="-165.08" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">114</text></g>
+<g data-field="height_mm"><path d="M463.83 -318.42 L463.83 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="463.83,-318.42 460.83,-310.42 466.83,-310.42" fill="#1d4ed8"/><polygon points="463.83,0 466.83,-8 460.83,-8" fill="#1d4ed8"/><path d="M463.83 -149.08 L485.83 -149.08" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="488.83" y="-145.08" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Height 110</text></g>
+<g data-field="tip_deck_height_mm"><path d="M445.83 -246.05 L445.83 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="445.83,-246.05 442.83,-238.05 448.83,-238.05" fill="#1d4ed8"/><polygon points="445.83,0 448.83,-8 442.83,-8" fill="#1d4ed8"/><path d="M445.83 -121.58 L485.83 -121.58" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="488.83" y="-125.08" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Tip Deck</text><text x="488.83" y="-110.08" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Height 85</text></g>
+<g data-field="hole_diameter_mm"><path d="M304.94 -346 L351.47 -346" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="318.94,-346 310.94,-343 310.94,-349" fill="#1d4ed8"/><polygon points="337.47,-346 345.47,-349 345.47,-343" fill="#1d4ed8"/><text x="357.47" y="-342" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Hole Diameter 6.4</text></g>
+</g>
+<text x="14" y="407.2" fill="#6b7280">Cut along the length through row A, tips seated, lid dashed. Dimensions in mm.</text>
+<text x="14" y="422.2" fill="#b45309">Not published, drawn with typical values: A1 Center X, A1 Center Y, Column Pitch, Flange Height, Length, Row</text>
+<text x="14" y="437.2" fill="#b45309">Pitch and 1 more.</text>
+</svg>

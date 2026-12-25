@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.1
+
+- The Python and TypeScript packages draw a record as SVG: `draw_labware(type, record, view)` and
+  `drawLabware(type, record, view)`. Every labware type has a top view, a cross section or both, and a plate
+  also a front view, a side view, a single well and a stack. See [Drawing labware](README.md#drawing-labware).
+- A drawing is to scale and shows a dimension line, with the field's label and the record's value, for every
+  size the record has. A size the record leaves out is drawn with a typical value and named under the drawing,
+  in `data-assumed` on the `<svg>` and by `assumed_fields` / `assumedFields`.
+- Both languages give the same text for the same record. `fixtures/drawings` holds the expected drawings.
+- `DRAWING_VIEWS` lists the views of each type and `THEMES` the colors of the light and the dark theme.
+- Five more records in `fixtures/valid.json`, for shapes the drawings have to cover: an unskirted PCR plate
+  with chimneys, a 384-well plate with square wells, a reservoir with troughs, a plate with diamond wells and
+  a tube that stands on a skirt.
+- No field, key, label or known value changed.
+
 ## 0.3.0
 
 - Call the wider rim around the base of a plate, tube rack or tip box the flange, as ANSI/SLAS 3-2004 does.

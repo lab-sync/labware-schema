@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688.72 410.45" width="688.72" height="410.45" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="lid" data-view="top" data-assumed="">
+<title>Lid example_lid: top</title>
+<rect width="688.72" height="410.45" fill="#ffffff"/>
+<g transform="translate(144.52 45.2)">
+<path d="M0 0 L440 0 L440 294.25 L0 294.25Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M2.76 2.76 L437.24 2.76 L437.24 291.49 L2.76 291.49Z" fill="none" stroke="#1f2937" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<g data-field="inner_width_mm"><path d="M-0.24 2.76 L-20 2.76" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-0.24 291.49 L-20 291.49" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="width_mm"><path d="M443 0 L460 0" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 294.25 L460 294.25" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="inner_length_mm"><path d="M2.76 -0.24 L2.76 -20" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M437.24 -0.24 L437.24 -20" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="length_mm"><path d="M0 297.25 L0 324.25" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M440 297.25 L440 324.25" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="inner_width_mm"><path d="M-16 2.76 L-16 291.49" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-16,2.76 -19,10.76 -13,10.76" fill="#1d4ed8"/><polygon points="-16,291.49 -13,283.49 -19,283.49" fill="#1d4ed8"/><text x="-23" y="151.13" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Inner Width 83.6</text></g>
+<g data-field="width_mm"><path d="M456 0 L456 294.25" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="456,0 453,8 459,8" fill="#1d4ed8"/><polygon points="456,294.25 459,286.25 453,286.25" fill="#1d4ed8"/><text x="463" y="151.13" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Width 85.2</text></g>
+<g data-field="inner_length_mm"><path d="M2.76 -16 L437.24 -16" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="2.76,-16 10.76,-19 10.76,-13" fill="#1d4ed8"/><polygon points="437.24,-16 429.24,-13 429.24,-19" fill="#1d4ed8"/><text x="220" y="-21" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Inner Length 125.8</text></g>
+<g data-field="length_mm"><path d="M0 320.25 L440 320.25" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="0,320.25 8,317.25 8,323.25" fill="#1d4ed8"/><polygon points="440,320.25 432,323.25 432,317.25" fill="#1d4ed8"/><text x="220" y="315.25" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Length 127.4</text></g>
+</g>
+<text x="14" y="393.45" fill="#6b7280">From above as it sits on the item, opening dashed. Dimensions in mm.</text>
+</svg>

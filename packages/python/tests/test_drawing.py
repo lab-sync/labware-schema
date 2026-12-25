@@ -1,0 +1,214 @@
+"""The drawings must be the same here as in TypeScript. Both are compared with the files in ``fixtures/drawings``.
+
+Run with ``UPDATE_DRAWINGS=1`` to write those files again after a deliberate change, then look at what changed.
+"""
+
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+from xml.etree import ElementTree
+
+import lab_sync_labware as labware
+import pytest
+from lab_sync_labware import drawing
+
+FIXTURES = Path(__file__).parents[3] / "fixtures"
+DRAWINGS = FIXTURES / "drawings"
+CASES = [(c["type"], c["record"]) for c in json.loads((FIXTURES / "valid.json").read_text(encoding="utf-8"))]
+UPDATE = os.environ.get("UPDATE_DRAWINGS") == "1"
+DRAWN = {
+    "plate": (
+        "example_96_round",
+        "drawn_pcr_unskirted",
+        "drawn_384_square",
+        "drawn_trough_reservoir",
+        "drawn_diamond_pyramid",
+    ),
+    "lid": ("example_lid",),
+    "tube": ("example_tube", "drawn_skirted_tube"),
+    "tube_rack": ("example_rack",),
+    "pipette_tip": ("example_tip",),
+    "pipette_tip_box": ("example_box", "example_stack"),
+}
+"""The records whose drawings are kept as files, to look at. Every other record is kept as a checksum."""
+SVG = "{http://www.w3.org/2000/svg}"
+
+
+def _every_view() -> list[tuple[str, dict, str]]:
+    return [(slug, record, view) for slug, record in CASES for view in labware.DRAWING_VIEWS[slug]]
+
+
+def _checksums() -> dict[str, str]:
+    out = {}
+    for slug, record, view in _every_view():
+        for theme in labware.THEMES:
+            svg = labware.draw_labware(slug, record, view, theme=theme)
+            out[f"{slug}/{record['name']}/{view}/{theme}"] = hashlib.sha256(svg.encode()).hexdigest()
+    return out
+
+
+def test_labels_match_the_schema() -> None:
+    assert sorted(drawing._LABELS) == sorted(labware.DRAWING_VIEWS) == sorted(t.slug for t in labware.LABWARE_TYPES)
+    for slug, labels in drawing._LABELS.items():
+        for key, label in labels.items():
+            assert label == labware.labware_type(slug).field(key).label.split(" (")[0], f"{slug}.{key}"
+
+
+def test_every_dimension_has_a_label() -> None:
+    # A key the label table lacks would be drawn as the key itself.
+    for slug, record, view in _every_view():
+        root = ElementTree.fromstring(labware.draw_labware(slug, record, view))
+        fields = {g.get("data-field") for g in root.iter() if g.get("data-field")}
+        assert fields <= set(drawing._LABELS[slug]), f"{slug} {record['name']} {view}"
+        assert not [t.text for t in root.iter(f"{SVG}text") if re.search(r"_(mm|um)\b", t.text or "")]
+
+
+@pytest.mark.parametrize(("slug", "record", "view"), _every_view(), ids=lambda v: v if isinstance(v, str) else v["name"])
+def test_a_drawing_says_what_it_assumed(slug: str, record: dict, view: str) -> None:
+    root = ElementTree.fromstring(labware.draw_labware(slug, record, view))
+    assert root.get("data-labware") == slug
+    assert root.get("data-view") == view
+    assumed = root.get("data-assumed").split()
+    assert assumed == labware.assumed_fields(slug, record, view)
+    drawn = {g.get("data-field") for g in root.iter() if g.get("data-field")}
+    # A dimension carries the record's own value, so a field that was assumed has none.
+    assert not drawn & set(assumed)
+    assert all(record.get(key) is not None for key in drawn)
+    assert ("Not published" in ElementTree.tostring(root, encoding="unicode")) == bool(assumed)
+
+
+def test_drawings_match_the_files() -> None:
+    wanted = {
+        f"{slug}.{record['name']}.{view}.svg": labware.draw_labware(slug, record, view)
+        for slug, record, view in _every_view()
+        if record["name"] in DRAWN[slug]
+    }
+    assert len(wanted) == sum(len(names) * len(labware.DRAWING_VIEWS[slug]) for slug, names in DRAWN.items())
+    if UPDATE:
+        DRAWINGS.mkdir(exist_ok=True)
+        for path in DRAWINGS.glob("*.svg"):
+            path.unlink()
+        for name, svg in wanted.items():
+            (DRAWINGS / name).write_text(svg, encoding="utf-8")
+    assert sorted(p.name for p in DRAWINGS.glob("*.svg")) == sorted(wanted)
+    for name, svg in wanted.items():
+        assert (DRAWINGS / name).read_text(encoding="utf-8") == svg, name
+
+
+def test_checksums_match_the_file() -> None:
+    path = DRAWINGS / "checksums.json"
+    if UPDATE:
+        path.write_text(json.dumps(_checksums(), indent=2) + "\n", encoding="utf-8")
+    assert json.loads(path.read_text(encoding="utf-8")) == _checksums()
+
+
+def test_a_model_draws_like_its_record() -> None:
+    record = next(r for slug, r in CASES if r["name"] == "example_96_round")
+    model = labware.PlateDefinition.model_validate(record)
+    for view in labware.DRAWING_VIEWS["plate"]:
+        assert labware.draw_labware("plate", model, view) == labware.draw_labware("plate", record, view)
+    assert labware.assumed_fields("plate", model) == labware.assumed_fields("plate", record)
+    assert labware.draw_labware("plate", record) == labware.draw_labware("plate", record, "top")
+
+
+def test_assumed_fields_of_every_view() -> None:
+    everything = labware.assumed_fields("plate", {"name": "x"})
+    assert everything == sorted(everything)
+    for view in labware.DRAWING_VIEWS["plate"]:
+        assert set(labware.assumed_fields("plate", {"name": "x"}, view)) <= set(everything)
+    assert {"length_mm", "height_mm", "well_depth_mm", "stack_pitch_mm"} <= set(everything)
+    assert "stack_pitch_mm" not in labware.assumed_fields("plate", {"name": "x"}, "top")
+    assert "height_mm" not in labware.assumed_fields("plate", {"name": "x", "height_mm": 14.4})
+    assert labware.assumed_fields("nonsense", {}) == []
+
+
+def test_assume_replaces_the_typical_value_but_not_the_note() -> None:
+    record = {"name": "x", "height_mm": 14.4}
+    ours = labware.draw_labware("plate", record, "front", assume={"flange_height_mm": 5.0})
+    assert ours != labware.draw_labware("plate", record, "front")
+    assert "flange_height_mm" in ElementTree.fromstring(ours).get("data-assumed").split()
+    assert 'data-field="flange_height_mm"' not in ours
+    assert 'data-field="height_mm"' in ours
+
+
+def test_a_size_assumed_to_be_nothing_is_ignored() -> None:
+    assert labware.draw_labware("plate", {"name": "x"}, "top", assume={"length_mm": 0}) == labware.draw_labware(
+        "plate", {"name": "x"}, "top"
+    )
+    assert labware.draw_labware("tube", {"name": "x"}, assume={"outer_diameter_mm": -1}) == labware.draw_labware(
+        "tube", {"name": "x"}
+    )
+
+
+def test_a_semi_skirt_that_drops_nothing_is_no_skirt() -> None:
+    plate = {"name": "x", "skirt_type": "semi-skirted", "height_mm": 15, "deck_thickness_mm": 1}
+    none = labware.draw_labware("plate", plate | {"semi_skirt_drop_mm": 0}, "front")
+    assert none == labware.draw_labware("plate", plate | {"skirt_type": "unskirted"}, "front")
+    assert "semi_skirt_drop_mm" not in labware.assumed_fields("plate", plate | {"semi_skirt_drop_mm": 0}, "front")
+    assert 'data-field="semi_skirt_drop_mm"' in labware.draw_labware("plate", plate | {"semi_skirt_drop_mm": 6}, "front")
+    assert "semi_skirt_drop_mm" in labware.assumed_fields("plate", plate, "front")
+
+
+def test_layers_of_tips_stack_under_the_top_deck() -> None:
+    box = {"name": "x", "container_format": "stacked_tips", "tip_deck_height_mm": 60, "height_mm": 70}
+    one = labware.draw_labware("pipette_tip_box", box | {"tip_layer_count": 1}, "cross-section")
+    three = labware.draw_labware("pipette_tip_box", box | {"tip_layer_count": 3, "layer_pitch_mm": 18.5}, "cross-section")
+    # A sheet of the same height: nothing is drawn above the height the record gives.
+    assert three.split(' height="')[1].split('"')[0] == one.split(' height="')[1].split('"')[0]
+    assert len(three) > len(one)
+    assert 'data-field="layer_pitch_mm"' in three
+    # A layer that would sit under the floor is left out.
+    deep = labware.draw_labware("pipette_tip_box", box | {"tip_layer_count": 12, "layer_pitch_mm": 18.5}, "cross-section")
+    four = labware.draw_labware("pipette_tip_box", box | {"tip_layer_count": 4, "layer_pitch_mm": 18.5}, "cross-section")
+    assert deep == four
+
+
+def test_a_big_grid_shares_its_style() -> None:
+    record = {"name": "x", "rows": 32, "columns": 48, "row_pitch_mm": 2.25, "column_pitch_mm": 2.25}
+    record |= {"a1_center_x_mm": 11.005, "a1_center_y_mm": 7.865, "well_opening_shape": "square", "well_length_mm": 1.7}
+    svg = labware.draw_labware("plate", record, "top")
+    assert svg.count("<path ") > 1536
+    assert len(svg) < 1536 * 100
+
+
+def test_themes() -> None:
+    record = {"name": "x", "height_mm": 14.4}
+    light = labware.draw_labware("plate", record, "front")
+    assert labware.draw_labware("plate", record, "front", theme="light") == light
+    dark = labware.draw_labware("plate", record, "front", theme="dark")
+    assert labware.THEMES["dark"]["background"] in dark and labware.THEMES["dark"]["background"] not in light
+    own = labware.draw_labware("plate", record, "front", theme={"dim": "#ff0000"})
+    assert own == light.replace(labware.THEMES["light"]["dim"], "#ff0000")
+
+
+def test_unknown_names_are_errors() -> None:
+    with pytest.raises(ValueError, match="Unknown labware type: nonsense"):
+        labware.draw_labware("nonsense", {})
+    with pytest.raises(ValueError, match="Unknown view of plate: nonsense"):
+        labware.draw_labware("plate", {}, "nonsense")
+    with pytest.raises(ValueError, match="Unknown theme: nonsense"):
+        labware.draw_labware("plate", {}, theme="nonsense")
+
+
+def test_text_from_the_record_is_escaped() -> None:
+    svg = labware.draw_labware("plate", {"name": 'a<b>&"c\x07'})
+    assert ElementTree.fromstring(svg).find(f"{SVG}title").text == 'Plate a<b>&"c: top'
+
+
+@pytest.mark.parametrize(
+    "record",
+    [
+        {"length_mm": 1e-3, "width_mm": 99999, "height_mm": 0, "rows": 500, "columns": -3},
+        {"length_mm": "127", "width_mm": None, "height_mm": True, "rows": 2.5, "well_depth_mm": float("nan")},
+        {"a1_center_x_mm": 99999, "column_pitch_mm": 5000, "well_length_mm": 900, "well_chimney_height_mm": 80},
+        {"height_mm": 3000, "lidded_height_mm": float("inf"), "stack_pitch_mm": 0.001, "skirt_type": "unskirted"},
+    ],
+)
+def test_a_record_that_makes_no_sense_still_gives_a_small_drawing(record: dict) -> None:
+    for slug, views in labware.DRAWING_VIEWS.items():
+        for view in views:
+            root = ElementTree.fromstring(labware.draw_labware(slug, record, view))
+            width, height = (float(v) for v in root.get("viewBox").split()[2:])
+            assert 600 < width < 1400 and 60 < height < 1400, f"{slug} {view}"

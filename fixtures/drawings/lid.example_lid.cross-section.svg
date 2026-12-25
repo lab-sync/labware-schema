@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 851.44 184.31" width="851.44" height="184.31" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="lid" data-view="cross-section" data-assumed="">
+<title>Lid example_lid: cross-section</title>
+<rect width="851.44" height="184.31" fill="#ffffff"/>
+<g transform="translate(195.64 96.31)">
+<path d="M-60 0 L500 0" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M0 -23.49 L0 -51.11 L440 -51.11 L440 -23.49" fill="none" stroke="#1f2937" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<path d="M0 0 L0 -27.63 L440 -27.63 L440 0 L437.24 0 L437.24 -23.83 L2.76 -23.83 L2.76 0Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M-12 -24.81 L0 -13.81 L-12 -2.81 L-12 -6.81 L-4 -13.81 L-12 -20.81Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M-26 -13.81 L-12 -13.81" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
+<path d="M452 -24.81 L440 -13.81 L452 -2.81 L452 -6.81 L444 -13.81 L452 -20.81Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M466 -13.81 L452 -13.81" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
+<g data-field="height_mm"><path d="M-3 -27.63 L-98 -27.63" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-3 0 L-98 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="default_grip_offset_mm"><path d="M-29 -13.81 L-80 -13.81" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-3 0 L-80 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="stack_pitch_mm"><path d="M443 -51.11 L520 -51.11" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 -27.63 L520 -27.63" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="inner_depth_mm"><path d="M223 -23.83 L538 -23.83" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M443 0 L538 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="length_mm"><path d="M0 -30.63 L0 -71.11" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M440 -30.63 L440 -71.11" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="inner_length_mm"><path d="M2.76 3 L2.76 47" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M437.24 3 L437.24 47" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<text x="500" y="14" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Lid resting plane</text>
+<g data-field="height_mm"><path d="M-94 -27.63 L-94 0" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-94,-27.63 -97,-19.63 -91,-19.63" fill="#1d4ed8"/><polygon points="-94,0 -91,-8 -97,-8" fill="#1d4ed8"/><text x="-101" y="-20.11" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Height 8</text></g>
+<g data-field="default_grip_offset_mm"><path d="M-76 -27.81 L-76 14" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-76,-13.81 -73,-21.81 -79,-21.81" fill="#1d4ed8"/><polygon points="-76,0 -79,8 -73,8" fill="#1d4ed8"/><path d="M-76 0 L-98 3.39" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="-101" y="-0.11" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Default Grip</text><text x="-101" y="14.89" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Offset 4</text></g>
+<g data-field="stack_pitch_mm"><path d="M516 -65.11 L516 -13.63" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="516,-51.11 519,-59.11 513,-59.11" fill="#1d4ed8"/><polygon points="516,-27.63 513,-19.63 519,-19.63" fill="#1d4ed8"/><path d="M516 -39.37 L538 -39.37" stroke="#1d4ed8" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="541" y="-35.37" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Stack Pitch 6.8</text></g>
+<g data-field="inner_depth_mm"><path d="M534 -37.83 L534 14" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="534,-23.83 537,-31.83 531,-31.83" fill="#1d4ed8"/><polygon points="534,0 531,8 537,8" fill="#1d4ed8"/><text x="541" y="-7.92" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Inner Depth 6.9</text></g>
+<g data-field="length_mm"><path d="M0 -67.11 L440 -67.11" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="0,-67.11 8,-70.11 8,-64.11" fill="#1d4ed8"/><polygon points="440,-67.11 432,-64.11 432,-70.11" fill="#1d4ed8"/><text x="220" y="-72.11" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Length 127.4</text></g>
+<g data-field="inner_length_mm"><path d="M2.76 43 L437.24 43" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="2.76,43 10.76,40 10.76,46" fill="#1d4ed8"/><polygon points="437.24,43 429.24,46 429.24,40" fill="#1d4ed8"/><text x="220" y="38" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Inner Length 125.8</text></g>
+</g>
+<text x="14" y="167.31" fill="#6b7280">Cut along the length, open side down, the next lid of a stack dashed. Dimensions in mm.</text>
+</svg>

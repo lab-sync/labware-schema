@@ -7,6 +7,10 @@ from typing import Any
 from lab_sync_labware.data import *  # noqa: F403 - the generated tables, all public
 from lab_sync_labware.data import LABWARE_TYPES
 from lab_sync_labware.data import SCHEMA_VERSION as __version__  # noqa: F401
+from lab_sync_labware.drawing import DRAWING_VIEWS as DRAWING_VIEWS
+from lab_sync_labware.drawing import THEMES as THEMES
+from lab_sync_labware.drawing import assumed_fields as assumed_fields
+from lab_sync_labware.drawing import draw_labware as draw_labware
 from lab_sync_labware.models import *  # noqa: F403 - the generated models
 from lab_sync_labware.types import LabwareField as LabwareField
 from lab_sync_labware.types import LabwareType as LabwareType

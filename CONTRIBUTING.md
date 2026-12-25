@@ -13,6 +13,7 @@ moves or models labware.
 | A definition that is unclear, or wrong for some labware | Correct the field's `description` or `x-measurement` |
 | A drawing that is wrong or hard to read | Fix it in `generator/drawings.py` |
 | A bug in one of the language packages | Fix the hand-written code in `packages/<language>` and add a test |
+| A drawing of a record that is wrong | Fix it in `drawing.py` and `drawing.ts` together: see [Changing the record drawings](#changing-the-record-drawings) |
 
 This repository holds the schema and its packages. It is not a catalog of products: the records in `fixtures/`
 are examples for the tests.
@@ -69,6 +70,30 @@ Write definitions in your own words. Cite a standard by its section in `x-standa
 
 A record must behave the same in all four languages. If you change the hand-written code of one package, make the
 same change in the other three and cover it with a record in `fixtures/`.
+
+### Changing the record drawings
+
+`draw_labware` and `drawLabware` are the exception: they exist in Python and TypeScript only, in
+`packages/python/src/lab_sync_labware/drawing.py` and `packages/typescript/src/drawing.ts`. The two files are
+the same code line for line and must give the same text for the same record, to the byte.
+
+1. Make the change in both files, in the same place and the same order. Keep to `+ - * /`, `min`, `max` and
+   `floor`, and format numbers with the file's own `_n` (`n` in TypeScript): other functions round differently in
+   the two languages.
+2. If a new case needs a record, add one to `fixtures/valid.json` and to `DRAWN` in
+   `packages/python/tests/test_drawing.py`.
+3. Rewrite the expected drawings and look at what changed. They are ordinary SVG files:
+
+   ```sh
+   cd packages/python && UPDATE_DRAWINGS=1 uv run pytest tests/test_drawing.py
+   git diff --stat ../../fixtures/drawings
+   ```
+
+4. Run the TypeScript tests. They compare the same files, and `fixtures/drawings/checksums.json` covers every
+   view of every record in `fixtures/valid.json` in both themes. A difference means the two files disagree.
+
+A field's label comes from the schema. When a label changes or a field is added, copy it into the label table
+at the end of both files; a Python test compares the table with the schema.
 
 ## Checking your work
 
