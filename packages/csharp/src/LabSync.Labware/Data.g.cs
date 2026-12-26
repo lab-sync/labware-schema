@@ -4811,7 +4811,7 @@ public static class WellBottomShapes
     /// </summary>
     public const string Conical = "conical";
     /// <summary>
-    /// The steep cone of a PCR well. Same geometry family as conical.
+    /// The steep cone of a PCR well, closed by a small dome at its tip. Same geometry family as conical.
     /// </summary>
     public const string Pcr = "pcr";
     /// <summary>
@@ -4850,7 +4850,7 @@ public static class WellBottomShapes
     {
         new VocabularyValue("flat", "Level floor across the whole well.", "flat"),
         new VocabularyValue("conical", "Round opening narrowing in a straight line to a point.", "conical"),
-        new VocabularyValue("pcr", "The steep cone of a PCR well. Same geometry family as conical.", "conical"),
+        new VocabularyValue("pcr", "The steep cone of a PCR well, closed by a small dome at its tip. Same geometry family as conical.", "conical"),
         new VocabularyValue("v", "V-bottom. Another name for conical.", "conical"),
         new VocabularyValue("pyramid", "Flat sides narrowing to a point, one pyramid per well.", "pyramid"),
         new VocabularyValue("patterned", "A reservoir floor with a repeated shape. Specify its geometry and layout per cavity in the Reservoir Floor fields.", "patterned"),
@@ -5168,7 +5168,7 @@ public static class HoleShapes
 public static class LabwareConstants
 {
     /// <summary>Version of the schema this package was generated from.</summary>
-    public const string SchemaVersion = "0.3.2";
+    public const string SchemaVersion = "0.3.3";
 
     /// <summary>
     /// Nominal outside length (X) of the standard footprint. ANSI/SLAS 1-2004, section 4.1.1.

@@ -5,7 +5,7 @@
 use crate::types::{DefaultValue, FieldKind, LabwareField, LabwareType, VocabularyValue, WellGrid};
 
 /// Version of the schema these tables were generated from.
-pub const SCHEMA_VERSION: &str = "0.3.2";
+pub const SCHEMA_VERSION: &str = "0.3.3";
 
 static PLATE_FIELDS: &[LabwareField] = &[
     LabwareField {
@@ -5061,7 +5061,8 @@ pub mod well_bottom_shapes {
     pub const FLAT: &str = "flat";
     /// Round opening narrowing in a straight line to a point.
     pub const CONICAL: &str = "conical";
-    /// The steep cone of a PCR well. Same geometry family as conical.
+    /// The steep cone of a PCR well, closed by a small dome at its tip. Same geometry family as
+    /// conical.
     pub const PCR: &str = "pcr";
     /// V-bottom. Another name for conical.
     pub const V: &str = "v";
@@ -5094,7 +5095,7 @@ pub mod well_bottom_shapes {
         },
         VocabularyValue {
             value: "pcr",
-            description: "The steep cone of a PCR well. Same geometry family as conical.",
+            description: "The steep cone of a PCR well, closed by a small dome at its tip. Same geometry family as conical.",
             family: "conical",
         },
         VocabularyValue {

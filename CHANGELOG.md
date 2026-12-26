@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.3
+
+- A drawing shows the tip of a `pcr` well as it is moulded: the cone is closed by a small dome, inside and out,
+  and no longer ends in a point. No field holds the dome's radius, so it is drawn at 15 % of the width of the
+  cone where it begins (0.8 mm in a 5.46 mm well), and the well is as deep as the record says.
+- Only `pcr` wells change. A `conical`, `v` or `pyramid` bottom still ends in a point, and a drawing of any other
+  record is unchanged, to the byte.
+- The description of the known value `pcr` says that its tip is rounded.
+- No field, key, label or known value changed.
+
 ## 0.3.2
 
 - A drawing now shows the sizes it had to assume. A size the record leaves out used to be drawn with a typical

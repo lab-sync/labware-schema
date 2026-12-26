@@ -54,7 +54,7 @@
         },
         {
           "value": "pcr",
-          "description": "The steep cone of a PCR well. Same geometry family as conical.",
+          "description": "The steep cone of a PCR well, closed by a small dome at its tip. Same geometry family as conical.",
           "family": "conical"
         },
         {

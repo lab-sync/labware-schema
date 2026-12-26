@@ -33,7 +33,7 @@ Shape of the inside bottom of a well. The family groups names that mean the same
 |---|---|---|
 | `flat` | flat | Level floor across the whole well. |
 | `conical` | conical | Round opening narrowing in a straight line to a point. |
-| `pcr` | conical | The steep cone of a PCR well. Same geometry family as conical. |
+| `pcr` | conical | The steep cone of a PCR well, closed by a small dome at its tip. Same geometry family as conical. |
 | `v` | conical | V-bottom. Another name for conical. |
 | `pyramid` | pyramid | Flat sides narrowing to a point, one pyramid per well. |
 | `patterned` | patterned | A reservoir floor with a repeated shape. Specify its geometry and layout per cavity in the Reservoir Floor fields. |
