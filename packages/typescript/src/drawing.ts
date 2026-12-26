@@ -1950,7 +1950,8 @@ function plateWell(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[] {
     c.hAt("well_wall_thickness_mm", -half - w.wall * s, -half, mid, "left");
   }
   if (w.family === "filleted_flat") {
-    const f = w.fillet * s;
+    // The radius the corner is drawn with: no more than half the bottom edge, or the room under the walls.
+    const f = Math.min(w.fillet * s, edge, inside - turn);
     c.note("well_bottom_fillet_radius_mm", -edge + f * 0.3, inside - f * 0.3, -edge + f + 16, inside - f - 22,
            "start", true, f);
   }

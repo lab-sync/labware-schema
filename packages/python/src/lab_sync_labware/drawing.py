@@ -1589,7 +1589,8 @@ def _plate_well(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
         mid = (turn - lv.under * s) / 2
         c.h_at("well_wall_thickness_mm", -half - w.wall * s, -half, mid, "left")
     if w.family == "filleted_flat":
-        f = w.fillet * s
+        # The radius the corner is drawn with: no more than half the bottom edge, or the room under the walls.
+        f = min(w.fillet * s, edge, inside - turn)
         c.note("well_bottom_fillet_radius_mm", -edge + f * 0.3, inside - f * 0.3, -edge + f + 16, inside - f - 22,
                "start", True, f)  # fmt: skip
     if plan.chimney_thickness > 0:
