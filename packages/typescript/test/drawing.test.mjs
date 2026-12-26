@@ -126,8 +126,12 @@ test("a typical value is drawn and marked", () => {
   const top = drawLabware("lid", { name: "x", length_mm: 127, width_mm: 85, inner_length_mm: 124 }, "top");
   assert.deepEqual(labels(top, "inner_width_mm"), ["Inner Width 83? [assumed]"]);
   assert.ok(top.includes("? marks a size that is not published and is drawn with a typical value.</text>"));
-  const tube = drawLabware("tube", { name: "x", outer_diameter_mm: 10, inner_diameter_mm: 8, height_mm: 40, inner_depth_mm: 38 });
-  assert.ok(tube.includes("Not published, drawn with typical values: Bottom Shape.</text>"));
+  // A snap cap is drawn on a hinge unless the record says it has none: a field no dimension can show.
+  const tube = drawLabware("tube", {
+    name: "x", outer_diameter_mm: 10, inner_diameter_mm: 8, height_mm: 40, inner_depth_mm: 38, bottom_shape: "flat",
+    cap_type: "snap", height_with_cap_mm: 42, cap_outer_diameter_mm: 12, width_with_hinge_mm: 18,
+  });
+  assert.ok(tube.includes("Not published, drawn with typical values: Cap Hinge.</text>"));
   assert.ok(!tube.includes('data-assumed="true"'));
 });
 

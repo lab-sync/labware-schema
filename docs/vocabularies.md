@@ -50,7 +50,7 @@ Shape of the inside bottom of a tube. Used by [Tube: Bottom Shape](tube.md).
 |---|---|---|
 | `flat` | flat | Level floor. |
 | `round` | spheroid | Rounded, dome-shaped floor. |
-| `conical` | conical | Narrows in a straight line to a point. |
+| `conical` | conical | Narrows in a straight line to a point or to a small flat or rounded tip. |
 | `v` | conical | V-bottom. Another name for conical. |
 | `u` | spheroid | U-bottom. Another name for round. |
 

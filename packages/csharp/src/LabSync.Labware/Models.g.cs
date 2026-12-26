@@ -910,9 +910,10 @@ public sealed class TubeDefinition : LabwareDefinition
     public double? HeightWithCapMm { get; set; }
 
     /// <summary>
-    /// <para>Largest outside diameter of the tube body without its cap.</para>
-    /// <para>Measured: Across the outside of the tube at its widest point, ignoring the cap and any
-    /// hinge.</para>
+    /// <para>Largest outside diameter of the tube body without its cap. On a tube with a collar around its
+    /// mouth, the body below the collar.</para>
+    /// <para>Measured: Across the outside of the tube at its widest point, ignoring the cap, any hinge and
+    /// any collar around the mouth.</para>
     /// <para>Not the size of the rack hole it fits.</para>
     /// </summary>
     [JsonPropertyName("outer_diameter_mm")]
@@ -945,6 +946,26 @@ public sealed class TubeDefinition : LabwareDefinition
     public double? InnerDepthMm { get; set; }
 
     /// <summary>
+    /// <para>Depth at which the straight wall of the tube ends and the tapered or rounded bottom begins.
+    /// Equal to Inner Depth on a flat-bottom tube.</para>
+    /// <para>Measured: Along the tube axis from the rim down to the level where the inside wall starts to
+    /// narrow toward the bottom. Cap removed.</para>
+    /// <para>Not the height of the shaped bottom, which is Inner Depth minus this.</para>
+    /// </summary>
+    [JsonPropertyName("bottom_transition_depth_mm")]
+    public double? BottomTransitionDepthMm { get; set; }
+
+    /// <summary>
+    /// <para>Inside diameter at the lower end of a conical bottom: the small flat or rounded tip that the
+    /// taper runs down to. 0 when the cone ends in a point.</para>
+    /// <para>Measured: Across the inside of the tube at the level where the taper ends and the tip
+    /// begins.</para>
+    /// <para>Not the bore at the rim, which is Inner Diameter.</para>
+    /// </summary>
+    [JsonPropertyName("bottom_inner_diameter_mm")]
+    public double? BottomInnerDiameterMm { get; set; }
+
+    /// <summary>
     /// <para>Height of the skirt at the base of the tube, the ring that lets a round or conical tube stand by
     /// itself. 0 on a tube without one.</para>
     /// <para>Measured: Along the tube's axis from the lowest edge of the skirt to its top, where it meets the
@@ -959,6 +980,24 @@ public sealed class TubeDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("bottom_shape")]
     public string? BottomShape { get; set; }
+
+    /// <summary>
+    /// <para>Height of the collar, the thicker band around the mouth of the tube that a rack or rotor can
+    /// hold it by. 0 on a tube without one.</para>
+    /// <para>Measured: Along the tube's axis from the underside of the collar, where it meets the tube wall,
+    /// to the rim.</para>
+    /// </summary>
+    [JsonPropertyName("collar_height_mm")]
+    public double? CollarHeightMm { get; set; }
+
+    /// <summary>
+    /// <para>Outside diameter of the collar around the mouth of the tube.</para>
+    /// <para>Measured: Across the outside of the collar at its widest point, ignoring the cap and any
+    /// hinge.</para>
+    /// <para>Not Outer Diameter, which is the body below the collar.</para>
+    /// </summary>
+    [JsonPropertyName("collar_outer_diameter_mm")]
+    public double? CollarOuterDiameterMm { get; set; }
 
     /// <summary>
     /// <para>Total volume the tube holds when filled to the brim.</para>
@@ -1014,6 +1053,12 @@ public sealed class TubeDefinition : LabwareDefinition
     }
 
     /// <summary>
+    /// Whether the cap is joined to the tube by a hinge, so that it stays on the tube when open.
+    /// </summary>
+    [JsonPropertyName("has_cap_hinge")]
+    public bool? HasCapHinge { get; set; }
+
+    /// <summary>
     /// <para>Projection of the fully closed cap above the tube rim. Add this distance to the uncapped height
     /// to obtain the height with cap.</para>
     /// <para>Measured: Along the tube's axis from the rim of the tube to the highest point of the closed
@@ -1030,6 +1075,17 @@ public sealed class TubeDefinition : LabwareDefinition
     /// </summary>
     [JsonPropertyName("cap_outer_diameter_mm")]
     public double? CapOuterDiameterMm { get; set; }
+
+    /// <summary>
+    /// <para>Largest width of the closed tube across its cap and hinge. This is the clearance a hinged tube
+    /// needs in the direction of its hinge.</para>
+    /// <para>Measured: Across the closed tube through its axis and the middle of the hinge, from the
+    /// outermost point of the hinge to the outermost point on the opposite side, including any tab for
+    /// opening the cap.</para>
+    /// <para>Not Outer Diameter With Cap, which ignores the hinge.</para>
+    /// </summary>
+    [JsonPropertyName("width_with_hinge_mm")]
+    public double? WidthWithHingeMm { get; set; }
 
     private string _capColor = "";
     /// <summary>

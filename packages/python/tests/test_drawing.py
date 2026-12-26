@@ -27,7 +27,15 @@ DRAWN = {
         "drawn_diamond_pyramid",
     ),
     "lid": ("example_lid",),
-    "tube": ("example_tube", "drawn_skirted_tube"),
+    "tube": (
+        "example_tube",
+        "drawn_skirted_tube",
+        "drawn_hinged_tube",
+        "drawn_internal_thread_tube",
+        "drawn_screw_cap_tube",
+        "drawn_septum_tube",
+        "drawn_snap_cap_tube",
+    ),
     "tube_rack": ("example_rack",),
     "pipette_tip": ("example_tip",),
     "pipette_tip_box": ("example_box", "example_stack"),
@@ -159,9 +167,12 @@ def test_a_typical_value_is_drawn_and_marked() -> None:
     top = labware.draw_labware("lid", {"name": "x", "length_mm": 127, "width_mm": 85, "inner_length_mm": 124}, "top")
     assert _labels(top, "inner_width_mm") == ["Inner Width 83? [assumed]"]
     assert "? marks a size that is not published and is drawn with a typical value.</text>" in top
+    # A snap cap is drawn on a hinge unless the record says it has none: a field no dimension can show.
     tube = labware.draw_labware("tube", {"name": "x", "outer_diameter_mm": 10, "inner_diameter_mm": 8, "height_mm": 40,
-                                        "inner_depth_mm": 38})  # fmt: skip
-    assert "Not published, drawn with typical values: Bottom Shape.</text>" in tube
+                                        "inner_depth_mm": 38, "bottom_shape": "flat", "cap_type": "snap",
+                                        "height_with_cap_mm": 42, "cap_outer_diameter_mm": 12,
+                                        "width_with_hinge_mm": 18})  # fmt: skip
+    assert "Not published, drawn with typical values: Cap Hinge.</text>" in tube
     assert 'data-assumed="true"' not in tube
 
 

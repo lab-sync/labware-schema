@@ -597,5 +597,92 @@
       "bottom_shape": "conical",
       "has_cap": false
     }
+  },
+  {
+    "note": "Drawing: a conical micro tube with a collar and a hinged snap cap.",
+    "type": "tube",
+    "record": {
+      "name": "drawn_hinged_tube",
+      "labware_format": "1.5 mL Microcentrifuge",
+      "height_mm": 38.9,
+      "height_with_cap_mm": 41.0,
+      "outer_diameter_mm": 10.8,
+      "inner_diameter_mm": 9.85,
+      "inner_depth_mm": 37.8,
+      "bottom_transition_depth_mm": 20.0,
+      "bottom_inner_diameter_mm": 3.6,
+      "skirt_height_mm": 0,
+      "bottom_shape": "conical",
+      "collar_height_mm": 2.0,
+      "collar_outer_diameter_mm": 12.4,
+      "working_volume_ul": 1500,
+      "thread_type": "none",
+      "has_cap": true,
+      "cap_type": "snap",
+      "has_cap_hinge": true,
+      "cap_outer_diameter_mm": 13.0,
+      "width_with_hinge_mm": 20.0,
+      "material": "polypropylene"
+    }
+  },
+  {
+    "note": "Drawing: a round storage tube whose cap screws into an internal thread.",
+    "type": "tube",
+    "record": {
+      "name": "drawn_internal_thread_tube",
+      "labware_format": "96 Format",
+      "height_mm": 36.2,
+      "height_with_cap_mm": 44.5,
+      "cap_projection_above_rim_mm": 8.3,
+      "outer_diameter_mm": 8.6,
+      "outer_diameter_with_cap_mm": 8.6,
+      "inner_diameter_mm": 6.8,
+      "bottom_shape": "round",
+      "thread_type": "internal",
+      "has_cap": true,
+      "cap_type": "screw",
+      "has_cap_hinge": false
+    }
+  },
+  {
+    "note": "Drawing: a 50 mL conical tube with a screw cap over an external thread, most sizes left out.",
+    "type": "tube",
+    "record": {
+      "name": "drawn_screw_cap_tube",
+      "labware_format": "50 mL Screw Cap Tube",
+      "height_mm": 114.0,
+      "outer_diameter_mm": 28.0,
+      "bottom_shape": "conical",
+      "thread_type": "external",
+      "has_cap": true,
+      "cap_type": "screw"
+    }
+  },
+  {
+    "note": "Drawing: a tube closed by a cap with a pierceable center.",
+    "type": "tube",
+    "record": {
+      "name": "drawn_septum_tube",
+      "height_mm": 26.4,
+      "height_with_cap_mm": 27.6,
+      "outer_diameter_mm": 8.6,
+      "inner_diameter_mm": 6.8,
+      "inner_depth_mm": 25.3,
+      "bottom_shape": "round",
+      "thread_type": "internal",
+      "has_cap": true,
+      "cap_type": "septum-tpe"
+    }
+  },
+  {
+    "note": "Drawing: a snap cap tube with nothing else recorded.",
+    "type": "tube",
+    "record": {
+      "name": "drawn_snap_cap_tube",
+      "outer_diameter_mm": 10.8,
+      "bottom_shape": "conical",
+      "has_cap": true,
+      "cap_type": "snap"
+    }
   }
 ]
