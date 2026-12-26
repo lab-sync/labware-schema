@@ -8,7 +8,7 @@ from lab_sync_labware.types import LabwareType
 from lab_sync_labware.types import VocabularyValue
 from lab_sync_labware.types import WellGrid
 
-SCHEMA_VERSION = "0.3.4"
+SCHEMA_VERSION = "0.3.5"
 """Version of the schema these tables were generated from."""
 
 _PLATE_FIELDS = (
@@ -3618,7 +3618,7 @@ VOCABULARIES: dict[str, tuple[VocabularyValue, ...]] = {
         ),
         VocabularyValue(
             value="pcr",
-            description="The steep cone of a PCR well. Same geometry family as conical.",
+            description="The steep cone of a PCR well, closed by a small dome at its tip. Same geometry family as conical.",
             family="conical",
         ),
         VocabularyValue(

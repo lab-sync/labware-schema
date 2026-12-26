@@ -73,6 +73,7 @@ const BOTTOMS: Readonly<Record<string, string>> = {
   c: "filleted_flat",
 };
 
+const PCR_TIP = 0.15; // the radius of the dome at the tip of a PCR well, as a share of the width of its cone
 const SIZE = 12.0; // font size, px
 const CHAR = 0.56; // width of an average character, as a share of the font size
 const LINE = 15.0; // line height of a wrapped label
@@ -99,6 +100,20 @@ function n(x: number): string {
     text += "." + (frac % 10 === 0 ? String(Math.floor(frac / 10)) : (frac < 10 ? "0" : "") + String(frac));
   }
   return x < 0 && k > 0 ? "-" + text : text;
+}
+
+/** The square root of `x`, by Heron's rule: sums and quotients only, so every language gives the same digits. */
+function root(x: number): number {
+  if (x <= 0) {
+    return 0.0;
+  }
+  let r = x > 1 ? x : 1.0;
+  let i = 0;
+  while (i < 40) {
+    r = (r + x / r) / 2;
+    i += 1;
+  }
+  return r;
 }
 
 /** A share of 1 with four decimals. */
@@ -1035,7 +1050,20 @@ function cup(cx: number, top: number, halfTop: number, edge: number, halfEdge: n
     }
   } else {
     segs.push([0, left, edge]);
-    segs.push([0, cx, low]);
+    const drop = low - edge;
+    if (fillet >= 0.5 && fillet < halfEdge && fillet < drop) {
+      // The walls touch a circle of radius `fillet` that rests on `low`. `reach` is how far from the
+      // rim they touch it, `across` and `down` where that is from the circle's center.
+      const rise = drop - fillet;
+      const span = halfEdge * halfEdge + rise * rise;
+      const reach = root(span - fillet * fillet);
+      const across = (fillet * (fillet * halfEdge + reach * rise)) / span;
+      const down = (fillet * (reach * halfEdge - fillet * rise)) / span;
+      segs.push([0, cx - across, low - fillet + down]);
+      segs.push([1, cx + across, low - fillet + down, fillet, fillet, 0]);
+    } else {
+      segs.push([0, cx, low]);
+    }
     segs.push([0, right, edge]);
   }
   segs.push([0, cx + halfTop, top]);
@@ -1363,6 +1391,9 @@ class Well {
     this.fillet = 0.0;
     if (this.family === "filleted_flat") {
       this.fillet = Math.min(rec.num("well_bottom_fillet_radius_mm", Math.min(this.edgeLength * 0.2, 1.5)), this.depth);
+    } else if (this.bottom === "pcr") {
+      // The cone of a PCR well is closed by a small dome. No field holds its radius.
+      this.fillet = Math.min(this.edgeLength, this.edgeWidth) * PCR_TIP;
     }
     if (this.family === "flat") {
       this.transition = this.depth;
@@ -1407,9 +1438,11 @@ function wellOutside(w: Well, under: number, cx: number, s: number, opening: num
   if (w.outside >= under - 0.15) {
     return [];
   }
+  // The rounding inside, a wall further out. A cone that ends in a point inside does so outside too.
+  const fillet = w.family === "filleted_flat" || w.fillet > 0 ? w.fillet + w.wall : 0.0;
   return cup(
     cx, -under * s, (opening / 2 + w.wall) * s, -Math.min(under, w.top - w.transition) * s, (edge / 2 + w.wall) * s,
-    -w.outside * s, w.family, Math.floor(n), (w.fillet + w.wall) * s,
+    -w.outside * s, w.family, Math.floor(n), fillet * s,
   );
 }
 
