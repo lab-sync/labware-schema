@@ -684,5 +684,43 @@
       "has_cap": true,
       "cap_type": "snap"
     }
+  },
+  {
+    "note": "Drawing: a PCR tube that tapers from its rim, with the width across its hinge but no cap diameter.",
+    "type": "tube",
+    "record": {
+      "name": "drawn_rim_taper_tube",
+      "labware_format": "0.2 mL PCR",
+      "height_mm": 21.0,
+      "height_with_cap_mm": 22.0,
+      "outer_diameter_mm": 6.2,
+      "inner_diameter_mm": 5.4,
+      "inner_depth_mm": 20.3,
+      "bottom_transition_depth_mm": 0,
+      "bottom_inner_diameter_mm": 1.2,
+      "bottom_shape": "conical",
+      "collar_height_mm": 1.5,
+      "collar_outer_diameter_mm": 8.0,
+      "has_cap": true,
+      "cap_type": "snap",
+      "has_cap_hinge": true,
+      "width_with_hinge_mm": 9.5
+    }
+  },
+  {
+    "note": "Drawing: a conical tube whose skirt reaches above the start of its taper.",
+    "type": "tube",
+    "record": {
+      "name": "drawn_deep_skirt_tube",
+      "height_mm": 40.0,
+      "outer_diameter_mm": 11.0,
+      "inner_diameter_mm": 9.5,
+      "inner_depth_mm": 37.0,
+      "bottom_transition_depth_mm": 34.0,
+      "bottom_inner_diameter_mm": 2.0,
+      "skirt_height_mm": 10.0,
+      "bottom_shape": "conical",
+      "has_cap": false
+    }
   }
 ]

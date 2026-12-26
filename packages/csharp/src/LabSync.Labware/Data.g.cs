@@ -1520,7 +1520,7 @@ public static class LabwareTypes
             measurement: "Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar around the mouth.",
             measuredFrom: "tube_outside_left",
             measuredTo: "tube_outside_right",
-            notToConfuse: "Not the size of the rack hole it fits.",
+            notToConfuse: "Not the size of the rack hole it fits, and not the collar, which is Collar Outer Diameter.",
             standard: ""),
         new LabwareField(
             key: "outer_diameter_with_cap_mm",
@@ -5278,7 +5278,7 @@ public static class HoleShapes
 public static class LabwareConstants
 {
     /// <summary>Version of the schema this package was generated from.</summary>
-    public const string SchemaVersion = "0.3.3";
+    public const string SchemaVersion = "0.3.4";
 
     /// <summary>
     /// Nominal outside length (X) of the standard footprint. ANSI/SLAS 1-2004, section 4.1.1.

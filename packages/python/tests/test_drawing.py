@@ -35,6 +35,8 @@ DRAWN = {
         "drawn_screw_cap_tube",
         "drawn_septum_tube",
         "drawn_snap_cap_tube",
+        "drawn_rim_taper_tube",
+        "drawn_deep_skirt_tube",
     ),
     "tube_rack": ("example_rack",),
     "pipette_tip": ("example_tip",),
@@ -194,6 +196,26 @@ def test_a_marked_dimension_says_the_size_that_is_drawn() -> None:
     # The record's own radius is still what its note says.
     own = labware.draw_labware("plate", tight | {"well_bottom_fillet_radius_mm": 2}, "well-cross-section")
     assert _labels(own, "well_bottom_fillet_radius_mm") == ["Well Bottom Fillet Radius 2"]
+
+
+def test_a_tube_keeps_the_sizes_it_publishes() -> None:
+    tube = {"name": "x", "height_mm": 40, "outer_diameter_mm": 11, "inner_diameter_mm": 9.5, "inner_depth_mm": 38.5,
+            "bottom_shape": "conical", "bottom_inner_diameter_mm": 2}  # fmt: skip
+    # A bottom that begins at the rim is a depth of 0, not a missing one.
+    assert labware.assumed_fields("tube", tube | {"bottom_transition_depth_mm": 0}) == []
+    assert labware.assumed_fields("tube", tube) == ["bottom_transition_depth_mm"]
+    # The width across the hinge stays the record's, whatever the cap: an assumed cap leaves room for the hinge.
+    hinged = tube | {"bottom_transition_depth_mm": 20, "has_cap": True, "has_cap_hinge": True,
+                     "height_with_cap_mm": 42, "width_with_hinge_mm": 12.5}  # fmt: skip
+    assert labware.assumed_fields("tube", hinged) == ["cap_outer_diameter_mm"]
+    svg = labware.draw_labware("tube", hinged)
+    assert _labels(svg, "width_with_hinge_mm") == ["Width With Hinge 12.5"]
+    assert _labels(svg, "cap_outer_diameter_mm") == ["Cap Outer Diameter 11.5? [assumed]"]
+    narrow = labware.draw_labware("tube", hinged | {"cap_outer_diameter_mm": 13, "width_with_hinge_mm": 12})
+    assert _labels(narrow, "width_with_hinge_mm") == ["Width With Hinge 12"]
+    # A taper with no height is drawn as a flat bottom, with no tip under it.
+    flat = labware.draw_labware("tube", tube | {"bottom_transition_depth_mm": 38.5})
+    assert re.search(r"\d A\d", flat) is None and _labels(flat, "bottom_inner_diameter_mm") == []
 
 
 def test_assume_replaces_the_typical_value_and_stays_marked() -> None:

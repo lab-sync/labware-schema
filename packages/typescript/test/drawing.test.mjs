@@ -153,6 +153,31 @@ test("a marked dimension says the size that is drawn", () => {
   assert.deepEqual(labels(own, "well_bottom_fillet_radius_mm"), ["Well Bottom Fillet Radius 2"]);
 });
 
+test("a tube keeps the sizes it publishes", () => {
+  const tube = {
+    name: "x", height_mm: 40, outer_diameter_mm: 11, inner_diameter_mm: 9.5, inner_depth_mm: 38.5,
+    bottom_shape: "conical", bottom_inner_diameter_mm: 2,
+  };
+  // A bottom that begins at the rim is a depth of 0, not a missing one.
+  assert.deepEqual(assumedFields("tube", { ...tube, bottom_transition_depth_mm: 0 }), []);
+  assert.deepEqual(assumedFields("tube", tube), ["bottom_transition_depth_mm"]);
+  // The width across the hinge stays the record's, whatever the cap: an assumed cap leaves room for the hinge.
+  const hinged = {
+    ...tube, bottom_transition_depth_mm: 20, has_cap: true, has_cap_hinge: true, height_with_cap_mm: 42,
+    width_with_hinge_mm: 12.5,
+  };
+  assert.deepEqual(assumedFields("tube", hinged), ["cap_outer_diameter_mm"]);
+  const svg = drawLabware("tube", hinged);
+  assert.deepEqual(labels(svg, "width_with_hinge_mm"), ["Width With Hinge 12.5"]);
+  assert.deepEqual(labels(svg, "cap_outer_diameter_mm"), ["Cap Outer Diameter 11.5? [assumed]"]);
+  const narrow = drawLabware("tube", { ...hinged, cap_outer_diameter_mm: 13, width_with_hinge_mm: 12 });
+  assert.deepEqual(labels(narrow, "width_with_hinge_mm"), ["Width With Hinge 12"]);
+  // A taper with no height is drawn as a flat bottom, with no tip under it.
+  const flat = drawLabware("tube", { ...tube, bottom_transition_depth_mm: 38.5 });
+  assert.ok(!/\d A\d/.test(flat));
+  assert.deepEqual(labels(flat, "bottom_inner_diameter_mm"), []);
+});
+
 test("assume replaces the typical value and stays marked", () => {
   const plate = { name: "x", height_mm: 14.4 };
   const ours = drawLabware("plate", plate, "front", { assume: { flange_height_mm: 5.0 } });
