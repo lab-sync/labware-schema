@@ -1,6 +1,6 @@
 {
   "name": "@lab-sync/labware",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Field definitions for plates, lids, tubes, tube racks, pipette tips and tip boxes.",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/lab-sync/labware-schema.git", "directory": "packages/typescript" },

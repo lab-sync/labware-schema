@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 509" width="668" height="509" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="pipette_tip" data-view="cross-section" data-assumed="shaft_inner_diameter_mm shaft_outer_diameter_mm tip_inner_diameter_mm tip_outer_diameter_mm">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 601.2" width="668" height="601.2" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="pipette_tip" data-view="cross-section" data-assumed="shaft_inner_diameter_mm shaft_outer_diameter_mm tip_inner_diameter_mm tip_outer_diameter_mm">
 <title>Pipette tip example_tip: cross-section</title>
-<rect width="668" height="509" fill="#ffffff"/>
-<g transform="translate(311.92 26)">
+<rect width="668" height="601.2" fill="#ffffff"/>
+<g transform="translate(311.92 74.2)">
 <path d="M-17.88 0 L-14.51 0 L-13.35 64 L-1.18 400 L-2.15 400 L-16.98 64Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M17.88 0 L14.51 0 L13.35 64 L1.18 400 L2.15 400 L16.98 64Z" fill="#9ca3af" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M0 -12 L0 412" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 3 2 3"/>
@@ -9,12 +9,19 @@
 <path d="M-39.88 37.43 L39.88 37.43" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="8 3 2 3"/>
 <g data-field="length_mm"><path d="M-20.88 0 L-131.08 0" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-5.15 400 L-131.08 400" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
 <g data-field="mounted_length_mm"><path d="M42.88 37.43 L155.08 37.43" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M5.15 400 L155.08 400" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="shaft_inner_diameter_mm" data-assumed="true"><path d="M-14.51 -3 L-14.51 -32" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M14.51 -3 L14.51 -32" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
+<g data-field="shaft_outer_diameter_mm" data-assumed="true"><path d="M-17.88 -3 L-17.88 -58" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M17.88 -3 L17.88 -58" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
+<g data-field="tip_inner_diameter_mm" data-assumed="true"><path d="M-1.18 403 L-1.18 442" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M1.18 403 L1.18 442" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
+<g data-field="tip_outer_diameter_mm" data-assumed="true"><path d="M-2.15 403 L-2.15 468" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M2.15 403 L2.15 468" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
 <text x="-43.88" y="41.43" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Head datum</text>
 <g data-field="has_filter"><path d="M6.75 58.88 L63.88 58.88" stroke="#1d4ed8" stroke-width="1" fill="none"/><circle cx="6.75" cy="58.88" r="2.5" fill="#1d4ed8"/><text x="67.88" y="62.88" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Has Filter</text></g>
 <g data-field="length_mm"><path d="M-127.08 0 L-127.08 400" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="-127.08,0 -130.08,8 -124.08,8" fill="#1d4ed8"/><polygon points="-127.08,400 -124.08,392 -130.08,392" fill="#1d4ed8"/><text x="-134.08" y="204" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Length 95.1</text></g>
 <g data-field="mounted_length_mm"><path d="M151.08 37.43 L151.08 400" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="151.08,37.43 148.08,45.43 154.08,45.43" fill="#1d4ed8"/><polygon points="151.08,400 154.08,392 148.08,392" fill="#1d4ed8"/><text x="158.08" y="215.22" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Mounted Length</text><text x="158.08" y="230.22" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">86.2</text></g>
+<g data-field="shaft_inner_diameter_mm" data-assumed="true"><path d="M-14.51 -28 L14.51 -28" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="-14.51,-28 -6.51,-31 -6.51,-25" fill="#b45309"/><polygon points="14.51,-28 6.51,-25 6.51,-31" fill="#b45309"/><text x="20.51" y="-24" text-anchor="start" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Shaft Inner Diameter 6.9?</text></g>
+<g data-field="shaft_outer_diameter_mm" data-assumed="true"><path d="M-17.88 -54 L17.88 -54" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="-17.88,-54 -9.88,-57 -9.88,-51" fill="#b45309"/><polygon points="17.88,-54 9.88,-51 9.88,-57" fill="#b45309"/><text x="23.88" y="-50" text-anchor="start" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Shaft Outer Diameter 8.5?</text></g>
+<g data-field="tip_inner_diameter_mm" data-assumed="true"><path d="M-15.18 438 L15.18 438" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="-1.18,438 -9.18,441 -9.18,435" fill="#b45309"/><polygon points="1.18,438 9.18,435 9.18,441" fill="#b45309"/><text x="21.18" y="442" text-anchor="start" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Tip Inner Diameter 0.56?</text></g>
+<g data-field="tip_outer_diameter_mm" data-assumed="true"><path d="M-16.15 464 L16.15 464" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="-2.15,464 -10.15,467 -10.15,461" fill="#b45309"/><polygon points="2.15,464 10.15,461 10.15,467" fill="#b45309"/><text x="22.15" y="468" text-anchor="start" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Tip Outer Diameter 1.02?</text></g>
 </g>
-<text x="14" y="462" fill="#6b7280">Cut through the middle, wide end up. Dimensions in mm.</text>
-<text x="14" y="477" fill="#b45309">Not published, drawn with typical values: Shaft Inner Diameter, Shaft Outer Diameter, Tip Inner</text>
-<text x="14" y="492" fill="#b45309">Diameter, Tip Outer Diameter.</text>
+<text x="14" y="569.2" fill="#6b7280">Cut through the middle, wide end up. Dimensions in mm.</text>
+<text x="14" y="584.2" fill="#b45309">? marks a size that is not published and is drawn with a typical value.</text>
 </svg>

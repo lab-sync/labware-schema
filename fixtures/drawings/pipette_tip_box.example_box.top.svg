@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 418.79" width="668" height="418.79" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="pipette_tip_box" data-view="top" data-assumed="a1_center_x_mm a1_center_y_mm column_pitch_mm length_mm row_pitch_mm width_mm">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 707 459.79" width="707" height="459.79" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" data-labware="pipette_tip_box" data-view="top" data-assumed="a1_center_x_mm a1_center_y_mm column_pitch_mm length_mm row_pitch_mm width_mm">
 <title>Pipette tip box example_box: top</title>
-<rect width="668" height="418.79" fill="#ffffff"/>
-<g transform="translate(72.99 53.4)">
+<rect width="707" height="459.79" fill="#ffffff"/>
+<g transform="translate(149.36 79.4)">
 <rect x="0" y="0" width="440" height="294.39" rx="10.95" fill="#cbd5e1" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M5.17 5.17 L434.83 5.17 L434.83 289.22 L5.17 289.22Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
 <g fill="#ffffff" stroke="#1f2937" stroke-width="1" stroke-linejoin="round">
@@ -102,7 +102,13 @@
 <circle cx="359.48" cy="255.68" r="11.02"/>
 <circle cx="390.48" cy="255.68" r="11.02"/>
 </g>
+<g data-field="a1_center_y_mm" data-assumed="true"><path d="M-3 0 L-51.72 0" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M35.5 38.71 L-51.72 38.71" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
+<g data-field="row_pitch_mm" data-assumed="true"><path d="M35.5 38.71 L-33.72 38.71" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M35.5 69.71 L-33.72 69.71" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
+<g data-field="width_mm" data-assumed="true"><path d="M443 0 L460 0" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M443 294.39 L460 294.39" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
 <g data-field="hole_diameter_mm"><path d="M379.46 24.69 L379.46 -37.2" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M401.5 24.69 L401.5 -37.2" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
+<g data-field="column_pitch_mm" data-assumed="true"><path d="M49.52 24.69 L49.52 -37.2" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M80.52 24.69 L80.52 -37.2" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
+<g data-field="a1_center_x_mm" data-assumed="true"><path d="M0 -3 L0 -63.2" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M49.52 24.69 L49.52 -63.2" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
+<g data-field="length_mm" data-assumed="true"><path d="M0 297.39 L0 324.39" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/><path d="M440 297.39 L440 324.39" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="1 3"/></g>
 <text x="49.52" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
 <text x="80.52" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
 <text x="111.52" y="-7" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
@@ -123,9 +129,14 @@
 <text x="-7" y="197.69" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F</text>
 <text x="-7" y="228.68" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">G</text>
 <text x="-7" y="259.68" text-anchor="end" fill="#6b7280" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">H</text>
+<g data-field="a1_center_y_mm" data-assumed="true"><path d="M-47.72 0 L-47.72 38.71" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="-47.72,0 -50.72,8 -44.72,8" fill="#b45309"/><polygon points="-47.72,38.71 -44.72,30.71 -50.72,30.71" fill="#b45309"/><text x="-54.72" y="15.86" text-anchor="end" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A1 Center Y</text><text x="-54.72" y="30.86" text-anchor="end" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">11.24?</text></g>
+<g data-field="row_pitch_mm" data-assumed="true"><path d="M-29.72 38.71 L-29.72 69.71" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="-29.72,38.71 -32.72,46.71 -26.72,46.71" fill="#b45309"/><polygon points="-29.72,69.71 -26.72,61.71 -32.72,61.71" fill="#b45309"/><path d="M-29.72 54.21 L-51.72 54.21" stroke="#b45309" stroke-width="1" fill="none" stroke-dasharray="2 2"/><text x="-54.72" y="58.21" text-anchor="end" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Row Pitch 9?</text></g>
+<g data-field="width_mm" data-assumed="true"><path d="M456 0 L456 294.39" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="456,0 453,8 459,8" fill="#b45309"/><polygon points="456,294.39 459,286.39 453,286.39" fill="#b45309"/><text x="463" y="151.19" text-anchor="start" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Width 85.48?</text></g>
 <g data-field="hole_diameter_mm"><path d="M365.46 -33.2 L415.5 -33.2" stroke="#1d4ed8" stroke-width="1" fill="none"/><polygon points="379.46,-33.2 371.46,-30.2 371.46,-36.2" fill="#1d4ed8"/><polygon points="401.5,-33.2 409.5,-36.2 409.5,-30.2" fill="#1d4ed8"/><text x="421.5" y="-29.2" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Hole Diameter 6.4</text></g>
+<g data-field="column_pitch_mm" data-assumed="true"><path d="M49.52 -33.2 L80.52 -33.2" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="49.52,-33.2 57.52,-36.2 57.52,-30.2" fill="#b45309"/><polygon points="80.52,-33.2 72.52,-30.2 72.52,-36.2" fill="#b45309"/><text x="86.52" y="-29.2" text-anchor="start" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Column Pitch 9?</text></g>
+<g data-field="a1_center_x_mm" data-assumed="true"><path d="M0 -59.2 L49.52 -59.2" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="0,-59.2 8,-62.2 8,-56.2" fill="#b45309"/><polygon points="49.52,-59.2 41.52,-56.2 41.52,-62.2" fill="#b45309"/><text x="-6" y="-55.2" text-anchor="end" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A1 Center X 14.38?</text></g>
+<g data-field="length_mm" data-assumed="true"><path d="M0 320.39 L440 320.39" stroke="#b45309" stroke-width="1" fill="none"/><polygon points="0,320.39 8,317.39 8,323.39" fill="#b45309"/><polygon points="440,320.39 432,323.39 432,317.39" fill="#b45309"/><text x="220" y="315.39" text-anchor="middle" fill="#b45309" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Length 127.76?</text></g>
 </g>
-<text x="14" y="371.79" fill="#6b7280">From above, row A at the back. Dimensions in mm.</text>
-<text x="14" y="386.79" fill="#b45309">Not published, drawn with typical values: A1 Center X, A1 Center Y, Column Pitch, Length, Row</text>
-<text x="14" y="401.79" fill="#b45309">Pitch, Width.</text>
+<text x="14" y="427.79" fill="#6b7280">From above, row A at the back. Dimensions in mm.</text>
+<text x="14" y="442.79" fill="#b45309">? marks a size that is not published and is drawn with a typical value.</text>
 </svg>

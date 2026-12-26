@@ -5,7 +5,7 @@
 use crate::types::{DefaultValue, FieldKind, LabwareField, LabwareType, VocabularyValue, WellGrid};
 
 /// Version of the schema these tables were generated from.
-pub const SCHEMA_VERSION: &str = "0.3.1";
+pub const SCHEMA_VERSION: &str = "0.3.2";
 
 static PLATE_FIELDS: &[LabwareField] = &[
     LabwareField {

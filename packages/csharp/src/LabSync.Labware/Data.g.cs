@@ -5168,7 +5168,7 @@ public static class HoleShapes
 public static class LabwareConstants
 {
     /// <summary>Version of the schema this package was generated from.</summary>
-    public const string SchemaVersion = "0.3.1";
+    public const string SchemaVersion = "0.3.2";
 
     /// <summary>
     /// Nominal outside length (X) of the standard footprint. ANSI/SLAS 1-2004, section 4.1.1.
