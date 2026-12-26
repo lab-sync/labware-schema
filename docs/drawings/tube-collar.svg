@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img">
+<title>A tube with a collar and a hinged cap, cut through the middle</title>
+<rect width="960" height="520" fill="#ffffff"/>
+<path d="M60 420 L910 420" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
+<path d="M244 120 L244 142 L255 142 L255 260 L280 420 L320 420 L345 260 L345 142 L356 142 L356 120 L336 120 L336 260 L312 400 L288 400 L264 260 L264 120Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M644 120 L644 142 L655 142 L655 260 L680 420 L720 420 L745 260 L745 142 L756 142 L756 120 L736 120 L736 260 L712 400 L688 400 L664 260 L664 120Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="collar_outer_diameter_mm">
+<path d="M244 117 L244 80" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M356 117 L356 80" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M244 85 L356 85" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="244,85 252,82 252,88" fill="#1d4ed8"/>
+<polygon points="356,85 348,88 348,82" fill="#1d4ed8"/>
+<text x="300" y="79" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Collar Outer Diameter</text>
+</g>
+<g data-field="collar_height_mm">
+<path d="M241 120 L200 120" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M241 142 L200 142" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M205 100 L205 162" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="205,120 208,112 202,112" fill="#1d4ed8"/>
+<polygon points="205,142 202,150 208,150" fill="#1d4ed8"/>
+<text x="198" y="135" text-anchor="end" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Collar Height</text>
+</g>
+<g data-field="bottom_transition_depth_mm">
+<path d="M359 120 L400 120" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M348 260 L400 260" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M395 120 L395 260" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="395,120 392,128 398,128" fill="#1d4ed8"/>
+<polygon points="395,260 398,252 392,252" fill="#1d4ed8"/>
+<text x="402" y="179" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Bottom</text>
+<text x="402" y="194" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Transition</text>
+<text x="402" y="209" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Depth</text>
+</g>
+<g data-field="bottom_inner_diameter_mm">
+<path d="M288 403 L288 460" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M312 403 L312 460" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M268 455 L332 455" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="288,455 280,458 280,452" fill="#1d4ed8"/>
+<polygon points="312,455 320,452 320,458" fill="#1d4ed8"/>
+<text x="300" y="471" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Bottom Inner Diameter</text>
+</g>
+<text x="300" y="505" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap removed</text>
+<path d="M632 98 L760 98 L760 120 L736 120 L736 150 L729 150 L729 120 L671 120 L671 150 L664 150 L664 120 L640 120 L640 104 L632 104Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M760 98 L798 98 L798 146 L756 146 L756 138 L790 138 L790 106 L760 106Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<g data-field="width_with_hinge_mm">
+<path d="M632 95 L632 55" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M798 95 L798 55" stroke="#93c5fd" stroke-width="1" fill="none"/>
+<path d="M632 60 L798 60" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<polygon points="632,60 640,57 640,63" fill="#1d4ed8"/>
+<polygon points="798,60 790,63 790,57" fill="#1d4ed8"/>
+<text x="715" y="54" text-anchor="middle" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Width With Hinge</text>
+</g>
+<g data-field="has_cap_hinge">
+<path d="M794 122 L825 190" stroke="#1d4ed8" stroke-width="1" fill="none"/>
+<circle cx="794" cy="122" r="3" fill="#1d4ed8"/>
+<text x="829" y="194" text-anchor="start" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap Hinge</text>
+</g>
+<text x="700" y="505" text-anchor="middle" fill="#6b7280" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cap closed</text>
+</svg>

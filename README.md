@@ -42,6 +42,11 @@ dimensions. Geometry (CAD) and naming code is left to the apps.
 - On a tube rack, record the diameter of a circular opening or the side of a square opening once in
   `hole_opening_length_mm`. For a rectangle, record its X span there and its Y span in `hole_opening_width_mm`.
   Tip boxes use `hole_diameter_mm` for the holes in the tip deck.
+- On a tube, `bottom_transition_depth_mm` says how far below the rim the wall starts to narrow, and
+  `bottom_inner_diameter_mm` the size of the tip a conical bottom ends in. A [collar](docs/drawings/tube-collar.svg)
+  around the mouth has its own height and diameter: `outer_diameter_mm` is the body below it.
+- `cap_type` and `thread_type` say how a tube's cap closes, and `has_cap_hinge` whether it stays on the tube.
+  `outer_diameter_with_cap_mm` ignores a hinge. Record the width across cap and hinge in `width_with_hinge_mm`.
 - A tip's mounted length applies to the pipetting head identified by `mounted_length_head_id`.
 
 ### Catalog references

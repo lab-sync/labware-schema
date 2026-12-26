@@ -712,9 +712,11 @@ class TubeDefinition(LabwareDefinition):
     """
 
     outer_diameter_mm: Number | None = None
-    """Largest outside diameter of the tube body without its cap.
+    """Largest outside diameter of the tube body without its cap. On a tube with a collar around its mouth, the
+    body below the collar.
 
-    Measured: Across the outside of the tube at its widest point, ignoring the cap and any hinge.
+    Measured: Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar
+    around the mouth.
 
     Not the size of the rack hole it fits.
     """
@@ -744,6 +746,25 @@ class TubeDefinition(LabwareDefinition):
     Not the outside height, which includes the bottom material and any supporting skirt.
     """
 
+    bottom_transition_depth_mm: Number | None = None
+    """Depth at which the straight wall of the tube ends and the tapered or rounded bottom begins. Equal to Inner
+    Depth on a flat-bottom tube.
+
+    Measured: Along the tube axis from the rim down to the level where the inside wall starts to narrow toward
+    the bottom. Cap removed.
+
+    Not the height of the shaped bottom, which is Inner Depth minus this.
+    """
+
+    bottom_inner_diameter_mm: Number | None = None
+    """Inside diameter at the lower end of a conical bottom: the small flat or rounded tip that the taper runs
+    down to. 0 when the cone ends in a point.
+
+    Measured: Across the inside of the tube at the level where the taper ends and the tip begins.
+
+    Not the bore at the rim, which is Inner Diameter.
+    """
+
     skirt_height_mm: Number | None = None
     """Height of the skirt at the base of the tube, the ring that lets a round or conical tube stand by itself. 0
     on a tube without one.
@@ -754,6 +775,22 @@ class TubeDefinition(LabwareDefinition):
 
     bottom_shape: str | None = None
     """Shape of the inside bottom of the tube. A tube with a skirt can be conical inside and still stand flat."""
+
+    collar_height_mm: Number | None = None
+    """Height of the collar, the thicker band around the mouth of the tube that a rack or rotor can hold it by. 0
+    on a tube without one.
+
+    Measured: Along the tube's axis from the underside of the collar, where it meets the tube wall, to the
+    rim.
+    """
+
+    collar_outer_diameter_mm: Number | None = None
+    """Outside diameter of the collar around the mouth of the tube.
+
+    Measured: Across the outside of the collar at its widest point, ignoring the cap and any hinge.
+
+    Not Outer Diameter, which is the body below the collar.
+    """
 
     max_volume_ul: Number | None = None
     """Total volume the tube holds when filled to the brim.
@@ -789,6 +826,9 @@ class TubeDefinition(LabwareDefinition):
     cap_type: str = ""
     """How the cap closes the tube."""
 
+    has_cap_hinge: YesNo | None = None
+    """Whether the cap is joined to the tube by a hinge, so that it stays on the tube when open."""
+
     cap_projection_above_rim_mm: Number | None = None
     """Projection of the fully closed cap above the tube rim. Add this distance to the uncapped height to obtain
     the height with cap.
@@ -804,6 +844,16 @@ class TubeDefinition(LabwareDefinition):
     Measured: Across the outside of the cap at its widest point, ignoring any hinge or tab.
 
     Not the widest point of the capped tube, which is Outer Diameter With Cap.
+    """
+
+    width_with_hinge_mm: Number | None = None
+    """Largest width of the closed tube across its cap and hinge. This is the clearance a hinged tube needs in
+    the direction of its hinge.
+
+    Measured: Across the closed tube through its axis and the middle of the hinge, from the outermost point of
+    the hinge to the outermost point on the opposite side, including any tab for opening the cap.
+
+    Not Outer Diameter With Cap, which ignores the hinge.
     """
 
     cap_color: str = ""

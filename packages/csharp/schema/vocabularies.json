@@ -109,7 +109,7 @@
         },
         {
           "value": "conical",
-          "description": "Narrows in a straight line to a point.",
+          "description": "Narrows in a straight line to a point or to a small flat or rounded tip.",
           "family": "conical"
         },
         {

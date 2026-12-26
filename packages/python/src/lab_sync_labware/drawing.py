@@ -1753,19 +1753,89 @@ def _lid_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
 # Tubes.
 
 
+def _tube_cup(cx: float, top: float, half: float, edge: float, low: float, family: str, tip_half: float,
+              tip_high: float) -> list[Seg]:  # fmt: skip
+    """A tube's wall and bottom in section, inside or outside, from ``(cx - half, top)`` round to ``(cx + half, top)``.
+
+    The wall runs straight to ``edge``, where the shaped bottom begins, and the bottom reaches down to ``low``.
+    A conical bottom ends in a rounded tip ``tip_half`` wide on each side of the axis and ``tip_high`` tall.
+    """
+    left = cx - half
+    right = cx + half
+    segs: list[Seg] = []
+    if family == "spheroid" and low - edge >= 0.5:
+        segs.append([0, left, edge])
+        segs.append([1, right, edge, half, low - edge, 0])
+    elif family == "conical" and low - edge >= 0.5:
+        segs.append([0, left, edge])
+        if tip_half >= 0.5 and tip_high >= 0.5:
+            segs.append([0, cx - tip_half, low - tip_high])
+            segs.append([1, cx + tip_half, low - tip_high, tip_half, tip_high, 0])
+        else:
+            segs.append([0, cx, low])
+        segs.append([0, right, edge])
+    else:
+        segs.append([0, left, low])
+        segs.append([0, right, low])
+    segs.append([0, right, top])
+    return segs
+
+
 def _tube_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     c = _Canvas(rec, pal)
-    outer = rec.num("outer_diameter_mm", 10.0)
+    bore = rec.opt("inner_diameter_mm")
+    outer = rec.num("outer_diameter_mm", bore + 2 * _WALL * 0.9 if bore is not None and bore > 0 else 10.0)
     height = rec.num("height_mm", outer * 4)
     inner = min(outer - 0.3, rec.num("inner_diameter_mm", outer - 2 * _WALL * 0.9))
     skirt = min(rec.opt("skirt_height_mm") or 0.0, height * 0.6)
     family = _BOTTOMS.get(rec.kind("bottom_shape", "round"), "flat")
+    if family == "patterned":
+        family = "conical"
+    elif family != "spheroid" and family != "conical":
+        family = "flat"
     depth = min(height - 0.2, rec.num("inner_depth_mm", height - max(skirt, 0.0) - _WALL))
+    # The shaped bottom: how tall it is, and the tip a conical one ends in. A narrow tube tapers over a longer way.
+    # On a tube that stands on a skirt it begins where the skirt ends.
+    micro = inner <= 11.5
+    bulge = 0.0
+    tip = 0.0
+    tip_high = 0.0
+    if family != "flat":
+        standing = skirt - (height - depth)
+        if skirt > 0 and standing > 0:
+            typical = standing
+        elif family == "spheroid":
+            typical = min(inner / 2, depth * 0.5)
+        else:
+            typical = min(inner * (1.8 if micro else 0.8), depth * 0.5)
+        bulge = depth - rec.num("bottom_transition_depth_mm", depth - min(typical, depth * 0.9))
+    bulge = max(0.0, min(bulge, depth * 0.9))
+    if family == "conical":
+        tip = min(inner, rec.num0("bottom_inner_diameter_mm", inner * (0.36 if micro else 0.25))) / 2
+        tip_high = min(tip, bulge * 0.5)
+    collar_high = min(rec.opt("collar_height_mm") or 0.0, height * 0.3)
+    collar = max(outer, rec.num("collar_outer_diameter_mm", outer + 1.2)) if collar_high > 0 else outer
     cap_top = rec.opt("height_with_cap_mm")
     rise = rec.opt("cap_projection_above_rim_mm")
     cap_width = rec.opt("cap_outer_diameter_mm")
     widest = rec.opt("outer_diameter_with_cap_mm")
+    across = rec.opt("width_with_hinge_mm")
     capped = rec.flag("has_cap") or (cap_top is not None and cap_top > height) or (rise is not None and rise > 0)
+    # How the cap closes: a lid on a hinge with a plug in the bore, a plug under a head, or a cup over the rim.
+    style = ""
+    if capped:
+        kind = rec.word("cap_type")
+        hinge = rec.record.get("has_cap_hinge")
+        if hinge is True:
+            style = "hinged"
+        elif kind == "snap" and hinge is not False:
+            rec.assumed["has_cap_hinge"] = True
+            style = "hinged"
+        elif kind == "push" or rec.word("thread_type") == "internal":
+            style = "plug"
+        else:
+            style = "over"
+    septum = capped and rec.word("cap_type")[:6] == "septum"
     top = height
     if capped:
         if cap_top is not None and cap_top > height:
@@ -1773,60 +1843,109 @@ def _tube_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
         elif rise is not None and rise > 0:
             top = height + rise
         else:
-            top = height + rec.stand_in("cap_projection_above_rim_mm", 3.0)
+            top = height + rec.stand_in("cap_projection_above_rim_mm", 2.0 if style == "hinged" else 3.0)
     if cap_width is not None and cap_width > 0:
         cap = cap_width
     elif widest is not None and widest > outer:
         cap = widest
+    elif style == "hinged":
+        cap = rec.stand_in("cap_outer_diameter_mm", collar + 1.6)
+    elif style == "plug":
+        cap = rec.stand_in("cap_outer_diameter_mm", collar)
+    elif capped:
+        cap = rec.stand_in("cap_outer_diameter_mm", collar + 2.4)
     else:
-        cap = rec.stand_in("cap_outer_diameter_mm", outer + 2.4) if capped else outer
-    s = min(34.0, 380 / top, 200 / max(outer, cap))
+        cap = outer
+    reach = cap / 2
+    if style == "hinged":
+        if across is not None and across > cap:
+            reach = across - cap / 2
+        else:
+            reach = rec.stand_in("width_with_hinge_mm", cap + max(2.0, outer * 0.45)) - cap / 2
+        reach = max(reach, cap / 2 + 1.0)
+    s = min(34.0, 380 / top, 200 / max(outer, collar, cap, cap / 2 + reach))
     c.scale = s
     ro = outer / 2 * s
     ri = inner / 2 * s
+    rt = collar / 2 * s
     rim = -height * s
-    if family == "spheroid":
-        bulge = min(inner / 2, depth * 0.5)
-    elif family == "conical":
-        bulge = min(inner * 0.8, depth * 0.4)
-    else:
-        bulge = 0.0
+    neck = rim + collar_high * s
     low = -(height - depth) * s
     turn = low - bulge * s
-    c.plane(0, -ro - 40, ro + 40, "")
-    inside = _cup(0, rim, ri, turn, ri, low, family, 1, 0)
+    thick = -low  # of the floor
+    c.plane(0, -max(ro, rt) - 40, max(ro, rt) + 40, "")
+    inside = _tube_cup(0, rim, ri, turn, low, family, tip * s, tip_high * s)
     segs: list[Seg] = []
+    if collar_high > 0:
+        segs.append([0, -rt, neck])
+        segs.append([0, -ro, neck])
     if skirt > 0:
         ring = -skirt * s
+        floor = min(0.0, low + _WALL * s)
+        under = floor - low
         segs.append([0, -ro, 0])
         segs.append([0, -ri, 0])
         segs.append([0, -ri, ring])
-        floor = min(0.0, low + _WALL * s)
-        segs += _cup(0, ring, ri, min(max(ring, turn + _WALL * s), floor), ri, floor, family, 1, 0)
+        segs += _tube_cup(0, ring, ri, min(max(ring, turn + _WALL * s), floor - tip_high * s - under), floor, family,
+                          min(tip * s + under, ri), tip_high * s + under)  # fmt: skip
         segs.append([0, ri, 0])
         segs.append([0, ro, 0])
-        segs.append([0, ro, rim])
+        segs.append([0, ro, neck])
     else:
-        segs += _cup(0, rim, ro, min(0.0, turn + (ro - ri)), ro, 0, family, 1, 0)
+        segs += _tube_cup(0, neck, ro, turn, 0, family, min(tip * s + thick, ro), tip_high * s + thick)
+    if collar_high > 0:
+        segs.append([0, rt, neck])
+        segs.append([0, rt, rim])
     segs.append([0, ri, rim])
     segs += _reversed((-ri, rim), inside)
-    c.path((-ro, rim), segs)
+    c.path((-rt, rim), segs)
     if capped:
         rc = cap / 2 * s
-        roof = min(_WALL * 1.2, (top - height) * 0.6) * s
-        hang = min(6.0, height * 0.15) * s
-        c.poly([(-rc, rim + hang), (-rc, -top * s), (rc, -top * s), (rc, rim + hang), (ro, rim + hang),
-                (ro, -top * s + roof), (-ro, -top * s + roof), (-ro, rim + hang)], "lid")  # fmt: skip
-        c.h("cap_outer_diameter_mm", -rc, rc, -top * s, -top * s, "top")
+        up = -top * s
+        dent = min(ri, rc) * 0.45 if septum else 0.0
+        if style == "over":
+            roof = min(_WALL * 1.2, (top - height) * 0.6) * s
+            hang = min(outer * 0.45 + 2.0, height * 0.2) * s
+            pts: list[Point] = [(-rc, rim + hang), (-rc, up)]
+            if dent > 0:
+                pts += [(-dent, up), (-dent, up + roof * 0.5), (dent, up + roof * 0.5), (dent, up)]
+            pts += [(rc, up), (rc, rim + hang), (rt, rim + hang), (rt, up + roof), (-rt, up + roof), (-rt, rim + hang)]
+            c.poly(pts, "lid")
+        elif style == "plug":
+            plug = min(inner * 0.6 + 1.0, depth * 0.25) * s
+            pts = [(-rc, rim), (-rc, up)]
+            if dent > 0:
+                pts += [(-dent, up), (-dent, up + (rim - up) * 0.5), (dent, up + (rim - up) * 0.5), (dent, up)]
+            pts += [(rc, up), (rc, rim), (ri, rim), (ri, rim + plug), (-ri, rim + plug), (-ri, rim)]
+            c.poly(pts, "lid")
+        else:
+            plug = min(inner * 0.45, depth * 0.15) * s
+            wall = min(0.7 * s, ri * 0.3)
+            band = min(0.6, (top - height) * 0.5) * s
+            xh = reach * s
+            join = neck + (0.0 if collar_high > 0 else 1.5 * s)
+            c.poly([(-rc, rim), (-rc, up), (rc, up), (rc, rim), (ri, rim), (ri, rim + plug), (ri - wall, rim + plug),
+                    (ri - wall, rim), (-ri + wall, rim), (-ri + wall, rim + plug), (-ri, rim + plug), (-ri, rim)], "lid")  # fmt: skip
+            c.poly([(rc, up), (xh, up), (xh, join + band), (ro, join + band), (ro, join), (xh - band, join),
+                    (xh - band, up + band), (rc, up + band)], "lid")  # fmt: skip
+            c.h("width_with_hinge_mm", -rc, xh, up, up, "top")
+        c.h("cap_outer_diameter_mm", -rc, rc, up, up, "top")
         if widest is not None:
             half = widest / 2 * s
-            c.h("outer_diameter_with_cap_mm", -half, half, -top * s, -top * s, "top")
-        c.v("cap_projection_above_rim_mm", -top * s, rim, rc, ro, "right")
-        c.v("height_with_cap_mm", -top * s, 0, rc, ro, "right")
+            c.h("outer_diameter_with_cap_mm", -half, half, up, up, "top")
+        c.v("cap_projection_above_rim_mm", up, rim, rc, rt, "right")
+        c.v("height_with_cap_mm", up, 0, rc, ro, "right")
+    if collar_high > 0:
+        c.h("collar_outer_diameter_mm", -rt, rt, rim, rim, "top")
+        c.v("collar_height_mm", rim, neck, -rt, -rt, "left")
     c.h("inner_diameter_mm", -ri, ri, rim, rim, "top")
     c.h("outer_diameter_mm", -ro, ro, 0 if skirt > 0 or family == "flat" else turn, 0, "bottom")
-    c.v("height_mm", rim, 0, -ro, -ro if skirt > 0 or family == "flat" else 0, "left")
+    if family == "conical":
+        c.h("bottom_inner_diameter_mm", -tip * s, tip * s, low - tip_high * s, low - tip_high * s, "bottom")
+    c.v("height_mm", rim, 0, -rt, -ro if skirt > 0 or family == "flat" else 0, "left")
     c.v("inner_depth_mm", rim, low, ri, 0, "left")
+    if family != "flat":
+        c.v("bottom_transition_depth_mm", rim, turn, rt, ro, "right")
     if skirt > 0:
         c.v("skirt_height_mm", -skirt * s, 0, ro, ro, "right")
     c.caption = "Cut through the middle" + (", cap closed" if capped else "")
@@ -2278,11 +2397,17 @@ _LABELS.update(
             "outer_diameter_with_cap_mm": "Outer Diameter With Cap",
             "inner_diameter_mm": "Inner Diameter",
             "inner_depth_mm": "Inner Depth",
+            "bottom_transition_depth_mm": "Bottom Transition Depth",
+            "bottom_inner_diameter_mm": "Bottom Inner Diameter",
             "skirt_height_mm": "Skirt Height",
             "bottom_shape": "Bottom Shape",
+            "collar_height_mm": "Collar Height",
+            "collar_outer_diameter_mm": "Collar Outer Diameter",
             "has_cap": "Has Cap",
+            "has_cap_hinge": "Cap Hinge",
             "cap_projection_above_rim_mm": "Cap Projection Above Rim",
             "cap_outer_diameter_mm": "Cap Outer Diameter",
+            "width_with_hinge_mm": "Width With Hinge",
         },
         "tube_rack": {
             "length_mm": "Length",

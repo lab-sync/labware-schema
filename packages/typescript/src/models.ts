@@ -862,9 +862,11 @@ export interface TubeDefinition extends LabwareDefinition {
    */
   height_with_cap_mm: number | null;
   /**
-   * Largest outside diameter of the tube body without its cap.
+   * Largest outside diameter of the tube body without its cap. On a tube with a collar around its mouth, the
+   * body below the collar.
    *
-   * Measured: Across the outside of the tube at its widest point, ignoring the cap and any hinge.
+   * Measured: Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar
+   * around the mouth.
    *
    * Not the size of the rack hole it fits.
    */
@@ -895,6 +897,25 @@ export interface TubeDefinition extends LabwareDefinition {
    */
   inner_depth_mm: number | null;
   /**
+   * Depth at which the straight wall of the tube ends and the tapered or rounded bottom begins. Equal to
+   * Inner Depth on a flat-bottom tube.
+   *
+   * Measured: Along the tube axis from the rim down to the level where the inside wall starts to narrow
+   * toward the bottom. Cap removed.
+   *
+   * Not the height of the shaped bottom, which is Inner Depth minus this.
+   */
+  bottom_transition_depth_mm: number | null;
+  /**
+   * Inside diameter at the lower end of a conical bottom: the small flat or rounded tip that the taper runs
+   * down to. 0 when the cone ends in a point.
+   *
+   * Measured: Across the inside of the tube at the level where the taper ends and the tip begins.
+   *
+   * Not the bore at the rim, which is Inner Diameter.
+   */
+  bottom_inner_diameter_mm: number | null;
+  /**
    * Height of the skirt at the base of the tube, the ring that lets a round or conical tube stand by itself.
    * 0 on a tube without one.
    *
@@ -906,6 +927,22 @@ export interface TubeDefinition extends LabwareDefinition {
    * Shape of the inside bottom of the tube. A tube with a skirt can be conical inside and still stand flat.
    */
   bottom_shape: TubeBottomShape | null;
+  /**
+   * Height of the collar, the thicker band around the mouth of the tube that a rack or rotor can hold it by.
+   * 0 on a tube without one.
+   *
+   * Measured: Along the tube's axis from the underside of the collar, where it meets the tube wall, to the
+   * rim.
+   */
+  collar_height_mm: number | null;
+  /**
+   * Outside diameter of the collar around the mouth of the tube.
+   *
+   * Measured: Across the outside of the collar at its widest point, ignoring the cap and any hinge.
+   *
+   * Not Outer Diameter, which is the body below the collar.
+   */
+  collar_outer_diameter_mm: number | null;
   /**
    * Total volume the tube holds when filled to the brim.
    *
@@ -943,6 +980,10 @@ export interface TubeDefinition extends LabwareDefinition {
    */
   cap_type: TubeCapType;
   /**
+   * Whether the cap is joined to the tube by a hinge, so that it stays on the tube when open.
+   */
+  has_cap_hinge: boolean | null;
+  /**
    * Projection of the fully closed cap above the tube rim. Add this distance to the uncapped height to obtain
    * the height with cap.
    *
@@ -959,6 +1000,16 @@ export interface TubeDefinition extends LabwareDefinition {
    * Not the widest point of the capped tube, which is Outer Diameter With Cap.
    */
   cap_outer_diameter_mm: number | null;
+  /**
+   * Largest width of the closed tube across its cap and hinge. This is the clearance a hinged tube needs in
+   * the direction of its hinge.
+   *
+   * Measured: Across the closed tube through its axis and the middle of the hinge, from the outermost point
+   * of the hinge to the outermost point on the opposite side, including any tab for opening the cap.
+   *
+   * Not Outer Diameter With Cap, which ignores the hinge.
+   */
+  width_with_hinge_mm: number | null;
   /**
    * Color of the cap as sold, such as blue or natural. "assorted" when one part number comes in several
    * colors.
