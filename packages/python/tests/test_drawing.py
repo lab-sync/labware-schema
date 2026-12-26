@@ -72,11 +72,19 @@ def test_a_drawing_says_what_it_assumed(slug: str, record: dict, view: str) -> N
     assert root.get("data-view") == view
     assumed = root.get("data-assumed").split()
     assert assumed == labware.assumed_fields(slug, record, view)
-    drawn = {g.get("data-field") for g in root.iter() if g.get("data-field")}
-    # A dimension carries the record's own value, so a field that was assumed has none.
-    assert not drawn & set(assumed)
-    assert all(record.get(key) is not None for key in drawn)
-    assert ("Not published" in ElementTree.tostring(root, encoding="unicode")) == bool(assumed)
+    groups = [g for g in root.iter() if g.get("data-field")]
+    marked = {g.get("data-field") for g in groups if g.get("data-assumed") == "true"}
+    plain = {g.get("data-field") for g in groups if g.get("data-assumed") is None}
+    # A dimension carries the record's own value, or is marked as a typical one that stood in for it.
+    assert marked <= set(assumed)
+    assert not plain & set(assumed)
+    assert all(record.get(key) is not None for key in plain)
+    for g in groups:
+        value = [t.text for t in g.iter(f"{SVG}text")][-1:]
+        assert all(text.endswith("?") == (g.get("data-assumed") == "true") for text in value)
+    text = ElementTree.tostring(root, encoding="unicode")
+    assert ("not published" in text.lower()) == bool(assumed)
+    assert ("? marks a size" in text) == bool(marked)
 
 
 def test_drawings_match_the_files() -> None:
@@ -124,13 +132,59 @@ def test_assumed_fields_of_every_view() -> None:
     assert labware.assumed_fields("nonsense", {}) == []
 
 
-def test_assume_replaces_the_typical_value_but_not_the_note() -> None:
+def _labels(svg: str, key: str) -> list[str]:
+    """What the dimensions of one field say, and whether each is marked as a typical value."""
+    out = []
+    for g in ElementTree.fromstring(svg).iter(f"{SVG}g"):
+        words = " ".join(t.text for t in g.iter(f"{SVG}text"))
+        if g.get("data-field") == key and words != "":
+            out.append(words + (" [assumed]" if g.get("data-assumed") == "true" else ""))
+    return out
+
+
+def test_a_typical_value_is_drawn_and_marked() -> None:
+    record = {"name": "x", "height_mm": 14.4}
+    front = labware.draw_labware("plate", record, "front")
+    assert _labels(front, "height_mm") == ["Height 14.4"]
+    assert _labels(front, "flange_height_mm") == ["Flange Height 2.41? [assumed]"]
+    assert _labels(front, "length_mm") == ["Length 127.76? [assumed]"]
+    # In the note color, and explained under the drawing with the fields that have no dimension here.
+    marked = [g for g in ElementTree.fromstring(front).iter(f"{SVG}g") if g.get("data-assumed") == "true"]
+    colors = "".join(ElementTree.tostring(g, encoding="unicode") for g in marked)
+    assert labware.THEMES["light"]["note"] in colors
+    assert labware.THEMES["light"]["dim"] not in colors and labware.THEMES["light"]["ext"] not in colors
+    assert "? marks a size that is not published and is drawn with a typical value. Also not published: " in front
+    assert ">Flange Height" not in front.split("? marks a size")[1]
+    # Without a dimension to carry the mark, the fields are named as before.
+    top = labware.draw_labware("lid", {"name": "x", "length_mm": 127, "width_mm": 85, "inner_length_mm": 124}, "top")
+    assert _labels(top, "inner_width_mm") == ["Inner Width 83? [assumed]"]
+    assert "? marks a size that is not published and is drawn with a typical value.</text>" in top
+    tube = labware.draw_labware("tube", {"name": "x", "outer_diameter_mm": 10, "inner_diameter_mm": 8, "height_mm": 40,
+                                        "inner_depth_mm": 38})  # fmt: skip
+    assert "Not published, drawn with typical values: Bottom Shape.</text>" in tube
+    assert 'data-assumed="true"' not in tube
+
+
+def test_a_marked_dimension_says_the_size_that_is_drawn() -> None:
+    # A stand-in that does not fit is drawn smaller, and the dimension says so: a 5 mm flange on a 4 mm plate.
+    low = labware.draw_labware("plate", {"name": "x", "height_mm": 4}, "front", assume={"flange_height_mm": 5.0})
+    assert _labels(low, "flange_height_mm") == ["Flange Height 3.6? [assumed]"]
+    # A value the drawing cannot use counts as missing. Its dimension used to repeat the record's 0.
+    assert _labels(labware.draw_labware("plate", {"name": "x", "length_mm": 0}, "front"), "length_mm") == [
+        "Length 127.76? [assumed]"
+    ]
+    well = labware.draw_labware("plate", {"name": "x", "well_bottom_shape": "c"}, "well-cross-section")
+    assert _labels(well, "well_bottom_thickness_um") == ["Well Bottom Thickness 1000 µm? [assumed]"]
+    assert _labels(well, "well_bottom_fillet_radius_mm") == ["Well Bottom Fillet Radius 1.35? [assumed]"]
+
+
+def test_assume_replaces_the_typical_value_and_stays_marked() -> None:
     record = {"name": "x", "height_mm": 14.4}
     ours = labware.draw_labware("plate", record, "front", assume={"flange_height_mm": 5.0})
     assert ours != labware.draw_labware("plate", record, "front")
     assert "flange_height_mm" in ElementTree.fromstring(ours).get("data-assumed").split()
-    assert 'data-field="flange_height_mm"' not in ours
-    assert 'data-field="height_mm"' in ours
+    assert _labels(ours, "flange_height_mm") == ["Flange Height 5? [assumed]"]
+    assert _labels(ours, "height_mm") == ["Height 14.4"]
 
 
 def test_a_size_assumed_to_be_nothing_is_ignored() -> None:

@@ -44,7 +44,12 @@ test("a drawing says what it assumed", () => {
       const svg = drawLabware(type, record, view);
       const assumed = /data-assumed="([^"]*)"/.exec(svg)[1].split(" ").filter(Boolean);
       assert.deepEqual(assumed, assumedFields(type, record, view));
-      assert.equal(svg.includes("Not published"), assumed.length > 0);
+      assert.equal(svg.toLowerCase().includes("not published"), assumed.length > 0);
+      // A dimension is marked as a typical value exactly when one stood in for its field.
+      for (const [, key, marked] of svg.matchAll(/<g data-field="([^"]+)"( data-assumed="true")?>/g)) {
+        assert.equal(marked !== undefined, assumed.includes(key), `${type} ${record.name} ${view} ${key}`);
+      }
+      assert.equal(svg.includes("? marks a size"), svg.includes('data-assumed="true"'));
     }
   }
   const everything = assumedFields("plate", { name: "x" });
@@ -94,13 +99,56 @@ test("a big grid shares its style", () => {
   assert.ok(svg.length < 1536 * 100);
 });
 
-test("assume replaces the typical value but not the note", () => {
+/** What the dimensions of one field say, and whether each is marked as a typical value. */
+function labels(svg, key) {
+  const out = [];
+  for (const [, marked, inside] of svg.matchAll(new RegExp(`<g data-field="${key}"( data-assumed="true")?>(.*?)</g>`, "g"))) {
+    const words = [...inside.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]).join(" ");
+    if (words !== "") {
+      out.push(words + (marked ? " [assumed]" : ""));
+    }
+  }
+  return out;
+}
+
+test("a typical value is drawn and marked", () => {
+  const front = drawLabware("plate", { name: "x", height_mm: 14.4 }, "front");
+  assert.deepEqual(labels(front, "height_mm"), ["Height 14.4"]);
+  assert.deepEqual(labels(front, "flange_height_mm"), ["Flange Height 2.41? [assumed]"]);
+  assert.deepEqual(labels(front, "length_mm"), ["Length 127.76? [assumed]"]);
+  // In the note color, and explained under the drawing with the fields that have no dimension here.
+  const marked = [...front.matchAll(/<g data-field="[^"]+" data-assumed="true">.*?<\/g>/g)].join("");
+  assert.ok(marked.includes(THEMES.light.note));
+  assert.ok(!marked.includes(THEMES.light.dim) && !marked.includes(THEMES.light.ext));
+  assert.ok(front.includes("? marks a size that is not published and is drawn with a typical value. Also not published: "));
+  assert.ok(!front.split("? marks a size")[1].includes(">Flange Height"));
+  // Without a dimension to carry the mark, the fields are named as before.
+  const top = drawLabware("lid", { name: "x", length_mm: 127, width_mm: 85, inner_length_mm: 124 }, "top");
+  assert.deepEqual(labels(top, "inner_width_mm"), ["Inner Width 83? [assumed]"]);
+  assert.ok(top.includes("? marks a size that is not published and is drawn with a typical value.</text>"));
+  const tube = drawLabware("tube", { name: "x", outer_diameter_mm: 10, inner_diameter_mm: 8, height_mm: 40, inner_depth_mm: 38 });
+  assert.ok(tube.includes("Not published, drawn with typical values: Bottom Shape.</text>"));
+  assert.ok(!tube.includes('data-assumed="true"'));
+});
+
+test("a marked dimension says the size that is drawn", () => {
+  // A stand-in that does not fit is drawn smaller, and the dimension says so: a 5 mm flange on a 4 mm plate.
+  const low = drawLabware("plate", { name: "x", height_mm: 4 }, "front", { assume: { flange_height_mm: 5.0 } });
+  assert.deepEqual(labels(low, "flange_height_mm"), ["Flange Height 3.6? [assumed]"]);
+  // A value the drawing cannot use counts as missing. Its dimension used to repeat the record's 0.
+  assert.deepEqual(labels(drawLabware("plate", { name: "x", length_mm: 0 }, "front"), "length_mm"), ["Length 127.76? [assumed]"]);
+  const well = drawLabware("plate", { name: "x", well_bottom_shape: "c" }, "well-cross-section");
+  assert.deepEqual(labels(well, "well_bottom_thickness_um"), ["Well Bottom Thickness 1000 µm? [assumed]"]);
+  assert.deepEqual(labels(well, "well_bottom_fillet_radius_mm"), ["Well Bottom Fillet Radius 1.35? [assumed]"]);
+});
+
+test("assume replaces the typical value and stays marked", () => {
   const plate = { name: "x", height_mm: 14.4 };
   const ours = drawLabware("plate", plate, "front", { assume: { flange_height_mm: 5.0 } });
   assert.notEqual(ours, drawLabware("plate", plate, "front"));
   assert.ok(/data-assumed="[^"]*\bflange_height_mm\b/.test(ours));
-  assert.ok(!ours.includes('data-field="flange_height_mm"'));
-  assert.ok(ours.includes('data-field="height_mm"'));
+  assert.deepEqual(labels(ours, "flange_height_mm"), ["Flange Height 5? [assumed]"]);
+  assert.deepEqual(labels(ours, "height_mm"), ["Height 14.4"]);
 });
 
 test("themes", () => {

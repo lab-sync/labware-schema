@@ -4,10 +4,12 @@
  * `drawLabware("plate", record, "cross-section")` returns one SVG document. A drawing shows what the record says:
  * every dimension line carries the field's label and the record's own value, in a group marked `data-field`.
  *
- * Where the record leaves out a size the drawing needs, a typical one stands in. The dimension is then left off, the
- * field is named in a note under the drawing and listed in `data-assumed` on the `<svg>` element. An optional
- * feature the record says nothing about (a corner notch, a chimney, a perimeter wall, a flange projection, a lid) is
- * left out without a note. Walls that have no field of their own are drawn 1 mm thick.
+ * Where the record leaves out a size the drawing needs, a typical one stands in. Its dimension is then drawn in the
+ * note color, with the size it is drawn at and a question mark, in a group that is also marked `data-assumed`. A
+ * note under the drawing says what the mark means and names the stood-in fields that have no dimension in the view,
+ * and all of them are listed in `data-assumed` on the `<svg>` element. An optional feature the record says nothing
+ * about (a corner notch, a chimney, a perimeter wall, a flange projection, a lid) is left out without a note. Walls
+ * that have no field of their own are drawn 1 mm thick.
  *
  * `drawing.py` in the Python package is this file line for line, and both give the same text for the same
  * record. Change them together: the drawings in `fixtures/drawings` are compared with both.
@@ -84,7 +86,7 @@ const TALL = 420.0; // px, the most height an item is given
 const HIGH = 1000.0; // px, the most height a panel is given with its dimensions
 const NARROW = 640.0; // px, the least width of a sheet, so that text is the same size in most drawings
 const WIDE = 800.0; // px, panels that would make a sheet wider than this go on a new row
-const LISTED = 6; // the most assumed fields a sheet names
+const LISTED = 6; // the most assumed fields a sheet names in its note
 const CONTROL = /[\x00-\x08\x0b\x0c\x0e-\x1f]/g;
 
 /** A number with at most two decimals, the same in every language: halves round away from zero. */
@@ -133,12 +135,15 @@ class Rec {
   record: Readonly<Record<string, unknown>>;
   assume: Readonly<Record<string, unknown>>;
   assumed: Record<string, boolean>;
+  /** The assumed fields that a dimension shows, with a question mark. */
+  marked: Record<string, boolean>;
 
   constructor(slug: string, record: Readonly<Record<string, unknown>>, assume: Readonly<Record<string, unknown>>) {
     this.slug = slug;
     this.record = record;
     this.assume = assume;
     this.assumed = {};
+    this.marked = {};
   }
 
   /** The value, or `null` when the record has none. 0 counts as a value. */
@@ -149,6 +154,11 @@ class Rec {
 
   has(key: string): boolean {
     return this.opt(key) !== null;
+  }
+
+  /** Whether a typical value stood in for `key`. */
+  stood(key: string): boolean {
+    return Object.hasOwn(this.assumed, key);
   }
 
   /** Note that `key` is missing and give the value drawn in its place. */
@@ -301,10 +311,13 @@ class Canvas {
   left: VDim[];
   right: VDim[];
   caption: string;
+  /** Pixels per mm. A view sets it, so that a dimension can say the size a stood-in field is drawn at. */
+  scale: number;
 
   constructor(rec: Rec, pal: Readonly<Record<string, string>>) {
     this.rec = rec;
     this.pal = pal;
+    this.scale = 0.0;
     this.shapes = [];
     this.exts = [];
     this.texts = [];
@@ -437,61 +450,96 @@ class Canvas {
   }
 
   /** An arrow head at a point, pointing in the direction given. */
-  _arrow(x: number, y: number, dx: number, dy: number): string {
+  _arrow(x: number, y: number, dx: number, dy: number, color: string): string {
     const a = 8;
     const b = 3;
     const points = (
       n(x) + "," + n(y) + " " + n(x - dx * a + dy * b) + "," + n(y - dy * a + dx * b) + " "
       + n(x - dx * a - dy * b) + "," + n(y - dy * a - dx * b)
     );
-    return '<polygon points="' + points + '" fill="' + this.pal["dim"]! + '"/>';
+    return '<polygon points="' + points + '" fill="' + this.pal[color]! + '"/>';
   }
 
   // Dimensions. `h` and `v` wait for a free lane outside the shapes; `hAt` and `vAt` go where they are told.
 
+  /** Whether a dimension of `key` shows a typical value: one stood in for it, and the scale is known. */
+  _typical(key: string): boolean {
+    return this.scale > 0 && this.rec.stood(key);
+  }
+
+  /** Whether `key` gets a dimension: the record has it, or the drawing can say what stood in for it. */
+  _shown(key: string): boolean {
+    return this._typical(key) || this.rec.has(key);
+  }
+
+  /** What a dimension `span` px long says after its label: the record's value, or the size drawn and a `?`. */
+  _value(key: string, span: number): string {
+    if (!this._typical(key)) {
+      return this.rec.value(key);
+    }
+    const um = key.endsWith("_um");
+    return n(span / this.scale * (um ? 1000 : 1)) + (um ? " µm" : "") + "?";
+  }
+
+  /** The start of a dimension's group. One that shows a typical value is marked, and counted as shown. */
+  _group(key: string): string {
+    if (!this._typical(key)) {
+      return '<g data-field="' + key + '">';
+    }
+    this.rec.marked[key] = true;
+    return '<g data-field="' + key + '" data-assumed="true">';
+  }
+
   /** A horizontal dimension above or below the shapes, with extension lines from `ext1` and `ext2`. */
   h(key: string, x1: number, x2: number, ext1: number, ext2: number, side: string = "top",
     prefer: string = "right"): void {
-    if (this.rec.has(key) && x2 > x1) {
+    if (this._shown(key) && x2 > x1) {
       (side === "top" ? this.top : this.bottom).push([key, x1, x2, ext1, ext2, prefer]);
     }
   }
 
   /** A vertical dimension left or right of the shapes, from `y1` (upper) to `y2` (lower). */
   v(key: string, y1: number, y2: number, ext1: number, ext2: number, side: string = "right"): void {
-    if (this.rec.has(key) && y2 > y1) {
+    if (this._shown(key) && y2 > y1) {
       (side === "left" ? this.left : this.right).push([key, y1, y2, ext1, ext2]);
     }
   }
 
   hAt(key: string, x1: number, x2: number, y: number, prefer: string = "right"): void {
-    if (this.rec.has(key) && x2 > x1) {
+    if (this._shown(key) && x2 > x1) {
       this._h(key, x1, x2, y, null, null, prefer);
     }
   }
 
   vAt(key: string, y1: number, y2: number, x: number, side: string = "right"): void {
-    if (this.rec.has(key) && y2 > y1) {
+    if (this._shown(key) && y2 > y1) {
       this._v(key, y1, y2, x, null, null, side, side === "right" ? x + 7 : x - 7, (y1 + y2) / 2);
     }
   }
 
-  /** A field that is not a distance between two lines, pointed at with a leader. */
-  note(key: string, x: number, y: number, tx: number, ty: number, anchor: string, value: boolean = false): void {
-    const text = this.rec.label(key) + (value ? " " + this.rec.value(key) : "");
-    let out = '<g data-field="' + key + '">' + this._line(x, y, tx, ty, "dim", "");
-    out += '<circle cx="' + n(x) + '" cy="' + n(y) + '" r="2.5" fill="' + this.pal["dim"]! + '"/>';
-    out += this._text(tx + (anchor === "start" ? 4 : -4), ty + 4, text, anchor, "dim", false);
+  /**
+   * A field that is not a distance between two lines, pointed at with a leader.
+   *
+   * With `value` the note gives the field's value, which is `span` px in the drawing.
+   */
+  note(key: string, x: number, y: number, tx: number, ty: number, anchor: string, value: boolean = false,
+       span: number = 0.0): void {
+    const color = value && this._typical(key) ? "note" : "dim";
+    const text = this.rec.label(key) + (value ? " " + this._value(key, span) : "");
+    let out = (color === "note" ? this._group(key) : '<g data-field="' + key + '">');
+    out += this._line(x, y, tx, ty, color, "");
+    out += '<circle cx="' + n(x) + '" cy="' + n(y) + '" r="2.5" fill="' + this.pal[color]! + '"/>';
+    out += this._text(tx + (anchor === "start" ? 4 : -4), ty + 4, text, anchor, color, false);
     this.dims.push(out + "</g>");
   }
 
-  _hText(key: string): string {
-    return this.rec.label(key) + " " + this.rec.value(key);
+  _hText(key: string, x1: number, x2: number): string {
+    return this.rec.label(key) + " " + this._value(key, x2 - x1);
   }
 
   /** The room a horizontal dimension takes along X: from, to, and whether its text sits between the arrows. */
   _hSpan(key: string, x1: number, x2: number, prefer: string): [number, number, number] {
-    const w = tw(this._hText(key));
+    const w = tw(this._hText(key, x1, x2));
     const small = x2 - x1 < SMALL;
     if (!small && w + 10 <= x2 - x1) {
       return [x1 - 4, x2 + 4, 1];
@@ -506,61 +554,70 @@ class Canvas {
 
   _h(key: string, x1: number, x2: number, y: number, ext1: number | null, ext2: number | null,
      prefer: string): void {
-    const text = this._hText(key);
+    const text = this._hText(key, x1, x2);
     const span = this._hSpan(key, x1, x2, prefer);
     const small = x2 - x1 < SMALL;
+    // A typical value is drawn in the note color, its extension lines dotted.
+    const typical = this._typical(key);
+    const color = typical ? "note" : "dim";
+    const faint = typical ? "note" : "ext";
+    const dots = typical ? "1 3" : "";
     if (ext1 !== null && ext2 !== null) {
-      let ext = '<g data-field="' + key + '">';
+      let ext = this._group(key);
       const ends: Point[] = [[x1, ext1], [x2, ext2]];
       for (const [x, e] of ends) {
-        ext += this._line(x, e + (y > e ? 3 : -3), x, y + (y > e ? 4 : -4), "ext", "");
+        ext += this._line(x, e + (y > e ? 3 : -3), x, y + (y > e ? 4 : -4), faint, dots);
       }
       this.exts.push(ext + "</g>");
     }
     const a = x1 - (small ? TAIL : 0);
     const b = x2 + (small ? TAIL : 0);
-    let out = '<g data-field="' + key + '">' + this._line(a, y, b, y, "dim", "");
-    out += this._arrow(x1, y, small ? 1 : -1, 0) + this._arrow(x2, y, small ? -1 : 1, 0);
+    let out = this._group(key) + this._line(a, y, b, y, color, "");
+    out += this._arrow(x1, y, small ? 1 : -1, 0, color) + this._arrow(x2, y, small ? -1 : 1, 0, color);
     if (span[2] === 1) {
-      out += this._text((x1 + x2) / 2, y - 5, text, "middle", "dim", false);
+      out += this._text((x1 + x2) / 2, y - 5, text, "middle", color, false);
     } else if (prefer === "left") {
-      out += this._text(a - 6, y + 4, text, "end", "dim", false);
+      out += this._text(a - 6, y + 4, text, "end", color, false);
     } else {
-      out += this._text(b + 6, y + 4, text, "start", "dim", false);
+      out += this._text(b + 6, y + 4, text, "start", color, false);
     }
     this.dims.push(out + "</g>");
   }
 
-  _vLines(key: string): string[] {
-    return wrap(this.rec.label(key), this.rec.value(key));
+  _vLines(key: string, y1: number, y2: number): string[] {
+    return wrap(this.rec.label(key), this._value(key, y2 - y1));
   }
 
   /** A vertical dimension at `x` whose label starts at `tx` and is centered on `ty`. */
   _v(key: string, y1: number, y2: number, x: number, ext1: number | null, ext2: number | null, side: string,
      tx: number, ty: number): void {
-    const lines = this._vLines(key);
+    const lines = this._vLines(key, y1, y2);
     const small = y2 - y1 < SMALL;
+    const typical = this._typical(key);
+    const color = typical ? "note" : "dim";
+    const faint = typical ? "note" : "ext";
+    const dots = typical ? "1 3" : "";
     if (ext1 !== null && ext2 !== null) {
-      let ext = '<g data-field="' + key + '">';
+      let ext = this._group(key);
       const ends: Point[] = [[y1, ext1], [y2, ext2]];
       for (const [y, e] of ends) {
-        ext += this._line(e + (x > e ? 3 : -3), y, x + (x > e ? 4 : -4), y, "ext", "");
+        ext += this._line(e + (x > e ? 3 : -3), y, x + (x > e ? 4 : -4), y, faint, dots);
       }
       this.exts.push(ext + "</g>");
     }
     const a = y1 - (small ? TAIL : 0);
     const b = y2 + (small ? TAIL : 0);
-    let out = '<g data-field="' + key + '">' + this._line(x, a, x, b, "dim", "");
-    out += this._arrow(x, y1, 0, small ? 1 : -1) + this._arrow(x, y2, 0, small ? -1 : 1);
+    let out = this._group(key) + this._line(x, a, x, b, color, "");
+    out += this._arrow(x, y1, 0, small ? 1 : -1, color) + this._arrow(x, y2, 0, small ? -1 : 1, color);
     const at = Math.min(Math.max(ty, y1), y2);
     if (Math.abs(tx - x) > 8 || at !== ty) {
       // The label is not beside its line: a leader joins them.
-      out += this._line(x, at, side === "right" ? tx - 3 : tx + 3, ty, "dim", "2 2");
+      out += this._line(x, at, side === "right" ? tx - 3 : tx + 3, ty, color, "2 2");
     }
     const anchor = side === "right" ? "start" : "end";
     for (let i = 0; i < lines.length; i++) {
       const text = lines[i]!;
-      out += this._text(tx, ty + 4 + (i - (lines.length - 1) / 2) * LINE, text, anchor, "dim", false);
+      out += this._text(tx, ty + 4 + (i - (lines.length - 1) / 2) * LINE, text, anchor, color, false);
     }
     this.dims.push(out + "</g>");
   }
@@ -604,7 +661,7 @@ class Canvas {
       const heights: number[] = [];
       for (const i of order) {
         wanted.push((waiting[i]![1] + waiting[i]![2]) / 2);
-        heights.push(this._vLines(waiting[i]![0]).length * LINE);
+        heights.push(this._vLines(waiting[i]![0], waiting[i]![1], waiting[i]![2]).length * LINE);
       }
       const centers = spread(wanted, heights);
       const sign = side === "right" ? 1.0 : -1.0;
@@ -614,7 +671,7 @@ class Canvas {
         const i = order[n]!;
         const d = waiting[i]!;
         let width = 0.0;
-        for (const text of this._vLines(d[0])) {
+        for (const text of this._vLines(d[0], d[1], d[2])) {
           width = Math.max(width, tw(text));
         }
         blocks.push([Math.min(tx, tx + sign * width), centers[n]! - heights[n]! / 2, Math.max(tx, tx + sign * width),
@@ -824,15 +881,28 @@ function sheet(rec: Rec, pal: Readonly<Record<string, string>>, view: string, ti
   const notes = [(caption !== "" ? caption + " " : "") + "Dimensions in mm."];
   const keys = Object.keys(rec.assumed).sort();
   if (keys.length > 0) {
+    // The fields a dimension shows explain themselves with their mark. The others are named.
     const names: string[] = [];
-    for (const key of keys.slice(0, LISTED)) {
-      names.push(rec.label(key));
+    let more = 0;
+    for (const key of keys) {
+      if (rec.marked[key] === true) {
+        continue;
+      }
+      if (names.length < LISTED) {
+        names.push(rec.label(key));
+      } else {
+        more += 1;
+      }
     }
-    const more = keys.length - names.length;
-    notes.push(
-      "Not published, drawn with typical values: " + names.join(", ")
-      + (more > 0 ? " and " + String(more) + " more." : ".")
-    );
+    const listed = names.join(", ") + (more > 0 ? " and " + String(more) + " more." : ".");
+    if (names.length === keys.length - more) {
+      notes.push("Not published, drawn with typical values: " + listed);
+    } else {
+      notes.push(
+        "? marks a size that is not published and is drawn with a typical value."
+        + (names.length > 0 ? " Also not published: " + listed : "")
+      );
+    }
   }
   const room = Math.floor(full / (SIZE * CHAR));
   const lines: [string, string][] = [];
@@ -1348,6 +1418,7 @@ function plateTop(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[] {
   const plan = new Plan(rec);
   const g = new Grid(rec, plan.length, plan.width);
   const s = Math.min(SPAN / plan.length, 400 / plan.width);
+  c.scale = s;
   const length = plan.length * s;
   const width = plan.width * s;
   const leg = Math.min(NOTCH, plan.topWidth * 0.2) * s;
@@ -1617,6 +1688,7 @@ function plateSide(rec: Rec, pal: Readonly<Record<string, string>>, alongX: bool
   const lidded = rec.opt("lidded_height_mm");
   const lid = lidded !== null && lidded > lv.height;
   const s = Math.min(SPAN / Math.max(plan.length, plan.width), TALL / (lidded !== null && lid ? lidded : lv.height));
+  c.scale = s;
   const size = (alongX ? plan.length : plan.width) * s;
   const axis = alongX ? "length" : "width";
   c.plane(0, -60, size + 60);
@@ -1812,6 +1884,7 @@ function plateCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Can
   const g = new Grid(rec, plan.length, plan.width);
   const w = new Well(rec, plan, lv, g);
   const s = Math.min(SPAN / Math.max(plan.length, plan.width), TALL / lv.height);
+  c.scale = s;
   const size = plan.length * s;
   c.plane(0, -60, size + 60);
   section(c, rec, plan, lv, g, w, s, 0);
@@ -1854,6 +1927,7 @@ function plateWell(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[] {
   const stub = Math.max(1.5, Math.min(4.0, cut[0] * 0.3));
   const reach = cut[0] + 2 * (plan.chimneyThickness + stub);
   let s = Math.min(60.0, 300 / reach, 320 / lv.height);
+  c.scale = s;
   const half = cut[0] / 2 * s;
   const edge = cut[1] / 2 * s;
   const out = (cut[0] / 2 + plan.chimneyThickness + stub) * s;
@@ -1878,7 +1952,7 @@ function plateWell(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[] {
   if (w.family === "filleted_flat") {
     const f = w.fillet * s;
     c.note("well_bottom_fillet_radius_mm", -edge + f * 0.3, inside - f * 0.3, -edge + f + 16, inside - f - 22,
-           "start", true);
+           "start", true, f);
   }
   if (plan.chimneyThickness > 0) {
     c.v("well_chimney_height_mm", top, -lv.deck * s, -half - plan.chimneyThickness * s, -out, "left");
@@ -1896,6 +1970,7 @@ function plateWell(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[] {
   // The same well from above, with the outline of where its shaped bottom begins.
   const p = new Canvas(rec, pal);
   s = Math.min(s, 300 / (Math.max(w.length, w.width) + 2 * plan.chimneyThickness));
+  p.scale = s;
   const a = w.length / 2 * s;
   const b = w.width / 2 * s;
   opening(p, 0, 0, w, s, plan.chimneyThickness * s, 1.2);
@@ -1919,7 +1994,7 @@ function plateWell(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[] {
   const radius = rec.opt("well_opening_corner_radius_mm");
   if (radius !== null && radius > 0 && w.shape !== "circular" && w.shape !== "diamond") {
     const k = radius * s * 0.29;
-    p.note("well_opening_corner_radius_mm", -a + k, b - k, -a - 10, b + 26, "start", true);
+    p.note("well_opening_corner_radius_mm", -a + k, b - k, -a - 10, b + 26, "start", true, radius * s);
   }
   p.caption = "From above" + (inner ? ", dashed where the bottom begins" : "");
   return [c, p];
@@ -1941,6 +2016,7 @@ function plateStacked(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[]
     rise = step !== null && step > 0 ? step : rec.standIn("lidded_stack_pitch_mm", tall - 0.5);
   }
   const s = Math.min(SPAN / Math.max(plan.length, plan.width), TALL / Math.max(2 * pitch + lv.height, rise + tall));
+  c.scale = s;
   const size = plan.length * s;
   c.plane(0, -30, size + 30);
   let i = 2;
@@ -1956,6 +2032,7 @@ function plateStacked(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[]
   const panels = [c];
   if (lids) {
     const p = new Canvas(rec, pal);
+    p.scale = s;
     p.plane(0, -30, size + 30);
     i = 1;
     while (i >= 0) {
@@ -1982,6 +2059,7 @@ function lidTop(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[] {
   const innerLength = Math.min(length, rec.num("inner_length_mm", length - 2 * WALL));
   const innerWidth = Math.min(width, rec.num("inner_width_mm", width - 2 * WALL));
   const s = Math.min(SPAN / length, 400 / width);
+  c.scale = s;
   const leg = Math.min(NOTCH, width * 0.2) * s;
   const nw = rec.flag("nw_corner_notch");
   const ne = rec.flag("ne_corner_notch");
@@ -2020,6 +2098,7 @@ function lidCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canva
   const depth = Math.min(height - 0.2, rec.num("inner_depth_mm", height - WALL));
   const pitch = rec.opt("stack_pitch_mm");
   const s = Math.min(SPAN / length, TALL / (height + (pitch !== null ? pitch : 0.0)));
+  c.scale = s;
   const x1 = length * s;
   const wall = (length - innerLength) / 2 * s;
   const top = -height * s;
@@ -2080,6 +2159,7 @@ function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
     cap = capped ? rec.standIn("cap_outer_diameter_mm", outer + 2.4) : outer;
   }
   const s = Math.min(34.0, 380 / top, 200 / Math.max(outer, cap));
+  c.scale = s;
   const ro = outer / 2 * s;
   const ri = inner / 2 * s;
   const rim = -height * s;
@@ -2155,6 +2235,7 @@ function gridTop(rec: Rec, pal: Readonly<Record<string, string>>, rack: boolean)
   const width = rec.num("width_mm", 85.48);
   const g = new Grid(rec, length, width);
   const s = Math.min(SPAN / length, 400 / width);
+  c.scale = s;
   const room = Math.min(g.roomX(length), g.roomY(width));
   c.rrect(0, 0, length * s, width * s, Math.min(3.18, width * 0.1) * s, "flange");
   c.rect(1.5 * s, 1.5 * s, (length - 3) * s, (width - 3) * s);
@@ -2220,6 +2301,7 @@ function rackCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
   const tubeRim = rim !== null ? rim : tubeTop;
   const highest = Math.max(height, tubeTop || 0.0, lidded || 0.0);
   const s = Math.min(SPAN / length, 330 / highest);
+  c.scale = s;
   const size = length * s;
   const top = -height * s;
   c.plane(0, -60, size + 60);
@@ -2311,6 +2393,7 @@ function boxCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canva
   }
   const highest = Math.max(height, lidded || 0.0);
   const s = Math.min(SPAN / length, 330 / highest);
+  c.scale = s;
   const size = length * s;
   c.plane(0, -60, size + 60);
   const step = 1.5;
@@ -2405,6 +2488,7 @@ function tipCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canva
   const narrow = Math.min(wide, rec.num("tip_outer_diameter_mm", Math.max(0.7, wide * 0.12)));
   const orifice = Math.min(narrow - 0.05, rec.num("tip_inner_diameter_mm", narrow * 0.55));
   const s = Math.min(40.0, 400 / length, 150 / wide);
+  c.scale = s;
   const collar = Math.min(length * 0.16, wide * 2.2) * s;
   const end = length * s;
   for (const side of [-1, 1]) {

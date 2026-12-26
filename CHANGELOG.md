@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.2
+
+- A drawing now shows the sizes it had to assume. A size the record leaves out used to be drawn with a typical
+  value and given no dimension line. It now gets one, in the `note` color, with the size it is drawn at and a
+  question mark: `Flange Height 2.41?`. The value is the one in the drawing, so a stand-in that had to be made
+  smaller to fit says the smaller size.
+- Those dimensions are groups marked `data-assumed="true"` beside `data-field`. A dimension with the record's
+  own value is drawn as before.
+- The note under a drawing explains the mark and names only the assumed fields that have no dimension in that
+  view. A drawing with no marked dimension keeps the note it had.
+- A size the drawing cannot use, such as a length of 0, was dimensioned with the record's value over a typical
+  shape. It is now marked like any other missing size. The same goes for the fillet radius of a `c` well bottom,
+  which was noted as 0 when the record had none.
+- A drawing of a record that has every size it needs is unchanged, to the byte. `data-assumed` on the `<svg>`,
+  `assumed_fields` / `assumedFields` and the `assume` option are unchanged.
+- No field, key, label or known value changed.
+
 ## 0.3.1
 
 - The Python and TypeScript packages draw a record as SVG: `draw_labware(type, record, view)` and

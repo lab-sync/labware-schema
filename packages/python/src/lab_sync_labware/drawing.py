@@ -3,10 +3,12 @@
 ``draw_labware("plate", record, "cross-section")`` returns one SVG document. A drawing shows what the record says:
 every dimension line carries the field's label and the record's own value, in a group marked ``data-field``.
 
-Where the record leaves out a size the drawing needs, a typical one stands in. The dimension is then left off, the
-field is named in a note under the drawing and listed in ``data-assumed`` on the ``<svg>`` element. An optional
-feature the record says nothing about (a corner notch, a chimney, a perimeter wall, a flange projection, a lid) is
-left out without a note. Walls that have no field of their own are drawn 1 mm thick.
+Where the record leaves out a size the drawing needs, a typical one stands in. Its dimension is then drawn in the
+note color, with the size it is drawn at and a question mark, in a group that is also marked ``data-assumed``. A
+note under the drawing says what the mark means and names the stood-in fields that have no dimension in the view,
+and all of them are listed in ``data-assumed`` on the ``<svg>`` element. An optional feature the record says nothing
+about (a corner notch, a chimney, a perimeter wall, a flange projection, a lid) is left out without a note. Walls
+that have no field of their own are drawn 1 mm thick.
 
 ``drawing.ts`` in the TypeScript package is this file line for line, and both give the same text for the same
 record. Change them together: the drawings in ``fixtures/drawings`` are compared with both.
@@ -90,7 +92,7 @@ _TALL = 420.0  # px, the most height an item is given
 _HIGH = 1000.0  # px, the most height a panel is given with its dimensions
 _NARROW = 640.0  # px, the least width of a sheet, so that text is the same size in most drawings
 _WIDE = 800.0  # px, panels that would make a sheet wider than this go on a new row
-_LISTED = 6  # the most assumed fields a sheet names
+_LISTED = 6  # the most assumed fields a sheet names in its note
 _CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
 
@@ -138,6 +140,8 @@ class _Rec:
         self.record = record
         self.assume = assume
         self.assumed: dict[str, bool] = {}
+        self.marked: dict[str, bool] = {}
+        """The assumed fields that a dimension shows, with a question mark."""
 
     def opt(self, key: str) -> float | None:
         """The value, or ``None`` when the record has none. 0 counts as a value."""
@@ -146,6 +150,10 @@ class _Rec:
 
     def has(self, key: str) -> bool:
         return self.opt(key) is not None
+
+    def stood(self, key: str) -> bool:
+        """Whether a typical value stood in for ``key``."""
+        return key in self.assumed
 
     def stand_in(self, key: str, fallback: float) -> float:
         """Note that ``key`` is missing and give the value drawn in its place."""
@@ -271,6 +279,8 @@ class _Canvas:
         self.left: list[list[Any]] = []
         self.right: list[list[Any]] = []
         self.caption = ""
+        self.scale = 0.0
+        """Pixels per mm. A view sets it, so that a dimension can say the size a stood-in field is drawn at."""
 
     def grow(self, x: float, y: float) -> None:
         self.x0 = min(self.x0, x)
@@ -369,7 +379,7 @@ class _Canvas:
         """Text with its baseline at ``y``."""
         self.texts.append(self._text(x, y, text, anchor, color, bold))
 
-    def _arrow(self, x: float, y: float, dx: int, dy: int) -> str:
+    def _arrow(self, x: float, y: float, dx: int, dy: int, color: str) -> str:
         """An arrow head at a point, pointing in the direction given."""
         a = 8
         b = 3
@@ -377,43 +387,71 @@ class _Canvas:
             _n(x) + "," + _n(y) + " " + _n(x - dx * a + dy * b) + "," + _n(y - dy * a + dx * b) + " "
             + _n(x - dx * a - dy * b) + "," + _n(y - dy * a - dx * b)
         )  # fmt: skip
-        return '<polygon points="' + points + '" fill="' + self.pal["dim"] + '"/>'
+        return '<polygon points="' + points + '" fill="' + self.pal[color] + '"/>'
 
     # Dimensions. ``h`` and ``v`` wait for a free lane outside the shapes; ``h_at`` and ``v_at`` go where they are told.
+
+    def _typical(self, key: str) -> bool:
+        """Whether a dimension of ``key`` shows a typical value: one stood in for it, and the scale is known."""
+        return self.scale > 0 and self.rec.stood(key)
+
+    def _shown(self, key: str) -> bool:
+        """Whether ``key`` gets a dimension: the record has it, or the drawing can say what stood in for it."""
+        return self._typical(key) or self.rec.has(key)
+
+    def _value(self, key: str, span: float) -> str:
+        """What a dimension ``span`` px long says after its label: the record's value, or the size drawn and a ``?``."""
+        if not self._typical(key):
+            return self.rec.value(key)
+        um = key.endswith("_um")
+        return _n(span / self.scale * (1000 if um else 1)) + (" µm" if um else "") + "?"
+
+    def _group(self, key: str) -> str:
+        """The start of a dimension's group. One that shows a typical value is marked, and counted as shown."""
+        if not self._typical(key):
+            return '<g data-field="' + key + '">'
+        self.rec.marked[key] = True
+        return '<g data-field="' + key + '" data-assumed="true">'
 
     def h(self, key: str, x1: float, x2: float, ext1: float, ext2: float, side: str = "top",
           prefer: str = "right") -> None:  # fmt: skip
         """A horizontal dimension above or below the shapes, with extension lines from ``ext1`` and ``ext2``."""
-        if self.rec.has(key) and x2 > x1:
+        if self._shown(key) and x2 > x1:
             (self.top if side == "top" else self.bottom).append([key, x1, x2, ext1, ext2, prefer])
 
     def v(self, key: str, y1: float, y2: float, ext1: float, ext2: float, side: str = "right") -> None:
         """A vertical dimension left or right of the shapes, from ``y1`` (upper) to ``y2`` (lower)."""
-        if self.rec.has(key) and y2 > y1:
+        if self._shown(key) and y2 > y1:
             (self.left if side == "left" else self.right).append([key, y1, y2, ext1, ext2])
 
     def h_at(self, key: str, x1: float, x2: float, y: float, prefer: str = "right") -> None:
-        if self.rec.has(key) and x2 > x1:
+        if self._shown(key) and x2 > x1:
             self._h(key, x1, x2, y, None, None, prefer)
 
     def v_at(self, key: str, y1: float, y2: float, x: float, side: str = "right") -> None:
-        if self.rec.has(key) and y2 > y1:
+        if self._shown(key) and y2 > y1:
             self._v(key, y1, y2, x, None, None, side, x + 7 if side == "right" else x - 7, (y1 + y2) / 2)
 
-    def note(self, key: str, x: float, y: float, tx: float, ty: float, anchor: str, value: bool = False) -> None:
-        """A field that is not a distance between two lines, pointed at with a leader."""
-        text = self.rec.label(key) + (" " + self.rec.value(key) if value else "")
-        out = '<g data-field="' + key + '">' + self._line(x, y, tx, ty, "dim", "")
-        out += '<circle cx="' + _n(x) + '" cy="' + _n(y) + '" r="2.5" fill="' + self.pal["dim"] + '"/>'
-        out += self._text(tx + (4 if anchor == "start" else -4), ty + 4, text, anchor, "dim", False)
+    def note(self, key: str, x: float, y: float, tx: float, ty: float, anchor: str, value: bool = False,
+             span: float = 0.0) -> None:  # fmt: skip
+        """A field that is not a distance between two lines, pointed at with a leader.
+
+        With ``value`` the note gives the field's value, which is ``span`` px in the drawing.
+        """
+        color = "note" if value and self._typical(key) else "dim"
+        text = self.rec.label(key) + (" " + self._value(key, span) if value else "")
+        out = self._group(key) if color == "note" else '<g data-field="' + key + '">'
+        out += self._line(x, y, tx, ty, color, "")
+        out += '<circle cx="' + _n(x) + '" cy="' + _n(y) + '" r="2.5" fill="' + self.pal[color] + '"/>'
+        out += self._text(tx + (4 if anchor == "start" else -4), ty + 4, text, anchor, color, False)
         self.dims.append(out + "</g>")
 
-    def _h_text(self, key: str) -> str:
-        return self.rec.label(key) + " " + self.rec.value(key)
+    def _h_text(self, key: str, x1: float, x2: float) -> str:
+        return self.rec.label(key) + " " + self._value(key, x2 - x1)
 
     def _h_span(self, key: str, x1: float, x2: float, prefer: str) -> list[float]:
         """The room a horizontal dimension takes along X: from, to, and whether its text sits between the arrows."""
-        w = _tw(self._h_text(key))
+        w = _tw(self._h_text(key, x1, x2))
         small = x2 - x1 < _SMALL
         if not small and w + 10 <= x2 - x1:
             return [x1 - 4, x2 + 4, 1]
@@ -425,50 +463,59 @@ class _Canvas:
 
     def _h(self, key: str, x1: float, x2: float, y: float, ext1: float | None, ext2: float | None,
            prefer: str) -> None:  # fmt: skip
-        text = self._h_text(key)
+        text = self._h_text(key, x1, x2)
         span = self._h_span(key, x1, x2, prefer)
         small = x2 - x1 < _SMALL
+        # A typical value is drawn in the note color, its extension lines dotted.
+        typical = self._typical(key)
+        color = "note" if typical else "dim"
+        faint = "note" if typical else "ext"
+        dots = "1 3" if typical else ""
         if ext1 is not None and ext2 is not None:
-            ext = '<g data-field="' + key + '">'
+            ext = self._group(key)
             for x, e in ((x1, ext1), (x2, ext2)):
-                ext += self._line(x, e + (3 if y > e else -3), x, y + (4 if y > e else -4), "ext", "")
+                ext += self._line(x, e + (3 if y > e else -3), x, y + (4 if y > e else -4), faint, dots)
             self.exts.append(ext + "</g>")
         a = x1 - (_TAIL if small else 0)
         b = x2 + (_TAIL if small else 0)
-        out = '<g data-field="' + key + '">' + self._line(a, y, b, y, "dim", "")
-        out += self._arrow(x1, y, 1 if small else -1, 0) + self._arrow(x2, y, -1 if small else 1, 0)
+        out = self._group(key) + self._line(a, y, b, y, color, "")
+        out += self._arrow(x1, y, 1 if small else -1, 0, color) + self._arrow(x2, y, -1 if small else 1, 0, color)
         if span[2] == 1:
-            out += self._text((x1 + x2) / 2, y - 5, text, "middle", "dim", False)
+            out += self._text((x1 + x2) / 2, y - 5, text, "middle", color, False)
         elif prefer == "left":
-            out += self._text(a - 6, y + 4, text, "end", "dim", False)
+            out += self._text(a - 6, y + 4, text, "end", color, False)
         else:
-            out += self._text(b + 6, y + 4, text, "start", "dim", False)
+            out += self._text(b + 6, y + 4, text, "start", color, False)
         self.dims.append(out + "</g>")
 
-    def _v_lines(self, key: str) -> list[str]:
-        return _wrap(self.rec.label(key), self.rec.value(key))
+    def _v_lines(self, key: str, y1: float, y2: float) -> list[str]:
+        return _wrap(self.rec.label(key), self._value(key, y2 - y1))
 
     def _v(self, key: str, y1: float, y2: float, x: float, ext1: float | None, ext2: float | None, side: str,
            tx: float, ty: float) -> None:  # fmt: skip
         """A vertical dimension at ``x`` whose label starts at ``tx`` and is centered on ``ty``."""
-        lines = self._v_lines(key)
+        lines = self._v_lines(key, y1, y2)
         small = y2 - y1 < _SMALL
+        typical = self._typical(key)
+        color = "note" if typical else "dim"
+        faint = "note" if typical else "ext"
+        dots = "1 3" if typical else ""
         if ext1 is not None and ext2 is not None:
-            ext = '<g data-field="' + key + '">'
+            ext = self._group(key)
             for y, e in ((y1, ext1), (y2, ext2)):
-                ext += self._line(e + (3 if x > e else -3), y, x + (4 if x > e else -4), y, "ext", "")
+                ext += self._line(e + (3 if x > e else -3), y, x + (4 if x > e else -4), y, faint, dots)
             self.exts.append(ext + "</g>")
         a = y1 - (_TAIL if small else 0)
         b = y2 + (_TAIL if small else 0)
-        out = '<g data-field="' + key + '">' + self._line(x, a, x, b, "dim", "")
-        out += self._arrow(x, y1, 0, 1 if small else -1) + self._arrow(x, y2, 0, -1 if small else 1)
+        out = self._group(key) + self._line(x, a, x, b, color, "")
+        out += self._arrow(x, y1, 0, 1 if small else -1, color) + self._arrow(x, y2, 0, -1 if small else 1, color)
         at = min(max(ty, y1), y2)
         if abs(tx - x) > 8 or at != ty:
             # The label is not beside its line: a leader joins them.
-            out += self._line(x, at, tx - 3 if side == "right" else tx + 3, ty, "dim", "2 2")
+            out += self._line(x, at, tx - 3 if side == "right" else tx + 3, ty, color, "2 2")
         anchor = "start" if side == "right" else "end"
         for i, text in enumerate(lines):
-            out += self._text(tx, ty + 4 + (i - (len(lines) - 1) / 2) * _LINE, text, anchor, "dim", False)
+            out += self._text(tx, ty + 4 + (i - (len(lines) - 1) / 2) * _LINE, text, anchor, color, False)
         self.dims.append(out + "</g>")
 
     def finish(self) -> None:
@@ -505,7 +552,7 @@ class _Canvas:
             heights: list[float] = []
             for i in order:
                 wanted.append((waiting[i][1] + waiting[i][2]) / 2)
-                heights.append(len(self._v_lines(waiting[i][0])) * _LINE)
+                heights.append(len(self._v_lines(waiting[i][0], waiting[i][1], waiting[i][2])) * _LINE)
             centers = _spread(wanted, heights)
             sign = 1.0 if side == "right" else -1.0
             edge = gx1 if side == "right" else gx0
@@ -513,7 +560,7 @@ class _Canvas:
             for n, i in enumerate(order):
                 d = waiting[i]
                 width = 0.0
-                for text in self._v_lines(d[0]):
+                for text in self._v_lines(d[0], d[1], d[2]):
                     width = max(width, _tw(text))
                 blocks.append([min(tx, tx + sign * width), centers[n] - heights[n] / 2, max(tx, tx + sign * width),
                                centers[n] + heights[n] / 2])  # fmt: skip
@@ -677,14 +724,24 @@ def _sheet(rec: _Rec, pal: Mapping[str, str], view: str, title: str, panels: lis
     notes = [(caption + " " if caption != "" else "") + "Dimensions in mm."]
     keys = sorted(rec.assumed)
     if len(keys) > 0:
+        # The fields a dimension shows explain themselves with their mark. The others are named.
         names: list[str] = []
-        for key in keys[:_LISTED]:
-            names.append(rec.label(key))
-        more = len(keys) - len(names)
-        notes.append(
-            "Not published, drawn with typical values: " + ", ".join(names)
-            + (" and " + str(more) + " more." if more > 0 else ".")
-        )  # fmt: skip
+        more = 0
+        for key in keys:
+            if rec.marked.get(key) is True:
+                continue
+            if len(names) < _LISTED:
+                names.append(rec.label(key))
+            else:
+                more += 1
+        listed = ", ".join(names) + (" and " + str(more) + " more." if more > 0 else ".")
+        if len(names) == len(keys) - more:
+            notes.append("Not published, drawn with typical values: " + listed)
+        else:
+            notes.append(
+                "? marks a size that is not published and is drawn with a typical value."
+                + (" Also not published: " + listed if len(names) > 0 else "")
+            )  # fmt: skip
     room = math.floor(full / (_SIZE * _CHAR))
     lines: list[list[str]] = []
     for n, note in enumerate(notes):
@@ -1084,6 +1141,7 @@ def _plate_top(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     plan = _Plan(rec)
     g = _Grid(rec, plan.length, plan.width)
     s = min(_SPAN / plan.length, 400 / plan.width)
+    c.scale = s
     length = plan.length * s
     width = plan.width * s
     leg = min(_NOTCH, plan.top_width * 0.2) * s
@@ -1311,6 +1369,7 @@ def _plate_side(rec: _Rec, pal: Mapping[str, str], along_x: bool) -> list[_Canva
     lidded = rec.opt("lidded_height_mm")
     lid = lidded is not None and lidded > lv.height
     s = min(_SPAN / max(plan.length, plan.width), _TALL / (lidded if lidded is not None and lid else lv.height))
+    c.scale = s
     size = (plan.length if along_x else plan.width) * s
     axis = "length" if along_x else "width"
     c.plane(0, -60, size + 60)
@@ -1472,6 +1531,7 @@ def _plate_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     g = _Grid(rec, plan.length, plan.width)
     w = _Well(rec, plan, lv, g)
     s = min(_SPAN / max(plan.length, plan.width), _TALL / lv.height)
+    c.scale = s
     size = plan.length * s
     c.plane(0, -60, size + 60)
     _section(c, rec, plan, lv, g, w, s, 0)
@@ -1509,6 +1569,7 @@ def _plate_well(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     stub = max(1.5, min(4.0, cut[0] * 0.3))
     reach = cut[0] + 2 * (plan.chimney_thickness + stub)
     s = min(60.0, 300 / reach, 320 / lv.height)
+    c.scale = s
     half = cut[0] / 2 * s
     edge = cut[1] / 2 * s
     out = (cut[0] / 2 + plan.chimney_thickness + stub) * s
@@ -1530,7 +1591,7 @@ def _plate_well(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     if w.family == "filleted_flat":
         f = w.fillet * s
         c.note("well_bottom_fillet_radius_mm", -edge + f * 0.3, inside - f * 0.3, -edge + f + 16, inside - f - 22,
-               "start", True)  # fmt: skip
+               "start", True, f)  # fmt: skip
     if plan.chimney_thickness > 0:
         c.v("well_chimney_height_mm", top, -lv.deck * s, -half - plan.chimney_thickness * s, -out, "left")
     c.v("deck_thickness_mm", -lv.deck * s, -lv.under * s, -out, -out, "left")
@@ -1545,6 +1606,7 @@ def _plate_well(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     # The same well from above, with the outline of where its shaped bottom begins.
     p = _Canvas(rec, pal)
     s = min(s, 300 / (max(w.length, w.width) + 2 * plan.chimney_thickness))
+    p.scale = s
     a = w.length / 2 * s
     b = w.width / 2 * s
     _opening(p, 0, 0, w, s, plan.chimney_thickness * s, 1.2)
@@ -1566,7 +1628,7 @@ def _plate_well(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     radius = rec.opt("well_opening_corner_radius_mm")
     if radius is not None and radius > 0 and w.shape != "circular" and w.shape != "diamond":
         k = radius * s * 0.29
-        p.note("well_opening_corner_radius_mm", -a + k, b - k, -a - 10, b + 26, "start", True)
+        p.note("well_opening_corner_radius_mm", -a + k, b - k, -a - 10, b + 26, "start", True, radius * s)
     p.caption = "From above" + (", dashed where the bottom begins" if inner else "")
     return [c, p]
 
@@ -1586,6 +1648,7 @@ def _plate_stacked(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
         tall = lidded if lidded is not None and lidded > lv.height else rec.stand_in("lidded_height_mm", lv.height + 2)
         rise = step if step is not None and step > 0 else rec.stand_in("lidded_stack_pitch_mm", tall - 0.5)
     s = min(_SPAN / max(plan.length, plan.width), _TALL / max(2 * pitch + lv.height, rise + tall))
+    c.scale = s
     size = plan.length * s
     c.plane(0, -30, size + 30)
     i = 2
@@ -1600,6 +1663,7 @@ def _plate_stacked(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     panels = [c]
     if lids:
         p = _Canvas(rec, pal)
+        p.scale = s
         p.plane(0, -30, size + 30)
         i = 1
         while i >= 0:
@@ -1625,6 +1689,7 @@ def _lid_top(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     inner_length = min(length, rec.num("inner_length_mm", length - 2 * _WALL))
     inner_width = min(width, rec.num("inner_width_mm", width - 2 * _WALL))
     s = min(_SPAN / length, 400 / width)
+    c.scale = s
     leg = min(_NOTCH, width * 0.2) * s
     nw = rec.flag("nw_corner_notch")
     ne = rec.flag("ne_corner_notch")
@@ -1660,6 +1725,7 @@ def _lid_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     depth = min(height - 0.2, rec.num("inner_depth_mm", height - _WALL))
     pitch = rec.opt("stack_pitch_mm")
     s = min(_SPAN / length, _TALL / (height + (pitch if pitch is not None else 0.0)))
+    c.scale = s
     x1 = length * s
     wall = (length - inner_length) / 2 * s
     top = -height * s
@@ -1714,6 +1780,7 @@ def _tube_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     else:
         cap = rec.stand_in("cap_outer_diameter_mm", outer + 2.4) if capped else outer
     s = min(34.0, 380 / top, 200 / max(outer, cap))
+    c.scale = s
     ro = outer / 2 * s
     ri = inner / 2 * s
     rim = -height * s
@@ -1783,6 +1850,7 @@ def _grid_top(rec: _Rec, pal: Mapping[str, str], rack: bool) -> list[_Canvas]:
     width = rec.num("width_mm", 85.48)
     g = _Grid(rec, length, width)
     s = min(_SPAN / length, 400 / width)
+    c.scale = s
     room = min(g.room_x(length), g.room_y(width))
     c.rrect(0, 0, length * s, width * s, min(3.18, width * 0.1) * s, "flange")
     c.rect(1.5 * s, 1.5 * s, (length - 3) * s, (width - 3) * s)
@@ -1841,6 +1909,7 @@ def _rack_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     tube_rim = rim if rim is not None else tube_top
     highest = max(height, tube_top or 0.0, lidded or 0.0)
     s = min(_SPAN / length, 330 / highest)
+    c.scale = s
     size = length * s
     top = -height * s
     c.plane(0, -60, size + 60)
@@ -1919,6 +1988,7 @@ def _box_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
         layers = rec.count("tip_layer_count", 1, 12)
     highest = max(height, lidded or 0.0)
     s = min(_SPAN / length, 330 / highest)
+    c.scale = s
     size = length * s
     c.plane(0, -60, size + 60)
     step = 1.5
@@ -2002,6 +2072,7 @@ def _tip_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     narrow = min(wide, rec.num("tip_outer_diameter_mm", max(0.7, wide * 0.12)))
     orifice = min(narrow - 0.05, rec.num("tip_inner_diameter_mm", narrow * 0.55))
     s = min(40.0, 400 / length, 150 / wide)
+    c.scale = s
     collar = min(length * 0.16, wide * 2.2) * s
     end = length * s
     for side in (-1, 1):

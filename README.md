@@ -158,17 +158,19 @@ Leave the view out to get the first one. Each call returns one whole SVG documen
 scripts, no fonts, no links.
 
 **A drawing shows what the record says.** Every dimension line carries the field's label and the record's own
-value. A field the record leaves out gets no dimension line.
+value.
 
 **What is missing is said, not hidden.** Where the drawing needs a size the record does not have, a typical one
-stands in. A note under the drawing names those fields, and `assumed_fields("plate", record, view)`
-(`assumedFields` in TypeScript) lists them. An optional feature the record says nothing about, such as a corner
-notch, a chimney or a lid, is left out.
+stands in. Its dimension line is drawn in the `note` color, amber, and its label gives the size it is drawn at
+with a question mark, such as `Flange Height 2.41?`. A note under the drawing says what the mark means and names
+the stood-in fields that have no dimension in that view, and `assumed_fields("plate", record, view)`
+(`assumedFields` in TypeScript) lists them all. An optional feature the record says nothing about, such as a
+corner notch, a chimney or a lid, is left out.
 
 | Option | Does |
 |---|---|
 | `theme` | `"light"` (the default), `"dark"`, or a mapping that replaces some colors of the light theme. `THEMES` holds both, by role: `background`, `ink`, `body`, `flange`, `shade`, `cavity`, `lid`, `accent`, `dim`, `ext`, `grey`, `note` |
-| `assume` | Your own stand-ins by field key, such as `{"flange_height_mm": 5.0}`, used where the record has no value. The field is still reported as assumed |
+| `assume` | Your own stand-ins by field key, such as `{"flange_height_mm": 5.0}`, used where the record has no value. The field is still marked and reported as assumed |
 
 In Python these are keyword arguments. In TypeScript they are the fourth argument:
 `drawLabware("plate", record, "front", { theme: "dark", assume: { flange_height_mm: 5 } })`.
@@ -180,6 +182,7 @@ The SVG is marked up so that an app can work with it:
 | `data-labware`, `data-view` on `<svg>` | The labware type and the view |
 | `data-assumed` on `<svg>` | The keys of the fields a stand-in was drawn for, separated by spaces |
 | `data-field="height_mm"` on a `<g>` | One field's dimension line, arrows and label. Its extension lines are a second group with the same key. Style these to highlight a field, or find them to scroll it into view |
+| `data-assumed="true"` on such a `<g>` | The record has no value for the field: the dimension shows the stand-in, with a question mark |
 | `data-field` on a shape | A feature that is a field of its own, such as `nw_corner_notch` |
 
 Colors are attributes, not a style sheet, so a drawing looks the same as a file, in an `<img>` and inline. A CSS

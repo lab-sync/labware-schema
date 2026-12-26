@@ -5,7 +5,7 @@ import type { LabwareField, LabwareType, VocabularyValue, WellGrid } from "./typ
 /**
  * Version of the schema these tables were generated from.
  */
-export const SCHEMA_VERSION = "0.3.1";
+export const SCHEMA_VERSION = "0.3.2";
 
 /**
  * Every labware type, most specific first: the order to try when detecting a record's type.

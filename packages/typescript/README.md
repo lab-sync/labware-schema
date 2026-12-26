@@ -46,8 +46,9 @@ drawLabware("plate", plate, "front", { theme: "dark", assume: { flange_height_mm
 assumedFields("plate", plate, "front"); // the sizes it had to stand in for
 ```
 
-A size the record leaves out is drawn with a typical value, given no dimension, named in a note under the
-drawing and listed in `data-assumed` on the `<svg>`. Each dimension is a group marked `data-field="<key>"`:
+A size the record leaves out is drawn with a typical value. Its dimension is amber and ends in a question
+mark, such as `Flange Height 2.41?`, in a group that is also marked `data-assumed="true"`, and the field is listed
+in `data-assumed` on the `<svg>`. Each dimension is a group marked `data-field="<key>"`:
 style those to highlight a field. The Python package draws the same record to the same text. See
 [Drawing labware](https://github.com/lab-sync/labware-schema#drawing-labware).
 
