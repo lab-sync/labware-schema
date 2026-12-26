@@ -140,6 +140,13 @@ test("a marked dimension says the size that is drawn", () => {
   const well = drawLabware("plate", { name: "x", well_bottom_shape: "c" }, "well-cross-section");
   assert.deepEqual(labels(well, "well_bottom_thickness_um"), ["Well Bottom Thickness 1000 µm? [assumed]"]);
   assert.deepEqual(labels(well, "well_bottom_fillet_radius_mm"), ["Well Bottom Fillet Radius 1.35? [assumed]"]);
+  // A fillet with less room under the walls than its radius is drawn, and labelled, with the room it has.
+  const tight = { name: "x", well_bottom_shape: "c", well_depth_mm: 10, well_bottom_transition_depth_mm: 9.5 };
+  const tightWell = drawLabware("plate", tight, "well-cross-section");
+  assert.deepEqual(labels(tightWell, "well_bottom_fillet_radius_mm"), ["Well Bottom Fillet Radius 0.5? [assumed]"]);
+  // The record's own radius is still what its note says.
+  const own = drawLabware("plate", { ...tight, well_bottom_fillet_radius_mm: 2 }, "well-cross-section");
+  assert.deepEqual(labels(own, "well_bottom_fillet_radius_mm"), ["Well Bottom Fillet Radius 2"]);
 });
 
 test("assume replaces the typical value and stays marked", () => {

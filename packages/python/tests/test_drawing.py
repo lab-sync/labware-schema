@@ -176,6 +176,13 @@ def test_a_marked_dimension_says_the_size_that_is_drawn() -> None:
     well = labware.draw_labware("plate", {"name": "x", "well_bottom_shape": "c"}, "well-cross-section")
     assert _labels(well, "well_bottom_thickness_um") == ["Well Bottom Thickness 1000 µm? [assumed]"]
     assert _labels(well, "well_bottom_fillet_radius_mm") == ["Well Bottom Fillet Radius 1.35? [assumed]"]
+    # A fillet with less room under the walls than its radius is drawn, and labelled, with the room it has.
+    tight = {"name": "x", "well_bottom_shape": "c", "well_depth_mm": 10, "well_bottom_transition_depth_mm": 9.5}
+    tight_well = labware.draw_labware("plate", tight, "well-cross-section")
+    assert _labels(tight_well, "well_bottom_fillet_radius_mm") == ["Well Bottom Fillet Radius 0.5? [assumed]"]
+    # The record's own radius is still what its note says.
+    own = labware.draw_labware("plate", tight | {"well_bottom_fillet_radius_mm": 2}, "well-cross-section")
+    assert _labels(own, "well_bottom_fillet_radius_mm") == ["Well Bottom Fillet Radius 2"]
 
 
 def test_assume_replaces_the_typical_value_and_stays_marked() -> None:
