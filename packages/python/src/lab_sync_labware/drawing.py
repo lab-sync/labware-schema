@@ -1840,9 +1840,10 @@ def _tube_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
             typical = min(inner / 2, depth * 0.5)
         else:
             typical = min(inner * (1.8 if micro else 0.8), depth * 0.5)
-        bulge = depth - rec.num("bottom_transition_depth_mm", depth - min(typical, depth * 0.9))
-    bulge = max(0.0, min(bulge, depth * 0.9))
-    if family == "conical":
+        # A depth of 0 is a bottom that begins at the rim.
+        bulge = depth - rec.num0("bottom_transition_depth_mm", depth - min(typical, depth * 0.9))
+    bulge = max(0.0, min(bulge, depth))
+    if family == "conical" and bulge > 0:
         tip = min(inner, rec.num0("bottom_inner_diameter_mm", inner * (0.36 if micro else 0.25))) / 2
         tip_high = min(tip, bulge * 0.5)
     collar_high = min(rec.opt("collar_height_mm") or 0.0, height * 0.3)
@@ -1880,6 +1881,9 @@ def _tube_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
         cap = cap_width
     elif widest is not None and widest > outer:
         cap = widest
+    elif style == "hinged" and across is not None and across > 0:
+        # The width across cap and hinge is known: the cap leaves room for the hinge.
+        cap = rec.stand_in("cap_outer_diameter_mm", min(collar + 1.6, max(outer, across - 1.0)))
     elif style == "hinged":
         cap = rec.stand_in("cap_outer_diameter_mm", collar + 1.6)
     elif style == "plug":
@@ -1890,7 +1894,7 @@ def _tube_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
         cap = outer
     reach = cap / 2
     if style == "hinged":
-        if across is not None and across > cap:
+        if across is not None and across > 0:
             reach = across - cap / 2
         else:
             reach = rec.stand_in("width_with_hinge_mm", cap + max(2.0, outer * 0.45)) - cap / 2
@@ -1905,8 +1909,10 @@ def _tube_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     low = -(height - depth) * s
     turn = low - bulge * s
     thick = -low  # of the floor
+    # A shaped bottom too low to see is drawn flat, inside and outside alike.
+    drawn = family if bulge * s >= 0.5 else "flat"
     c.plane(0, -max(ro, rt) - 40, max(ro, rt) + 40, "")
-    inside = _tube_cup(0, rim, ri, turn, low, family, tip * s, tip_high * s)
+    inside = _tube_cup(0, rim, ri, turn, low, drawn, tip * s, tip_high * s)
     segs: list[Seg] = []
     if collar_high > 0:
         segs.append([0, -rt, neck])
@@ -1917,14 +1923,16 @@ def _tube_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
         under = floor - low
         segs.append([0, -ro, 0])
         segs.append([0, -ri, 0])
-        segs.append([0, -ri, ring])
-        segs += _tube_cup(0, ring, ri, min(max(ring, turn + _WALL * s), floor - tip_high * s - under), floor, family,
-                          min(tip * s + under, ri), tip_high * s + under)  # fmt: skip
+        # The hollow under the tube ends a wall below the shaped bottom, or at the top of the skirt if that is lower.
+        edge = min(max(ring, turn + _WALL * s), floor - tip_high * s - under)
+        hollow = max(ring, edge)
+        segs.append([0, -ri, hollow])
+        segs += _tube_cup(0, hollow, ri, edge, floor, drawn, min(tip * s + under, ri), tip_high * s + under)
         segs.append([0, ri, 0])
         segs.append([0, ro, 0])
         segs.append([0, ro, neck])
     else:
-        segs += _tube_cup(0, neck, ro, turn, 0, family, min(tip * s + thick, ro), tip_high * s + thick)
+        segs += _tube_cup(0, neck, ro, max(neck, turn), 0, drawn, min(tip * s + thick, ro), tip_high * s + thick)
     if collar_high > 0:
         segs.append([0, rt, neck])
         segs.append([0, rt, rim])
@@ -1971,10 +1979,10 @@ def _tube_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
         c.h("collar_outer_diameter_mm", -rt, rt, rim, rim, "top")
         c.v("collar_height_mm", rim, neck, -rt, -rt, "left")
     c.h("inner_diameter_mm", -ri, ri, rim, rim, "top")
-    c.h("outer_diameter_mm", -ro, ro, 0 if skirt > 0 or family == "flat" else turn, 0, "bottom")
-    if family == "conical":
+    c.h("outer_diameter_mm", -ro, ro, 0 if skirt > 0 or drawn == "flat" else max(neck, turn), 0, "bottom")
+    if drawn == "conical":
         c.h("bottom_inner_diameter_mm", -tip * s, tip * s, low - tip_high * s, low - tip_high * s, "bottom")
-    c.v("height_mm", rim, 0, -rt, -ro if skirt > 0 or family == "flat" else 0, "left")
+    c.v("height_mm", rim, 0, -rt, -ro if skirt > 0 or drawn == "flat" else 0, "left")
     c.v("inner_depth_mm", rim, low, ri, 0, "left")
     if family != "flat":
         c.v("bottom_transition_depth_mm", rim, turn, rt, ro, "right")

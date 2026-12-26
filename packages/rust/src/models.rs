@@ -779,7 +779,7 @@ pub struct TubeDefinition {
     /// Measured: Across the outside of the tube at its widest point, ignoring the cap, any hinge
     /// and any collar around the mouth.
     ///
-    /// Not the size of the rack hole it fits.
+    /// Not the size of the rack hole it fits, and not the collar, which is Collar Outer Diameter.
     #[serde(default)]
     pub outer_diameter_mm: Option<f64>,
     /// Largest outside diameter of the closed tube: the wider of the body and the cap. This is the

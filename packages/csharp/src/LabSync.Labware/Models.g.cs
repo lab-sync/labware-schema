@@ -914,7 +914,8 @@ public sealed class TubeDefinition : LabwareDefinition
     /// mouth, the body below the collar.</para>
     /// <para>Measured: Across the outside of the tube at its widest point, ignoring the cap, any hinge and
     /// any collar around the mouth.</para>
-    /// <para>Not the size of the rack hole it fits.</para>
+    /// <para>Not the size of the rack hole it fits, and not the collar, which is Collar Outer
+    /// Diameter.</para>
     /// </summary>
     [JsonPropertyName("outer_diameter_mm")]
     public double? OuterDiameterMm { get; set; }

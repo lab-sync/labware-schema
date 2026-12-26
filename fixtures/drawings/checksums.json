@@ -252,5 +252,9 @@
   "tube/drawn_septum_tube/cross-section/light": "c54b721d93a83db4b8942044bb3f39818c56a5a1c2cb2af177c7f949ea1513bd",
   "tube/drawn_septum_tube/cross-section/dark": "6a495e7b74059c9d2dfb93f6a4e537e8b2bff1c081ae29ffa2138e15c86d92f2",
   "tube/drawn_snap_cap_tube/cross-section/light": "8279bb7cb9501a0b85518438870968bf990a593254b9813e05a3696dc1e2740a",
-  "tube/drawn_snap_cap_tube/cross-section/dark": "9b84061bb6e8a281610a5a5e7171fe1bb6ae31901de722b14ab2ef69bf7bacd0"
+  "tube/drawn_snap_cap_tube/cross-section/dark": "9b84061bb6e8a281610a5a5e7171fe1bb6ae31901de722b14ab2ef69bf7bacd0",
+  "tube/drawn_rim_taper_tube/cross-section/light": "2fc60850beb06dec919a677ef7cbd43242e4fe509e8060b16729580b81c7f991",
+  "tube/drawn_rim_taper_tube/cross-section/dark": "303206a3f1d315a7b921b0de6da3c9d2930bc6b554a88f13b41f392a61f8b936",
+  "tube/drawn_deep_skirt_tube/cross-section/light": "84b14c302908fce8b4fd6aa0b5f3772d3cbc71b7815f59bcd2cfdad3f340dc9a",
+  "tube/drawn_deep_skirt_tube/cross-section/dark": "0d3a2133eb48e36efdab12336c3f3b76dda1092ead40f698b140451a72b024a7"
 }

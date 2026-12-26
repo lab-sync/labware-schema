@@ -10,6 +10,29 @@
 - The description of the known value `pcr` says that its tip is rounded.
 - No field, key, label or known value changed.
 
+## 0.3.4
+
+- Tube drawings keep what the record publishes:
+  - A `bottom_transition_depth_mm` of 0, a bottom that begins at the rim, is drawn as such. It was treated as
+    missing and replaced by a typical depth with a question mark. A depth of less than a tenth of the inner depth
+    is drawn where it is, no longer moved down to a tenth.
+  - `width_with_hinge_mm` is always the record's own. It was replaced by a typical width and reported as not
+    published whenever it was not larger than the cap that was drawn. A cap diameter the record leaves out is now
+    assumed small enough to leave room for the hinge.
+- Two outlines that ran along themselves are fixed:
+  - On a tube whose skirt reaches above the start of its shaped bottom, the hollow under the tube ends a wall
+    below the bottom. It used to reach the top of the skirt, along the inside of the bore.
+  - A conical or round bottom whose transition depth is the inner depth or more is drawn flat, inside and outside.
+    The outside used to keep a rounded tip under a floor with no thickness. No tip diameter is shown on it.
+- `outer_diameter_mm` of a tube: 0.3.3 changed what this field measures on a tube with a collar, and said it had
+  not. Until 0.3.2 it was the widest point of the tube without its cap, which on such a tube is the collar. Since
+  0.3.3 it is the body below the collar, and the collar has `collar_outer_diameter_mm`. In a record of a collared
+  tube written before 0.3.3, check which of the two the value is, and move a collar's diameter to the new field.
+  For the widest point of an uncapped tube, take the larger of the two fields. The field's note now names the
+  collar as what it is not.
+- Two more tube records in `fixtures/valid.json`: one that tapers from its rim, one with a deep skirt.
+- No key, label, unit, default or known value changed.
+
 ## 0.3.3
 
 - Six new tube fields, for the shapes a tube's height and two diameters could not describe. All are optional and

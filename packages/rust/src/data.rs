@@ -1592,7 +1592,7 @@ static TUBE_FIELDS: &[LabwareField] = &[
         measurement: "Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar around the mouth.",
         measured_from: "tube_outside_left",
         measured_to: "tube_outside_right",
-        not_to_confuse: "Not the size of the rack hole it fits.",
+        not_to_confuse: "Not the size of the rack hole it fits, and not the collar, which is Collar Outer Diameter.",
         standard: "",
     },
     LabwareField {
