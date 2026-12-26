@@ -1516,8 +1516,8 @@ public static class LabwareTypes
             suggested: "",
             inferable: true,
             vocabulary: "",
-            description: "Largest outside diameter of the tube body without its cap.",
-            measurement: "Across the outside of the tube at its widest point, ignoring the cap and any hinge.",
+            description: "Largest outside diameter of the tube body without its cap. On a tube with a collar around its mouth, the body below the collar.",
+            measurement: "Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar around the mouth.",
             measuredFrom: "tube_outside_left",
             measuredTo: "tube_outside_right",
             notToConfuse: "Not the size of the rack hole it fits.",
@@ -1574,6 +1574,40 @@ public static class LabwareTypes
             notToConfuse: "Not the outside height, which includes the bottom material and any supporting skirt.",
             standard: ""),
         new LabwareField(
+            key: "bottom_transition_depth_mm",
+            label: "Bottom Transition Depth (mm)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Depth at which the straight wall of the tube ends and the tapered or rounded bottom begins. Equal to Inner Depth on a flat-bottom tube.",
+            measurement: "Along the tube axis from the rim down to the level where the inside wall starts to narrow toward the bottom. Cap removed.",
+            measuredFrom: "tube_rim",
+            measuredTo: "tube_bottom_edge",
+            notToConfuse: "Not the height of the shaped bottom, which is Inner Depth minus this.",
+            standard: ""),
+        new LabwareField(
+            key: "bottom_inner_diameter_mm",
+            label: "Bottom Inner Diameter (mm)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Inside diameter at the lower end of a conical bottom: the small flat or rounded tip that the taper runs down to. 0 when the cone ends in a point.",
+            measurement: "Across the inside of the tube at the level where the taper ends and the tip begins.",
+            measuredFrom: "tube_tip_inside_left",
+            measuredTo: "tube_tip_inside_right",
+            notToConfuse: "Not the bore at the rim, which is Inner Diameter.",
+            standard: ""),
+        new LabwareField(
             key: "skirt_height_mm",
             label: "Skirt Height (mm)",
             group: "Dimensions",
@@ -1606,6 +1640,40 @@ public static class LabwareTypes
             measuredFrom: "",
             measuredTo: "",
             notToConfuse: "",
+            standard: ""),
+        new LabwareField(
+            key: "collar_height_mm",
+            label: "Collar Height (mm)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: false,
+            vocabulary: "",
+            description: "Height of the collar, the thicker band around the mouth of the tube that a rack or rotor can hold it by. 0 on a tube without one.",
+            measurement: "Along the tube's axis from the underside of the collar, where it meets the tube wall, to the rim.",
+            measuredFrom: "tube_collar_bottom",
+            measuredTo: "tube_rim",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
+            key: "collar_outer_diameter_mm",
+            label: "Collar Outer Diameter (mm)",
+            group: "Dimensions",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Outside diameter of the collar around the mouth of the tube.",
+            measurement: "Across the outside of the collar at its widest point, ignoring the cap and any hinge.",
+            measuredFrom: "tube_collar_outside_left",
+            measuredTo: "tube_collar_outside_right",
+            notToConfuse: "Not Outer Diameter, which is the body below the collar.",
             standard: ""),
         new LabwareField(
             key: "max_volume_ul",
@@ -1710,6 +1778,23 @@ public static class LabwareTypes
             notToConfuse: "",
             standard: ""),
         new LabwareField(
+            key: "has_cap_hinge",
+            label: "Cap Hinge",
+            group: "Cap & Thread",
+            kind: "boolean",
+            unit: "",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Whether the cap is joined to the tube by a hinge, so that it stays on the tube when open.",
+            measurement: "",
+            measuredFrom: "",
+            measuredTo: "",
+            notToConfuse: "",
+            standard: ""),
+        new LabwareField(
             key: "cap_projection_above_rim_mm",
             label: "Cap Projection Above Rim (mm)",
             group: "Cap & Thread",
@@ -1742,6 +1827,23 @@ public static class LabwareTypes
             measuredFrom: "cap_outside_left",
             measuredTo: "cap_outside_right",
             notToConfuse: "Not the widest point of the capped tube, which is Outer Diameter With Cap.",
+            standard: ""),
+        new LabwareField(
+            key: "width_with_hinge_mm",
+            label: "Width With Hinge (mm)",
+            group: "Cap & Thread",
+            kind: "number",
+            unit: "mm",
+            nullable: true,
+            defaultValue: null,
+            suggested: "",
+            inferable: true,
+            vocabulary: "",
+            description: "Largest width of the closed tube across its cap and hinge. This is the clearance a hinged tube needs in the direction of its hinge.",
+            measurement: "Across the closed tube through its axis and the middle of the hinge, from the outermost point of the hinge to the outermost point on the opposite side, including any tab for opening the cap.",
+            measuredFrom: "hinged_tube_outside_left",
+            measuredTo: "hinged_tube_outside_right",
+            notToConfuse: "Not Outer Diameter With Cap, which ignores the hinge.",
             standard: ""),
         new LabwareField(
             key: "cap_color",
@@ -4666,6 +4768,8 @@ public static class ReferencePoints
         ["tube_bottom_outside"] = "Lowest outside point of the tube, including its skirt.",
         ["tube_rim"] = "Top edge of the tube body, without the cap.",
         ["tube_skirt_top"] = "Top of the tube's skirt, where it meets the tube wall.",
+        ["tube_collar_bottom"] = "Underside of the collar around the tube's mouth, where it meets the tube wall.",
+        ["tube_bottom_edge"] = "Level inside the tube where the straight wall ends and the shaped bottom begins.",
         ["cap_top"] = "Highest point of the closed cap.",
         ["hole_opening"] = "Level of the top of a tube position.",
         ["hole_bottom"] = "Surface that ends the hole: the support under a tube, or the first surface below a tip.",
@@ -4707,6 +4811,12 @@ public static class ReferencePoints
         ["tube_inside_right"] = "Inside wall of the tube at its rim, on the opposite side.",
         ["cap_outside_left"] = "Outside of the cap at its widest, on one side.",
         ["cap_outside_right"] = "Outside of the cap at its widest, on the opposite side.",
+        ["tube_collar_outside_left"] = "Outside of the collar around the tube's mouth at its widest, on one side.",
+        ["tube_collar_outside_right"] = "Outside of the collar around the tube's mouth at its widest, on the opposite side.",
+        ["tube_tip_inside_left"] = "Inside of the tube where its conical bottom ends and the tip begins, on one side.",
+        ["tube_tip_inside_right"] = "Inside of the tube where its conical bottom ends and the tip begins, on the opposite side.",
+        ["hinged_tube_outside_left"] = "Outermost point of the closed tube on the side away from its hinge, including any tab for opening the cap.",
+        ["hinged_tube_outside_right"] = "Outermost point of the hinge of the closed tube.",
         ["wide_end_outside_left"] = "Outside of the tip at its wide end, on one side.",
         ["wide_end_outside_right"] = "Outside of the tip at its wide end, on the opposite side.",
         ["wide_end_inside_left"] = "Inside of the tip at its wide end, on one side.",
@@ -4876,7 +4986,7 @@ public static class TubeBottomShapes
     /// </summary>
     public const string Round = "round";
     /// <summary>
-    /// Narrows in a straight line to a point.
+    /// Narrows in a straight line to a point or to a small flat or rounded tip.
     /// </summary>
     public const string Conical = "conical";
     /// <summary>
@@ -4893,7 +5003,7 @@ public static class TubeBottomShapes
     {
         new VocabularyValue("flat", "Level floor.", "flat"),
         new VocabularyValue("round", "Rounded, dome-shaped floor.", "spheroid"),
-        new VocabularyValue("conical", "Narrows in a straight line to a point.", "conical"),
+        new VocabularyValue("conical", "Narrows in a straight line to a point or to a small flat or rounded tip.", "conical"),
         new VocabularyValue("v", "V-bottom. Another name for conical.", "conical"),
         new VocabularyValue("u", "U-bottom. Another name for round.", "spheroid"),
     };
@@ -5168,7 +5278,7 @@ public static class HoleShapes
 public static class LabwareConstants
 {
     /// <summary>Version of the schema this package was generated from.</summary>
-    public const string SchemaVersion = "0.3.3";
+    public const string SchemaVersion = "0.3.5";
 
     /// <summary>
     /// Nominal outside length (X) of the standard footprint. ANSI/SLAS 1-2004, section 4.1.1.

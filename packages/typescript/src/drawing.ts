@@ -2160,20 +2160,100 @@ function lidCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canva
 
 // Tubes.
 
+/**
+ * A tube's wall and bottom in section, inside or outside, from `(cx - half, top)` round to `(cx + half, top)`.
+ *
+ * The wall runs straight to `edge`, where the shaped bottom begins, and the bottom reaches down to `low`.
+ * A conical bottom ends in a rounded tip `tipHalf` wide on each side of the axis and `tipHigh` tall.
+ */
+function tubeCup(cx: number, top: number, half: number, edge: number, low: number, family: string, tipHalf: number,
+                 tipHigh: number): Seg[] {
+  const left = cx - half;
+  const right = cx + half;
+  const segs: Seg[] = [];
+  if (family === "spheroid" && low - edge >= 0.5) {
+    segs.push([0, left, edge]);
+    segs.push([1, right, edge, half, low - edge, 0]);
+  } else if (family === "conical" && low - edge >= 0.5) {
+    segs.push([0, left, edge]);
+    if (tipHalf >= 0.5 && tipHigh >= 0.5) {
+      segs.push([0, cx - tipHalf, low - tipHigh]);
+      segs.push([1, cx + tipHalf, low - tipHigh, tipHalf, tipHigh, 0]);
+    } else {
+      segs.push([0, cx, low]);
+    }
+    segs.push([0, right, edge]);
+  } else {
+    segs.push([0, left, low]);
+    segs.push([0, right, low]);
+  }
+  segs.push([0, right, top]);
+  return segs;
+}
+
 function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canvas[] {
   const c = new Canvas(rec, pal);
-  const outer = rec.num("outer_diameter_mm", 10.0);
+  const bore = rec.opt("inner_diameter_mm");
+  const outer = rec.num("outer_diameter_mm", bore !== null && bore > 0 ? bore + 2 * WALL * 0.9 : 10.0);
   const height = rec.num("height_mm", outer * 4);
   const inner = Math.min(outer - 0.3, rec.num("inner_diameter_mm", outer - 2 * WALL * 0.9));
   const skirt = Math.min(rec.opt("skirt_height_mm") || 0.0, height * 0.6);
   const shape = rec.kind("bottom_shape", "round");
-  const family = Object.hasOwn(BOTTOMS, shape) ? BOTTOMS[shape]! : "flat";
+  let family = Object.hasOwn(BOTTOMS, shape) ? BOTTOMS[shape]! : "flat";
+  if (family === "patterned") {
+    family = "conical";
+  } else if (family !== "spheroid" && family !== "conical") {
+    family = "flat";
+  }
   const depth = Math.min(height - 0.2, rec.num("inner_depth_mm", height - Math.max(skirt, 0.0) - WALL));
+  // The shaped bottom: how tall it is, and the tip a conical one ends in. A narrow tube tapers over a longer way.
+  // On a tube that stands on a skirt it begins where the skirt ends.
+  const micro = inner <= 11.5;
+  let bulge = 0.0;
+  let tip = 0.0;
+  let tipHigh = 0.0;
+  if (family !== "flat") {
+    const standing = skirt - (height - depth);
+    let typical: number;
+    if (skirt > 0 && standing > 0) {
+      typical = standing;
+    } else if (family === "spheroid") {
+      typical = Math.min(inner / 2, depth * 0.5);
+    } else {
+      typical = Math.min(inner * (micro ? 1.8 : 0.8), depth * 0.5);
+    }
+    bulge = depth - rec.num("bottom_transition_depth_mm", depth - Math.min(typical, depth * 0.9));
+  }
+  bulge = Math.max(0.0, Math.min(bulge, depth * 0.9));
+  if (family === "conical") {
+    tip = Math.min(inner, rec.num0("bottom_inner_diameter_mm", inner * (micro ? 0.36 : 0.25))) / 2;
+    tipHigh = Math.min(tip, bulge * 0.5);
+  }
+  const collarHigh = Math.min(rec.opt("collar_height_mm") || 0.0, height * 0.3);
+  const collar = collarHigh > 0 ? Math.max(outer, rec.num("collar_outer_diameter_mm", outer + 1.2)) : outer;
   const capTop = rec.opt("height_with_cap_mm");
   const rise = rec.opt("cap_projection_above_rim_mm");
   const capWidth = rec.opt("cap_outer_diameter_mm");
   const widest = rec.opt("outer_diameter_with_cap_mm");
+  const across = rec.opt("width_with_hinge_mm");
   const capped = rec.flag("has_cap") || (capTop !== null && capTop > height) || (rise !== null && rise > 0);
+  // How the cap closes: a lid on a hinge with a plug in the bore, a plug under a head, or a cup over the rim.
+  let style = "";
+  if (capped) {
+    const kind = rec.word("cap_type");
+    const hinge = rec.record["has_cap_hinge"];
+    if (hinge === true) {
+      style = "hinged";
+    } else if (kind === "snap" && hinge !== false) {
+      rec.assumed["has_cap_hinge"] = true;
+      style = "hinged";
+    } else if (kind === "push" || rec.word("thread_type") === "internal") {
+      style = "plug";
+    } else {
+      style = "over";
+    }
+  }
+  const septum = capped && rec.word("cap_type").slice(0, 6) === "septum";
   let top = height;
   if (capped) {
     if (capTop !== null && capTop > height) {
@@ -2181,7 +2261,7 @@ function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
     } else if (rise !== null && rise > 0) {
       top = height + rise;
     } else {
-      top = height + rec.standIn("cap_projection_above_rim_mm", 3.0);
+      top = height + rec.standIn("cap_projection_above_rim_mm", style === "hinged" ? 2.0 : 3.0);
     }
   }
   let cap: number;
@@ -2189,61 +2269,118 @@ function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
     cap = capWidth;
   } else if (widest !== null && widest > outer) {
     cap = widest;
+  } else if (style === "hinged") {
+    cap = rec.standIn("cap_outer_diameter_mm", collar + 1.6);
+  } else if (style === "plug") {
+    cap = rec.standIn("cap_outer_diameter_mm", collar);
+  } else if (capped) {
+    cap = rec.standIn("cap_outer_diameter_mm", collar + 2.4);
   } else {
-    cap = capped ? rec.standIn("cap_outer_diameter_mm", outer + 2.4) : outer;
+    cap = outer;
   }
-  const s = Math.min(34.0, 380 / top, 200 / Math.max(outer, cap));
+  let reach = cap / 2;
+  if (style === "hinged") {
+    if (across !== null && across > cap) {
+      reach = across - cap / 2;
+    } else {
+      reach = rec.standIn("width_with_hinge_mm", cap + Math.max(2.0, outer * 0.45)) - cap / 2;
+    }
+    reach = Math.max(reach, cap / 2 + 1.0);
+  }
+  const s = Math.min(34.0, 380 / top, 200 / Math.max(outer, collar, cap, cap / 2 + reach));
   c.scale = s;
   const ro = outer / 2 * s;
   const ri = inner / 2 * s;
+  const rt = collar / 2 * s;
   const rim = -height * s;
-  let bulge: number;
-  if (family === "spheroid") {
-    bulge = Math.min(inner / 2, depth * 0.5);
-  } else if (family === "conical") {
-    bulge = Math.min(inner * 0.8, depth * 0.4);
-  } else {
-    bulge = 0.0;
-  }
+  const neck = rim + collarHigh * s;
   const low = -(height - depth) * s;
   const turn = low - bulge * s;
-  c.plane(0, -ro - 40, ro + 40, "");
-  const inside = cup(0, rim, ri, turn, ri, low, family, 1, 0);
+  const thick = -low; // of the floor
+  c.plane(0, -Math.max(ro, rt) - 40, Math.max(ro, rt) + 40, "");
+  const inside = tubeCup(0, rim, ri, turn, low, family, tip * s, tipHigh * s);
   const segs: Seg[] = [];
+  if (collarHigh > 0) {
+    segs.push([0, -rt, neck]);
+    segs.push([0, -ro, neck]);
+  }
   if (skirt > 0) {
     const ring = -skirt * s;
+    const floor = Math.min(0.0, low + WALL * s);
+    const under = floor - low;
     segs.push([0, -ro, 0]);
     segs.push([0, -ri, 0]);
     segs.push([0, -ri, ring]);
-    const floor = Math.min(0.0, low + WALL * s);
-    segs.push(...cup(0, ring, ri, Math.min(Math.max(ring, turn + WALL * s), floor), ri, floor, family, 1, 0));
+    segs.push(...tubeCup(0, ring, ri, Math.min(Math.max(ring, turn + WALL * s), floor - tipHigh * s - under), floor,
+                         family, Math.min(tip * s + under, ri), tipHigh * s + under));
     segs.push([0, ri, 0]);
     segs.push([0, ro, 0]);
-    segs.push([0, ro, rim]);
+    segs.push([0, ro, neck]);
   } else {
-    segs.push(...cup(0, rim, ro, Math.min(0.0, turn + (ro - ri)), ro, 0, family, 1, 0));
+    segs.push(...tubeCup(0, neck, ro, turn, 0, family, Math.min(tip * s + thick, ro), tipHigh * s + thick));
+  }
+  if (collarHigh > 0) {
+    segs.push([0, rt, neck]);
+    segs.push([0, rt, rim]);
   }
   segs.push([0, ri, rim]);
   segs.push(...reversed([-ri, rim], inside));
-  c.path([-ro, rim], segs);
+  c.path([-rt, rim], segs);
   if (capped) {
     const rc = cap / 2 * s;
-    const roof = Math.min(WALL * 1.2, (top - height) * 0.6) * s;
-    const hang = Math.min(6.0, height * 0.15) * s;
-    c.poly([[-rc, rim + hang], [-rc, -top * s], [rc, -top * s], [rc, rim + hang], [ro, rim + hang],
-            [ro, -top * s + roof], [-ro, -top * s + roof], [-ro, rim + hang]], "lid");
-    c.h("cap_outer_diameter_mm", -rc, rc, -top * s, -top * s, "top");
+    const up = -top * s;
+    const dent = septum ? Math.min(ri, rc) * 0.45 : 0.0;
+    if (style === "over") {
+      const roof = Math.min(WALL * 1.2, (top - height) * 0.6) * s;
+      const hang = Math.min(outer * 0.45 + 2.0, height * 0.2) * s;
+      const pts: Point[] = [[-rc, rim + hang], [-rc, up]];
+      if (dent > 0) {
+        pts.push([-dent, up], [-dent, up + roof * 0.5], [dent, up + roof * 0.5], [dent, up]);
+      }
+      pts.push([rc, up], [rc, rim + hang], [rt, rim + hang], [rt, up + roof], [-rt, up + roof], [-rt, rim + hang]);
+      c.poly(pts, "lid");
+    } else if (style === "plug") {
+      const plug = Math.min(inner * 0.6 + 1.0, depth * 0.25) * s;
+      const pts: Point[] = [[-rc, rim], [-rc, up]];
+      if (dent > 0) {
+        pts.push([-dent, up], [-dent, up + (rim - up) * 0.5], [dent, up + (rim - up) * 0.5], [dent, up]);
+      }
+      pts.push([rc, up], [rc, rim], [ri, rim], [ri, rim + plug], [-ri, rim + plug], [-ri, rim]);
+      c.poly(pts, "lid");
+    } else {
+      const plug = Math.min(inner * 0.45, depth * 0.15) * s;
+      const wall = Math.min(0.7 * s, ri * 0.3);
+      const band = Math.min(0.6, (top - height) * 0.5) * s;
+      const xh = reach * s;
+      const join = neck + (collarHigh > 0 ? 0.0 : 1.5 * s);
+      c.poly([[-rc, rim], [-rc, up], [rc, up], [rc, rim], [ri, rim], [ri, rim + plug], [ri - wall, rim + plug],
+              [ri - wall, rim], [-ri + wall, rim], [-ri + wall, rim + plug], [-ri, rim + plug], [-ri, rim]], "lid");
+      c.poly([[rc, up], [xh, up], [xh, join + band], [ro, join + band], [ro, join], [xh - band, join],
+              [xh - band, up + band], [rc, up + band]], "lid");
+      c.h("width_with_hinge_mm", -rc, xh, up, up, "top");
+    }
+    c.h("cap_outer_diameter_mm", -rc, rc, up, up, "top");
     if (widest !== null) {
       const half = widest / 2 * s;
-      c.h("outer_diameter_with_cap_mm", -half, half, -top * s, -top * s, "top");
+      c.h("outer_diameter_with_cap_mm", -half, half, up, up, "top");
     }
-    c.v("cap_projection_above_rim_mm", -top * s, rim, rc, ro, "right");
-    c.v("height_with_cap_mm", -top * s, 0, rc, ro, "right");
+    c.v("cap_projection_above_rim_mm", up, rim, rc, rt, "right");
+    c.v("height_with_cap_mm", up, 0, rc, ro, "right");
+  }
+  if (collarHigh > 0) {
+    c.h("collar_outer_diameter_mm", -rt, rt, rim, rim, "top");
+    c.v("collar_height_mm", rim, neck, -rt, -rt, "left");
   }
   c.h("inner_diameter_mm", -ri, ri, rim, rim, "top");
   c.h("outer_diameter_mm", -ro, ro, skirt > 0 || family === "flat" ? 0 : turn, 0, "bottom");
-  c.v("height_mm", rim, 0, -ro, skirt > 0 || family === "flat" ? -ro : 0, "left");
+  if (family === "conical") {
+    c.h("bottom_inner_diameter_mm", -tip * s, tip * s, low - tipHigh * s, low - tipHigh * s, "bottom");
+  }
+  c.v("height_mm", rim, 0, -rt, skirt > 0 || family === "flat" ? -ro : 0, "left");
   c.v("inner_depth_mm", rim, low, ri, 0, "left");
+  if (family !== "flat") {
+    c.v("bottom_transition_depth_mm", rim, turn, rt, ro, "right");
+  }
   if (skirt > 0) {
     c.v("skirt_height_mm", -skirt * s, 0, ro, ro, "right");
   }
@@ -2743,11 +2880,17 @@ const LABELS: Record<string, Record<string, string>> = {
     outer_diameter_with_cap_mm: "Outer Diameter With Cap",
     inner_diameter_mm: "Inner Diameter",
     inner_depth_mm: "Inner Depth",
+    bottom_transition_depth_mm: "Bottom Transition Depth",
+    bottom_inner_diameter_mm: "Bottom Inner Diameter",
     skirt_height_mm: "Skirt Height",
     bottom_shape: "Bottom Shape",
+    collar_height_mm: "Collar Height",
+    collar_outer_diameter_mm: "Collar Outer Diameter",
     has_cap: "Has Cap",
+    has_cap_hinge: "Cap Hinge",
     cap_projection_above_rim_mm: "Cap Projection Above Rim",
     cap_outer_diameter_mm: "Cap Outer Diameter",
+    width_with_hinge_mm: "Width With Hinge",
   },
   tube_rack: {
     length_mm: "Length",

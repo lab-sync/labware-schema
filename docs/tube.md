@@ -14,6 +14,12 @@ The drawings are schematic, not to scale. [Reference points](reference-points.md
 
 ![A tube without and with its cap, cut through the middle](drawings/tube-section.svg)
 
+<a id="drawing-2"></a>
+
+**Drawing 2. A tube with a collar and a hinged cap, cut through the middle**
+
+![A tube with a collar and a hinged cap, cut through the middle](drawings/tube-collar.svg)
+
 ## Identification
 
 ### Name
@@ -88,9 +94,9 @@ Height of the tube with its cap fully closed.
 
 `outer_diameter_mm` · number in millimeters · `null` when not published.
 
-Largest outside diameter of the tube body without its cap.
+Largest outside diameter of the tube body without its cap. On a tube with a collar around its mouth, the body below the collar.
 
-**Measured:** Across the outside of the tube at its widest point, ignoring the cap and any hinge.
+**Measured:** Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar around the mouth.
 
 **Careful:** Not the size of the rack hole it fits.
 
@@ -130,6 +136,30 @@ Interior depth of the tube, including any tapered or rounded bottom.
 
 **Drawings:** [1](#drawing-1)
 
+### Bottom Transition Depth (mm)
+
+`bottom_transition_depth_mm` · number in millimeters · `null` when not published.
+
+Depth at which the straight wall of the tube ends and the tapered or rounded bottom begins. Equal to Inner Depth on a flat-bottom tube.
+
+**Measured:** Along the tube axis from the rim down to the level where the inside wall starts to narrow toward the bottom. Cap removed.
+
+**Careful:** Not the height of the shaped bottom, which is Inner Depth minus this.
+
+**Drawings:** [2](#drawing-2)
+
+### Bottom Inner Diameter (mm)
+
+`bottom_inner_diameter_mm` · number in millimeters · `null` when not published.
+
+Inside diameter at the lower end of a conical bottom: the small flat or rounded tip that the taper runs down to. 0 when the cone ends in a point.
+
+**Measured:** Across the inside of the tube at the level where the taper ends and the tip begins.
+
+**Careful:** Not the bore at the rim, which is Inner Diameter.
+
+**Drawings:** [2](#drawing-2)
+
 ### Skirt Height (mm)
 
 `skirt_height_mm` · number in millimeters · `null` when not published.
@@ -149,6 +179,28 @@ Shape of the inside bottom of the tube. A tube with a skirt can be conical insid
 **Known values** (others are allowed): [see definitions](vocabularies.md#tube_bottom_shapes)
 
 `flat`, `round`, `conical`, `v`, `u`
+
+### Collar Height (mm)
+
+`collar_height_mm` · number in millimeters · `null` when not published.
+
+Height of the collar, the thicker band around the mouth of the tube that a rack or rotor can hold it by. 0 on a tube without one.
+
+**Measured:** Along the tube's axis from the underside of the collar, where it meets the tube wall, to the rim.
+
+**Drawings:** [2](#drawing-2)
+
+### Collar Outer Diameter (mm)
+
+`collar_outer_diameter_mm` · number in millimeters · `null` when not published.
+
+Outside diameter of the collar around the mouth of the tube.
+
+**Measured:** Across the outside of the collar at its widest point, ignoring the cap and any hinge.
+
+**Careful:** Not Outer Diameter, which is the body below the collar.
+
+**Drawings:** [2](#drawing-2)
 
 ## Volume
 
@@ -208,6 +260,14 @@ How the cap closes the tube.
 
 `screw`, `screw-auto-friendly`, `septum-tpe`, `snap`, `push`, `heat-seal`
 
+### Cap Hinge
+
+`has_cap_hinge` · yes/no · `null` when not published.
+
+Whether the cap is joined to the tube by a hinge, so that it stays on the tube when open.
+
+**Drawings:** [2](#drawing-2)
+
 ### Cap Projection Above Rim (mm)
 
 `cap_projection_above_rim_mm` · number in millimeters · `null` when not published.
@@ -231,6 +291,18 @@ Outside diameter of the cap by itself.
 **Careful:** Not the widest point of the capped tube, which is Outer Diameter With Cap.
 
 **Drawings:** [1](#drawing-1)
+
+### Width With Hinge (mm)
+
+`width_with_hinge_mm` · number in millimeters · `null` when not published.
+
+Largest width of the closed tube across its cap and hinge. This is the clearance a hinged tube needs in the direction of its hinge.
+
+**Measured:** Across the closed tube through its axis and the middle of the hinge, from the outermost point of the hinge to the outermost point on the opposite side, including any tab for opening the cap.
+
+**Careful:** Not Outer Diameter With Cap, which ignores the hinge.
+
+**Drawings:** [2](#drawing-2)
 
 ### Cap Color
 

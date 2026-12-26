@@ -88,8 +88,8 @@
         "null"
       ],
       "default": null,
-      "description": "Largest outside diameter of the tube body without its cap.",
-      "x-measurement": "Across the outside of the tube at its widest point, ignoring the cap and any hinge.",
+      "description": "Largest outside diameter of the tube body without its cap. On a tube with a collar around its mouth, the body below the collar.",
+      "x-measurement": "Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar around the mouth.",
       "x-from": "tube_outside_left",
       "x-to": "tube_outside_right",
       "x-not": "Not the size of the rack hole it fits.",
@@ -144,6 +144,38 @@
       "x-group": "Dimensions",
       "x-unit": "mm"
     },
+    "bottom_transition_depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Depth at which the straight wall of the tube ends and the tapered or rounded bottom begins. Equal to Inner Depth on a flat-bottom tube.",
+      "x-measurement": "Along the tube axis from the rim down to the level where the inside wall starts to narrow toward the bottom. Cap removed.",
+      "x-from": "tube_rim",
+      "x-to": "tube_bottom_edge",
+      "x-not": "Not the height of the shaped bottom, which is Inner Depth minus this.",
+      "x-label": "Bottom Transition Depth (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "bottom_inner_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Inside diameter at the lower end of a conical bottom: the small flat or rounded tip that the taper runs down to. 0 when the cone ends in a point.",
+      "x-measurement": "Across the inside of the tube at the level where the taper ends and the tip begins.",
+      "x-from": "tube_tip_inside_left",
+      "x-to": "tube_tip_inside_right",
+      "x-not": "Not the bore at the rim, which is Inner Diameter.",
+      "x-label": "Bottom Inner Diameter (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
     "skirt_height_mm": {
       "type": [
         "number",
@@ -169,6 +201,36 @@
       "x-vocabulary": "tube_bottom_shapes",
       "x-label": "Bottom Shape",
       "x-group": "Dimensions",
+      "x-inferable": true
+    },
+    "collar_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Height of the collar, the thicker band around the mouth of the tube that a rack or rotor can hold it by. 0 on a tube without one.",
+      "x-measurement": "Along the tube's axis from the underside of the collar, where it meets the tube wall, to the rim.",
+      "x-from": "tube_collar_bottom",
+      "x-to": "tube_rim",
+      "x-label": "Collar Height (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm"
+    },
+    "collar_outer_diameter_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Outside diameter of the collar around the mouth of the tube.",
+      "x-measurement": "Across the outside of the collar at its widest point, ignoring the cap and any hinge.",
+      "x-from": "tube_collar_outside_left",
+      "x-to": "tube_collar_outside_right",
+      "x-not": "Not Outer Diameter, which is the body below the collar.",
+      "x-label": "Collar Outer Diameter (mm)",
+      "x-group": "Dimensions",
+      "x-unit": "mm",
       "x-inferable": true
     },
     "max_volume_ul": {
@@ -239,6 +301,17 @@
       "x-label": "Cap Type",
       "x-group": "Cap & Thread"
     },
+    "has_cap_hinge": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": null,
+      "description": "Whether the cap is joined to the tube by a hinge, so that it stays on the tube when open.",
+      "x-label": "Cap Hinge",
+      "x-group": "Cap & Thread",
+      "x-inferable": true
+    },
     "cap_projection_above_rim_mm": {
       "type": [
         "number",
@@ -267,6 +340,22 @@
       "x-to": "cap_outside_right",
       "x-not": "Not the widest point of the capped tube, which is Outer Diameter With Cap.",
       "x-label": "Cap Outer Diameter (mm)",
+      "x-group": "Cap & Thread",
+      "x-unit": "mm",
+      "x-inferable": true
+    },
+    "width_with_hinge_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "description": "Largest width of the closed tube across its cap and hinge. This is the clearance a hinged tube needs in the direction of its hinge.",
+      "x-measurement": "Across the closed tube through its axis and the middle of the hinge, from the outermost point of the hinge to the outermost point on the opposite side, including any tab for opening the cap.",
+      "x-from": "hinged_tube_outside_left",
+      "x-to": "hinged_tube_outside_right",
+      "x-not": "Not Outer Diameter With Cap, which ignores the hinge.",
+      "x-label": "Width With Hinge (mm)",
       "x-group": "Cap & Thread",
       "x-unit": "mm",
       "x-inferable": true

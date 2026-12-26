@@ -54,8 +54,10 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `perimeter_wall_inside` | Inside face of the raised wall around the edge of the plate. | Perimeter Wall Thickness |
 | `perimeter_wall_outside` | Outside face of the raised wall around the edge of the plate. | Perimeter Wall Thickness |
 | `tube_bottom_outside` | Lowest outside point of the tube, including its skirt. | Height, Height With Cap, Skirt Height |
-| `tube_rim` | Top edge of the tube body, without the cap. | Cap Projection Above Rim, Height, Inner Depth |
+| `tube_rim` | Top edge of the tube body, without the cap. | Bottom Transition Depth, Cap Projection Above Rim, Collar Height, Height, Inner Depth |
 | `tube_skirt_top` | Top of the tube's skirt, where it meets the tube wall. | Skirt Height |
+| `tube_collar_bottom` | Underside of the collar around the tube's mouth, where it meets the tube wall. | Collar Height |
+| `tube_bottom_edge` | Level inside the tube where the straight wall ends and the shaped bottom begins. | Bottom Transition Depth |
 | `cap_top` | Highest point of the closed cap. | Cap Projection Above Rim, Height With Cap |
 | `hole_opening` | Level of the top of a tube position. | Hole Depth |
 | `hole_bottom` | Surface that ends the hole: the support under a tube, or the first surface below a tip. | Hole Depth |
@@ -97,6 +99,12 @@ The planes, edges and centers that measurements run between. Viewed from above, 
 | `tube_inside_right` | Inside wall of the tube at its rim, on the opposite side. | Inner Diameter |
 | `cap_outside_left` | Outside of the cap at its widest, on one side. | Cap Outer Diameter |
 | `cap_outside_right` | Outside of the cap at its widest, on the opposite side. | Cap Outer Diameter |
+| `tube_collar_outside_left` | Outside of the collar around the tube's mouth at its widest, on one side. | Collar Outer Diameter |
+| `tube_collar_outside_right` | Outside of the collar around the tube's mouth at its widest, on the opposite side. | Collar Outer Diameter |
+| `tube_tip_inside_left` | Inside of the tube where its conical bottom ends and the tip begins, on one side. | Bottom Inner Diameter |
+| `tube_tip_inside_right` | Inside of the tube where its conical bottom ends and the tip begins, on the opposite side. | Bottom Inner Diameter |
+| `hinged_tube_outside_left` | Outermost point of the closed tube on the side away from its hinge, including any tab for opening the cap. | Width With Hinge |
+| `hinged_tube_outside_right` | Outermost point of the hinge of the closed tube. | Width With Hinge |
 | `wide_end_outside_left` | Outside of the tip at its wide end, on one side. | Shaft Outer Diameter |
 | `wide_end_outside_right` | Outside of the tip at its wide end, on the opposite side. | Shaft Outer Diameter |
 | `wide_end_inside_left` | Inside of the tip at its wide end, on one side. | Shaft Inner Diameter |

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.3
+## 0.3.5
 
 - A drawing shows the tip of a `pcr` well as it is moulded: the cone is closed by a small dome, inside and out,
   and no longer ends in a point. No field holds the dome's radius, so it is drawn at 15 % of the width of the
@@ -9,6 +9,37 @@
   record is unchanged, to the byte.
 - The description of the known value `pcr` says that its tip is rounded.
 - No field, key, label or known value changed.
+
+## 0.3.3
+
+- Six new tube fields, for the shapes a tube's height and two diameters could not describe. All are optional and
+  default to `null`. The [collar drawing](docs/drawings/tube-collar.svg) shows the five distances.
+  - `bottom_transition_depth_mm`: how far below the rim the straight wall ends and the tapered or rounded bottom
+    begins. Named after `well_bottom_transition_depth_mm` on plates.
+  - `bottom_inner_diameter_mm`: the inside diameter of the small flat or rounded tip that a conical bottom ends
+    in. 0 for a cone that ends in a point.
+  - `collar_height_mm` and `collar_outer_diameter_mm`: the thicker band around the mouth that a rack or rotor
+    holds the tube by.
+  - `has_cap_hinge`: whether the cap is joined to the tube by a hinge.
+  - `width_with_hinge_mm`: the width of the closed tube across its cap and hinge.
+- Eight new reference points for them: `tube_bottom_edge`, `tube_collar_bottom`, `tube_collar_outside_left` and
+  `_right`, `tube_tip_inside_left` and `_right`, `hinged_tube_outside_left` and `_right`.
+- `outer_diameter_mm` of a tube now says in words what records already did: on a tube with a collar it is the
+  body below the collar. `outer_diameter_with_cap_mm` still ignores a hinge, which now has its own field.
+- The known value `conical` of a tube's bottom shape is described as ending in a point or a small tip.
+- The cross section of a tube is drawn from these fields and from `cap_type` and `thread_type`:
+  - A conical bottom tapers from the transition depth to a rounded tip, where it was a short cone to a point. A
+    round bottom starts at the transition depth. Without the fields, a typical taper is drawn and marked with a
+    question mark, longer on a narrow tube than on a wide one, and on a skirted tube it starts where the skirt ends.
+  - A collar is drawn when the record gives its height.
+  - A `snap` cap, or any cap with `has_cap_hinge` true, is a thin lid with a plug in the bore and a hinge on one
+    side. A `push` cap, and a cap on a tube with an `internal` thread, is a head over a plug that sits in the
+    bore. Every other cap is a cup over the rim, as before, and reaches further down a wide tube. A cap type
+    that starts with `septum` gets a recess in the middle of its top.
+  - A tube without an outer diameter is drawn 1.8 mm wider than its inner diameter when it has one, where it
+    was always drawn 10 mm wide.
+- Five more tube records in `fixtures/valid.json`, one for each of these shapes.
+- No existing key, label, unit, default or known value changed.
 
 ## 0.3.2
 

@@ -773,10 +773,11 @@ pub struct TubeDefinition {
     /// cap.
     #[serde(default)]
     pub height_with_cap_mm: Option<f64>,
-    /// Largest outside diameter of the tube body without its cap.
+    /// Largest outside diameter of the tube body without its cap. On a tube with a collar around
+    /// its mouth, the body below the collar.
     ///
-    /// Measured: Across the outside of the tube at its widest point, ignoring the cap and any
-    /// hinge.
+    /// Measured: Across the outside of the tube at its widest point, ignoring the cap, any hinge
+    /// and any collar around the mouth.
     ///
     /// Not the size of the rack hole it fits.
     #[serde(default)]
@@ -803,6 +804,24 @@ pub struct TubeDefinition {
     /// Not the outside height, which includes the bottom material and any supporting skirt.
     #[serde(default)]
     pub inner_depth_mm: Option<f64>,
+    /// Depth at which the straight wall of the tube ends and the tapered or rounded bottom begins.
+    /// Equal to Inner Depth on a flat-bottom tube.
+    ///
+    /// Measured: Along the tube axis from the rim down to the level where the inside wall starts to
+    /// narrow toward the bottom. Cap removed.
+    ///
+    /// Not the height of the shaped bottom, which is Inner Depth minus this.
+    #[serde(default)]
+    pub bottom_transition_depth_mm: Option<f64>,
+    /// Inside diameter at the lower end of a conical bottom: the small flat or rounded tip that the
+    /// taper runs down to. 0 when the cone ends in a point.
+    ///
+    /// Measured: Across the inside of the tube at the level where the taper ends and the tip
+    /// begins.
+    ///
+    /// Not the bore at the rim, which is Inner Diameter.
+    #[serde(default)]
+    pub bottom_inner_diameter_mm: Option<f64>,
     /// Height of the skirt at the base of the tube, the ring that lets a round or conical tube
     /// stand by itself. 0 on a tube without one.
     ///
@@ -814,6 +833,21 @@ pub struct TubeDefinition {
     /// stand flat.
     #[serde(default)]
     pub bottom_shape: Option<String>,
+    /// Height of the collar, the thicker band around the mouth of the tube that a rack or rotor can
+    /// hold it by. 0 on a tube without one.
+    ///
+    /// Measured: Along the tube's axis from the underside of the collar, where it meets the tube
+    /// wall, to the rim.
+    #[serde(default)]
+    pub collar_height_mm: Option<f64>,
+    /// Outside diameter of the collar around the mouth of the tube.
+    ///
+    /// Measured: Across the outside of the collar at its widest point, ignoring the cap and any
+    /// hinge.
+    ///
+    /// Not Outer Diameter, which is the body below the collar.
+    #[serde(default)]
+    pub collar_outer_diameter_mm: Option<f64>,
     /// Total volume the tube holds when filled to the brim.
     ///
     /// Measured: Liquid level with the rim, cap removed.
@@ -844,6 +878,9 @@ pub struct TubeDefinition {
     /// How the cap closes the tube.
     #[serde(default)]
     pub cap_type: String,
+    /// Whether the cap is joined to the tube by a hinge, so that it stays on the tube when open.
+    #[serde(default)]
+    pub has_cap_hinge: Option<bool>,
     /// Projection of the fully closed cap above the tube rim. Add this distance to the uncapped
     /// height to obtain the height with cap.
     ///
@@ -860,6 +897,16 @@ pub struct TubeDefinition {
     /// Not the widest point of the capped tube, which is Outer Diameter With Cap.
     #[serde(default)]
     pub cap_outer_diameter_mm: Option<f64>,
+    /// Largest width of the closed tube across its cap and hinge. This is the clearance a hinged
+    /// tube needs in the direction of its hinge.
+    ///
+    /// Measured: Across the closed tube through its axis and the middle of the hinge, from the
+    /// outermost point of the hinge to the outermost point on the opposite side, including any tab
+    /// for opening the cap.
+    ///
+    /// Not Outer Diameter With Cap, which ignores the hinge.
+    #[serde(default)]
+    pub width_with_hinge_mm: Option<f64>,
     /// Color of the cap as sold, such as blue or natural. "assorted" when one part number comes in
     /// several colors.
     #[serde(default)]
@@ -943,16 +990,22 @@ impl TubeDefinition {
             outer_diameter_with_cap_mm: None,
             inner_diameter_mm: None,
             inner_depth_mm: None,
+            bottom_transition_depth_mm: None,
+            bottom_inner_diameter_mm: None,
             skirt_height_mm: None,
             bottom_shape: None,
+            collar_height_mm: None,
+            collar_outer_diameter_mm: None,
             max_volume_ul: None,
             working_volume_ul: None,
             dead_volume_ul: None,
             thread_type: String::new(),
             has_cap: None,
             cap_type: String::new(),
+            has_cap_hinge: None,
             cap_projection_above_rim_mm: None,
             cap_outer_diameter_mm: None,
+            width_with_hinge_mm: None,
             cap_color: String::new(),
             has_2d_barcode: None,
             has_1d_barcode: None,

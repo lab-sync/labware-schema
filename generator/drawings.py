@@ -603,6 +603,31 @@ def _tube(labels: Labels) -> Drawing:
     return d
 
 
+def _tube_collar(labels: Labels) -> Drawing:
+    d = Drawing("tube-collar", "A tube with a collar and a hinged cap, cut through the middle", 960, 520, labels)
+    base, rim, collar, edge, tip = 420, 120, 142, 260, 400
+    d.plane(base, 60, 910, "")
+    for m in (300, 700):
+        d.poly([(m - 56, rim), (m - 56, collar), (m - 45, collar), (m - 45, edge), (m - 20, base), (m + 20, base), (m + 45, edge),
+                (m + 45, collar), (m + 56, collar), (m + 56, rim), (m + 36, rim), (m + 36, edge), (m + 12, tip), (m - 12, tip),
+                (m - 36, edge), (m - 36, rim)])  # fmt: skip
+    d.h("collar_outer_diameter_mm", 244, 356, 85, rim)
+    d.v("collar_height_mm", rim, collar, 205, 244, side="left")
+    d.v("bottom_transition_depth_mm", rim, edge, 395, 356, 345)
+    d.h("bottom_inner_diameter_mm", 288, 312, 455, tip, side="below")
+    d.text(300, 505, "Cap removed", color=GREY)
+    m = 700
+    # The lid with its plug in the bore, the tab for opening it and the hinge that joins it to the collar.
+    d.poly([(m - 68, 98), (m + 60, 98), (m + 60, rim), (m + 36, rim), (m + 36, 150), (m + 29, 150), (m + 29, rim),
+            (m - 29, rim), (m - 29, 150), (m - 36, 150), (m - 36, rim), (m - 60, rim), (m - 60, 104), (m - 68, 104)], "#bfdbfe")  # fmt: skip
+    d.poly([(m + 60, 98), (m + 98, 98), (m + 98, 146), (m + 56, 146), (m + 56, 138), (m + 90, 138), (m + 90, 106),
+            (m + 60, 106)], "#bfdbfe")  # fmt: skip
+    d.h("width_with_hinge_mm", m - 68, m + 98, 60, 98)
+    d.note("has_cap_hinge", m + 94, 122, m + 125, 190, "start")
+    d.text(m, 505, "Cap closed", color=GREY)
+    return d
+
+
 def _rack_side(labels: Labels) -> Drawing:
     d = Drawing("tube_rack-side", "Rack from the front, with the right half cut open", 930, 420, labels)
     x, r, base, flange, top = 250, 630, 335, 295, 165
@@ -758,7 +783,7 @@ def drawings(t: LabwareType) -> list[Drawing]:
     if t.slug == "lid":
         return [_lid_opening(labels), _lid_stack(labels), _lid_notches(labels), _lid_grip(labels)]
     if t.slug == "tube":
-        return [_tube(labels)]
+        return [_tube(labels), _tube_collar(labels)]
     if t.slug == "tube_rack":
         return [
             _rack_side(labels),
