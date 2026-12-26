@@ -79,6 +79,7 @@ _BOTTOMS = {
 }
 """How each known bottom shape is drawn in section. Any other shape is drawn flat."""
 
+_PCR_TIP = 0.15  # the radius of the dome at the tip of a PCR well, as a share of the width of its cone
 _SIZE = 12.0  # font size, px
 _CHAR = 0.56  # width of an average character, as a share of the font size
 _LINE = 15.0  # line height of a wrapped label
@@ -105,6 +106,18 @@ def _n(x: float) -> str:
     if frac != 0:
         text += "." + (str(frac // 10) if frac % 10 == 0 else ("0" if frac < 10 else "") + str(frac))
     return "-" + text if x < 0 and k > 0 else text
+
+
+def _root(x: float) -> float:
+    """The square root of ``x``, by Heron's rule: sums and quotients only, so every language gives the same digits."""
+    if x <= 0:
+        return 0.0
+    r = x if x > 1 else 1.0
+    i = 0
+    while i < 40:
+        r = (r + x / r) / 2
+        i += 1
+    return r
 
 
 def _n4(x: float) -> str:
@@ -830,7 +843,9 @@ def _cup(cx: float, top: float, half_top: float, edge: float, half_edge: float, 
          fillet: float) -> list[Seg]:  # fmt: skip
     """The inside of a well or tube in section, from its left rim at ``(cx - half_top, top)`` to its right rim.
 
-    The walls run to ``edge``, where the shaped bottom begins, and the bottom reaches down to ``low``.
+    The walls run to ``edge``, where the shaped bottom begins, and the bottom reaches down to ``low``. ``fillet`` is
+    the radius of the rounding at the bottom: at the corners of a filleted flat one, at the tip of a cone. A cone
+    with none ends in a point.
     """
     left = cx - half_edge
     right = cx + half_edge
@@ -857,7 +872,19 @@ def _cup(cx: float, top: float, half_top: float, edge: float, half_edge: float, 
             i += 1
     else:
         segs.append([0, left, edge])
-        segs.append([0, cx, low])
+        drop = low - edge
+        if fillet >= 0.5 and fillet < half_edge and fillet < drop:
+            # The walls touch a circle of radius ``fillet`` that rests on ``low``. ``reach`` is how far from the
+            # rim they touch it, ``across`` and ``down`` where that is from the circle's center.
+            rise = drop - fillet
+            span = half_edge * half_edge + rise * rise
+            reach = _root(span - fillet * fillet)
+            across = fillet * (fillet * half_edge + reach * rise) / span
+            down = fillet * (reach * half_edge - fillet * rise) / span
+            segs.append([0, cx - across, low - fillet + down])
+            segs.append([1, cx + across, low - fillet + down, fillet, fillet, 0])
+        else:
+            segs.append([0, cx, low])
         segs.append([0, right, edge])
     segs.append([0, cx + half_top, top])
     return segs
@@ -1094,6 +1121,9 @@ class _Well:
         self.fillet = 0.0
         if self.family == "filleted_flat":
             self.fillet = min(rec.num("well_bottom_fillet_radius_mm", min(self.edge_length * 0.2, 1.5)), self.depth)
+        elif self.bottom == "pcr":
+            # The cone of a PCR well is closed by a small dome. No field holds its radius.
+            self.fillet = min(self.edge_length, self.edge_width) * _PCR_TIP
         if self.family == "flat":
             self.transition = self.depth
         else:
@@ -1130,9 +1160,11 @@ def _well_outside(w: _Well, under: float, cx: float, s: float, opening: float, e
     """The outside of a well that hangs under the deck, from the deck's underside on its left. Empty if it does not."""
     if w.outside >= under - 0.15:
         return []
+    # The rounding inside, a wall further out. A cone that ends in a point inside does so outside too.
+    fillet = w.fillet + w.wall if w.family == "filleted_flat" or w.fillet > 0 else 0.0
     return _cup(
         cx, -under * s, (opening / 2 + w.wall) * s, -min(under, w.top - w.transition) * s, (edge / 2 + w.wall) * s,
-        -w.outside * s, w.family, math.floor(n), (w.fillet + w.wall) * s,
+        -w.outside * s, w.family, math.floor(n), fillet * s,
     )  # fmt: skip
 
 

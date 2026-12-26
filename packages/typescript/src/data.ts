@@ -5,7 +5,7 @@ import type { LabwareField, LabwareType, VocabularyValue, WellGrid } from "./typ
 /**
  * Version of the schema these tables were generated from.
  */
-export const SCHEMA_VERSION = "0.3.4";
+export const SCHEMA_VERSION = "0.3.5";
 
 /**
  * Every labware type, most specific first: the order to try when detecting a record's type.
@@ -502,7 +502,7 @@ export const VOCABULARIES: Readonly<Record<string, readonly VocabularyValue[]>> 
   well_bottom_shapes: [
     {"value": "flat", "description": "Level floor across the whole well.", "family": "flat"},
     {"value": "conical", "description": "Round opening narrowing in a straight line to a point.", "family": "conical"},
-    {"value": "pcr", "description": "The steep cone of a PCR well. Same geometry family as conical.", "family": "conical"},
+    {"value": "pcr", "description": "The steep cone of a PCR well, closed by a small dome at its tip. Same geometry family as conical.", "family": "conical"},
     {"value": "v", "description": "V-bottom. Another name for conical.", "family": "conical"},
     {"value": "pyramid", "description": "Flat sides narrowing to a point, one pyramid per well.", "family": "pyramid"},
     {"value": "patterned", "description": "A reservoir floor with a repeated shape. Specify its geometry and layout per cavity in the Reservoir Floor fields.", "family": "patterned"},

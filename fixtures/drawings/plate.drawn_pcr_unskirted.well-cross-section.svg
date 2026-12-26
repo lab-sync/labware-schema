@@ -3,7 +3,7 @@
 <rect width="773.3" height="644.49" fill="#ffffff"/>
 <g transform="translate(389.87 382.2)">
 <path d="M-106.8 0 L106.8 0" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="10 4 2 4"/>
-<path d="M-76.8 -299.9 L-76.8 -312.27 L-51.48 -312.27 L-51.48 -320 L-42.2 -320 L-40.19 -204.06 L0 -7.73 L40.19 -204.06 L42.2 -320 L51.48 -320 L51.48 -312.27 L76.8 -312.27 L76.8 -299.9 L46.07 -299.9 L44.06 -204.06 L0 -3.86 L-44.06 -204.06 L-46.07 -299.9Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M-76.8 -299.9 L-76.8 -312.27 L-51.48 -312.27 L-51.48 -320 L-42.2 -320 L-40.19 -204.06 L-11.92 -17.98 A12.06 12.06 0 0 0 11.92 -17.98 L40.19 -204.06 L42.2 -320 L51.48 -320 L51.48 -312.27 L76.8 -312.27 L76.8 -299.9 L46.07 -299.9 L44.06 -204.06 L15.74 -17.4 A15.92 15.92 0 0 1 -15.74 -17.4 L-44.06 -204.06 L-46.07 -299.9Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
 <g data-field="well_chimney_height_mm"><path d="M-54.48 -320 L-247.35 -320" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-79.8 -312.27 L-247.35 -312.27" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
 <g data-field="deck_thickness_mm"><path d="M-79.8 -312.27 L-265.35 -312.27" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-79.8 -299.9 L-265.35 -299.9" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
 <g data-field="well_bottom_thickness_um"><path d="M-3 -7.73 L-247.35 -7.73" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-79.8 -3.86 L-247.35 -3.86" stroke="#93c5fd" stroke-width="1" fill="none"/></g>
