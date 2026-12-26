@@ -98,7 +98,7 @@ Largest outside diameter of the tube body without its cap. On a tube with a coll
 
 **Measured:** Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar around the mouth.
 
-**Careful:** Not the size of the rack hole it fits.
+**Careful:** Not the size of the rack hole it fits, and not the collar, which is Collar Outer Diameter.
 
 **Drawings:** [1](#drawing-1)
 

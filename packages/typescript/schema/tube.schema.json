@@ -92,7 +92,7 @@
       "x-measurement": "Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar around the mouth.",
       "x-from": "tube_outside_left",
       "x-to": "tube_outside_right",
-      "x-not": "Not the size of the rack hole it fits.",
+      "x-not": "Not the size of the rack hole it fits, and not the collar, which is Collar Outer Diameter.",
       "x-label": "Outer Diameter (mm)",
       "x-group": "Dimensions",
       "x-unit": "mm",

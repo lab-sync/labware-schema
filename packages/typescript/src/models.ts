@@ -868,7 +868,7 @@ export interface TubeDefinition extends LabwareDefinition {
    * Measured: Across the outside of the tube at its widest point, ignoring the cap, any hinge and any collar
    * around the mouth.
    *
-   * Not the size of the rack hole it fits.
+   * Not the size of the rack hole it fits, and not the collar, which is Collar Outer Diameter.
    */
   outer_diameter_mm: number | null;
   /**

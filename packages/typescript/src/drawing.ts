@@ -2189,10 +2189,11 @@ function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
     } else {
       typical = Math.min(inner * (micro ? 1.8 : 0.8), depth * 0.5);
     }
-    bulge = depth - rec.num("bottom_transition_depth_mm", depth - Math.min(typical, depth * 0.9));
+    // A depth of 0 is a bottom that begins at the rim.
+    bulge = depth - rec.num0("bottom_transition_depth_mm", depth - Math.min(typical, depth * 0.9));
   }
-  bulge = Math.max(0.0, Math.min(bulge, depth * 0.9));
-  if (family === "conical") {
+  bulge = Math.max(0.0, Math.min(bulge, depth));
+  if (family === "conical" && bulge > 0) {
     tip = Math.min(inner, rec.num0("bottom_inner_diameter_mm", inner * (micro ? 0.36 : 0.25))) / 2;
     tipHigh = Math.min(tip, bulge * 0.5);
   }
@@ -2236,6 +2237,9 @@ function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
     cap = capWidth;
   } else if (widest !== null && widest > outer) {
     cap = widest;
+  } else if (style === "hinged" && across !== null && across > 0) {
+    // The width across cap and hinge is known: the cap leaves room for the hinge.
+    cap = rec.standIn("cap_outer_diameter_mm", Math.min(collar + 1.6, Math.max(outer, across - 1.0)));
   } else if (style === "hinged") {
     cap = rec.standIn("cap_outer_diameter_mm", collar + 1.6);
   } else if (style === "plug") {
@@ -2247,7 +2251,7 @@ function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
   }
   let reach = cap / 2;
   if (style === "hinged") {
-    if (across !== null && across > cap) {
+    if (across !== null && across > 0) {
       reach = across - cap / 2;
     } else {
       reach = rec.standIn("width_with_hinge_mm", cap + Math.max(2.0, outer * 0.45)) - cap / 2;
@@ -2264,8 +2268,10 @@ function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
   const low = -(height - depth) * s;
   const turn = low - bulge * s;
   const thick = -low; // of the floor
+  // A shaped bottom too low to see is drawn flat, inside and outside alike.
+  const drawn = bulge * s >= 0.5 ? family : "flat";
   c.plane(0, -Math.max(ro, rt) - 40, Math.max(ro, rt) + 40, "");
-  const inside = tubeCup(0, rim, ri, turn, low, family, tip * s, tipHigh * s);
+  const inside = tubeCup(0, rim, ri, turn, low, drawn, tip * s, tipHigh * s);
   const segs: Seg[] = [];
   if (collarHigh > 0) {
     segs.push([0, -rt, neck]);
@@ -2277,14 +2283,16 @@ function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
     const under = floor - low;
     segs.push([0, -ro, 0]);
     segs.push([0, -ri, 0]);
-    segs.push([0, -ri, ring]);
-    segs.push(...tubeCup(0, ring, ri, Math.min(Math.max(ring, turn + WALL * s), floor - tipHigh * s - under), floor,
-                         family, Math.min(tip * s + under, ri), tipHigh * s + under));
+    // The hollow under the tube ends a wall below the shaped bottom, or at the top of the skirt if that is lower.
+    const edge = Math.min(Math.max(ring, turn + WALL * s), floor - tipHigh * s - under);
+    const hollow = Math.max(ring, edge);
+    segs.push([0, -ri, hollow]);
+    segs.push(...tubeCup(0, hollow, ri, edge, floor, drawn, Math.min(tip * s + under, ri), tipHigh * s + under));
     segs.push([0, ri, 0]);
     segs.push([0, ro, 0]);
     segs.push([0, ro, neck]);
   } else {
-    segs.push(...tubeCup(0, neck, ro, turn, 0, family, Math.min(tip * s + thick, ro), tipHigh * s + thick));
+    segs.push(...tubeCup(0, neck, ro, Math.max(neck, turn), 0, drawn, Math.min(tip * s + thick, ro), tipHigh * s + thick));
   }
   if (collarHigh > 0) {
     segs.push([0, rt, neck]);
@@ -2339,11 +2347,11 @@ function tubeCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
     c.v("collar_height_mm", rim, neck, -rt, -rt, "left");
   }
   c.h("inner_diameter_mm", -ri, ri, rim, rim, "top");
-  c.h("outer_diameter_mm", -ro, ro, skirt > 0 || family === "flat" ? 0 : turn, 0, "bottom");
-  if (family === "conical") {
+  c.h("outer_diameter_mm", -ro, ro, skirt > 0 || drawn === "flat" ? 0 : Math.max(neck, turn), 0, "bottom");
+  if (drawn === "conical") {
     c.h("bottom_inner_diameter_mm", -tip * s, tip * s, low - tipHigh * s, low - tipHigh * s, "bottom");
   }
-  c.v("height_mm", rim, 0, -rt, skirt > 0 || family === "flat" ? -ro : 0, "left");
+  c.v("height_mm", rim, 0, -rt, skirt > 0 || drawn === "flat" ? -ro : 0, "left");
   c.v("inner_depth_mm", rim, low, ri, 0, "left");
   if (family !== "flat") {
     c.v("bottom_transition_depth_mm", rim, turn, rt, ro, "right");
