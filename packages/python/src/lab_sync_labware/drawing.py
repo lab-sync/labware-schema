@@ -2085,9 +2085,11 @@ def _rack_cross_section(rec: _Rec, pal: Mapping[str, str]) -> list[_Canvas]:
     first = g.x * s
     last = (g.x + (g.columns - 1) * g.column_pitch) * s
     if tube_top is not None and tube_rim is not None and tube_top > height - depth:
-        # The reference tube, seated in the first position.
+        # The reference tube, seated in the first position: it stands on the floor of its hole, on a cone as tall
+        # as half its width, or as the tube itself where that is shorter.
         half = (hole - 0.6) / 2 * s
-        c.poly([(first - half, -tube_rim * s), (first - half, floor + half), (first, floor), (first + half, floor + half),
+        cone = max(0.0, min(half, floor + tube_rim * s))
+        c.poly([(first - half, -tube_rim * s), (first - half, floor - cone), (first, floor), (first + half, floor - cone),
                 (first + half, -tube_rim * s)], "cavity")  # fmt: skip
         if tube_top > tube_rim:
             c.rect(first - half - 1.5, -tube_top * s, 2 * half + 3, (tube_top - tube_rim) * s + 5, "lid")

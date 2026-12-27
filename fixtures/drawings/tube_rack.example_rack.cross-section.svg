@@ -18,7 +18,7 @@
 <path d="M345.02 -96.43 L345.02 -19.29 L373.94 -19.29 L373.94 -96.43"/>
 <path d="M376.01 -96.43 L376.01 -19.29 L404.94 -19.29 L404.94 -96.43"/>
 </g>
-<path d="M36.09 -167.72 L36.09 -5.85 L49.52 -19.29 L62.96 -5.85 L62.96 -167.72Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M36.09 -167.72 L36.09 -32.72 L49.52 -19.29 L62.96 -32.72 L62.96 -167.72Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M34.59 -178.74 L64.46 -178.74 L64.46 -162.72 L34.59 -162.72Z" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M3 -82.43 L3 -188.04 L437 -188.04 L437 -82.43" fill="none" stroke="#1f2937" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <g data-field="seated_cap_top_z_mm"><path d="M33.09 -178.74 L-98 -178.74" stroke="#93c5fd" stroke-width="1" fill="none"/><path d="M-3 0 L-98 0" stroke="#93c5fd" stroke-width="1" fill="none"/></g>

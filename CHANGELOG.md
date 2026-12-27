@@ -6,9 +6,11 @@
   and no longer ends in a point. No field holds the dome's radius, so it is drawn at 15 % of the width of the
   cone where it begins (0.8 mm in a 5.46 mm well), and the well is as deep as the record says. A dome too small
   to show at a drawing's scale, or one that does not fit in the cone, is left out, and that tip is still a point.
-- Only `pcr` wells change. A `conical`, `v` or `pyramid` bottom still ends in a point, and a drawing of any other
-  record is unchanged, to the byte.
+- Among wells, only `pcr` wells change. A `conical`, `v` or `pyramid` bottom still ends in a point.
 - The description of the known value `pcr` says that its tip is rounded.
+- The cross-section of a tube rack draws the tube in its first hole standing on its tip, on the floor of the hole.
+  The cone was upside down: the tube's walls ran on below the floor of the hole and the tip pointed up into the tube.
+- A drawing of any other record is unchanged, to the byte.
 - No field, key, label or known value changed.
 
 ## 0.3.4

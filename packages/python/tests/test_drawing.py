@@ -306,3 +306,33 @@ def test_a_record_that_makes_no_sense_still_gives_a_small_drawing(record: dict) 
             root = ElementTree.fromstring(labware.draw_labware(slug, record, view))
             width, height = (float(v) for v in root.get("viewBox").split()[2:])
             assert 600 < width < 1400 and 60 < height < 1400, f"{slug} {view}"
+
+
+def _seated_tube(svg: str) -> list[tuple[float, float]]:
+    """The outline of the tube that a rack's cross-section seats in its first hole: the one closed path of five points."""
+    found = re.findall(r'<path d="M([-\d.]+) ([-\d.]+)((?: L[-\d.]+ [-\d.]+){4})Z"', svg)
+    assert len(found) == 1
+    rest = re.findall(r"L([-\d.]+) ([-\d.]+)", found[0][2])
+    return [(float(found[0][0]), float(found[0][1]))] + [(float(x), float(y)) for x, y in rest]
+
+
+def test_a_tube_in_a_rack_stands_on_its_tip() -> None:
+    # Y grows downwards and the resting plane is at 0, so the lowest point has the greatest Y.
+    rack = {"name": "x", "height_mm": 40, "hole_depth_mm": 32, "hole_opening_length_mm": 10, "seated_rim_z_mm": 76,
+            "seated_cap_top_z_mm": 81.7}  # fmt: skip
+    svg = labware.draw_labware("tube_rack", rack, "cross-section")
+    rim_left, wall_left, tip, wall_right, rim_right = _seated_tube(svg)
+    # The tip is the lowest point, in the middle, and the walls end above it by half the tube's width.
+    assert tip[1] > wall_left[1] == wall_right[1] > rim_left[1] == rim_right[1]
+    assert tip[0] == pytest.approx((wall_left[0] + wall_right[0]) / 2)
+    assert tip[1] - wall_left[1] == pytest.approx((wall_right[0] - wall_left[0]) / 2, abs=0.02)
+    # It rests on the floor of its hole: the tip is level with the floors of the holes beside it.
+    hole = r'<path d="M[-\d.]+ [-\d.]+ L[-\d.]+ ([-\d.]+) L[-\d.]+ [-\d.]+ L[-\d.]+ [-\d.]+"'
+    floors = [float(y) for y in re.findall(hole, svg)]
+    assert floors
+    assert tip[1] == pytest.approx(max(floors), abs=0.02)
+    # A tube whose rim is barely above the floor of its hole is all cone, and still does not go below the floor.
+    short = labware.draw_labware("tube_rack", rack | {"seated_rim_z_mm": 9, "seated_cap_top_z_mm": 12}, "cross-section")
+    points = _seated_tube(short)
+    assert points[2][1] == max(y for _, y in points)
+    assert points[1][1] == pytest.approx(points[0][1])
