@@ -2498,9 +2498,11 @@ function rackCrossSection(rec: Rec, pal: Readonly<Record<string, string>>): Canv
   const first = g.x * s;
   const last = (g.x + (g.columns - 1) * g.columnPitch) * s;
   if (tubeTop !== null && tubeRim !== null && tubeTop > height - depth) {
-    // The reference tube, seated in the first position.
+    // The reference tube, seated in the first position: it stands on the floor of its hole, on a cone as tall
+    // as half its width, or as the tube itself where that is shorter.
     const half = (hole - 0.6) / 2 * s;
-    c.poly([[first - half, -tubeRim * s], [first - half, floor + half], [first, floor], [first + half, floor + half],
+    const cone = Math.max(0.0, Math.min(half, floor + tubeRim * s));
+    c.poly([[first - half, -tubeRim * s], [first - half, floor - cone], [first, floor], [first + half, floor - cone],
             [first + half, -tubeRim * s]], "cavity");
     if (tubeTop > tubeRim) {
       c.rect(first - half - 1.5, -tubeTop * s, 2 * half + 3, (tubeTop - tubeRim) * s + 5, "lid");
